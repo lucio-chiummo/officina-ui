@@ -1,16 +1,16 @@
 ---
 title: Peer dependencies
-description: React 19 and three TanStack libraries are required next to @officina/ui.
+description: React 18.3 or 19 and three TanStack libraries are required next to @officina/ui.
 ---
 
 Install these alongside `@officina/ui`:
 
-| Package                  | Range     | Used by                                          |
-| ------------------------ | --------- | ------------------------------------------------ |
-| `react` / `react-dom`    | `^19.0.0` | Everything                                       |
-| `@tanstack/react-table`  | `^8.21.0` | `DataTable`, `DataGrid`, `ColumnsToggle`         |
-| `@tanstack/react-query`  | `^5.62.0` | `AsyncSelect`, the TanStack Query filter adapter |
-| `@tanstack/react-router` | `^1.95.0` | `TopProgressBar`                                 |
+| Package                  | Range                  | Used by                                          |
+| ------------------------ | ---------------------- | ------------------------------------------------ |
+| `react` / `react-dom`    | `^18.3.0 \|\| ^19.0.0` | Everything                                       |
+| `@tanstack/react-table`  | `^8.21.0`              | `DataTable`, `DataGrid`, `ColumnsToggle`         |
+| `@tanstack/react-query`  | `^5.62.0`              | `AsyncSelect`, the TanStack Query filter adapter |
+| `@tanstack/react-router` | `^1.95.0`              | `TopProgressBar`                                 |
 
 ```bash
 pnpm add react react-dom @tanstack/react-query @tanstack/react-router @tanstack/react-table
@@ -18,8 +18,8 @@ pnpm add react react-dom @tanstack/react-query @tanstack/react-router @tanstack/
 
 ## Why all of them are required
 
-`@officina/ui` has a single entry point that imports all three TanStack
-libraries, so bundlers need them even when you only render a `Button`. Versions
+The main `@officina/ui` entry imports all three TanStack libraries, so bundlers
+need them even when you only render a `Button`. Versions
 up to 0.2.2 marked them as optional, which made builds fail when they were
 missing. Your bundler still drops the code you do not use.
 

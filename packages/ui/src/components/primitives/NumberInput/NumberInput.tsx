@@ -153,16 +153,6 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
           </button>
         </span>
       ) : null}
-      <style>{`
-        .number-input::-webkit-outer-spin-button,
-        .number-input::-webkit-inner-spin-button {
-          -webkit-appearance: none;
-          margin: 0;
-        }
-        .number-input[type='number'] {
-          -moz-appearance: textfield;
-        }
-      `}</style>
     </div>
   );
 });

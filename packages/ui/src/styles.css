@@ -19,6 +19,19 @@
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
 
+/* ── NumberInput draws its own stepper buttons, so hide the browser's ── */
+@layer components {
+  .number-input::-webkit-outer-spin-button,
+  .number-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .number-input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
 /* ── Motion utilities (consumed by GradientText / BorderBeam / Ripple) ── */
 @property --officina-beam-angle {
   syntax: '<angle>';

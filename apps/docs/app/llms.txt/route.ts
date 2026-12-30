@@ -14,9 +14,9 @@ export function GET() {
     [
       '# Officina UI',
       '',
-      '> React 19 component library, published on npm as `@officina/ui`. Typed, themed with CSS variables, Apache-2.0.',
+      '> React 18.3+ and 19 component library, published on npm as `@officina/ui`. Typed, themed with CSS variables, Apache-2.0.',
       '',
-      `Import components by name from \`@officina/ui\`. Read the installation page first. Every page in one file: ${SITE_URL}/llms-full.txt`,
+      `Import each component from its own entry point, such as \`import { DataTable } from '@officina/ui/data-table'\`. Read the installation page first. Every page in one file: ${SITE_URL}/llms-full.txt`,
       '',
       '## Guides',
       '',

@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { ReactElement, Ref } from 'react';
 
 import {
   autoUpdate,
@@ -9,12 +9,19 @@ import {
   type Placement,
   type UseFloatingReturn,
 } from '@floating-ui/react';
+import { version } from 'react';
 
 export type FloatingSide = 'top' | 'right' | 'bottom' | 'left';
 export type FloatingAlign = 'start' | 'center' | 'end';
 
 export function toPlacement(side: FloatingSide = 'bottom', align: FloatingAlign = 'center') {
   return `${side}${align === 'center' ? '' : `-${align}`}` as Placement;
+}
+
+/** The ref given to an element: a prop since React 19, a field on the element before. */
+export function getElementRef<T>(element: ReactElement): Ref<T> | undefined {
+  const source = Number.parseInt(version, 10) >= 19 ? element.props : element;
+  return (source as { ref?: Ref<T> }).ref;
 }
 
 function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
