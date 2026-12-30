@@ -35,13 +35,13 @@ I installed the package in clean apps, ran the tests, and audited dependencies a
 
 ### Installation
 
-| Finding                                                 | Evidence                                                                                                                                                                                                                                                   |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The build fails with the documented install             | The "optional" TanStack packages are imported by the main file, so Vite 8 stops with missing exports. The docs say this only fails when a component renders.                                                                                               |
-| With those packages added, the app crashes on Vite 8    | The production build of the README example crashes. In dev mode every import crashes, even a single `Button`. Cause: `Scheduler.tsx:62` calls a CommonJS default import when the library loads. Vite 6, Vite 7 and the Next.js docs site are not affected. |
-| Components have no styling unless the app uses Tailwind | The docs say Tailwind is not required and that compiled CSS is included. The shipped `styles.css` is 1.4 KB and contains no component styles.                                                                                                              |
-| The documented dark mode does not work                  | The docs say to use `data-theme`. The tokens only react to a `.dark` class, while `Scrollbar` only reads `data-theme`.                                                                                                                                     |
-| The npm page is empty                                   | The package has no README.                                                                                                                                                                                                                                 |
+| Finding                                                 | Evidence                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The build fails with the documented install             | The "optional" TanStack packages are imported by the main file, so Vite 8 stops with missing exports. The docs say this only fails when a component renders.                                                                                                                                                      |
+| With those packages added, the app crashes on Vite 8    | The production build of the README example crashes. In dev mode every import crashes, even a single `Button`. Cause: `Scheduler.tsx:62` calls a CommonJS default import when the library loads. Charts have the same fault and crash when they render. Vite 6, Vite 7 and the Next.js docs site are not affected. |
+| Components have no styling unless the app uses Tailwind | The docs say Tailwind is not required and that compiled CSS is included. The shipped `styles.css` is 1.4 KB and contains no component styles.                                                                                                                                                                     |
+| The documented dark mode does not work                  | The docs say to use `data-theme`. The tokens only react to a `.dark` class, while `Scrollbar` only reads `data-theme`.                                                                                                                                                                                            |
+| The npm page is empty                                   | The package has no README.                                                                                                                                                                                                                                                                                        |
 
 ### Security and size
 
@@ -122,16 +122,19 @@ Sizes are relative: S, M, L.
 
 ### Phase 0: repair the install
 
-| #   | Work                                                                                                                                        | Size |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
-| 0.1 | Fix the `Scheduler` import, and check every other CommonJS default import for the same fault                                                | S    |
-| 0.2 | Make the three TanStack packages required for now. Phase 1 makes them optional again, properly.                                             | S    |
-| 0.3 | Replace `xlsx` with `write-excel-file`, loaded only when someone exports. Officina only writes files, so nothing is lost.                   | S    |
-| 0.4 | Ship compiled CSS, with a small reset limited to Officina components                                                                        | M    |
-| 0.5 | Make `data-theme` and `.dark` both work                                                                                                     | S    |
-| 0.6 | Correct the docs (Tailwind, dark mode, optional packages) and add a package README                                                          | S    |
-| 0.7 | Add a CI job that packs the library, installs it in new Vite 6, 7, 8 and Next.js apps, and checks the rendered result in dev and production | M    |
-| 0.8 | Publish `llms.txt`, Markdown versions of the docs pages, and `AGENTS.md`                                                                    | S    |
+**Status: done** on 30 December 2026, not yet released. The exit test passes. The findings above
+describe 0.2.2.
+
+| #   | Work                                                                                                                                                     | Size |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 0.1 | Fix the `Scheduler` import, and check every other CommonJS default import for the same fault                                                             | S    |
+| 0.2 | Make the three TanStack packages required for now. Phase 1 makes them optional again, properly.                                                          | S    |
+| 0.3 | Replace `xlsx` with a small built-in writer, loaded only when someone exports. It uses `fflate`, which `jspdf` already installs, so it adds no packages. | S    |
+| 0.4 | Ship compiled CSS, with a small reset limited to Officina components                                                                                     | M    |
+| 0.5 | Make `data-theme` and `.dark` both work                                                                                                                  | S    |
+| 0.6 | Correct the docs (Tailwind, dark mode, optional packages) and add a package README                                                                       | S    |
+| 0.7 | Add a CI job that packs the library, installs it in new Vite 6, 7, 8 and Next.js apps, and checks the rendered result in dev and production              | M    |
+| 0.8 | Publish `llms.txt`, Markdown versions of the docs pages, and `AGENTS.md`                                                                                 | S    |
 
 Item 0.7 matters most. The docs site hides these faults because it uses the library from inside the
 repository and has its own Tailwind setup.
@@ -226,6 +229,8 @@ hosts, using the same components.
 - **Vue, Angular or Web Component versions.**
 
 ## Decisions for you
+
+Decided: the library stays free until 1.0.
 
 | Decision                                       | My recommendation                               | Why it matters                                                                                          |
 | ---------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |

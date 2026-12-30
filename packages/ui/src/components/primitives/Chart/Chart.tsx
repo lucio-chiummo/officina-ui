@@ -1,5 +1,6 @@
 import { cn } from '@lib/utils/cn';
-import { lazy, Suspense, type ReactNode } from 'react';
+import { interopDefault } from '@lib/utils/interop-default';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 
 import { echarts } from './echarts-init';
 import {
@@ -150,13 +151,24 @@ function ChartFrame({
 
 const echartsStyle = { height: '100%', width: '100%' };
 
-const ReactECharts = lazy(() => import('echarts-for-react/lib/core'));
+const ReactECharts = lazy(async () => {
+  const module = await import('echarts-for-react/lib/core');
+  return { default: interopDefault(module.default) };
+});
 
 function EChartsCanvas({ option }: { option: unknown }) {
+  // ECharts needs the DOM, so the server and the first client render show the
+  // placeholder instead.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  const placeholder = (
+    <div className="h-full w-full animate-pulse rounded bg-[var(--color-bg-muted)]" />
+  );
+  if (!mounted) return placeholder;
+
   return (
-    <Suspense
-      fallback={<div className="h-full w-full animate-pulse rounded bg-[var(--color-bg-muted)]" />}
-    >
+    <Suspense fallback={placeholder}>
       <ReactECharts echarts={echarts} option={option} style={echartsStyle} />
     </Suspense>
   );

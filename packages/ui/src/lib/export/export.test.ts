@@ -1,3 +1,4 @@
+import { strFromU8, unzipSync } from 'fflate';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { toCsv } from '@/components/primitives/DataTable';
@@ -5,24 +6,11 @@ import { toCsv } from '@/components/primitives/DataTable';
 import { exportJson } from './json';
 import { exportPdf } from './pdf';
 import { stableStringify } from './types';
-import { exportXlsx } from './xlsx';
+import { buildXlsx, exportXlsx } from './xlsx';
 
 const mocks = vi.hoisted(() => ({
   autoTable: vi.fn(),
-  bookAppendSheet: vi.fn(),
-  bookNew: vi.fn(() => ({ Sheets: {}, SheetNames: [] })),
-  jsonToSheet: vi.fn((rows: unknown[]) => ({ rows })),
   pdfSave: vi.fn(),
-  writeFile: vi.fn(),
-}));
-
-vi.mock('xlsx', () => ({
-  utils: {
-    book_append_sheet: mocks.bookAppendSheet,
-    book_new: mocks.bookNew,
-    json_to_sheet: mocks.jsonToSheet,
-  },
-  writeFile: mocks.writeFile,
 }));
 
 vi.mock('jspdf', () => ({
@@ -58,11 +46,46 @@ describe('export helpers', () => {
     expect(stableStringify({ b: 2, a: 1 })).toBe('{"a":1,"b":2}');
   });
 
-  it('shapes XLSX rows with human headers', () => {
+  it('writes headers and typed cells to the XLSX sheet', () => {
+    const files = unzipSync(buildXlsx([{ Name: 'A & <B>', Total: 12.5, Paid: true, Note: null }]));
+    const sheet = strFromU8(files['xl/worksheets/sheet1.xml']!);
+
+    expect(sheet).toContain('<c r="B1" t="inlineStr"><is><t xml:space="preserve">Total</t>');
+    expect(sheet).toContain('A &amp; &lt;B&gt;');
+    expect(sheet).toContain('<c r="B2"><v>12.5</v></c>');
+    expect(sheet).toContain('<c r="C2" t="b"><v>1</v></c>');
+    expect(sheet).not.toContain('r="D2"');
+  });
+
+  it('strips characters that would make the XLSX unreadable', () => {
+    const files = unzipSync(buildXlsx([{ Name: 'a\u0000b\uD800c😀' }]));
+
+    expect(strFromU8(files['xl/worksheets/sheet1.xml']!)).toContain('>abc😀</t>');
+  });
+
+  it('addresses columns past Z', () => {
+    const row = Object.fromEntries(Array.from({ length: 28 }, (_, i) => [`h${i}`, i]));
+    const files = unzipSync(buildXlsx([row]));
+
+    expect(strFromU8(files['xl/worksheets/sheet1.xml']!)).toContain('<c r="AB2"><v>27</v></c>');
+  });
+
+  it('downloads XLSX with an xlsx filename', () => {
+    let download = '';
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      download = this.download;
+    });
+    Object.defineProperty(URL, 'createObjectURL', {
+      configurable: true,
+      value: vi.fn(() => 'blob:xlsx'),
+    });
+    Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: vi.fn() });
+
     exportXlsx(rows, 'orders', [{ key: 'amount', header: 'Total' }]);
 
-    expect(mocks.jsonToSheet).toHaveBeenCalledWith([{ Total: 12.5 }]);
-    expect(mocks.writeFile).toHaveBeenCalledWith(expect.anything(), 'orders.xlsx');
+    expect(download).toBe('orders.xlsx');
   });
 
   it('downloads JSON with a json filename', () => {

@@ -6,8 +6,6 @@ import { Download, FileJson, FileSpreadsheet, FileText } from 'lucide-react';
 import type { ExportColumn } from '@/lib/export/types';
 
 import { exportJson } from '@/lib/export/json';
-import { exportPdf } from '@/lib/export/pdf';
-import { exportXlsx } from '@/lib/export/xlsx';
 
 import { Button } from '../Button';
 import { Dropdown } from '../Dropdown';
@@ -44,11 +42,17 @@ export function ExportToolbar<T extends object>({
   const t = useOptionalTranslation();
   const disabled = !data.length || !columns.length;
 
+  // The PDF and Excel writers load on first use, so apps that never export do
+  // not download them.
   const handlers: Record<ExportFormat, () => void> = {
     csv: () => downloadCsv(`${filename}.csv`, toCsv(data, columns)),
     json: () => exportJson(data, filename, columns),
-    pdf: () => exportPdf(data, filename, columns),
-    xlsx: () => exportXlsx(data, filename, columns),
+    pdf: () =>
+      void import('@/lib/export/pdf').then(({ exportPdf }) => exportPdf(data, filename, columns)),
+    xlsx: () =>
+      void import('@/lib/export/xlsx').then(({ exportXlsx }) =>
+        exportXlsx(data, filename, columns),
+      ),
   };
 
   const icons: Record<ExportFormat, ReactNode> = {

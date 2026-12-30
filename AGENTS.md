@@ -1,0 +1,38 @@
+# Working on Officina UI
+
+React component library (`packages/ui`, published as `@officina/ui`) and its
+docs site (`apps/docs`, Next.js + fumadocs). pnpm workspace, Node 22.
+
+## Commands
+
+```bash
+pnpm install
+pnpm build:ui               # needed before the docs site can resolve the library
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm format:check
+pnpm drift:generate         # after changing a component's props; commit the result
+pnpm check:consumer vite8   # also: vite6, vite7, next
+```
+
+`check:consumer` packs the library, installs it in a new app outside the
+workspace, and checks it in a browser. Run it after changing the build, the
+dependencies, the CSS or an import from a dependency: the docs site cannot catch
+those faults, because it runs its own Tailwind and resolves packages through the
+workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
+
+## Conventions
+
+- Components live in `packages/ui/src/components/primitives/<Name>/` and are
+  exported from that folder's `index.ts` and from `primitives/index.ts`.
+- Colors, radii and motion come from the variables in `src/tokens.css`. Do not
+  hardcode them.
+- Classes must appear as complete strings in the source. `dist/styles.css` only
+  contains classes Tailwind can find there.
+- Document every prop with a JSDoc comment. The API tables and the Markdown docs
+  for agents are generated from them.
+- Wrap default imports from CommonJS packages in `interopDefault`: some bundlers
+  return the whole module.
+- A change to `packages/ui` that users will notice needs a changeset
+  (`pnpm changeset`) and a test.

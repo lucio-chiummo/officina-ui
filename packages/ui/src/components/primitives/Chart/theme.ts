@@ -1,3 +1,4 @@
+import { useThemeStore } from '@stores/theme.store';
 import { useEffect, useState } from 'react';
 
 const MODERN_HSL_RE =
@@ -70,8 +71,9 @@ export function colorWithAlpha(color: string, alpha: number) {
 }
 
 export function buildTheme() {
-  const s = getComputedStyle(document.documentElement);
-  const v = (name: string) => s.getPropertyValue(name).trim();
+  // No styles to read on the server; charts only draw once mounted.
+  const s = typeof document === 'undefined' ? null : getComputedStyle(document.documentElement);
+  const v = (name: string) => s?.getPropertyValue(name).trim() ?? '';
   const color = (name: string) => toEChartsColor(v(name));
   return {
     bg: color('--color-bg-base'),
@@ -95,6 +97,7 @@ export function buildTheme() {
 export type Theme = ReturnType<typeof buildTheme>;
 
 export function useChartTheme(): Theme {
+  const mode = useThemeStore((state) => state.mode);
   const [theme, setTheme] = useState<Theme>(buildTheme);
 
   useEffect(() => {
@@ -102,7 +105,7 @@ export function useChartTheme(): Theme {
     const handler = () => setTheme(buildTheme());
     document.addEventListener('officina-theme-updated', handler);
     return () => document.removeEventListener('officina-theme-updated', handler);
-  }, []);
+  }, [mode]);
 
   return theme;
 }

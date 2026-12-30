@@ -4,8 +4,9 @@ description: Officina UI is driven by CSS custom properties — override a few t
 ---
 
 Every Officina component reads its colors, radii, and motion from CSS custom
-properties defined in `tokens.css`. There are no hardcoded hex values inside
-components, so theming is a matter of overriding variables.
+properties defined in `tokens.css`, so theming is a matter of overriding
+variables. The exceptions are the default swatches in `ColorPicker` and the
+colors in `Confetti`.
 
 ## Override tokens
 
@@ -31,6 +32,18 @@ the defaults:
 
 ## Dark mode
 
-Officina ships paired light/dark presets (`officina-light`, `officina-dark`).
-Toggle them by swapping the token values on a `data-theme` scope, or use the
-template's `ThemeProvider` which manages this for you.
+`tokens.css` includes a light and a dark set of values. Light is the default.
+Turn on dark with either of these on the `<html>` element:
+
+```html
+<html data-theme="dark"></html>
+<html class="dark"></html>
+```
+
+Officina does not read the operating system's preference by itself. To follow
+it, set the attribute from your app:
+
+```ts
+const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+```

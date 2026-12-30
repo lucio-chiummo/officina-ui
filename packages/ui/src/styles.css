@@ -1,29 +1,23 @@
+/*
+ * Compiled by Tailwind into dist/styles.css, so consumers do not need Tailwind.
+ * The layer names match Tailwind's own: in an app that does use it, both sets
+ * of utilities still outrank that app's preflight.
+ */
+@layer theme, base, components, utilities;
+
 @import './tokens.css';
 @import 'overlayscrollbars/styles/overlayscrollbars.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import './reset.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
 
-.officina-ui {
-  color: var(--color-fg-base);
-  font-family:
-    Geist,
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
-}
+@plugin '@tailwindcss/typography';
 
-.officina-ui *,
-.officina-ui *::before,
-.officina-ui *::after {
-  box-sizing: border-box;
-}
+@source './components';
+@source './lib';
+@source not './**/*.test.*';
 
-.officina-ui :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
+@custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
 
 /* ── Motion utilities (consumed by GradientText / BorderBeam / Ripple) ── */
 @property --officina-beam-angle {

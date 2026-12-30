@@ -17,15 +17,9 @@ import {
   ScatterChart,
   Sparkline,
   StackedBarChart,
-  NoSsr,
   TreemapChart,
   WaterfallChart,
 } from '@officina/ui';
-import type { ReactNode } from 'react';
-
-// ECharts touches the DOM (getComputedStyle) on render, which fails during
-// Next's static prerender. Render charts client-only.
-const chart = (el: ReactNode) => <NoSsr>{el}</NoSsr>;
 
 const chartData = [
   { month: 'Jan', revenue: 4200, users: 240, costs: 2200 },
@@ -51,7 +45,7 @@ const heatmapData = Array.from({ length: 7 }, (_, day) =>
 ).flat();
 
 export function LineChartDemo() {
-  return chart(
+  return (
     <LineChart
       data={chartData}
       xKey="month"
@@ -60,12 +54,12 @@ export function LineChartDemo() {
         { dataKey: 'costs', name: 'Costs' },
       ]}
       height={280}
-    />,
+    />
   );
 }
 
 export function BarChartDemo() {
-  return chart(
+  return (
     <BarChart
       data={chartData}
       xKey="month"
@@ -74,12 +68,12 @@ export function BarChartDemo() {
         { dataKey: 'users', name: 'Users' },
       ]}
       height={280}
-    />,
+    />
   );
 }
 
 export function AreaChartDemo() {
-  return chart(
+  return (
     <AreaChart
       data={chartData}
       xKey="month"
@@ -88,12 +82,12 @@ export function AreaChartDemo() {
         { dataKey: 'costs', name: 'Costs' },
       ]}
       height={280}
-    />,
+    />
   );
 }
 
 export function StackedBarChartDemo() {
-  return chart(
+  return (
     <StackedBarChart
       data={chartData}
       xKey="month"
@@ -102,20 +96,20 @@ export function StackedBarChartDemo() {
         { dataKey: 'costs', name: 'Costs' },
       ]}
       height={280}
-    />,
+    />
   );
 }
 
 export function DonutChartDemo() {
-  return chart(<DonutChart data={chartSegments} nameKey="segment" valueKey="value" height={280} />);
+  return <DonutChart data={chartSegments} nameKey="segment" valueKey="value" height={280} />;
 }
 
 export function PieChartDemo() {
-  return chart(<PieChart data={chartSegments} nameKey="segment" valueKey="value" height={280} />);
+  return <PieChart data={chartSegments} nameKey="segment" valueKey="value" height={280} />;
 }
 
 export function RadarChartDemo() {
-  return chart(
+  return (
     <RadarChart
       categories={['Reach', 'Activation', 'Revenue', 'Retention']}
       series={[
@@ -123,16 +117,16 @@ export function RadarChartDemo() {
         { name: 'Paid', data: [74, 65, 80, 58] },
       ]}
       height={280}
-    />,
+    />
   );
 }
 
 export function GaugeChartDemo() {
-  return chart(<GaugeChart value={72} label="Quota" height={280} />);
+  return <GaugeChart value={72} label="Quota" height={280} />;
 }
 
 export function SankeyChartDemo() {
-  return chart(
+  return (
     <SankeyChart
       nodes={[{ name: 'Visits' }, { name: 'Signups' }, { name: 'Trials' }, { name: 'Paid' }]}
       links={[
@@ -141,12 +135,12 @@ export function SankeyChartDemo() {
         { source: 'Trials', target: 'Paid', value: 1400 },
       ]}
       height={280}
-    />,
+    />
   );
 }
 
 export function CandlestickChartDemo() {
-  return chart(
+  return (
     <CandlestickChart
       data={[
         { date: 'Jun 2', open: 102, close: 108, low: 100, high: 110, volume: 32_000 },
@@ -156,23 +150,23 @@ export function CandlestickChartDemo() {
       ]}
       showVolume
       height={320}
-    />,
+    />
   );
 }
 
 export function HeatmapChartDemo() {
-  return chart(
+  return (
     <HeatmapChart
       data={heatmapData}
       xLabels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']}
       yLabels={['00', '04', '08', '12', '16', '20']}
       height={280}
-    />,
+    />
   );
 }
 
 export function ScatterChartDemo() {
-  return chart(
+  return (
     <ScatterChart
       data={[
         { name: 'Starter', x: 12, y: 260, size: 10 },
@@ -182,12 +176,12 @@ export function ScatterChartDemo() {
       xLabel="Sessions"
       yLabel="Revenue"
       height={280}
-    />,
+    />
   );
 }
 
 export function FunnelChartDemo() {
-  return chart(
+  return (
     <FunnelChart
       data={[
         { name: 'Visitors', value: 48_000 },
@@ -196,18 +190,16 @@ export function FunnelChartDemo() {
         { name: 'Paid', value: 2_900 },
       ]}
       height={280}
-    />,
+    />
   );
 }
 
 export function TreemapChartDemo() {
-  return chart(
-    <TreemapChart data={chartSegments.map((d) => ({ name: d.segment, value: d.value }))} />,
-  );
+  return <TreemapChart data={chartSegments.map((d) => ({ name: d.segment, value: d.value }))} />;
 }
 
 export function WaterfallChartDemo() {
-  return chart(
+  return (
     <WaterfallChart
       data={[
         { name: 'Start', value: 24_000, type: 'total' },
@@ -217,30 +209,30 @@ export function WaterfallChartDemo() {
         { name: 'End', value: 30_100, type: 'total' },
       ]}
       height={280}
-    />,
+    />
   );
 }
 
 export function SparklineDemo() {
-  return chart(
+  return (
     <div className="flex items-center gap-6">
       <Sparkline data={[4, 7, 5, 9, 6, 11, 14, 12]} aria-label="Revenue trend" fill />
       <Sparkline data={[3, 8, 5, 10, 7, 12, 9, 15]} variant="bars" aria-label="Weekly orders" />
-    </div>,
+    </div>
   );
 }
 
 export function GaugeDemo() {
-  return chart(
+  return (
     <div className="flex flex-wrap items-end gap-6">
       <Gauge value={72} label="CPU" size={140} />
       <Gauge value={58} variant="semi" label="Memory" size={140} />
-    </div>,
+    </div>
   );
 }
 
 export function GanttChartDemo() {
-  return chart(
+  return (
     <GanttChart
       items={[
         {
@@ -256,6 +248,6 @@ export function GanttChartDemo() {
           end: new Date(Date.now() + 86_400_000 * 8),
         },
       ]}
-    />,
+    />
   );
 }

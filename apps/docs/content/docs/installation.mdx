@@ -6,12 +6,12 @@ description: Add @officina/ui to a React 19 app, import its two stylesheets in t
 ## 1. Install
 
 ```bash
-pnpm add @officina/ui react react-dom
+pnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router @tanstack/react-table
 ```
 
 `@officina/ui` ships ESM with bundled TypeScript types. React 19 is a required
-peer dependency; a handful of components need optional peers, covered in
-[Peer dependencies](/docs/peer-dependencies).
+peer dependency, and so are three TanStack libraries. [Peer
+dependencies](/docs/peer-dependencies) explains why.
 
 ## 2. Import the stylesheets
 
@@ -23,10 +23,20 @@ import '@officina/ui/tokens.css';
 import '@officina/ui/styles.css';
 ```
 
-<Callout type="warn">
-  Order matters. `tokens.css` defines the variables that `styles.css` reads, so importing it second
-  leaves components unstyled or falling back to browser defaults.
-</Callout>
+`styles.css` is compiled: it holds every rule the components need, and you do
+not need Tailwind. Load `tokens.css` first and your own overrides last.
+
+Then add the `officina-ui` class to the element that contains your app, usually
+`<body>`:
+
+```html
+<body class="officina-ui"></body>
+```
+
+The class sets the base font and text color, and resets browser defaults such
+as button borders and heading margins inside that element only. To add Officina
+to an existing page without touching the rest of it, put the class on a smaller
+container. Overlays carry the reset with them.
 
 ## 3. Render a component
 
@@ -76,9 +86,33 @@ import './index.css';
 
 ### Tailwind CSS
 
-Officina UI does not require Tailwind. If your app uses it, nothing needs
-wiring — the library ships its own compiled CSS and does not depend on your
-Tailwind config.
+Tailwind is optional. If your app uses Tailwind v4, let it scan the library so
+both sets of utilities are generated together, in the right order:
+
+```css
+@import 'tailwindcss';
+@import '@officina/ui/tokens.css';
+@import '@officina/ui/styles.css';
+
+@source '../node_modules/@officina/ui/dist';
+```
+
+The `@source` path is relative to the CSS file. Tailwind already resets browser
+defaults, so you can leave out the `officina-ui` class.
+
+### Apps with their own global CSS
+
+Officina's styles sit in CSS cascade layers, and any CSS outside a layer beats
+them. A global rule such as `button { background: grey }` therefore changes
+Officina buttons too. Move broad element rules into a layer to avoid this:
+
+```css
+@layer base {
+  button {
+    background: grey;
+  }
+}
+```
 
 ## Next steps
 

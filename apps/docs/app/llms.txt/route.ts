@@ -1,0 +1,32 @@
+import { SITE_URL } from '@/lib/llm-text';
+import { source } from '@/lib/source';
+
+export const dynamic = 'force-static';
+
+/** Index of every docs page for language models. See https://llmstxt.org. */
+export function GET() {
+  const link = (page: ReturnType<typeof source.getPages>[number]) =>
+    `- [${page.data.title}](${SITE_URL}${page.url}.md): ${page.data.description ?? ''}`;
+  const pages = source.getPages();
+  const isComponent = (page: (typeof pages)[number]) => page.slugs[0] === 'components';
+
+  return new Response(
+    [
+      '# Officina UI',
+      '',
+      '> React 19 component library, published on npm as `@officina/ui`. Typed, themed with CSS variables, Apache-2.0.',
+      '',
+      `Import components by name from \`@officina/ui\`. Read the installation page first. Every page in one file: ${SITE_URL}/llms-full.txt`,
+      '',
+      '## Guides',
+      '',
+      ...pages.filter((page) => !isComponent(page)).map(link),
+      '',
+      '## Components',
+      '',
+      ...pages.filter(isComponent).map(link),
+      '',
+    ].join('\n'),
+    { headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
+  );
+}
