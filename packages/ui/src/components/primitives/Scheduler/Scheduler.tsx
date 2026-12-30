@@ -1,4 +1,5 @@
 import { cn } from '@lib/utils/cn';
+import { interopDefault } from '@lib/utils/interop-default';
 import { format, getDay, parse, startOfWeek } from 'date-fns';
 import { enUS } from 'date-fns/locale/en-US';
 import { useCallback, useMemo, useState } from 'react';
@@ -8,11 +9,13 @@ import {
   type View,
   type Event,
 } from 'react-big-calendar';
-import withDragAndDrop, {
+import withDragAndDropModule, {
   type withDragAndDropProps,
 } from 'react-big-calendar/lib/addons/dragAndDrop';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import 'react-big-calendar/lib/addons/dragAndDrop/styles.css';
+
+const withDragAndDrop = interopDefault(withDragAndDropModule);
 
 const localizer = dateFnsLocalizer({
   format,

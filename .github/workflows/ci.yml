@@ -31,3 +31,22 @@ jobs:
             -o /tmp/admin-template-drift-manifest.json \
             && pnpm drift:compare /tmp/admin-template-drift-manifest.json \
             || echo "⚠ Cross-repo drift detected — review the diff above and sync the other repo."
+
+  # Installs the packed library the way a user does. The docs site cannot stand
+  # in for this: it resolves the library through the workspace.
+  consumer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [vite6, vite7, vite8, next]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:ui
+      - run: pnpm check:consumer ${{ matrix.target }}

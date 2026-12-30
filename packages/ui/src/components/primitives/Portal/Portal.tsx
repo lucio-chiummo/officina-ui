@@ -15,5 +15,10 @@ export function Portal({ children, container, disabled }: PortalProps) {
   }, []);
 
   if (disabled || !mounted) return children;
-  return createPortal(children, container ?? document.body);
+  // Overlays leave the app's own .officina-ui element, so the wrapper carries
+  // the reset with them. `contents` keeps it out of the layout.
+  return createPortal(
+    <div className="officina-ui contents">{children}</div>,
+    container ?? document.body,
+  );
 }

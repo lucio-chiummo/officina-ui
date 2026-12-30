@@ -8,7 +8,7 @@ export type CurrencyInputProps = Omit<
 > & {
   /** ISO 4217 currency code (e.g. "USD"). */
   currency: string;
-  /** BCP 47 locale for formatting. Defaults to the runtime locale. */
+  /** BCP 47 locale for formatting. Defaults to `'en-US'`. */
   locale?: string;
   /** Accessible name when no visible label is present. */
   ariaLabel?: string;

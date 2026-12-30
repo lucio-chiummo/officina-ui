@@ -15,6 +15,11 @@ const config = {
   // @officina/ui ships ESM/JSX that must be transpiled by Next, and pulls in
   // peer libraries the docs app supplies for live demos.
   transpilePackages: ['@officina/ui'],
+  // Every docs page is also available as Markdown at the same URL plus ".md".
+  rewrites: async () => [
+    { source: '/docs.md', destination: '/llms.mdx' },
+    { source: '/docs/:path*.md', destination: '/llms.mdx/:path*' },
+  ],
 };
 
 export default withMDX(config);

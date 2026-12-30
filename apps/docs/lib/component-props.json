@@ -2020,7 +2020,7 @@
         "type": "string",
         "required": false,
         "defaultValue": "en-US",
-        "description": "BCP 47 locale for formatting. Defaults to the runtime locale."
+        "description": "BCP 47 locale for formatting. Defaults to `'en-US'`."
       },
       {
         "name": "max",

@@ -5,37 +5,31 @@ import { useSyncExternalStore } from 'react';
  *
  * The published library must not depend on the commercial app's stores, so the
  * template's Zustand theme-store import is aliased to this shim at build time.
- * Components only read `mode`, which we derive from the `data-theme` attribute
- * (set by the consumer's theme provider) with a `prefers-color-scheme` fallback.
+ * Components only read `mode`. It follows the same rule as tokens.css: dark
+ * when the root element has the `dark` class or `data-theme="dark"`, light
+ * otherwise. The OS preference is deliberately ignored, because the tokens
+ * ignore it too and the two must agree.
  */
 export type ThemeMode = 'light' | 'dark';
 
 type ThemeState = { mode: ThemeMode };
 
 function getMode(): ThemeMode {
-  if (typeof document !== 'undefined') {
-    const attr = document.documentElement.getAttribute('data-theme');
-    if (attr === 'dark' || attr === 'light') return attr;
-  }
-  if (typeof window !== 'undefined' && window.matchMedia) {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  return 'light';
+  if (typeof document === 'undefined') return 'light';
+  const root = document.documentElement;
+  return root.classList.contains('dark') || root.getAttribute('data-theme') === 'dark'
+    ? 'dark'
+    : 'light';
 }
 
 function subscribe(onChange: () => void): () => void {
-  if (typeof window === 'undefined') return () => {};
+  if (typeof document === 'undefined') return () => {};
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['data-theme'],
+    attributeFilter: ['class', 'data-theme'],
   });
-  const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  mq.addEventListener('change', onChange);
-  return () => {
-    observer.disconnect();
-    mq.removeEventListener('change', onChange);
-  };
+  return () => observer.disconnect();
 }
 
 /** Mirrors the Zustand selector signature used across primitives. */
