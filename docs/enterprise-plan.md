@@ -230,7 +230,7 @@ hosts, using the same components.
 
 ## Decisions for you
 
-Decided: the library stays free until 1.0.
+Decided: the library stays free until 1.0, and breaking changes in 0.4 are accepted.
 
 | Decision                                       | My recommendation                               | Why it matters                                                                                          |
 | ---------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
