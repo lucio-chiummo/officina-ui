@@ -2,8 +2,6 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { Calendar } from './Calendar';
-import { BarChart } from './Chart';
 import { NavigationMenu } from './NavigationMenu';
 import { TransferList } from './TransferList';
 import { VirtualList } from './VirtualList';
@@ -33,36 +31,6 @@ beforeEach(() => {
 });
 
 describe('commercial primitive coverage', () => {
-  it('renders Calendar events', () => {
-    render(
-      <Calendar
-        defaultDate={new Date(2026, 4, 10)}
-        events={[
-          {
-            title: 'Launch review',
-            start: new Date(2026, 4, 10, 9),
-            end: new Date(2026, 4, 10, 10),
-          },
-        ]}
-      />,
-    );
-
-    expect(screen.getByText('Launch review')).toBeInTheDocument();
-  });
-
-  it('renders Chart container', () => {
-    const { container } = render(
-      <BarChart
-        data={[{ month: 'Jan', revenue: 42 }]}
-        xKey="month"
-        series={[{ dataKey: 'revenue', name: 'Revenue' }]}
-      />,
-    );
-
-    // ECharts renders to canvas — assert the chart frame wrapper mounts.
-    expect(container.firstChild).toBeInTheDocument();
-  });
-
   it('moves values in TransferList', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();

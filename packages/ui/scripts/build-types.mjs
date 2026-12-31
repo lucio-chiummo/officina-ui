@@ -1,6 +1,6 @@
 /**
- * Emits dist/types with tsc, then makes it usable outside this repo: path
- * aliases become relative, and relative imports get the file extension that
+ * Emits dist/types for the package in the working directory with tsc, then makes
+ * it usable outside this repo: path aliases become relative, and relative imports get the file extension that
  * `moduleResolution: nodenext` requires. Bundling the declarations instead runs
  * out of memory with one entry per component.
  */
@@ -8,11 +8,13 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-import { entries } from './entries.mjs';
+import { entries as uiEntries } from './entries.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
+const root = process.cwd();
+const isUi = existsSync(join(root, 'src/internal.ts'));
+// The other packages have one entry point.
+const entries = isUi ? { ...uiEntries, internal: 'internal.ts' } : {};
 const types = join(root, 'dist/types');
 
 const ALIASES = [
@@ -66,7 +68,7 @@ await Promise.all(
 );
 
 const stub = (path, up) => `export * from '${up}types/${path.replace(/\.tsx?$/, '.js')}';\n`;
-await writeFile(join(root, 'dist/index.d.ts'), stub('index.tsx', './'));
+await writeFile(join(root, 'dist/index.d.ts'), stub(isUi ? 'index.tsx' : 'index.ts', './'));
 await Promise.all(
   Object.entries(entries).map(([name, path]) =>
     writeFile(join(root, `dist/entries/${name}.d.ts`), stub(path, '../')),

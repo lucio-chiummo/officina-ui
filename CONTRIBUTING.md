@@ -13,6 +13,7 @@ pnpm dev:docs      # run the docs site against the built library
 ## Before opening a PR
 
 ```bash
+pnpm build:ui      # the packages resolve each other through their built output
 pnpm format:check  # prettier --check .
 pnpm lint
 pnpm typecheck
@@ -20,11 +21,11 @@ pnpm test
 pnpm build
 ```
 
-All five run in CI and must pass before a PR can merge.
+All of them run in CI and must pass before a PR can merge.
 
 ## Adding a changeset
 
-Any change to `packages/ui` that should be released needs a changeset:
+Any change to `packages/*` that should be released needs a changeset:
 
 ```bash
 pnpm changeset
@@ -39,7 +40,7 @@ change — this becomes the changelog entry.
 - Describe the "why", not just the "what" — the diff already shows what
   changed.
 - New or changed component behavior should come with a corresponding test in
-  `packages/ui/src/components/primitives/**/*.test.tsx`.
+  the component's folder.
 
 ## Reporting bugs / requesting features
 

@@ -1,13 +1,12 @@
 # Working on Officina UI
 
-React component library (`packages/ui`, published as `@officina/ui`) and its
-docs site (`apps/docs`, Next.js + fumadocs). pnpm workspace, Node 22.
+React component library and its docs site (`apps/docs`, Next.js + fumadocs). pnpm workspace, Node 22.
 
 ## Commands
 
 ```bash
 pnpm install
-pnpm build:ui               # needed before the docs site can resolve the library
+pnpm build:ui               # builds every package; run it before lint, typecheck, test and the docs
 pnpm typecheck
 pnpm lint
 pnpm test
@@ -17,15 +16,23 @@ pnpm check:consumer vite8   # also: vite6, vite7, react18, next
 pnpm check:size             # after build:ui; fails when a component outgrows its budget
 ```
 
-`check:consumer` packs the library, installs it in a new app outside the
-workspace, and checks it in a browser. Run it after changing the build, the
+`check:consumer` packs the packages, installs them in a new app outside the
+workspace, and checks them in a browser. Run it after changing the build, the
 dependencies, the CSS or an import from a dependency: the docs site cannot catch
 those faults, because it runs its own Tailwind and resolves packages through the
 workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
 
 ## Conventions
 
-- Components live in `packages/ui/src/components/primitives/<Name>/` and are
+- `packages/ui` is the core, published as `@officina/ui`. Components with large
+  dependencies live in `packages/{charts,data-grid,editor,media,scheduler}/src/<Name>/`
+  and are exported from `src/index.ts`. Those packages import the core only as
+  `@officina/ui/<entry>`, with shared helpers in `@officina/ui/internal`. The core
+  never imports them.
+- `@officina/ui/styles.css` holds the styles of every package. Do not add a
+  stylesheet per package: a class repeated in a later file would override
+  responsive and state variants of an earlier one.
+- Core components live in `packages/ui/src/components/primitives/<Name>/` and are
   exported from that folder's `index.ts` and from `primitives/index.ts`. The
   folder also becomes an entry point: `JSONViewer` → `@officina/ui/json-viewer`.
 - Colors, radii and motion come from the variables in `src/tokens.css`. Do not
@@ -42,5 +49,5 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
   for agents are generated from them.
 - Wrap default imports from CommonJS packages in `interopDefault`: some bundlers
   return the whole module.
-- A change to `packages/ui` that users will notice needs a changeset
+- A change to a package that users will notice needs a changeset
   (`pnpm changeset`) and a test.

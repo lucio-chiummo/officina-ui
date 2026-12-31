@@ -1,8 +1,8 @@
 /**
- * Fails when a component uses an `oui:` class that dist/styles.css has no rule
- * for: a typo, or the prefix on another library's class.
+ * Fails when a component in any package uses an `oui:` class that dist/styles.css
+ * has no rule for: a typo, or the prefix on another library's class.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -18,9 +18,10 @@ for (const [, name] of css.matchAll(/\.((?:\\[0-9a-f]{1,6} ?|\\.|[\w-])+)/gi)) {
 }
 
 const missing = new Set();
-for (const file of readdirSync(`${root}src`, { recursive: true })) {
-  if (!/\.tsx?$/.test(file) || /\.test\./.test(file)) continue;
-  const source = readFileSync(`${root}src/${file}`, 'utf8');
+const packages = fileURLToPath(new URL('../..', import.meta.url));
+for (const file of globSync('*/src/**/*.{ts,tsx}', { cwd: packages })) {
+  if (/\.test\./.test(file)) continue;
+  const source = readFileSync(`${packages}${file}`, 'utf8');
   for (const [name] of source.matchAll(/(?<=["'`\s])oui:[^\s"'`]+/g)) {
     // Markers for group-* and peer-* variants have no rule of their own.
     if (/^oui:(group|peer)(\/|$)/.test(name)) continue;

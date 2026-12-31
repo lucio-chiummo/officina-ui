@@ -1,5 +1,5 @@
 /**
- * Installs the packed library in a new app outside the workspace and checks
+ * Installs the packed packages in a new app outside the workspace and checks
  * that it works there: no known vulnerabilities, a clean build, and components
  * that render with their styles in both production and dev.
  *
@@ -35,7 +35,7 @@ const react = target === 'react18' ? '18' : '19';
 // No inline scripts or styles. The dev server needs both, so only production uses it.
 const CSP = "default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'";
 
-const uiDir = fileURLToPath(new URL('../packages/ui', import.meta.url));
+const packagesDir = fileURLToPath(new URL('../packages', import.meta.url));
 const app = mkdtempSync(join(tmpdir(), `officina-${target}-`));
 
 function run(command, args, cwd = app) {
@@ -49,11 +49,17 @@ function write(path, content) {
 }
 
 const EXAMPLE = `import { Button } from '@officina/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, ExportToolbar, Input, LineChart, Modal, NumberInput, Scheduler, Tooltip } from '@officina/ui';
+import { LineChart } from '@officina/charts';
+import { DataTable, ExportToolbar } from '@officina/data-grid';
+import { CodeEditor, Editor } from '@officina/editor';
+import { ImageCropper } from '@officina/media';
+import { Scheduler } from '@officina/scheduler';
+import { Card, CardContent, CardHeader, CardTitle, Input, Modal, NumberInput, Tooltip } from '@officina/ui';
 import { useRef, useState } from 'react';
 
 export function Example() {
   const [open, setOpen] = useState(false);
+  const [editors, setEditors] = useState(false);
   const [count, setCount] = useState<number | null>(1);
   const trigger = useRef<HTMLButtonElement>(null);
   return (
@@ -66,6 +72,11 @@ export function Example() {
         <Button className="bg-host">Restyled</Button>
         <Tooltip content="Help"><button ref={trigger} onClick={() => { document.title = String(trigger.current?.tagName); }}>Read ref</button></Tooltip>
         <ExportToolbar data={[{ name: 'Ada' }]} filename="people" formats={['xlsx', 'pdf']} columns={[{ key: 'name', header: 'Name' }]} />
+        <DataTable data={[{ name: 'Ada' }]} columns={[{ accessorKey: 'name', header: 'Name' }]} />
+        <Button onClick={() => setEditors(true)}>Show editors</Button>
+        {editors && <Editor value="<p>Rich text</p>" onChange={() => {}} />}
+        {editors && <CodeEditor value="const answer = 42;" />}
+        <ImageCropper src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" onCrop={() => {}} cropLabel="Crop photo" />
         <LineChart data={[{ month: 'Jan', sales: 1 }, { month: 'Feb', sales: 2 }]} xKey="month" series={[{ dataKey: 'sales' }]} />
         <Scheduler events={[]} onEventsChange={() => {}} />
         <Modal open={open} onClose={() => setOpen(false)} title="Invite"><p id="modal-text">Hello</p></Modal>
@@ -228,6 +239,11 @@ async function checkPage(browser, mode, args) {
     await page.locator('canvas').first().waitFor({ timeout: 15_000 });
     await page.locator('.rbc-calendar').waitFor({ timeout: 5000 });
 
+    // From the packages not covered above; the editors come last.
+    await page.getByRole('cell', { name: 'Ada' }).waitFor({ timeout: 5000 });
+    const crop = page.getByRole('button', { name: 'Crop photo' });
+    assert.equal(await style(crop, 'background-color'), 'rgb(79, 70, 229)', 'Shared styles');
+
     await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
     await page.waitForFunction(
       () => getComputedStyle(document.body).color === 'rgb(250, 250, 250)',
@@ -255,6 +271,14 @@ async function checkPage(browser, mode, args) {
     );
 
     assert.deepEqual(errors, [], `${mode}: page errors`);
+
+    // Last, because Tiptap and CodeMirror insert <style> tags, which the strict
+    // policy blocks. The editors must still render.
+    await page.keyboard.press('Escape');
+    await page.locator('#modal-text').waitFor({ state: 'detached', timeout: 5000 });
+    await page.getByRole('button', { name: 'Show editors' }).click();
+    await page.getByText('Rich text').waitFor({ timeout: 5000 });
+    await page.locator('.cm-content').waitFor({ timeout: 5000 });
     console.log(`✓ ${target} ${mode}`);
   } finally {
     await page.close();
@@ -265,14 +289,16 @@ async function checkPage(browser, mode, args) {
 let browser;
 try {
   writeApp();
-  run('pnpm', ['pack', '--pack-destination', app], uiDir);
-  const tarball = readdirSync(app).find((file) => file.endsWith('.tgz'));
+  for (const name of readdirSync(packagesDir)) {
+    run('pnpm', ['pack', '--pack-destination', app], join(packagesDir, name));
+  }
+  const tarballs = readdirSync(app).filter((file) => file.endsWith('.tgz'));
   // Peers are left to npm on purpose: it must be able to resolve them itself.
   run('npm', [
     'install',
     '--no-fund',
     '--no-audit',
-    `./${tarball}`,
+    ...tarballs.map((file) => `./${file}`),
     `react@${react}`,
     `react-dom@${react}`,
   ]);

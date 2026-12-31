@@ -1,13 +1,12 @@
 'use client';
 
+import { GanttChart, Gauge, Sparkline } from '@officina/ui';
 import {
   AreaChart,
   BarChart,
   CandlestickChart,
   DonutChart,
   FunnelChart,
-  GanttChart,
-  Gauge,
   GaugeChart,
   HeatmapChart,
   LineChart,
@@ -15,11 +14,10 @@ import {
   RadarChart,
   SankeyChart,
   ScatterChart,
-  Sparkline,
   StackedBarChart,
   TreemapChart,
   WaterfallChart,
-} from '@officina/ui';
+} from '@officina/charts';
 
 const chartData = [
   { month: 'Jan', revenue: 4200, users: 240, costs: 2200 },

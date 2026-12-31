@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { registerCommands, useCommandStore } from './CommandPalette';
 import { DateRangePicker } from './DatePicker';
-import { SearchFilter } from './Filters';
 import { Stepper } from './Stepper';
 
 describe('commercial primitive behaviors', () => {
@@ -65,15 +64,5 @@ describe('commercial primitive behaviors', () => {
     await user.click(screen.getByRole('button', { name: /pick dates/i }));
     await user.click(screen.getByRole('button', { name: /this month/i }));
     expect(onChange).toHaveBeenCalledWith(range);
-  });
-
-  it('SearchFilter reports typed values', async () => {
-    const user = userEvent.setup();
-    const onChange = vi.fn();
-
-    render(<SearchFilter value="" onChange={onChange} placeholder="Search records" />);
-
-    await user.type(screen.getByPlaceholderText('Search records'), 'abc');
-    expect(onChange).toHaveBeenLastCalledWith('c');
   });
 });

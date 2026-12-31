@@ -6,12 +6,44 @@ description: Add @officina/ui to a React app, import its two stylesheets in the 
 ## 1. Install
 
 ```bash
-pnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router @tanstack/react-table
+pnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router
 ```
 
 `@officina/ui` ships ESM with bundled TypeScript types. React 18.3 or 19 is a required
-peer dependency, and so are three TanStack libraries. [Peer
+peer dependency, and so are two TanStack libraries. [Peer
 dependencies](/docs/peer-dependencies) explains why.
+
+### Packages for larger components
+
+Components with large dependencies have their own packages, so you only download
+and audit what you use:
+
+| Package               | Components                                                     |
+| --------------------- | -------------------------------------------------------------- |
+| `@officina/charts`    | `LineChart`, `BarChart`, `PieChart` and the other charts       |
+| `@officina/data-grid` | `DataTable`, `DataGrid`, filters, saved views, `ExportToolbar` |
+| `@officina/editor`    | `Editor`, `CodeEditor`                                         |
+| `@officina/media`     | `Player`, `ImageLightbox`, `ImageCropper`                      |
+| `@officina/scheduler` | `Scheduler`, `Calendar`                                        |
+
+Install them at the same version as `@officina/ui`, and upgrade them together:
+
+```bash
+pnpm add @officina/data-grid @tanstack/react-table
+```
+
+Their styles are already part of `@officina/ui/styles.css`.
+
+### Upgrading from 0.3
+
+Until 0.3 these components were part of `@officina/ui`. This command rewrites the
+imports in a folder and lists the packages to install:
+
+```bash
+npx @officina/ui@latest src
+```
+
+Add `--dry` to see which files would change. Run your formatter afterwards.
 
 ## 2. Import the stylesheets
 
@@ -54,7 +86,7 @@ Every component also has its own entry point, named after it in kebab-case:
 
 ```tsx
 import { Button } from '@officina/ui/button';
-import { DataTable } from '@officina/ui/data-table';
+import { DatePicker } from '@officina/ui/date-picker';
 import { useDisclosure } from '@officina/ui/hooks';
 ```
 
@@ -75,6 +107,7 @@ Add it to `transpilePackages` so Next compiles the shipped JSX:
 ```js
 // next.config.mjs
 export default {
+  // Add the other @officina packages you use.
   transpilePackages: ['@officina/ui'],
 };
 ```
@@ -97,6 +130,12 @@ import '@officina/ui/tokens.css';
 import '@officina/ui/styles.css';
 import './index.css';
 ```
+
+### Strict content security policies
+
+The components work without `unsafe-inline`, except `Editor` and `CodeEditor`.
+Tiptap and CodeMirror insert `<style>` tags, so a strict `style-src` blocks part
+of the editors' styling.
 
 ### Tailwind CSS
 

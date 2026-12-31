@@ -15,7 +15,6 @@ import {
   Container,
   Grid,
   GradientText,
-  ImageLightbox,
   ImageList,
   ImageListItem,
   ImagePreview,
@@ -28,7 +27,6 @@ import {
   Panel,
   PanelHandle,
   Paper,
-  Player,
   PrimitiveLink,
   QRCode,
   ResizablePanels,
@@ -40,6 +38,7 @@ import {
   Tilt,
   Typography,
 } from '@officina/ui';
+import { ImageLightbox, Player } from '@officina/media';
 import { useRef, useState } from 'react';
 
 const img = (id: string) => `https://images.unsplash.com/${id}?w=200&h=200&fit=crop`;

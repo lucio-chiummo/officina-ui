@@ -169,7 +169,7 @@ function detectInheritedElement(file: string, name: string): string | undefined 
 }
 
 const files = glob
-  .sync('packages/ui/src/components/primitives/**/*.tsx', { cwd: root, absolute: true })
+  .sync('packages/{ui/src/components/primitives,!(ui)/src}/**/*.tsx', { cwd: root, absolute: true })
   .filter((f) => !f.includes('.test.') && !f.includes('.stories.') && !f.includes('__tests__'));
 
 const docs: Record<string, ComponentDoc> = {};

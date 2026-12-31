@@ -147,7 +147,8 @@ without Tailwind in the app. The full CSS was 79 KB, or 12 KB gzipped. It does n
 
 ### Phase 1: restructure the package
 
-**Status:** 1.1, 1.3, 1.4, 1.5 and 1.6 are done; 1.3 is not yet released. 1.2 and 1.7 are next.
+**Status:** 1.1 to 1.6 are done; 1.2 and 1.3 are not yet released. 1.7 is next.
+The editors still insert `<style>` tags, which 2.5 has to solve with a nonce.
 
 | #   | Work                                                                                                                                                                                                  | Size |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |

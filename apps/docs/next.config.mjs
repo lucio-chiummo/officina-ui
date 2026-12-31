@@ -12,9 +12,16 @@ const workspaceRoot = fileURLToPath(new URL('../..', import.meta.url));
 const config = {
   reactStrictMode: true,
   turbopack: { root: workspaceRoot },
-  // @officina/ui ships ESM/JSX that must be transpiled by Next, and pulls in
+  // The Officina packages ship ESM that must be transpiled by Next, and pull in
   // peer libraries the docs app supplies for live demos.
-  transpilePackages: ['@officina/ui'],
+  transpilePackages: [
+    '@officina/charts',
+    '@officina/data-grid',
+    '@officina/editor',
+    '@officina/media',
+    '@officina/scheduler',
+    '@officina/ui',
+  ],
   // Every docs page is also available as Markdown at the same URL plus ".md".
   rewrites: async () => [
     { source: '/docs.md', destination: '/llms.mdx' },

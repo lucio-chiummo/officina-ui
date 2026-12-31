@@ -28,7 +28,10 @@
 
 @source './components';
 @source './lib';
-@source not './**/*.test.*';
+/* One stylesheet for every Officina package. With one each, a class repeated in a
+   later file would override the responsive and state variants of an earlier one. */
+@source '../../*/src/**/*.{ts,tsx}';
+@source not '../../*/src/**/*.test.*';
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
 

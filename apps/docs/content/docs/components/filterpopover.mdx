@@ -20,7 +20,8 @@ custom filter.
 </Demo>
 
 ```tsx
-import { FilterPopover, CheckboxGroup } from '@officina/ui';
+import { CheckboxGroup } from '@officina/ui';
+import { FilterPopover } from '@officina/data-grid';
 
 <FilterPopover label="Status" activeCount={selected.length} onClear={() => setSelected([])}>
   <CheckboxGroup value={selected} onChange={setSelected} options={statusOptions} />

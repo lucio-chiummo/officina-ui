@@ -9,18 +9,20 @@ import { gzipSync } from 'node:zlib';
 
 import { build } from 'vite';
 
-/** [entry, export, budget in kB]. Raise a budget only for a reason worth writing in the PR. */
+const UI = 'ui/dist/entries';
+
+/** [file, export, budget in kB]. Raise a budget only for a reason worth writing in the PR. */
 const BUDGETS = [
-  ['button', 'Button', 9],
-  ['card', 'Card', 8],
-  ['form', 'Input', 8],
-  ['modal', 'Modal', 10.5],
-  ['tabs', 'Tabs', 20],
-  ['data-table', 'DataTable', 95],
-  ['chart', 'LineChart', 290],
+  [`${UI}/button.js`, 'Button', 9],
+  [`${UI}/card.js`, 'Card', 8],
+  [`${UI}/form.js`, 'Input', 8],
+  [`${UI}/modal.js`, 'Modal', 10.5],
+  [`${UI}/tabs.js`, 'Tabs', 20],
+  ['data-grid/dist/index.js', 'DataTable', 95],
+  ['charts/dist/index.js', 'LineChart', 290],
 ];
 
-const dist = fileURLToPath(new URL('../dist/entries/', import.meta.url));
+const packages = fileURLToPath(new URL('../..', import.meta.url));
 
 async function measure(entry, name) {
   const { output } = await build({
@@ -31,7 +33,7 @@ async function measure(entry, name) {
         resolveId: (id) => (id === 'virtual:entry' ? id : null),
         load: (id) =>
           id === 'virtual:entry'
-            ? `export { ${name} } from ${JSON.stringify(`${dist}${entry}.js`)};`
+            ? `export { ${name} } from ${JSON.stringify(`${packages}${entry}`)};`
             : null,
       },
     ],

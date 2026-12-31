@@ -9,7 +9,7 @@
   "tailwindStylesheet": "./prettier-tailwind.css",
   "overrides": [
     {
-      "files": "packages/ui/**",
+      "files": "packages/**",
       "options": { "tailwindStylesheet": "./prettier-tailwind-ui.css" }
     }
   ]

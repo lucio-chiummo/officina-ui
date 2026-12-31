@@ -1,19 +1,14 @@
 'use client';
 
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@officina/ui';
 import {
   ColumnsToggle,
   DataGrid,
   DataTable,
   FacetedFilter,
   SavedViews,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
   TableToolbar,
-} from '@officina/ui';
+} from '@officina/data-grid';
 import { type ColumnDef, getCoreRowModel, useReactTable } from '@tanstack/react-table';
 import { useMemo, useState } from 'react';
 

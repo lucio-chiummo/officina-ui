@@ -19,7 +19,7 @@ in one click.
 </Demo>
 
 ```tsx
-import { FiltersProvider, SavedViews } from '@officina/ui';
+import { FiltersProvider, SavedViews } from '@officina/data-grid';
 
 <FiltersProvider value={filters}>
   <SavedViews urlKey="status" onShare={(url) => navigator.clipboard.writeText(url)} />

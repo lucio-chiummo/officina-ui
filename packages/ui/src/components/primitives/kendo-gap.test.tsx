@@ -24,7 +24,6 @@ import { MultiViewCalendar } from './DatePicker';
 import { DropDownTree } from './DropDownTree';
 import { Gauge } from './Gauge';
 import { applyMask, MaskedInput } from './MaskedInput';
-import { Scheduler, type SchedulerEvent } from './Scheduler';
 import { ScrollSpy } from './ScrollSpy';
 import { RangeSlider } from './Slider';
 import { Sparkline } from './Sparkline';
@@ -348,42 +347,5 @@ describe('TreeList', () => {
   it('shows empty message for no rows', () => {
     render(<TreeList rows={[]} columns={columns} emptyMessage="Nothing here" />);
     expect(screen.getByText('Nothing here')).toBeInTheDocument();
-  });
-});
-
-// ── Scheduler ─────────────────────────────────────────────────────────────────
-
-describe('Scheduler', () => {
-  const events: SchedulerEvent[] = [
-    {
-      id: 'e1',
-      title: 'Design review',
-      start: new Date(2026, 5, 10, 10, 0),
-      end: new Date(2026, 5, 10, 11, 0),
-    },
-  ];
-
-  it('renders the calendar with the event', () => {
-    render(
-      <Scheduler
-        events={events}
-        onEventsChange={vi.fn()}
-        defaultView="week"
-        defaultDate={new Date(2026, 5, 10)}
-      />,
-    );
-    expect(screen.getByText('Design review')).toBeInTheDocument();
-  });
-
-  it('renders month view toolbar buttons', () => {
-    render(
-      <Scheduler
-        events={[]}
-        onEventsChange={vi.fn()}
-        defaultView="month"
-        defaultDate={new Date(2026, 5, 10)}
-      />,
-    );
-    expect(screen.getByRole('button', { name: /today/i })).toBeInTheDocument();
   });
 });
