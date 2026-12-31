@@ -91,13 +91,13 @@ export function MultiColumnCombobox({
   const inputValue = open ? query : (selected?.[display] ?? '');
 
   return (
-    <div ref={rootRef} className={cn('relative flex flex-col gap-1.5', className)}>
+    <div ref={rootRef} className={cn('oui:relative oui:flex oui:flex-col oui:gap-1.5', className)}>
       {label ? (
-        <label htmlFor={id} className="text-sm font-medium text-[var(--color-fg-base)]">
+        <label htmlFor={id} className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
           {label}
         </label>
       ) : null}
-      <div className="relative">
+      <div className="oui:relative">
         <input
           id={id}
           type="text"
@@ -133,9 +133,9 @@ export function MultiColumnCombobox({
               setQuery('');
             }
           }}
-          className="block h-9 w-full rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] px-3 py-2 pr-14 text-sm text-[var(--color-fg-base)] transition-[border-color,box-shadow] duration-[var(--motion-fast)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none focus-visible:border-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/20 disabled:cursor-not-allowed disabled:opacity-50"
+          className="oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:pr-14 oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20 oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
         />
-        <div className="absolute inset-y-0 right-2 flex items-center gap-0.5">
+        <div className="oui:absolute oui:inset-y-0 oui:right-2 oui:flex oui:items-center oui:gap-0.5">
           {clearable && selected && !disabled ? (
             <button
               type="button"
@@ -144,12 +144,15 @@ export function MultiColumnCombobox({
                 onChange(null);
                 setQuery('');
               }}
-              className="rounded p-0.5 text-[var(--color-fg-subtle)] hover:text-[var(--color-fg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/40 focus-visible:outline-none"
+              className="oui:rounded oui:p-0.5 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
             >
-              <X className="size-3.5" />
+              <X className="oui:size-3.5" />
             </button>
           ) : null}
-          <ChevronDown className="size-4 text-[var(--color-fg-subtle)]" aria-hidden="true" />
+          <ChevronDown
+            className="oui:size-4 oui:text-[var(--color-fg-subtle)]"
+            aria-hidden="true"
+          />
         </div>
       </div>
 
@@ -158,17 +161,17 @@ export function MultiColumnCombobox({
           id={`${id}-grid`}
           role="grid"
           aria-label={label ?? 'Options'}
-          className="absolute top-full right-0 left-0 z-30 mt-1 max-h-72 overflow-auto rounded-md border border-[var(--color-border)] bg-[var(--color-bg-base)] shadow-[var(--shadow-md)]"
+          className="oui:absolute oui:top-full oui:right-0 oui:left-0 oui:z-30 oui:mt-1 oui:max-h-72 oui:overflow-auto oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-md)]"
         >
-          <table className="w-full border-collapse text-sm">
-            <thead className="sticky top-0 bg-[var(--color-bg-subtle)]">
+          <table className="oui:w-full oui:border-collapse oui:text-sm">
+            <thead className="oui:sticky oui:top-0 oui:bg-[var(--color-bg-subtle)]">
               <tr>
                 {columns.map((column) => (
                   <th
                     key={column.key}
                     scope="col"
                     style={column.width ? { width: column.width } : undefined}
-                    className="border-b border-[var(--color-border)] px-3 py-1.5 text-left text-[11px] font-semibold tracking-wide text-[var(--color-fg-muted)] uppercase"
+                    className="oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-1.5 oui:text-left oui:text-[11px] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-muted)] oui:uppercase"
                   >
                     {column.header}
                   </th>
@@ -180,7 +183,7 @@ export function MultiColumnCombobox({
                 <tr>
                   <td
                     colSpan={columns.length}
-                    className="px-3 py-4 text-center text-[var(--color-fg-subtle)]"
+                    className="oui:px-3 oui:py-4 oui:text-center oui:text-[var(--color-fg-subtle)]"
                   >
                     {emptyMessage}
                   </td>
@@ -197,15 +200,15 @@ export function MultiColumnCombobox({
                       setActiveIndex(index);
                     }}
                     className={cn(
-                      'cursor-pointer transition-colors duration-[var(--motion-fast)]',
-                      index === activeIndex && 'bg-[var(--color-bg-subtle)]',
-                      item.id === value && 'bg-[var(--color-accent)]/8',
+                      'oui:cursor-pointer oui:transition-colors oui:duration-[var(--motion-fast)]',
+                      index === activeIndex && 'oui:bg-[var(--color-bg-subtle)]',
+                      item.id === value && 'oui:bg-[var(--color-accent)]/8',
                     )}
                   >
                     {columns.map((column) => (
                       <td
                         key={column.key}
-                        className="border-b border-[var(--color-border-subtle)] px-3 py-2 text-[var(--color-fg-base)]"
+                        className="oui:border-b oui:border-[var(--color-border-subtle)] oui:px-3 oui:py-2 oui:text-[var(--color-fg-base)]"
                       >
                         {item[column.key]}
                       </td>

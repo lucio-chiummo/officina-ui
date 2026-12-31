@@ -36,7 +36,7 @@ export function Form<T extends FieldValues>({
         onSubmit={(e) => {
           void form.handleSubmit(onSubmit)(e);
         }}
-        className={cn('space-y-4', className)}
+        className={cn('oui:space-y-4', className)}
       >
         {children}
       </form>

@@ -19,7 +19,7 @@ export function Barcode({ value, height = 72, className }: BarcodeProps) {
   return (
     <div
       className={cn(
-        'inline-flex flex-col items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-3',
+        'oui:inline-flex oui:flex-col oui:items-center oui:gap-2 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
         className,
       )}
     >
@@ -40,7 +40,7 @@ export function Barcode({ value, height = 72, className }: BarcodeProps) {
           />
         ))}
       </svg>
-      <span className="font-mono text-xs text-black">{value}</span>
+      <span className="oui:font-mono oui:text-xs oui:text-black">{value}</span>
     </div>
   );
 }

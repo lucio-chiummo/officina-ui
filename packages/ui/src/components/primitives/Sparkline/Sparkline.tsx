@@ -51,7 +51,7 @@ export function Sparkline({
     const max = Math.max(...data);
     return (
       <div
-        className={cn('flex items-end gap-0.5', className)}
+        className={cn('oui:flex oui:items-end oui:gap-0.5', className)}
         style={{ width, height }}
         role="img"
         aria-label={ariaLabel ?? 'Trend sparkline'}
@@ -60,7 +60,7 @@ export function Sparkline({
           <div
             // eslint-disable-next-line react/no-array-index-key -- static series, order is identity
             key={i}
-            className="min-w-[3px] flex-1 rounded-sm"
+            className="oui:min-w-[3px] oui:flex-1 oui:rounded-sm"
             style={{
               height: `${Math.max(Math.round((v / (max || 1)) * 100), 4)}%`,
               background: v === max ? color : `color-mix(in srgb, ${color} 35%, transparent)`,

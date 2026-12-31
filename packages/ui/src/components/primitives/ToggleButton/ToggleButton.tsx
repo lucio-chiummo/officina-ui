@@ -24,7 +24,7 @@ export function ToggleButton({
       onClick={() => onPressedChange(!pressed)}
       className={cn(
         pressed &&
-          'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] hover:bg-[var(--color-accent-hover)]',
+          'oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)] oui:hover:bg-[var(--color-accent-hover)]',
         className,
       )}
     />

@@ -10,7 +10,7 @@ export function ImageList({ className, cols = 3, gap = 8, style, ...props }: Ima
   return (
     <div
       {...props}
-      className={cn('grid min-w-0', className)}
+      className={cn('oui:grid oui:min-w-0', className)}
       style={{
         gap,
         gridTemplateColumns: `repeat(${String(cols)}, minmax(0, 1fr))`,
@@ -29,13 +29,13 @@ export function ImageListItem({ caption, children, className, ...props }: ImageL
     <figure
       {...props}
       className={cn(
-        'group min-w-0 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)]',
+        'oui:group oui:min-w-0 oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]',
         className,
       )}
     >
       {children}
       {caption ? (
-        <figcaption className="border-t border-[var(--color-border)] px-2 py-1 text-xs text-[var(--color-fg-muted)]">
+        <figcaption className="oui:border-t oui:border-[var(--color-border)] oui:px-2 oui:py-1 oui:text-xs oui:text-[var(--color-fg-muted)]">
           {caption}
         </figcaption>
       ) : null}

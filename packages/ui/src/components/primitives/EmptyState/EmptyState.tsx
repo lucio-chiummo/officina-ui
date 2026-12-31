@@ -29,19 +29,21 @@ export function EmptyState({
     <div
       role="status"
       className={cn(
-        'flex flex-col items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border)] bg-[var(--color-bg-base)] text-center',
-        size === 'sm' ? 'p-6' : size === 'lg' ? 'p-12' : 'p-8',
+        'oui:flex oui:flex-col oui:items-center oui:justify-center oui:rounded-[var(--radius-lg)] oui:border oui:border-dashed oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:text-center',
+        size === 'sm' ? 'oui:p-6' : size === 'lg' ? 'oui:p-12' : 'oui:p-8',
         className,
       )}
     >
-      <div className="mb-3 flex size-10 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-bg-muted)] text-[var(--color-fg-muted)]">
-        {icon ?? <Inbox className="size-5" />}
+      <div className="oui:mb-3 oui:flex oui:size-10 oui:items-center oui:justify-center oui:rounded-[var(--radius-full)] oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]">
+        {icon ?? <Inbox className="oui:size-5" />}
       </div>
-      <h3 className="text-sm font-semibold text-[var(--color-fg-base)]">{title}</h3>
+      <h3 className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">{title}</h3>
       {description ? (
-        <p className="mt-1 max-w-sm text-sm text-[var(--color-fg-subtle)]">{description}</p>
+        <p className="oui:mt-1 oui:max-w-sm oui:text-sm oui:text-[var(--color-fg-subtle)]">
+          {description}
+        </p>
       ) : null}
-      {action ? <div className="mt-4">{action}</div> : null}
+      {action ? <div className="oui:mt-4">{action}</div> : null}
     </div>
   );
 }

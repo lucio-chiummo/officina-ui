@@ -113,8 +113,8 @@ export function Combobox<T = string>({
   }, []);
 
   return (
-    <div ref={rootRef} className={cn('relative', className)}>
-      <div className="relative">
+    <div ref={rootRef} className={cn('oui:relative', className)}>
+      <div className="oui:relative">
         <input
           ref={inputRef}
           id={id}
@@ -168,15 +168,15 @@ export function Combobox<T = string>({
             }
           }}
           className={cn(
-            'block w-full rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] pr-16 text-[var(--color-fg-base)]',
-            'placeholder:text-[var(--color-fg-subtle)] focus:border-[var(--color-accent)] focus:ring-3 focus:ring-[var(--color-accent)]/15 focus:outline-none',
-            'aria-[invalid=true]:border-[var(--color-danger)] aria-[invalid=true]:focus:ring-[var(--color-danger)]/15',
-            size === 'sm' ? 'h-8 px-2 text-xs' : 'h-9 px-3 text-sm',
+            'oui:block oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:pr-16 oui:text-[var(--color-fg-base)]',
+            'oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15 oui:focus:outline-none',
+            'oui:aria-[invalid=true]:border-[var(--color-danger)] oui:aria-[invalid=true]:focus:ring-[var(--color-danger)]/15',
+            size === 'sm' ? 'oui:h-8 oui:px-2 oui:text-xs' : 'oui:h-9 oui:px-3 oui:text-sm',
           )}
         />
-        <div className="absolute inset-y-0 right-1 flex items-center gap-1">
+        <div className="oui:absolute oui:inset-y-0 oui:right-1 oui:flex oui:items-center oui:gap-1">
           {loading ? (
-            <Loader2 className="size-4 animate-spin text-[var(--color-fg-subtle)]" />
+            <Loader2 className="oui:size-4 oui:animate-spin oui:text-[var(--color-fg-subtle)]" />
           ) : null}
           {clearable && value !== null ? (
             <button
@@ -186,9 +186,9 @@ export function Combobox<T = string>({
                 onChange(null);
                 setQuery('');
               }}
-              className="rounded p-1 text-[var(--color-fg-subtle)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)]"
+              className="oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
             >
-              <X className="size-3.5" />
+              <X className="oui:size-3.5" />
             </button>
           ) : null}
           <button
@@ -199,9 +199,9 @@ export function Combobox<T = string>({
               setOpen((next) => !next);
               setActiveIndex(-1);
             }}
-            className="rounded p-1 text-[var(--color-fg-subtle)] hover:text-[var(--color-fg-base)]"
+            className="oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)]"
           >
-            <ChevronDown className="size-4" />
+            <ChevronDown className="oui:size-4" />
           </button>
         </div>
       </div>
@@ -209,10 +209,12 @@ export function Combobox<T = string>({
         <div
           id={listboxId}
           role="listbox"
-          className="absolute z-[9997] mt-1 max-h-64 w-full overflow-auto rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] p-1 shadow-[var(--shadow-xl)] transition-opacity duration-[var(--motion-base)] ease-[var(--ease-standard)]"
+          className="oui:absolute oui:z-[9997] oui:mt-1 oui:max-h-64 oui:w-full oui:overflow-auto oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]"
         >
           {filtered.length === 0 ? (
-            <div className="px-3 py-2 text-sm text-[var(--color-fg-subtle)]">{emptyMessage}</div>
+            <div className="oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-subtle)]">
+              {emptyMessage}
+            </div>
           ) : (
             filtered.map((option, index) => (
               <button
@@ -223,11 +225,11 @@ export function Combobox<T = string>({
                 disabled={option.disabled}
                 aria-selected={isSameValue(value, option.value)}
                 className={cn(
-                  'flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm disabled:opacity-45',
-                  isSameValue(value, option.value) && 'bg-[var(--color-accent)]/10',
+                  'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-2 oui:text-left oui:text-sm oui:disabled:opacity-45',
+                  isSameValue(value, option.value) && 'oui:bg-[var(--color-accent)]/10',
                   index === activeIndex
-                    ? 'bg-[var(--color-bg-muted)]'
-                    : 'hover:bg-[var(--color-bg-muted)]',
+                    ? 'oui:bg-[var(--color-bg-muted)]'
+                    : 'oui:hover:bg-[var(--color-bg-muted)]',
                 )}
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => setActiveIndex(index)}
@@ -239,20 +241,20 @@ export function Combobox<T = string>({
                 }}
               >
                 {option.icon}
-                <span className="min-w-0 flex-1">
+                <span className="oui:min-w-0 oui:flex-1">
                   {renderOption ? (
                     renderOption(option)
                   ) : (
-                    <span className="block truncate">{option.label}</span>
+                    <span className="oui:block oui:truncate">{option.label}</span>
                   )}
                   {option.description ? (
-                    <span className="block truncate text-xs text-[var(--color-fg-subtle)]">
+                    <span className="oui:block oui:truncate oui:text-xs oui:text-[var(--color-fg-subtle)]">
                       {option.description}
                     </span>
                   ) : null}
                 </span>
                 {isSameValue(value, option.value) ? (
-                  <Check className="size-4 text-[var(--color-accent)]" />
+                  <Check className="oui:size-4 oui:text-[var(--color-accent)]" />
                 ) : null}
               </button>
             ))

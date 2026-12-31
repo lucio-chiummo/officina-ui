@@ -23,11 +23,11 @@ export function TableToolbar({
   rightSlot,
 }: TableToolbarProps) {
   return (
-    <div className="flex flex-col gap-3 border-b border-[var(--color-border-subtle)] pb-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+    <div className="oui:flex oui:flex-col oui:gap-3 oui:border-b oui:border-[var(--color-border-subtle)] oui:pb-3 oui:sm:flex-row oui:sm:items-center oui:sm:justify-between">
+      <div className="oui:flex oui:min-w-0 oui:flex-1 oui:flex-wrap oui:items-center oui:gap-2">
         {search ? (
           <SearchInput
-            className="w-full sm:w-72"
+            className="oui:w-full oui:sm:w-72"
             value={search.value}
             onChange={search.onChange}
             placeholder={search.placeholder}
@@ -35,7 +35,7 @@ export function TableToolbar({
         ) : null}
         {filters}
       </div>
-      <div className="flex shrink-0 flex-wrap items-center gap-2">
+      <div className="oui:flex oui:shrink-0 oui:flex-wrap oui:items-center oui:gap-2">
         {bulkActions}
         {columnsToggle}
         {rightSlot}

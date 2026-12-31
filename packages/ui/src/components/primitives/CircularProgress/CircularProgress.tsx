@@ -29,7 +29,7 @@ export const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps
         ref={ref}
         {...props}
         className={cn(
-          'relative inline-grid place-items-center text-[var(--color-fg-base)]',
+          'oui:relative oui:inline-grid oui:place-items-center oui:text-[var(--color-fg-base)]',
           className,
         )}
         role="progressbar"
@@ -38,7 +38,7 @@ export const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps
         aria-valuenow={normalized}
         aria-label={label}
       >
-        <svg width={size} height={size} aria-hidden="true" className="-rotate-90">
+        <svg width={size} height={size} aria-hidden="true" className="oui:-rotate-90">
           <circle
             cx={size / 2}
             cy={size / 2}
@@ -59,7 +59,7 @@ export const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps
             strokeDashoffset={offset}
           />
         </svg>
-        <span className="absolute text-sm font-semibold">
+        <span className="oui:absolute oui:text-sm oui:font-semibold">
           {Math.round((normalized / max) * 100)}%
         </span>
       </div>

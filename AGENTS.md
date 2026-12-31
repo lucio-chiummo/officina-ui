@@ -30,6 +30,9 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
   folder also becomes an entry point: `JSONViewer` → `@officina/ui/json-viewer`.
 - Colors, radii and motion come from the variables in `src/tokens.css`. Do not
   hardcode them.
+- Tailwind classes in `packages/ui` start with `oui:`, before any variant:
+  `oui:hover:bg-[…]`. An unprefixed class gets no styles. The docs site uses its
+  own, unprefixed Tailwind.
 - Classes must appear as complete strings in the source. `dist/styles.css` only
   contains classes Tailwind can find there.
 - React 18.3 and 19 are both supported. Use `forwardRef`, and read another

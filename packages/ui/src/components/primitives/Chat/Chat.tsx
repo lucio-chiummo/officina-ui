@@ -40,7 +40,7 @@ function Avatar({ children, name }: { children?: ReactNode; name?: string | unde
         .toUpperCase()
     : '?';
   return (
-    <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-muted)] text-xs font-semibold text-[var(--color-accent)]">
+    <div className="oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-accent-muted)] oui:text-xs oui:font-semibold oui:text-[var(--color-accent)]">
       {children ?? initials}
     </div>
   );
@@ -81,43 +81,53 @@ export function Chat({
   return (
     <div
       className={cn(
-        'flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-base)]',
+        'oui:flex oui:flex-col oui:overflow-hidden oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]',
         className,
       )}
     >
       {/* Message list */}
-      <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
+      <div className="oui:flex oui:flex-1 oui:flex-col oui:gap-4 oui:overflow-y-auto oui:p-4">
         {messages.length === 0
           ? (emptyState ?? (
-              <p className="m-auto text-sm text-[var(--color-fg-subtle)]">No messages yet.</p>
+              <p className="oui:m-auto oui:text-sm oui:text-[var(--color-fg-subtle)]">
+                No messages yet.
+              </p>
             ))
           : messages.map((msg) => {
               const isUser = msg.sender === 'user';
               return (
                 <div
                   key={msg.id}
-                  className={cn('flex items-end gap-2', isUser && 'flex-row-reverse')}
+                  className={cn(
+                    'oui:flex oui:items-end oui:gap-2',
+                    isUser && 'oui:flex-row-reverse',
+                  )}
                 >
                   <Avatar name={msg.senderName}>{msg.avatar}</Avatar>
-                  <div className={cn('flex max-w-[70%] flex-col gap-1', isUser && 'items-end')}>
+                  <div
+                    className={cn(
+                      'oui:flex oui:max-w-[70%] oui:flex-col oui:gap-1',
+                      isUser && 'oui:items-end',
+                    )}
+                  >
                     {msg.senderName && (
-                      <span className="text-xs font-medium text-[var(--color-fg-muted)]">
+                      <span className="oui:text-xs oui:font-medium oui:text-[var(--color-fg-muted)]">
                         {msg.senderName}
                       </span>
                     )}
                     <div
                       className={cn(
-                        'rounded-[var(--radius-lg)] px-3 py-2 text-sm leading-relaxed',
+                        'oui:rounded-[var(--radius-lg)] oui:px-3 oui:py-2 oui:text-sm oui:leading-relaxed',
                         isUser
-                          ? 'rounded-br-sm bg-[var(--color-accent)] text-[var(--color-accent-contrast)]'
-                          : 'rounded-bl-sm bg-[var(--color-bg-muted)] text-[var(--color-fg-base)]',
-                        msg.status === 'error' && 'opacity-60',
+                          ? 'oui:rounded-br-sm oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)]'
+                          : 'oui:rounded-bl-sm oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)]',
+                        msg.status === 'error' && 'oui:opacity-60',
                       )}
                     >
                       {msg.content}
                     </div>
                     {msg.timestamp && (
-                      <span className="text-[10px] text-[var(--color-fg-subtle)]">
+                      <span className="oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
                         {formatTime(msg.timestamp)}
                         {msg.status === 'error' && ' · Failed'}
                       </span>
@@ -128,13 +138,13 @@ export function Chat({
             })}
 
         {typingIndicator && (
-          <div className="flex items-end gap-2">
+          <div className="oui:flex oui:items-end oui:gap-2">
             <Avatar />
-            <div className="flex items-center gap-1 rounded-[var(--radius-lg)] rounded-bl-sm bg-[var(--color-bg-muted)] px-3 py-2.5">
+            <div className="oui:flex oui:items-center oui:gap-1 oui:rounded-[var(--radius-lg)] oui:rounded-bl-sm oui:bg-[var(--color-bg-muted)] oui:px-3 oui:py-2.5">
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}
-                  className="size-1.5 animate-bounce rounded-full bg-[var(--color-fg-muted)]"
+                  className="oui:size-1.5 oui:animate-bounce oui:rounded-full oui:bg-[var(--color-fg-muted)]"
                   style={{ animationDelay: `${i * 0.15}s` }}
                 />
               ))}
@@ -147,7 +157,7 @@ export function Chat({
       {/* Input */}
       <form
         onSubmit={submit}
-        className="flex items-end gap-2 border-t border-[var(--color-border)] p-3"
+        className="oui:flex oui:items-end oui:gap-2 oui:border-t oui:border-[var(--color-border)] oui:p-3"
       >
         <textarea
           ref={textareaRef}
@@ -162,16 +172,16 @@ export function Chat({
               submit();
             }
           }}
-          className="max-h-32 flex-1 resize-none rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-muted)] px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/20 disabled:opacity-50"
+          className="oui:max-h-32 oui:flex-1 oui:resize-none oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-3 oui:py-2 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-2 oui:focus:ring-[var(--color-accent)]/20 oui:disabled:opacity-50"
           aria-label="Message input"
         />
         <button
           type="submit"
           disabled={!draft.trim() || disabled || loading}
-          className="flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-accent)] text-[var(--color-accent-contrast)] transition-opacity hover:opacity-90 disabled:opacity-40"
+          className="oui:flex oui:size-9 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-[var(--radius-md)] oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)] oui:transition-opacity oui:hover:opacity-90 oui:disabled:opacity-40"
           aria-label="Send message"
         >
-          <Send className="size-4" />
+          <Send className="oui:size-4" />
         </button>
       </form>
     </div>

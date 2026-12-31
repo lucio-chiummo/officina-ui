@@ -42,7 +42,7 @@ export function MultiViewCalendar(props: MultiViewCalendarProps) {
   return (
     <div
       className={cn(
-        'inline-block rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-3',
+        'oui:inline-block oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
         props.className,
       )}
     >

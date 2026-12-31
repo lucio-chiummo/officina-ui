@@ -14,7 +14,7 @@ export function FilterGroupEditor(props: FilterGroupEditorProps) {
       fallback={
         <div
           aria-busy="true"
-          className="h-28 rounded-md border border-dashed border-[var(--color-border)] bg-[var(--color-bg-subtle)]"
+          className="oui:h-28 oui:rounded-md oui:border oui:border-dashed oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)]"
         />
       }
     >

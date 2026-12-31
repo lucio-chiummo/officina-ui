@@ -139,7 +139,7 @@ function ChartFrame({
   return (
     <div
       className={cn(
-        'w-full overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-4',
+        'oui:w-full oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-4',
         className,
       )}
       style={{ height }}
@@ -163,7 +163,7 @@ function EChartsCanvas({ option }: { option: unknown }) {
   useEffect(() => setMounted(true), []);
 
   const placeholder = (
-    <div className="h-full w-full animate-pulse rounded bg-[var(--color-bg-muted)]" />
+    <div className="oui:h-full oui:w-full oui:animate-pulse oui:rounded oui:bg-[var(--color-bg-muted)]" />
   );
   if (!mounted) return placeholder;
 

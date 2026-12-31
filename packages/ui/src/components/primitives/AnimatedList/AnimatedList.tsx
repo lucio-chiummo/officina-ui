@@ -34,7 +34,7 @@ export function AnimatedList<T>({
   const reduceMotion = useReducedMotion();
 
   return (
-    <ul className={cn('flex flex-col gap-2', className)}>
+    <ul className={cn('oui:flex oui:flex-col oui:gap-2', className)}>
       <AnimatePresence initial={false}>
         {items.map((item, index) => (
           <motion.li
@@ -48,7 +48,7 @@ export function AnimatedList<T>({
               delay: reduceMotion ? 0 : index * stagger,
               ease: [0.2, 0, 0, 1],
             }}
-            className={cn('min-w-0', itemClassName)}
+            className={cn('oui:min-w-0', itemClassName)}
           >
             {renderItem(item, index)}
           </motion.li>

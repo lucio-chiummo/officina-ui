@@ -21,35 +21,37 @@ type MegamenuProps = {
 
 export function Megamenu({ trigger, columns, footer, className }: MegamenuProps) {
   return (
-    <Popover className={cn('relative', className)}>
-      <PopoverButton className="rounded-md px-3 py-2 text-sm hover:bg-[var(--color-bg-muted)]">
+    <Popover className={cn('oui:relative', className)}>
+      <PopoverButton className="oui:rounded-md oui:px-3 oui:py-2 oui:text-sm oui:hover:bg-[var(--color-bg-muted)]">
         {trigger}
       </PopoverButton>
       <PopoverPanel
         anchor="bottom"
-        className="z-40 mt-2 w-[min(960px,90vw)] rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-base)] p-6 shadow-xl"
+        className="oui:z-40 oui:mt-2 oui:w-[min(960px,90vw)] oui:rounded-xl oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-6 oui:shadow-xl"
       >
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="oui:grid oui:gap-6 oui:sm:grid-cols-2 oui:lg:grid-cols-3">
           {columns.map((col, i) => (
             // eslint-disable-next-line react/no-array-index-key -- column order is the prop order
             <div key={i}>
               {col.heading ? (
-                <div className="mb-2 text-xs font-semibold tracking-wider text-[var(--color-fg-muted)] uppercase">
+                <div className="oui:mb-2 oui:text-xs oui:font-semibold oui:tracking-wider oui:text-[var(--color-fg-muted)] oui:uppercase">
                   {col.heading}
                 </div>
               ) : null}
-              <ul className="space-y-1">
+              <ul className="oui:space-y-1">
                 {col.items.map((item) => (
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="flex items-start gap-2 rounded-md p-2 text-sm hover:bg-[var(--color-bg-muted)]"
+                      className="oui:flex oui:items-start oui:gap-2 oui:rounded-md oui:p-2 oui:text-sm oui:hover:bg-[var(--color-bg-muted)]"
                     >
                       {item.icon}
                       <div>
-                        <div className="font-medium text-[var(--color-fg-base)]">{item.label}</div>
+                        <div className="oui:font-medium oui:text-[var(--color-fg-base)]">
+                          {item.label}
+                        </div>
                         {item.description ? (
-                          <div className="text-xs text-[var(--color-fg-muted)]">
+                          <div className="oui:text-xs oui:text-[var(--color-fg-muted)]">
                             {item.description}
                           </div>
                         ) : null}
@@ -62,7 +64,9 @@ export function Megamenu({ trigger, columns, footer, className }: MegamenuProps)
           ))}
         </div>
         {footer ? (
-          <div className="mt-4 border-t border-[var(--color-border)] pt-4">{footer}</div>
+          <div className="oui:mt-4 oui:border-t oui:border-[var(--color-border)] oui:pt-4">
+            {footer}
+          </div>
         ) : null}
       </PopoverPanel>
     </Popover>

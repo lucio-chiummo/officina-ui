@@ -120,7 +120,7 @@ function DataTableBase<TData extends object>({
                 <input
                   aria-label="Select all rows"
                   checked={table.getIsAllPageRowsSelected()}
-                  className="size-4 rounded border-[var(--color-border-strong)]"
+                  className="oui:size-4 oui:rounded oui:border-[var(--color-border-strong)]"
                   type="checkbox"
                   onChange={table.getToggleAllPageRowsSelectedHandler()}
                   onClick={(event) => event.stopPropagation()}
@@ -130,7 +130,7 @@ function DataTableBase<TData extends object>({
                 <input
                   aria-label="Select row"
                   checked={row.getIsSelected()}
-                  className="size-4 rounded border-[var(--color-border-strong)]"
+                  className="oui:size-4 oui:rounded oui:border-[var(--color-border-strong)]"
                   disabled={!row.getCanSelect()}
                   type="checkbox"
                   onChange={row.getToggleSelectedHandler()}
@@ -168,7 +168,8 @@ function DataTableBase<TData extends object>({
     initialState: { pagination: { pageSize } },
   });
 
-  const padCell = density === 'compact' ? 'px-3 py-1.5 text-xs' : 'px-4 py-3 text-sm';
+  const padCell =
+    density === 'compact' ? 'oui:px-3 oui:py-1.5 oui:text-xs' : 'oui:px-4 oui:py-3 oui:text-sm';
   const exportColumns = exportable?.columns ?? getExportColumns(columns);
   const exportFormats = exportable?.formats ?? ['csv', 'xlsx', 'json', 'pdf'];
   const exportScope = exportable?.scope ?? 'visible';
@@ -180,12 +181,12 @@ function DataTableBase<TData extends object>({
   return (
     <div
       className={cn(
-        'flex flex-col rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)]',
+        'oui:flex oui:flex-col oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]',
         className,
       )}
     >
       {toolbar || exportable ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] p-3">
+        <div className="oui:flex oui:flex-wrap oui:items-center oui:justify-between oui:gap-3 oui:border-b oui:border-[var(--color-border)] oui:p-3">
           <div>{toolbar}</div>
           {exportable ? (
             <ExportToolbar
@@ -197,11 +198,11 @@ function DataTableBase<TData extends object>({
           ) : null}
         </div>
       ) : null}
-      <div className="overflow-x-auto">
-        <table className="w-full text-left">
-          <thead className="sticky top-0 bg-[var(--color-bg-subtle)]/80">
+      <div className="oui:overflow-x-auto">
+        <table className="oui:w-full oui:text-left">
+          <thead className="oui:sticky oui:top-0 oui:bg-[var(--color-bg-subtle)]/80">
             {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id} className="border-b border-[var(--color-border)]">
+              <tr key={hg.id} className="oui:border-b oui:border-[var(--color-border)]">
                 {hg.headers.map((header) => {
                   const sort = header.column.getIsSorted();
                   const canSort = header.column.getCanSort();
@@ -215,18 +216,18 @@ function DataTableBase<TData extends object>({
                     <th
                       key={header.id}
                       scope="col"
-                      className={cn(padCell, 'font-medium text-[var(--color-fg-muted)]')}
+                      className={cn(padCell, 'oui:font-medium oui:text-[var(--color-fg-muted)]')}
                     >
                       {header.isPlaceholder ? null : canSort ? (
                         <button
                           type="button"
                           onClick={header.column.getToggleSortingHandler()}
-                          className="flex cursor-pointer items-center gap-1 select-none"
+                          className="oui:flex oui:cursor-pointer oui:items-center oui:gap-1 oui:select-none"
                         >
                           {headerContent}
                         </button>
                       ) : (
-                        <div className="flex items-center gap-1">{headerContent}</div>
+                        <div className="oui:flex oui:items-center oui:gap-1">{headerContent}</div>
                       )}
                     </th>
                   );
@@ -243,7 +244,7 @@ function DataTableBase<TData extends object>({
               </tr>
             ) : table.getRowModel().rows.length === 0 ? (
               <tr>
-                <td colSpan={tableColumns.length} className="p-8">
+                <td colSpan={tableColumns.length} className="oui:p-8">
                   <EmptyState
                     title={emptyTitle}
                     {...(emptyDescription ? { description: emptyDescription } : {})}
@@ -255,8 +256,8 @@ function DataTableBase<TData extends object>({
                 <tr
                   key={row.id}
                   className={cn(
-                    'border-b border-[var(--color-border-subtle)] hover:bg-[var(--color-bg-subtle)]',
-                    onRowClick && 'cursor-pointer',
+                    'oui:border-b oui:border-[var(--color-border-subtle)] oui:hover:bg-[var(--color-bg-subtle)]',
+                    onRowClick && 'oui:cursor-pointer',
                   )}
                   data-state={row.getIsSelected() ? 'selected' : undefined}
                   onClick={onRowClick ? () => onRowClick(row.original) : undefined}
@@ -272,16 +273,16 @@ function DataTableBase<TData extends object>({
           </tbody>
         </table>
       </div>
-      <div className="flex items-center justify-between gap-3 border-t border-[var(--color-border)] p-3 text-xs">
-        <span className="text-[var(--color-fg-muted)]">
+      <div className="oui:flex oui:items-center oui:justify-between oui:gap-3 oui:border-t oui:border-[var(--color-border)] oui:p-3 oui:text-xs">
+        <span className="oui:text-[var(--color-fg-muted)]">
           Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount() || 1}
         </span>
-        <div className="flex items-center gap-1">
+        <div className="oui:flex oui:items-center oui:gap-1">
           <button
             type="button"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
-            className="rounded border border-[var(--color-border-strong)] px-2 py-1 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-50"
+            className="oui:rounded oui:border oui:border-[var(--color-border-strong)] oui:px-2 oui:py-1 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-50"
           >
             Previous
           </button>
@@ -289,7 +290,7 @@ function DataTableBase<TData extends object>({
             type="button"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
-            className="rounded border border-[var(--color-border-strong)] px-2 py-1 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-50"
+            className="oui:rounded oui:border oui:border-[var(--color-border-strong)] oui:px-2 oui:py-1 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-50"
           >
             Next
           </button>

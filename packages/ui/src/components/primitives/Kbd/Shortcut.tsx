@@ -76,15 +76,18 @@ export function Shortcut({ keys, withPlus = false, className }: ShortcutProps) {
   const label = tokens.map((token) => format(token, apple)).join(apple ? '' : '+');
 
   return (
-    <span className={cn('inline-flex items-center gap-0.5', className)} aria-label={label}>
+    <span
+      className={cn('oui:inline-flex oui:items-center oui:gap-0.5', className)}
+      aria-label={label}
+    >
       {tokens.map((token, index) => (
         <span
           // eslint-disable-next-line react/no-array-index-key -- key combos are short and positional
           key={`${token}-${index}`}
-          className="inline-flex items-center gap-0.5"
+          className="oui:inline-flex oui:items-center oui:gap-0.5"
         >
           {withPlus && index > 0 ? (
-            <span aria-hidden="true" className="text-[10px] text-[var(--color-fg-subtle)]">
+            <span aria-hidden="true" className="oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
               +
             </span>
           ) : null}

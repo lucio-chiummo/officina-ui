@@ -27,18 +27,20 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <header className={cn('flex flex-col gap-3 pb-6', className)}>
+    <header className={cn('oui:flex oui:flex-col oui:gap-3 oui:pb-6', className)}>
       {breadcrumbs && breadcrumbs.length > 0 ? <Breadcrumb items={breadcrumbs} /> : null}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-fg-base)]">
+      <div className="oui:flex oui:flex-wrap oui:items-start oui:justify-between oui:gap-3">
+        <div className="oui:min-w-0">
+          <h1 className="oui:text-2xl oui:font-semibold oui:tracking-tight oui:text-[var(--color-fg-base)]">
             {title}
           </h1>
           {description ? (
-            <p className="mt-1 text-sm text-[var(--color-fg-muted)]">{description}</p>
+            <p className="oui:mt-1 oui:text-sm oui:text-[var(--color-fg-muted)]">{description}</p>
           ) : null}
         </div>
-        {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
+        {actions ? (
+          <div className="oui:flex oui:shrink-0 oui:items-center oui:gap-2">{actions}</div>
+        ) : null}
       </div>
     </header>
   );

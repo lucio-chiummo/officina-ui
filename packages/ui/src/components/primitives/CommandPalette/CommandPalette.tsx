@@ -64,25 +64,29 @@ export function CommandPalette({
     return acc;
   }, {});
   return (
-    <HeadlessDialog open={open} onClose={() => setOpen(false)} className="relative z-[9996]">
+    <HeadlessDialog
+      open={open}
+      onClose={() => setOpen(false)}
+      className="oui:relative oui:z-[9996]"
+    >
       <div
-        className="fixed inset-0 bg-black/40 transition-opacity duration-[var(--motion-base)] ease-[var(--ease-standard)]"
+        className="oui:fixed oui:inset-0 oui:bg-black/40 oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]"
         aria-hidden="true"
       />
-      <div className="fixed inset-0 flex items-start justify-center p-3 pt-4 sm:p-4 sm:pt-24">
-        <DialogPanel className="w-full max-w-lg overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] shadow-[var(--shadow-xl)] transition-opacity duration-[var(--motion-base)] ease-[var(--ease-standard)]">
-          <DialogTitle className="sr-only">{label}</DialogTitle>
+      <div className="oui:fixed oui:inset-0 oui:flex oui:items-start oui:justify-center oui:p-3 oui:pt-4 oui:sm:p-4 oui:sm:pt-24">
+        <DialogPanel className="oui:w-full oui:max-w-lg oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]">
+          <DialogTitle className="oui:sr-only">{label}</DialogTitle>
           <Command label={label}>
             <Command.Input
               placeholder={placeholder}
-              className="w-full border-b border-[var(--color-border)] bg-transparent px-3 py-3 text-sm outline-none"
+              className="oui:w-full oui:border-b oui:border-[var(--color-border)] oui:bg-transparent oui:px-3 oui:py-3 oui:text-sm oui:outline-none"
             />
-            <Command.List className="max-h-80 overflow-y-auto p-2">
+            <Command.List className="oui:max-h-80 oui:overflow-y-auto oui:p-2">
               {Object.entries(sections).map(([section, items]) => (
                 <Command.Group
                   key={section}
                   heading={section}
-                  className="px-2 pb-2 text-xs text-[var(--color-fg-subtle)] uppercase"
+                  className="oui:px-2 oui:pb-2 oui:text-xs oui:text-[var(--color-fg-subtle)] oui:uppercase"
                 >
                   {items.map((item) => (
                     <Command.Item
@@ -92,7 +96,7 @@ export function CommandPalette({
                         item.perform();
                         setOpen(false);
                       }}
-                      className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm aria-selected:bg-[var(--color-bg-muted)]"
+                      className="oui:flex oui:cursor-pointer oui:items-center oui:gap-2 oui:rounded-md oui:px-3 oui:py-2 oui:text-sm oui:aria-selected:bg-[var(--color-bg-muted)]"
                     >
                       {item.icon}
                       {item.label}

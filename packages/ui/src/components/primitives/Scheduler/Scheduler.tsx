@@ -129,7 +129,7 @@ export function Scheduler({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-3',
+        'oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
         className,
       )}
       style={{ minHeight }}

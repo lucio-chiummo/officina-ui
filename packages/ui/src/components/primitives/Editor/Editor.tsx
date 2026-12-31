@@ -27,7 +27,8 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
     editorProps: {
       attributes: {
         'aria-label': 'Rich text editor',
-        class: 'prose prose-sm dark:prose-invert max-w-none min-h-32 px-3 py-2 focus:outline-none',
+        class:
+          'oui:prose oui:prose-sm oui:dark:prose-invert oui:max-w-none oui:min-h-32 oui:px-3 oui:py-2 oui:focus:outline-none',
       },
     },
     onUpdate: ({ editor: ed }) => onChange(ed.getHTML()),
@@ -44,11 +45,11 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
   return (
     <div
       className={cn(
-        'rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)]',
+        'oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)]',
         className,
       )}
     >
-      <div className="flex flex-wrap gap-1 border-b border-[var(--color-border)] p-1">
+      <div className="oui:flex oui:flex-wrap oui:gap-1 oui:border-b oui:border-[var(--color-border)] oui:p-1">
         <Button
           type="button"
           size="sm"

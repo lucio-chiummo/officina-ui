@@ -139,7 +139,7 @@ export function Window({
         aria-modal="false"
         aria-label={typeof title === 'string' ? title : 'Window'}
         className={cn(
-          'fixed flex flex-col overflow-hidden rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] shadow-[var(--shadow-lg)]',
+          'oui:fixed oui:flex oui:flex-col oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)]',
           className,
         )}
         style={{ ...frame, zIndex }}
@@ -147,16 +147,18 @@ export function Window({
       >
         <div
           className={cn(
-            'flex h-10 shrink-0 items-center justify-between gap-2 border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-3 select-none',
-            !maximized && 'cursor-move',
+            'oui:flex oui:h-10 oui:shrink-0 oui:items-center oui:justify-between oui:gap-2 oui:border-b oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)] oui:px-3 oui:select-none',
+            !maximized && 'oui:cursor-move',
           )}
           onPointerDown={startDrag('move')}
           onDoubleClick={() => {
             if (maximizable) setMaximized((m) => !m);
           }}
         >
-          <span className="truncate text-sm font-medium text-[var(--color-fg-base)]">{title}</span>
-          <div className="flex items-center gap-1">
+          <span className="oui:truncate oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
+            {title}
+          </span>
+          <div className="oui:flex oui:items-center oui:gap-1">
             {maximizable ? (
               <button
                 type="button"
@@ -167,12 +169,12 @@ export function Window({
                 onPointerDown={(e) => {
                   e.stopPropagation();
                 }}
-                className="rounded p-1 text-[var(--color-fg-muted)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/40 focus-visible:outline-none"
+                className="oui:rounded oui:p-1 oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
               >
                 {maximized ? (
-                  <Minimize2 className="size-3.5" />
+                  <Minimize2 className="oui:size-3.5" />
                 ) : (
-                  <Maximize2 className="size-3.5" />
+                  <Maximize2 className="oui:size-3.5" />
                 )}
               </button>
             ) : null}
@@ -183,18 +185,18 @@ export function Window({
               onPointerDown={(e) => {
                 e.stopPropagation();
               }}
-              className="rounded p-1 text-[var(--color-fg-muted)] hover:bg-[var(--color-danger)]/10 hover:text-[var(--color-danger)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/40 focus-visible:outline-none"
+              className="oui:rounded oui:p-1 oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-danger)]/10 oui:hover:text-[var(--color-danger)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
             >
-              <X className="size-3.5" />
+              <X className="oui:size-3.5" />
             </button>
           </div>
         </div>
-        <div className="grow overflow-auto p-4">{children}</div>
+        <div className="oui:grow oui:overflow-auto oui:p-4">{children}</div>
         {resizable && !maximized ? (
           <div
             aria-hidden="true"
             onPointerDown={startDrag('resize')}
-            className="absolute right-0 bottom-0 h-4 w-4 cursor-nwse-resize"
+            className="oui:absolute oui:right-0 oui:bottom-0 oui:h-4 oui:w-4 oui:cursor-nwse-resize"
             style={{
               background:
                 'linear-gradient(135deg, transparent 50%, var(--color-border-strong) 50%)',

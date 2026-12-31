@@ -48,7 +48,7 @@ export function Popper({
         ref={refs.setFloating}
         style={floatingStyles}
         className={cn(
-          'z-[9998] rounded-md border border-[var(--color-border)] bg-[var(--color-bg-base)] p-3 text-sm text-[var(--color-fg-base)] shadow-[var(--shadow-lg)]',
+          'oui:z-[9998] oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:text-sm oui:text-[var(--color-fg-base)] oui:shadow-[var(--shadow-lg)]',
           className,
         )}
       >

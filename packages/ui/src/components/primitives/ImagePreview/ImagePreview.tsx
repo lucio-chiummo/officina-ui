@@ -46,19 +46,25 @@ export function ImagePreview({
   return (
     <div
       className={cn(
-        'group relative overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-muted)]',
-        status === 'error' && 'border-[var(--color-danger-muted)]',
+        'oui:group oui:relative oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)]',
+        status === 'error' && 'oui:border-[var(--color-danger-muted)]',
         className,
       )}
       style={{ width: dimension, height: dimension }}
     >
-      <img src={src} alt={alt} loading="lazy" decoding="async" className="size-full object-cover" />
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className="oui:size-full oui:object-cover"
+      />
 
       {status === 'uploading' ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-[var(--color-bg-base)]/65">
+        <div className="oui:absolute oui:inset-0 oui:flex oui:flex-col oui:items-center oui:justify-center oui:gap-1 oui:bg-[var(--color-bg-base)]/65">
           <Spinner size="sm" />
           {progress !== undefined ? (
-            <span className="text-[10px] font-medium text-[var(--color-fg-muted)]">
+            <span className="oui:text-[10px] oui:font-medium oui:text-[var(--color-fg-muted)]">
               {Math.round(progress)}%
             </span>
           ) : null}
@@ -66,15 +72,15 @@ export function ImagePreview({
       ) : null}
 
       {status === 'error' ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-[var(--color-danger-subtle)]/80 text-[var(--color-danger-fg)]">
-          <AlertCircle className="size-5" />
+        <div className="oui:absolute oui:inset-0 oui:flex oui:flex-col oui:items-center oui:justify-center oui:gap-1 oui:bg-[var(--color-danger-subtle)]/80 oui:text-[var(--color-danger-fg)]">
+          <AlertCircle className="oui:size-5" />
           {onRetry ? (
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center gap-1 text-[10px] font-semibold hover:underline focus-visible:outline-none"
+              className="oui:inline-flex oui:items-center oui:gap-1 oui:text-[10px] oui:font-semibold oui:hover:underline oui:focus-visible:outline-none"
             >
-              <RotateCw className="size-3" />
+              <RotateCw className="oui:size-3" />
               Retry
             </button>
           ) : null}
@@ -86,14 +92,14 @@ export function ImagePreview({
           type="button"
           aria-label={name ? `Remove ${name}` : 'Remove image'}
           onClick={onRemove}
-          className="absolute top-1 right-1 inline-flex size-6 items-center justify-center rounded-full bg-[var(--color-bg-base)]/90 text-[var(--color-fg-muted)] opacity-0 shadow-[var(--shadow-sm)] transition-opacity group-hover:opacity-100 hover:text-[var(--color-fg-base)] focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="oui:absolute oui:top-1 oui:right-1 oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-base)]/90 oui:text-[var(--color-fg-muted)] oui:opacity-0 oui:shadow-[var(--shadow-sm)] oui:transition-opacity oui:group-hover:opacity-100 oui:hover:text-[var(--color-fg-base)] oui:focus-visible:opacity-100 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         >
-          <X className="size-3.5" />
+          <X className="oui:size-3.5" />
         </button>
       ) : null}
 
       {name ? (
-        <span className="absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/55 to-transparent px-1.5 py-1 text-[10px] font-medium text-white">
+        <span className="oui:absolute oui:inset-x-0 oui:bottom-0 oui:truncate oui:bg-gradient-to-t oui:from-black/55 oui:to-transparent oui:px-1.5 oui:py-1 oui:text-[10px] oui:font-medium oui:text-white">
           {name}
         </span>
       ) : null}

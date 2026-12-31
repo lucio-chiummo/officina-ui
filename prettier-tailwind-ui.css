@@ -1,0 +1,2 @@
+/* Same as prettier-tailwind.css, for the prefixed classes in packages/ui. */
+@import 'tailwindcss' prefix(oui);

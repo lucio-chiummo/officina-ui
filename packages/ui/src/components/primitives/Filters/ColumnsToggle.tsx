@@ -17,22 +17,22 @@ export function ColumnsToggle<TData>({ table, label = 'Columns' }: ColumnsToggle
     <Popover
       trigger={
         <Button variant="secondary" size="sm">
-          <Columns3 className="size-4" />
+          <Columns3 className="oui:size-4" />
           {label}
         </Button>
       }
     >
-      <div className="space-y-1">
+      <div className="oui:space-y-1">
         {columns.map((column) => (
           <label
             key={column.id}
-            className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:bg-[var(--color-bg-muted)]"
+            className="oui:flex oui:cursor-pointer oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-1.5 oui:text-sm oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)]"
           >
             <Checkbox
               checked={column.getIsVisible()}
               onChange={(checked) => column.toggleVisibility(checked)}
             />
-            <span className="truncate">{String(column.columnDef.header ?? column.id)}</span>
+            <span className="oui:truncate">{String(column.columnDef.header ?? column.id)}</span>
           </label>
         ))}
       </div>

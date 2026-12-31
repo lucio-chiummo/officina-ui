@@ -70,26 +70,28 @@ export function FilterBar({
   );
 
   return (
-    <div className={cn('flex flex-wrap items-center gap-2', className)}>
+    <div className={cn('oui:flex oui:flex-wrap oui:items-center oui:gap-2', className)}>
       <Popover
         trigger={
           <Button id={addButtonId} ref={addButtonRef} variant="secondary" size="sm">
-            <Plus className="size-4" />
+            <Plus className="oui:size-4" />
             {addLabel}
             {filters.activeCount > 0 ? <Badge tone="info">{filters.activeCount}</Badge> : null}
           </Button>
         }
-        className="w-[min(48rem,calc(100vw-1rem))] max-w-[calc(100vw-1rem)]"
+        className="oui:w-[min(48rem,calc(100vw-1rem))] oui:max-w-[calc(100vw-1rem)]"
       >
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex size-8 items-center justify-center rounded-md bg-[var(--color-bg-muted)] text-[var(--color-fg-muted)]">
-                <Filter className="size-4" />
+        <div className="oui:space-y-4">
+          <div className="oui:flex oui:flex-wrap oui:items-center oui:justify-between oui:gap-2">
+            <div className="oui:flex oui:flex-wrap oui:items-center oui:gap-2">
+              <span className="oui:inline-flex oui:size-8 oui:items-center oui:justify-center oui:rounded-md oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]">
+                <Filter className="oui:size-4" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-[var(--color-fg-base)]">Filters</p>
-                <p className="text-xs text-[var(--color-fg-subtle)]">
+                <p className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">
+                  Filters
+                </p>
+                <p className="oui:text-xs oui:text-[var(--color-fg-subtle)]">
                   {filters.mode === 'server' ? 'Server query mode' : 'Client row mode'}
                 </p>
               </div>
@@ -99,12 +101,12 @@ export function FilterBar({
               size="xs"
               onClick={() => setAdvanced((next) => !next)}
             >
-              <SlidersHorizontal className="size-3.5" />
+              <SlidersHorizontal className="oui:size-3.5" />
               Advanced
             </Button>
           </div>
 
-          <div className="flex flex-wrap gap-1.5" aria-label="Add filter field">
+          <div className="oui:flex oui:flex-wrap oui:gap-1.5" aria-label="Add filter field">
             {filters.fields.length > 0 ? (
               filters.fields.map((field) => (
                 <Button
@@ -117,7 +119,7 @@ export function FilterBar({
                 </Button>
               ))
             ) : (
-              <p className="text-sm text-[var(--color-fg-subtle)]">No filter fields</p>
+              <p className="oui:text-sm oui:text-[var(--color-fg-subtle)]">No filter fields</p>
             )}
           </div>
 
@@ -126,14 +128,14 @@ export function FilterBar({
               fallback={
                 <div
                   aria-busy="true"
-                  className="h-28 rounded-md border border-dashed border-[var(--color-border)] bg-[var(--color-bg-subtle)]"
+                  className="oui:h-28 oui:rounded-md oui:border oui:border-dashed oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)]"
                 />
               }
             >
               <LazyFilterGroupEditor />
             </Suspense>
           ) : rootConditions.length > 0 ? (
-            <div className="space-y-2">
+            <div className="oui:space-y-2">
               {rootConditions.map((condition) => (
                 <FilterBuilder
                   key={condition.id}
@@ -145,7 +147,7 @@ export function FilterBar({
               ))}
             </div>
           ) : (
-            <p className="rounded-md border border-dashed border-[var(--color-border)] px-3 py-4 text-sm text-[var(--color-fg-subtle)]">
+            <p className="oui:rounded-md oui:border oui:border-dashed oui:border-[var(--color-border)] oui:px-3 oui:py-4 oui:text-sm oui:text-[var(--color-fg-subtle)]">
               Choose a field to start
             </p>
           )}

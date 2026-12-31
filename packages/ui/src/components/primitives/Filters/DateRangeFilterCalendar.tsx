@@ -11,7 +11,7 @@ export type DateRangeFilterCalendarProps = {
 
 export function DateRangeFilterCalendar({ value, onChange }: DateRangeFilterCalendarProps) {
   return (
-    <div className="w-full">
+    <div className="oui:w-full">
       <DayPicker
         mode="range"
         resetOnSelect

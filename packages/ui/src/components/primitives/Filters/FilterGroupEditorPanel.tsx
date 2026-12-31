@@ -93,11 +93,11 @@ function GroupNode<TRow>({
     <div
       className={
         root
-          ? 'space-y-3'
-          : 'space-y-3 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-3'
+          ? 'oui:space-y-3'
+          : 'oui:space-y-3 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)] oui:p-3'
       }
     >
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="oui:flex oui:flex-wrap oui:items-center oui:gap-2">
         <Select
           value={group.combinator}
           onChange={(event) =>
@@ -107,7 +107,7 @@ function GroupNode<TRow>({
             }))
           }
           aria-label={root ? 'Root filter combinator' : 'Group filter combinator'}
-          className="h-8 w-24 text-xs"
+          className="oui:h-8 oui:w-24 oui:text-xs"
         >
           <option value="AND">AND</option>
           <option value="OR">OR</option>
@@ -128,11 +128,11 @@ function GroupNode<TRow>({
       </div>
 
       {group.conditions.length === 0 ? (
-        <p className="rounded-md border border-dashed border-[var(--color-border)] px-3 py-4 text-sm text-[var(--color-fg-subtle)]">
+        <p className="oui:rounded-md oui:border oui:border-dashed oui:border-[var(--color-border)] oui:px-3 oui:py-4 oui:text-sm oui:text-[var(--color-fg-subtle)]">
           No rules in this group
         </p>
       ) : (
-        <div className="space-y-2">
+        <div className="oui:space-y-2">
           {group.conditions.map((node) =>
             isGroup(node) ? (
               <GroupNode

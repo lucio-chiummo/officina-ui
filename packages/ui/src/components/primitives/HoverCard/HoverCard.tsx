@@ -13,7 +13,11 @@ export type HoverCardProps = {
 
 export function HoverCard({ trigger, children, side = 'bottom' }: HoverCardProps) {
   return (
-    <Tooltip content={<div className="w-72 p-1 text-sm">{children}</div>} side={side} delayMs={120}>
+    <Tooltip
+      content={<div className="oui:w-72 oui:p-1 oui:text-sm">{children}</div>}
+      side={side}
+      delayMs={120}
+    >
       {trigger}
     </Tooltip>
   );

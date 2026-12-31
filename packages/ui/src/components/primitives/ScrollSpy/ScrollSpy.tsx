@@ -89,8 +89,8 @@ export function ScrollSpy({
   }, [activeId, onActiveChange]);
 
   return (
-    <nav aria-label="Page sections" className={cn('text-sm', className)}>
-      <ul className="space-y-0.5 border-l border-[var(--color-border)]">
+    <nav aria-label="Page sections" className={cn('oui:text-sm', className)}>
+      <ul className="oui:space-y-0.5 oui:border-l oui:border-[var(--color-border)]">
         {items.map((item) => {
           const isActive = item.id === activeId;
           return (
@@ -99,10 +99,10 @@ export function ScrollSpy({
                 href={`#${item.id}`}
                 aria-current={isActive ? 'true' : undefined}
                 className={cn(
-                  '-ml-px block border-l-2 py-1 pl-3 transition-colors duration-[var(--motion-fast)]',
+                  'oui:-ml-px oui:block oui:border-l-2 oui:py-1 oui:pl-3 oui:transition-colors oui:duration-[var(--motion-fast)]',
                   isActive
-                    ? 'border-[var(--color-accent)] font-medium text-[var(--color-accent)]'
-                    : 'border-transparent text-[var(--color-fg-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-fg-base)]',
+                    ? 'oui:border-[var(--color-accent)] oui:font-medium oui:text-[var(--color-accent)]'
+                    : 'oui:border-transparent oui:text-[var(--color-fg-muted)] oui:hover:border-[var(--color-border-strong)] oui:hover:text-[var(--color-fg-base)]',
                 )}
               >
                 {item.label}

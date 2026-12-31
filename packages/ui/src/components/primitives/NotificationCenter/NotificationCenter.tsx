@@ -97,17 +97,17 @@ export function NotificationCenter({
   const { getReferenceProps, getFloatingProps } = useInteractions([click, dismiss, role]);
 
   return (
-    <div className={cn('relative inline-block', className)}>
+    <div className={cn('oui:relative oui:inline-block', className)}>
       <button
         ref={refs.setReference}
         type="button"
         aria-label={`${label}${unreadCount > 0 ? `, ${unreadCount} unread` : ''}`}
-        className="relative flex size-9 items-center justify-center rounded-[var(--radius-md)] text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+        className="oui:relative oui:flex oui:size-9 oui:items-center oui:justify-center oui:rounded-[var(--radius-md)] oui:text-[var(--color-fg-muted)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         {...getReferenceProps()}
       >
-        <Bell className="size-5" />
+        <Bell className="oui:size-5" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-full bg-[var(--color-accent)] text-[10px] leading-none font-bold text-[var(--color-accent-contrast)]">
+          <span className="oui:absolute oui:top-1 oui:right-1 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-accent)] oui:text-[10px] oui:leading-none oui:font-bold oui:text-[var(--color-accent-contrast)]">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -119,27 +119,29 @@ export function NotificationCenter({
             <div
               ref={refs.setFloating}
               style={floatingStyles}
-              className="z-50 w-[min(20rem,calc(100vw-1rem))] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-base)] shadow-[var(--shadow-lg)]"
+              className="oui:z-50 oui:w-[min(20rem,calc(100vw-1rem))] oui:overflow-hidden oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)]"
               {...getFloatingProps()}
             >
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-[var(--color-border)] px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <h2 className="text-sm font-semibold text-[var(--color-fg-base)]">{label}</h2>
+              <div className="oui:flex oui:items-center oui:justify-between oui:border-b oui:border-[var(--color-border)] oui:px-4 oui:py-3">
+                <div className="oui:flex oui:items-center oui:gap-2">
+                  <h2 className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">
+                    {label}
+                  </h2>
                   {unreadCount > 0 && (
-                    <span className="flex h-5 items-center rounded-full bg-[var(--color-accent)] px-1.5 text-[10px] font-bold text-[var(--color-accent-contrast)]">
+                    <span className="oui:flex oui:h-5 oui:items-center oui:rounded-full oui:bg-[var(--color-accent)] oui:px-1.5 oui:text-[10px] oui:font-bold oui:text-[var(--color-accent-contrast)]">
                       {unreadCount}
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="oui:flex oui:items-center oui:gap-2">
                   {onMarkAllRead && unreadCount > 0 && (
                     <button
                       type="button"
                       onClick={onMarkAllRead}
-                      className="flex items-center gap-1 text-xs text-[var(--color-accent)] hover:underline focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                      className="oui:flex oui:items-center oui:gap-1 oui:text-xs oui:text-[var(--color-accent)] oui:hover:underline oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
                     >
-                      <Check className="size-3" />
+                      <Check className="oui:size-3" />
                       Mark all read
                     </button>
                   )}
@@ -147,7 +149,7 @@ export function NotificationCenter({
                     <button
                       type="button"
                       onClick={onClear}
-                      className="text-xs text-[var(--color-fg-muted)] hover:text-[var(--color-fg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                      className="oui:text-xs oui:text-[var(--color-fg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
                     >
                       Clear
                     </button>
@@ -156,13 +158,15 @@ export function NotificationCenter({
               </div>
 
               {/* List */}
-              <div className="max-h-[420px] overflow-y-auto">
+              <div className="oui:max-h-[420px] oui:overflow-y-auto">
                 {visible.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
+                  <div className="oui:flex oui:flex-col oui:items-center oui:justify-center oui:gap-2 oui:py-10 oui:text-center">
                     {emptyState ?? (
                       <>
-                        <Bell className="size-8 text-[var(--color-fg-subtle)]" />
-                        <p className="text-sm text-[var(--color-fg-muted)]">All caught up!</p>
+                        <Bell className="oui:size-8 oui:text-[var(--color-fg-subtle)]" />
+                        <p className="oui:text-sm oui:text-[var(--color-fg-muted)]">
+                          All caught up!
+                        </p>
                       </>
                     )}
                   </div>
@@ -171,7 +175,7 @@ export function NotificationCenter({
                     {visible.map((n) => (
                       <li
                         key={n.id}
-                        className="border-b border-[var(--color-border)] last:border-0"
+                        className="oui:border-b oui:border-[var(--color-border)] oui:last:border-0"
                       >
                         <button
                           type="button"
@@ -180,34 +184,34 @@ export function NotificationCenter({
                             n.onClick?.();
                           }}
                           className={cn(
-                            'flex w-full gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--color-bg-muted)]',
-                            n.unread && 'bg-[var(--color-accent-muted)]/20',
+                            'oui:flex oui:w-full oui:gap-3 oui:px-4 oui:py-3 oui:text-left oui:transition-colors oui:hover:bg-[var(--color-bg-muted)]',
+                            n.unread && 'oui:bg-[var(--color-accent-muted)]/20',
                           )}
                         >
-                          <div className="relative mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-bg-muted)] text-[var(--color-fg-muted)]">
-                            {n.icon ?? <Bell className="size-4" />}
+                          <div className="oui:relative oui:mt-0.5 oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]">
+                            {n.icon ?? <Bell className="oui:size-4" />}
                             {n.unread && (
-                              <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[var(--color-accent)] ring-2 ring-[var(--color-bg-base)]" />
+                              <span className="oui:absolute oui:-top-0.5 oui:-right-0.5 oui:size-2 oui:rounded-full oui:bg-[var(--color-accent)] oui:ring-2 oui:ring-[var(--color-bg-base)]" />
                             )}
                           </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-start justify-between gap-2">
-                              <p className="text-sm leading-snug font-medium text-[var(--color-fg-base)]">
+                          <div className="oui:min-w-0 oui:flex-1">
+                            <div className="oui:flex oui:items-start oui:justify-between oui:gap-2">
+                              <p className="oui:text-sm oui:leading-snug oui:font-medium oui:text-[var(--color-fg-base)]">
                                 {n.title}
                               </p>
                               {n.timestamp && (
-                                <span className="shrink-0 text-[10px] text-[var(--color-fg-subtle)]">
+                                <span className="oui:shrink-0 oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
                                   {relativeTime(n.timestamp)}
                                 </span>
                               )}
                             </div>
                             {n.description && (
-                              <p className="mt-0.5 line-clamp-2 text-xs text-[var(--color-fg-muted)]">
+                              <p className="oui:mt-0.5 oui:line-clamp-2 oui:text-xs oui:text-[var(--color-fg-muted)]">
                                 {n.description}
                               </p>
                             )}
                             {n.meta && (
-                              <div className="mt-1 text-[10px] text-[var(--color-fg-subtle)]">
+                              <div className="oui:mt-1 oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
                                 {n.meta}
                               </div>
                             )}
@@ -221,14 +225,14 @@ export function NotificationCenter({
 
               {/* Footer */}
               {(hasMore || onSeeAll) && notifications.length > 0 && (
-                <div className="border-t border-[var(--color-border)] px-4 py-2.5">
+                <div className="oui:border-t oui:border-[var(--color-border)] oui:px-4 oui:py-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       onSeeAll?.();
                       setOpen(false);
                     }}
-                    className="w-full text-center text-xs font-medium text-[var(--color-accent)] hover:underline"
+                    className="oui:w-full oui:text-center oui:text-xs oui:font-medium oui:text-[var(--color-accent)] oui:hover:underline"
                   >
                     {hasMore
                       ? `See all ${notifications.length} notifications`

@@ -63,6 +63,7 @@ export function Example() {
         <Input placeholder="Email" />
         <Button onClick={() => setOpen(true)}>Invite member</Button>
         <NumberInput value={count} onChange={setCount} ariaLabel="Count" />
+        <Button className="bg-host">Restyled</Button>
         <Tooltip content="Help"><button ref={trigger} onClick={() => { document.title = String(trigger.current?.tagName); }}>Read ref</button></Tooltip>
         <ExportToolbar data={[{ name: 'Ada' }]} filename="people" formats={['xlsx', 'pdf']} columns={[{ key: 'name', header: 'Name' }]} />
         <LineChart data={[{ month: 'Jan', sales: 1 }, { month: 'Feb', sales: 2 }]} xKey="month" series={[{ dataKey: 'sales' }]} />
@@ -73,7 +74,19 @@ export function Example() {
   );
 }
 `;
-const STYLES = `import '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\n`;
+// Stands in for an app's own Tailwind, with a reset, a utility used to restyle a
+// component, and unlayered rules that clash with common utility names.
+const HOST_CSS = `
+@layer theme, base, components, utilities;
+@layer base { *, ::before, ::after { margin: 0; padding: 0; } button { background-color: transparent; } }
+@layer utilities { .bg-host { background-color: rgb(1, 2, 3); } }
+.flex, .inline-flex, .items-center, .text-sm, .rounded-md, .rounded-lg { padding: 99px; border-radius: 50px; }
+`;
+const officinaCss = ['@officina/ui/tokens.css', '@officina/ui/styles.css'];
+// The load order must not matter, so the two kinds of app use opposite ones.
+const STYLES = (isNext ? [...officinaCss, './host.css'] : ['./host.css', ...officinaCss])
+  .map((path) => `import '${path}';\n`)
+  .join('');
 
 function writeApp() {
   // skipLibCheck is off so errors in our own declarations, or in types they
@@ -102,6 +115,7 @@ function writeApp() {
     write(`types-${name}/example.tsx`, EXAMPLE);
   }
   write('package.json', JSON.stringify({ name: 'consumer', private: true, type: 'module' }));
+  write(isNext ? 'app/host.css' : 'src/host.css', HOST_CSS);
   if (isNext) {
     write('app/example.tsx', `'use client';\n${EXAMPLE}`);
     // Button is rendered from a Server Component to cover "use client".
@@ -199,6 +213,14 @@ async function checkPage(browser, mode, args) {
 
     assert.equal(await style(button, 'background-color'), 'rgb(79, 70, 229)', 'Button color');
     assert.equal(await style(button, 'border-radius'), '8px', 'Button radius');
+    const padding = await style(button, 'padding-left');
+    assert.ok(padding !== '99px' && padding !== '0px', `Host classes do not leak in: ${padding}`);
+    const restyled = page.getByRole('button', { name: 'Restyled' });
+    assert.equal(
+      await style(restyled, 'background-color'),
+      'rgb(1, 2, 3)',
+      'A class passed through className wins',
+    );
     const input = page.getByPlaceholder('Email');
     assert.equal(await style(input, 'box-sizing'), 'border-box', 'Reset applies');
 

@@ -28,10 +28,10 @@ describe('Typography', () => {
     );
 
     expect(screen.getByText('Wrapped text')).toHaveClass(
-      'text-center',
-      'font-bold',
-      'mb-2',
-      'line-clamp-2',
+      'oui:text-center',
+      'oui:font-bold',
+      'oui:mb-2',
+      'oui:line-clamp-2',
     );
   });
 
@@ -42,7 +42,7 @@ describe('Typography', () => {
       </Typography>,
     );
 
-    expect(screen.getByText('One line text')).toHaveClass('truncate');
-    expect(screen.getByText('One line text')).not.toHaveClass('line-clamp-3');
+    expect(screen.getByText('One line text')).toHaveClass('oui:truncate');
+    expect(screen.getByText('One line text')).not.toHaveClass('oui:line-clamp-3');
   });
 });

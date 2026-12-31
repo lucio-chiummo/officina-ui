@@ -3,15 +3,15 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { type ComponentPropsWithoutRef } from 'react';
 
 const spinnerVariants = cva(
-  'inline-block animate-spin rounded-full border-2 border-current border-t-transparent',
+  'oui:inline-block oui:animate-spin oui:rounded-full oui:border-2 oui:border-current oui:border-t-transparent',
   {
     variants: {
       size: {
-        xs: 'size-3',
-        sm: 'size-4',
-        md: 'size-5',
-        lg: 'size-7',
-        xl: 'size-9',
+        xs: 'oui:size-3',
+        sm: 'oui:size-4',
+        md: 'oui:size-5',
+        lg: 'oui:size-7',
+        xl: 'oui:size-9',
       },
     },
     defaultVariants: { size: 'md' },
@@ -29,7 +29,7 @@ export function Spinner({ className, size, label = 'Loading…', ...props }: Spi
     <span role="status" aria-label={label} {...props}>
       <span
         aria-hidden="true"
-        className={cn(spinnerVariants({ size }), 'text-[var(--color-accent)]', className)}
+        className={cn(spinnerVariants({ size }), 'oui:text-[var(--color-accent)]', className)}
       />
     </span>
   );

@@ -29,11 +29,15 @@ export function SpeedDial({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className={cn('relative inline-flex flex-col items-end gap-2', className)}>
+    <div
+      className={cn('oui:relative oui:inline-flex oui:flex-col oui:items-end oui:gap-2', className)}
+    >
       <div
         className={cn(
-          'flex flex-col items-end gap-2 transition-[opacity,transform] duration-[var(--motion-base)] ease-[var(--ease-standard)]',
-          open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0',
+          'oui:flex oui:flex-col oui:items-end oui:gap-2 oui:transition-[opacity,transform] oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]',
+          open
+            ? 'oui:translate-y-0 oui:opacity-100'
+            : 'oui:pointer-events-none oui:translate-y-2 oui:opacity-0',
         )}
       >
         {actions.map((action) => (
@@ -44,10 +48,10 @@ export function SpeedDial({
               action.onClick();
               setOpen(false);
             }}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-base)] px-3 py-2 text-xs font-semibold text-[var(--color-fg-base)] shadow-[var(--shadow-sm)] transition-colors hover:bg-[var(--color-bg-muted)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="oui:inline-flex oui:items-center oui:gap-2 oui:rounded-full oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-xs oui:font-semibold oui:text-[var(--color-fg-base)] oui:shadow-[var(--shadow-sm)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
             {action.icon ? (
-              <span className="inline-flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">
+              <span className="oui:inline-flex oui:size-4 oui:shrink-0 oui:items-center oui:justify-center oui:[&>svg]:size-4">
                 {action.icon}
               </span>
             ) : null}
@@ -64,8 +68,8 @@ export function SpeedDial({
         {icon ?? (
           <Plus
             className={cn(
-              'size-5 transition-transform duration-[var(--motion-base)]',
-              open && 'rotate-45',
+              'oui:size-5 oui:transition-transform oui:duration-[var(--motion-base)]',
+              open && 'oui:rotate-45',
             )}
             aria-hidden="true"
           />

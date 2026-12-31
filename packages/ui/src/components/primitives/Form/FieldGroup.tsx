@@ -57,8 +57,8 @@ export function CheckboxGroup({
       role="group"
       data-invalid={invalid ? '' : undefined}
       className={cn(
-        'flex gap-3',
-        orientation === 'vertical' ? 'flex-col' : 'flex-row flex-wrap gap-x-6',
+        'oui:flex oui:gap-3',
+        orientation === 'vertical' ? 'oui:flex-col' : 'oui:flex-row oui:flex-wrap oui:gap-x-6',
         className,
       )}
     >
@@ -125,10 +125,10 @@ export function SwitchGroup({
       {...aria}
       role="group"
       className={cn(
-        'flex flex-col',
+        'oui:flex oui:flex-col',
         bordered
-          ? 'divide-y divide-[var(--color-border)] overflow-hidden rounded-lg border border-[var(--color-border)]'
-          : 'gap-3',
+          ? 'oui:divide-y oui:divide-[var(--color-border)] oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)]'
+          : 'oui:gap-3',
         className,
       )}
     >
@@ -138,17 +138,17 @@ export function SwitchGroup({
           <div
             key={option.value}
             className={cn(
-              'flex items-start justify-between gap-4',
-              bordered ? 'px-3.5 py-3 hover:bg-[var(--color-bg-muted)]' : '',
-              (disabled || option.disabled) && 'opacity-60',
+              'oui:flex oui:items-start oui:justify-between oui:gap-4',
+              bordered ? 'oui:px-3.5 oui:py-3 oui:hover:bg-[var(--color-bg-muted)]' : '',
+              (disabled || option.disabled) && 'oui:opacity-60',
             )}
           >
-            <span className="min-w-0">
-              <span className="block text-sm font-medium text-[var(--color-fg-base)]">
+            <span className="oui:min-w-0">
+              <span className="oui:block oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
                 {option.label}
               </span>
               {option.description ? (
-                <span className="mt-0.5 block text-xs text-[var(--color-fg-subtle)]">
+                <span className="oui:mt-0.5 oui:block oui:text-xs oui:text-[var(--color-fg-subtle)]">
                   {option.description}
                 </span>
               ) : null}
@@ -170,10 +170,10 @@ export function SwitchGroup({
 export type RadioCardOption<T = string> = RadioOption<T>;
 
 const cardColumns = {
-  1: 'grid-cols-1',
-  2: 'grid-cols-1 sm:grid-cols-2',
-  3: 'grid-cols-1 sm:grid-cols-3',
-  4: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4',
+  1: 'oui:grid-cols-1',
+  2: 'oui:grid-cols-1 oui:sm:grid-cols-2',
+  3: 'oui:grid-cols-1 oui:sm:grid-cols-3',
+  4: 'oui:grid-cols-1 oui:sm:grid-cols-2 oui:xl:grid-cols-4',
 } as const;
 
 export type RadioCardGroupProps<T = string> = Omit<RadioGroupProps<T>, 'variant'> & {
@@ -190,7 +190,7 @@ export function RadioCardGroup<T = string>({
   className,
   ...props
 }: RadioCardGroupProps<T>) {
-  const gridClass = columns ? cn('!grid !flex-none', cardColumns[columns]) : undefined;
+  const gridClass = columns ? cn('oui:!grid oui:!flex-none', cardColumns[columns]) : undefined;
   return (
     <RadioGroup
       {...props}

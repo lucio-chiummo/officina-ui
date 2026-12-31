@@ -100,19 +100,39 @@ import './index.css';
 
 ### Tailwind CSS
 
-Tailwind is optional. If your app uses Tailwind v4, let it scan the library so
-both sets of utilities are generated together, in the right order:
+Tailwind is optional. If your app uses Tailwind v4, import both. The order does
+not matter:
 
-```css
+```css title="app/globals.css"
 @import 'tailwindcss';
 @import '@officina/ui/tokens.css';
 @import '@officina/ui/styles.css';
-
-@source '../node_modules/@officina/ui/dist';
 ```
 
-The `@source` path is relative to the CSS file. Tailwind already resets browser
-defaults, so you can leave out the `officina-ui` class.
+Officina's own classes carry an `oui:` prefix, so they cannot clash with yours.
+They also sit below your utilities, so any class you pass wins:
+
+```tsx
+<Card className="p-10" />
+```
+
+The same goes for Tailwind Typography: inside a `prose` container, its rules for
+paragraphs, lists and headings also reach into components. Wrap those components
+in `not-prose`:
+
+```tsx
+<article className="prose">
+  <div className="not-prose">
+    <DataTable />
+  </div>
+</article>
+```
+
+Do not use the `oui:` classes in your own code. The stylesheet only contains the
+ones the components need, and they can change in any release.
+
+Tailwind already resets browser defaults, so you can leave out the
+`officina-ui` class.
 
 ### Apps with their own global CSS
 
@@ -126,6 +146,12 @@ Officina buttons too. Move broad element rules into a layer to avoid this:
     background: grey;
   }
 }
+```
+
+For a stylesheet you do not control, import it into a layer:
+
+```css
+@import 'bootstrap/dist/css/bootstrap.css' layer(base);
 ```
 
 ## Next steps

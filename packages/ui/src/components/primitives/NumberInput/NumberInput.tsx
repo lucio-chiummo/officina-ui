@@ -80,9 +80,9 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     if (event.key === 'End' && max !== undefined) commit(max);
   };
   return (
-    <div className={cn('relative', className)}>
+    <div className={cn('oui:relative', className)}>
       {prefix ? (
-        <span className="absolute top-1/2 left-3 -translate-y-1/2 text-sm text-[var(--color-fg-subtle)]">
+        <span className="oui:absolute oui:top-1/2 oui:left-3 oui:-translate-y-1/2 oui:text-sm oui:text-[var(--color-fg-subtle)]">
           {prefix}
         </span>
       ) : null}
@@ -113,43 +113,43 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         onBlur={onBlur}
         onFocus={onFocus}
         className={cn(
-          'number-input block w-full appearance-none rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] text-[var(--color-fg-base)] outline-none',
-          'focus:border-[var(--color-accent)] focus:ring-3 focus:ring-[var(--color-accent)]/15 disabled:opacity-50',
-          'aria-[invalid=true]:border-[var(--color-danger)] aria-[invalid=true]:focus:ring-[var(--color-danger)]/15',
-          size === 'sm' ? 'h-8 px-2 text-xs' : 'h-9 px-3 text-sm',
-          prefix && 'pl-7',
-          showSteppers ? 'pr-14' : suffix ? 'pr-10' : undefined,
+          'officina-number-input oui:block oui:w-full oui:appearance-none oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:text-[var(--color-fg-base)] oui:outline-none',
+          'oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15 oui:disabled:opacity-50',
+          'oui:aria-[invalid=true]:border-[var(--color-danger)] oui:aria-[invalid=true]:focus:ring-[var(--color-danger)]/15',
+          size === 'sm' ? 'oui:h-8 oui:px-2 oui:text-xs' : 'oui:h-9 oui:px-3 oui:text-sm',
+          prefix && 'oui:pl-7',
+          showSteppers ? 'oui:pr-14' : suffix ? 'oui:pr-10' : undefined,
         )}
       />
       {suffix ? (
         <span
           className={cn(
-            'absolute top-1/2 -translate-y-1/2 text-sm text-[var(--color-fg-subtle)]',
-            showSteppers ? 'right-10' : 'right-3',
+            'oui:absolute oui:top-1/2 oui:-translate-y-1/2 oui:text-sm oui:text-[var(--color-fg-subtle)]',
+            showSteppers ? 'oui:right-10' : 'oui:right-3',
           )}
         >
           {suffix}
         </span>
       ) : null}
       {showSteppers ? (
-        <span className="absolute top-1 right-1 bottom-1 flex w-7 flex-col overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
+        <span className="oui:absolute oui:top-1 oui:right-1 oui:bottom-1 oui:flex oui:w-7 oui:flex-col oui:overflow-hidden oui:rounded-[var(--radius-sm)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)]">
           <button
             type="button"
             aria-label="Increment"
             disabled={disabled}
             onClick={() => bump(1)}
-            className="flex flex-1 cursor-pointer items-center justify-center text-[var(--color-fg-muted)] transition-[background-color,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)] disabled:cursor-not-allowed disabled:opacity-50"
+            className="oui:flex oui:flex-1 oui:cursor-pointer oui:items-center oui:justify-center oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
           >
-            <ChevronUp className="size-3" />
+            <ChevronUp className="oui:size-3" />
           </button>
           <button
             type="button"
             aria-label="Decrement"
             disabled={disabled}
             onClick={() => bump(-1)}
-            className="flex flex-1 cursor-pointer items-center justify-center border-t border-[var(--color-border)] text-[var(--color-fg-muted)] transition-[background-color,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)] disabled:cursor-not-allowed disabled:opacity-50"
+            className="oui:flex oui:flex-1 oui:cursor-pointer oui:items-center oui:justify-center oui:border-t oui:border-[var(--color-border)] oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
           >
-            <ChevronDown className="size-3" />
+            <ChevronDown className="oui:size-3" />
           </button>
         </span>
       ) : null}

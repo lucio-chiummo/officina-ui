@@ -24,7 +24,7 @@ type ExportToolbarProps<T extends object> = {
   columns: ExportColumn<T>[];
 };
 
-const iconClassName = 'size-4';
+const iconClassName = 'oui:size-4';
 
 const defaultFormatLabels: Record<ExportFormat, string> = {
   csv: 'CSV',
@@ -66,7 +66,7 @@ export function ExportToolbar<T extends object>({
     <Dropdown
       trigger={
         <Button size="sm" variant="secondary" disabled={disabled}>
-          <Download className="size-4" aria-hidden="true" />
+          <Download className="oui:size-4" aria-hidden="true" />
           {t('dataTable.export', 'Export')}
         </Button>
       }

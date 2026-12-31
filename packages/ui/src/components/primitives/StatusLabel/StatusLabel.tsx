@@ -5,21 +5,21 @@ import { cn } from '@lib/utils/cn';
 export type StatusTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'accent';
 
 const dotTone: Record<StatusTone, string> = {
-  neutral: 'bg-[var(--color-fg-subtle)]',
-  success: 'bg-[var(--color-success)]',
-  warning: 'bg-[var(--color-warning)]',
-  danger: 'bg-[var(--color-danger)]',
-  info: 'bg-[var(--color-info)]',
-  accent: 'bg-[var(--color-accent)]',
+  neutral: 'oui:bg-[var(--color-fg-subtle)]',
+  success: 'oui:bg-[var(--color-success)]',
+  warning: 'oui:bg-[var(--color-warning)]',
+  danger: 'oui:bg-[var(--color-danger)]',
+  info: 'oui:bg-[var(--color-info)]',
+  accent: 'oui:bg-[var(--color-accent)]',
 };
 
 const softTone: Record<StatusTone, string> = {
-  neutral: 'bg-[var(--color-bg-muted)] text-[var(--color-fg-base)]',
-  success: 'bg-[var(--color-success-subtle)] text-[var(--color-success-fg)]',
-  warning: 'bg-[var(--color-warning-subtle)] text-[var(--color-warning-fg)]',
-  danger: 'bg-[var(--color-danger-subtle)] text-[var(--color-danger-fg)]',
-  info: 'bg-[var(--color-info-subtle)] text-[var(--color-info-fg)]',
-  accent: 'bg-[var(--color-accent-muted)] text-[var(--color-accent-fg)]',
+  neutral: 'oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)]',
+  success: 'oui:bg-[var(--color-success-subtle)] oui:text-[var(--color-success-fg)]',
+  warning: 'oui:bg-[var(--color-warning-subtle)] oui:text-[var(--color-warning-fg)]',
+  danger: 'oui:bg-[var(--color-danger-subtle)] oui:text-[var(--color-danger-fg)]',
+  info: 'oui:bg-[var(--color-info-subtle)] oui:text-[var(--color-info-fg)]',
+  accent: 'oui:bg-[var(--color-accent-muted)] oui:text-[var(--color-accent-fg)]',
 };
 
 export type StatusDotProps = ComponentPropsWithoutRef<'span'> & {
@@ -31,17 +31,22 @@ export type StatusDotProps = ComponentPropsWithoutRef<'span'> & {
 
 export function StatusDot({ tone = 'neutral', pulse, className, ...props }: StatusDotProps) {
   return (
-    <span className={cn('relative inline-flex size-2 shrink-0', className)} {...props}>
+    <span
+      className={cn('oui:relative oui:inline-flex oui:size-2 oui:shrink-0', className)}
+      {...props}
+    >
       {pulse ? (
         <span
           aria-hidden="true"
           className={cn(
-            'absolute inline-flex size-full animate-ping rounded-full opacity-60',
+            'oui:absolute oui:inline-flex oui:size-full oui:animate-ping oui:rounded-full oui:opacity-60',
             dotTone[tone],
           )}
         />
       ) : null}
-      <span className={cn('relative inline-flex size-2 rounded-full', dotTone[tone])} />
+      <span
+        className={cn('oui:relative oui:inline-flex oui:size-2 oui:rounded-full', dotTone[tone])}
+      />
     </span>
   );
 }
@@ -77,17 +82,17 @@ export function StatusLabel({
     <span
       {...props}
       className={cn(
-        'inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap',
+        'oui:inline-flex oui:items-center oui:gap-1.5 oui:text-xs oui:font-medium oui:whitespace-nowrap',
         variant === 'soft'
-          ? cn('rounded-full px-2 py-0.5', softTone[tone])
-          : 'text-[var(--color-fg-base)]',
+          ? cn('oui:rounded-full oui:px-2 oui:py-0.5', softTone[tone])
+          : 'oui:text-[var(--color-fg-base)]',
         className,
       )}
     >
       {icon ? (
         <span
           aria-hidden="true"
-          className="inline-flex size-3.5 shrink-0 items-center [&>svg]:size-3.5"
+          className="oui:inline-flex oui:size-3.5 oui:shrink-0 oui:items-center oui:[&>svg]:size-3.5"
         >
           {icon}
         </span>

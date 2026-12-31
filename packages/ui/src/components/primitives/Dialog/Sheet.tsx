@@ -15,36 +15,36 @@ export type SheetProps = {
 export function Sheet({ open, onClose, title, children }: SheetProps) {
   return (
     <Transition show={open} as={Fragment}>
-      <Dialog onClose={onClose} className="relative z-50">
+      <Dialog onClose={onClose} className="oui:relative oui:z-50">
         <TransitionChild
           as={Fragment}
-          enter="ease-out duration-200"
-          enterFrom="opacity-0"
-          enterTo="opacity-100"
-          leave="ease-in duration-150"
-          leaveFrom="opacity-100"
-          leaveTo="opacity-0"
+          enter="oui:ease-out oui:duration-200"
+          enterFrom="oui:opacity-0"
+          enterTo="oui:opacity-100"
+          leave="oui:ease-in oui:duration-150"
+          leaveFrom="oui:opacity-100"
+          leaveTo="oui:opacity-0"
         >
-          <div className="fixed inset-0 bg-black/40" aria-hidden="true" />
+          <div className="oui:fixed oui:inset-0 oui:bg-black/40" aria-hidden="true" />
         </TransitionChild>
-        <div className="fixed inset-0 flex items-end justify-center sm:items-center">
+        <div className="oui:fixed oui:inset-0 oui:flex oui:items-end oui:justify-center oui:sm:items-center">
           <TransitionChild
             as={Fragment}
-            enter="transition duration-200 ease-out"
-            enterFrom="translate-y-full sm:translate-y-2 opacity-0"
-            enterTo="translate-y-0 opacity-100"
-            leave="transition duration-150 ease-in"
-            leaveFrom="translate-y-0 opacity-100"
-            leaveTo="translate-y-full sm:translate-y-2 opacity-0"
+            enter="oui:transition oui:duration-200 oui:ease-out"
+            enterFrom="oui:translate-y-full oui:sm:translate-y-2 oui:opacity-0"
+            enterTo="oui:translate-y-0 oui:opacity-100"
+            leave="oui:transition oui:duration-150 oui:ease-in"
+            leaveFrom="oui:translate-y-0 oui:opacity-100"
+            leaveTo="oui:translate-y-full oui:sm:translate-y-2 oui:opacity-0"
           >
             <DialogPanel
-              className="w-full max-w-md rounded-t-xl bg-[var(--color-bg-base)] p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-xl sm:p-6"
+              className="oui:w-full oui:max-w-md oui:rounded-t-xl oui:bg-[var(--color-bg-base)] oui:p-4 oui:pb-[max(1.5rem,env(safe-area-inset-bottom))] oui:shadow-xl oui:sm:rounded-xl oui:sm:p-6"
               style={{ maxHeight: 'calc(100dvh - 4rem)' }}
             >
-              <DialogTitle className="text-base font-semibold text-[var(--color-fg-base)]">
+              <DialogTitle className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
                 {title}
               </DialogTitle>
-              <div className="mt-4 overflow-y-auto">{children}</div>
+              <div className="oui:mt-4 oui:overflow-y-auto">{children}</div>
             </DialogPanel>
           </TransitionChild>
         </div>

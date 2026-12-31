@@ -4,18 +4,18 @@ import { cn } from '@lib/utils/cn';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 const tagVariants = cva(
-  'inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium',
+  'oui:inline-flex oui:items-center oui:rounded-md oui:border oui:px-2 oui:py-0.5 oui:text-xs oui:font-medium',
   {
     variants: {
       tone: {
         default:
-          'border-[var(--color-border-strong)] bg-[var(--color-bg-muted)] text-[var(--color-fg-base)]',
+          'oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)]',
         success:
-          'border-[var(--color-success-border)] bg-[var(--color-success-bg)] text-[var(--color-success-fg)]',
+          'oui:border-[var(--color-success-border)] oui:bg-[var(--color-success-bg)] oui:text-[var(--color-success-fg)]',
         warning:
-          'border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] text-[var(--color-warning-fg)]',
+          'oui:border-[var(--color-warning-border)] oui:bg-[var(--color-warning-bg)] oui:text-[var(--color-warning-fg)]',
         danger:
-          'border-[var(--color-danger-border)] bg-[var(--color-danger-bg)] text-[var(--color-danger-fg)]',
+          'oui:border-[var(--color-danger-border)] oui:bg-[var(--color-danger-bg)] oui:text-[var(--color-danger-fg)]',
       },
     },
     defaultVariants: {

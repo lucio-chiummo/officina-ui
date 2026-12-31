@@ -26,7 +26,7 @@ export function Calendar({ className, style, ...props }: CalendarProps) {
   return (
     <div
       className={cn(
-        'min-h-[520px] overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-3',
+        'oui:min-h-[520px] oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
         className,
       )}
       style={style}

@@ -39,8 +39,8 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
     debounced(value);
   }, [debounced, value]);
   return (
-    <div className={cn('relative', className)}>
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[var(--color-fg-subtle)]" />
+    <div className={cn('oui:relative', className)}>
+      <Search className="oui:pointer-events-none oui:absolute oui:top-1/2 oui:left-3 oui:size-4 oui:-translate-y-1/2 oui:text-[var(--color-fg-subtle)]" />
       <input
         ref={ref}
         data-density-control="input"
@@ -48,9 +48,9 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={invalid ? true : undefined}
         className={cn(
-          'block h-9 w-full rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] pr-9 pl-9 text-sm text-[var(--color-fg-base)] transition-[border-color,box-shadow] duration-[var(--motion-fast)] ease-[var(--ease-standard)] outline-none placeholder:text-[var(--color-fg-subtle)] focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/20',
+          'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:pr-9 oui:pl-9 oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:border-[var(--color-accent)] oui:focus:ring-2 oui:focus:ring-[var(--color-accent)]/20',
           invalid &&
-            'border-[var(--color-danger)] focus:border-[var(--color-danger)] focus:ring-[var(--color-danger)]/20',
+            'oui:border-[var(--color-danger)] oui:focus:border-[var(--color-danger)] oui:focus:ring-[var(--color-danger)]/20',
         )}
         {...props}
       />
@@ -59,9 +59,9 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
           type="button"
           aria-label={clearLabel}
           onClick={() => onChange('')}
-          className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-[var(--color-fg-subtle)] transition-[background-color,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)]"
+          className="oui:absolute oui:top-1/2 oui:right-2 oui:-translate-y-1/2 oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
         >
-          <X className="size-4" />
+          <X className="oui:size-4" />
         </button>
       ) : null}
     </div>

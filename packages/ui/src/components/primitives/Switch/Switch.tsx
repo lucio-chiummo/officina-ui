@@ -75,22 +75,22 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
       ref={ref}
       {...switchProps}
       className={cn(
-        'group relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full',
-        'border-2 border-transparent bg-[var(--color-bg-muted)]',
-        'transition-colors duration-[var(--duration-base)] ease-[var(--ease-standard)]',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2',
-        'data-[checked]:bg-[var(--color-accent)]',
-        'aria-[invalid=true]:outline aria-[invalid=true]:outline-[var(--color-danger)]',
-        'disabled:cursor-not-allowed disabled:opacity-50',
+        'oui:group oui:relative oui:inline-flex oui:h-6 oui:w-11 oui:shrink-0 oui:cursor-pointer oui:items-center oui:rounded-full',
+        'oui:border-2 oui:border-transparent oui:bg-[var(--color-bg-muted)]',
+        'oui:transition-colors oui:duration-[var(--duration-base)] oui:ease-[var(--ease-standard)]',
+        'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-offset-2',
+        'oui:data-[checked]:bg-[var(--color-accent)]',
+        'oui:aria-[invalid=true]:outline oui:aria-[invalid=true]:outline-[var(--color-danger)]',
+        'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
         className,
       )}
     >
       <span
         aria-hidden="true"
         className={cn(
-          'pointer-events-none inline-block size-4 rounded-full bg-[var(--color-bg-base)] shadow-sm',
-          'ring-0 transition-transform duration-[var(--duration-base)] ease-[var(--ease-standard)]',
-          'translate-x-0.5 group-data-[checked]:translate-x-5',
+          'oui:pointer-events-none oui:inline-block oui:size-4 oui:rounded-full oui:bg-[var(--color-bg-base)] oui:shadow-sm',
+          'oui:ring-0 oui:transition-transform oui:duration-[var(--duration-base)] oui:ease-[var(--ease-standard)]',
+          'oui:translate-x-0.5 oui:group-data-[checked]:translate-x-5',
         )}
       />
     </HuiSwitch>
@@ -99,17 +99,17 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
   if (!label) return control;
 
   return (
-    <Field className="flex items-start gap-3">
-      <div className="mt-0.5">{control}</div>
-      <div className="min-w-0">
+    <Field className="oui:flex oui:items-start oui:gap-3">
+      <div className="oui:mt-0.5">{control}</div>
+      <div className="oui:min-w-0">
         <Label
           {...(id !== undefined ? { htmlFor: id } : {})}
-          className="block cursor-pointer text-sm font-medium text-[var(--color-fg-base)] select-none"
+          className="oui:block oui:cursor-pointer oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)] oui:select-none"
         >
           {label}
         </Label>
         {description && (
-          <Description className="mt-0.5 text-xs text-[var(--color-fg-subtle)]">
+          <Description className="oui:mt-0.5 oui:text-xs oui:text-[var(--color-fg-subtle)]">
             {description}
           </Description>
         )}

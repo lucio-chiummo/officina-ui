@@ -34,18 +34,18 @@ function SortableRow<T extends { id: string }>({
         transform: CSS.Transform.toString(sortable.transform),
         transition: sortable.transition,
       }}
-      className="flex items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-base)] p-2"
+      className="oui:flex oui:items-center oui:gap-2 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-2"
     >
       <button
         type="button"
         ref={sortable.setActivatorNodeRef}
         {...sortable.attributes}
         {...sortable.listeners}
-        className="cursor-grab text-[var(--color-fg-subtle)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+        className="oui:cursor-grab oui:text-[var(--color-fg-subtle)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
       >
-        <GripVertical className="size-4" />
+        <GripVertical className="oui:size-4" />
       </button>
-      <div className="min-w-0 flex-1">{renderItem(item)}</div>
+      <div className="oui:min-w-0 oui:flex-1">{renderItem(item)}</div>
     </div>
   );
 }
@@ -65,7 +65,7 @@ export function SortableList<T extends { id: string }>({
   return (
     <DndContext collisionDetection={closestCenter} onDragEnd={end}>
       <SortableContext items={items.map((item) => item.id)} strategy={verticalListSortingStrategy}>
-        <div className="space-y-2">
+        <div className="oui:space-y-2">
           {items.map((item) => (
             <SortableRow key={item.id} item={item} renderItem={renderItem} />
           ))}

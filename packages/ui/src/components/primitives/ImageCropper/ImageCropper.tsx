@@ -18,13 +18,18 @@ export type ImageCropperProps = {
 export function ImageCropper({ src, aspect, onCrop, cropLabel = 'Crop' }: ImageCropperProps) {
   const [crop, setCrop] = useState<Crop>({ unit: '%', x: 10, y: 10, width: 80, height: 80 });
   return (
-    <div className="space-y-3">
+    <div className="oui:space-y-3">
       <ReactCrop
         crop={crop}
         onChange={(next) => setCrop(next)}
         {...(aspect !== undefined ? { aspect } : {})}
       >
-        <img src={src} alt="" decoding="async" className="max-h-96 rounded-[var(--radius-lg)]" />
+        <img
+          src={src}
+          alt=""
+          decoding="async"
+          className="oui:max-h-96 oui:rounded-[var(--radius-lg)]"
+        />
       </ReactCrop>
       <Button
         onClick={() => {

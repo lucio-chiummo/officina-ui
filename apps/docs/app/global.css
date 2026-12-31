@@ -6,10 +6,9 @@
 @import '@officina/ui/tokens.css';
 @import '@officina/ui/styles.css';
 
-/* Tailwind v4 does not scan node_modules by default. Register the fumadocs UI
-   and the Officina component bundles so their utility classes are generated. */
+/* Tailwind v4 does not scan node_modules by default. Register the fumadocs UI so
+   its utility classes are generated. Officina brings its own compiled styles. */
 @source '../node_modules/fumadocs-ui/dist/**/*.js';
-@source '../../../packages/ui/dist/**/*.js';
 
 /* ── Officina Light / Officina Dark as the docs site theme ──
    Re-point fumadocs' `--color-fd-*` chrome variables at the Officina design

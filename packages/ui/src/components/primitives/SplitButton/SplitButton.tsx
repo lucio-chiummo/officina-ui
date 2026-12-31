@@ -25,8 +25,14 @@ export function SplitButton({
 }: SplitButtonProps) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="relative inline-flex">
-      <Button {...props} variant={variant} size={size} onClick={onClick} className="rounded-r-none">
+    <div className="oui:relative oui:inline-flex">
+      <Button
+        {...props}
+        variant={variant}
+        size={size}
+        onClick={onClick}
+        className="oui:rounded-r-none"
+      >
         {label}
       </Button>
       <Button
@@ -35,14 +41,14 @@ export function SplitButton({
         aria-label="More actions"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="rounded-l-none border-l-white/20 px-2"
+        className="oui:rounded-l-none oui:border-l-white/20 oui:px-2"
       >
-        <ChevronDown className="size-4" aria-hidden />
+        <ChevronDown className="oui:size-4" aria-hidden />
       </Button>
       {open ? (
         <div
           role="menu"
-          className="absolute top-full right-0 z-20 mt-1 min-w-44 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-base)] p-1 shadow-[var(--shadow-lg)]"
+          className="oui:absolute oui:top-full oui:right-0 oui:z-20 oui:mt-1 oui:min-w-44 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-lg)]"
         >
           {actions.map((action) => (
             <button
@@ -54,7 +60,7 @@ export function SplitButton({
                 action.onSelect();
                 setOpen(false);
               }}
-              className="block w-full rounded px-3 py-2 text-left text-sm text-[var(--color-fg-base)] hover:bg-[var(--color-bg-muted)] disabled:opacity-50"
+              className="oui:block oui:w-full oui:rounded oui:px-3 oui:py-2 oui:text-left oui:text-sm oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-50"
             >
               {action.label}
             </button>

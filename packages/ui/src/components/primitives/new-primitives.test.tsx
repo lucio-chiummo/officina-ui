@@ -52,7 +52,7 @@ describe('Chat', () => {
 
   it('shows typing indicator when typingIndicator=true', () => {
     render(<Chat messages={[]} onSend={vi.fn()} typingIndicator />);
-    const dots = document.querySelectorAll('.animate-bounce');
+    const dots = document.querySelectorAll('.oui\\:animate-bounce');
     expect(dots.length).toBe(3);
   });
 });

@@ -57,11 +57,11 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
   ref,
 ) {
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
+    <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
       {label ? (
-        <span className="text-sm font-medium text-[var(--color-fg-base)]">{label}</span>
+        <span className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">{label}</span>
       ) : null}
-      <Popover className="relative">
+      <Popover className="oui:relative">
         <PopoverButton
           ref={ref}
           id={id}
@@ -71,23 +71,23 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
           onBlur={onBlur}
           onFocus={onFocus}
           className={cn(
-            'inline-flex items-center gap-2 rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] px-3 py-2 text-sm text-[var(--color-fg-base)] transition-[border-color,box-shadow] duration-[var(--motion-fast)] ease-[var(--ease-standard)]',
-            invalid && 'border-[var(--color-danger)]',
-            'disabled:cursor-not-allowed disabled:opacity-50',
+            'oui:inline-flex oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
+            invalid && 'oui:border-[var(--color-danger)]',
+            'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
           )}
           aria-label={`Color: ${value}`}
         >
           <span
-            className="size-5 rounded-full border border-[var(--color-border)]"
+            className="oui:size-5 oui:rounded-full oui:border oui:border-[var(--color-border)]"
             style={{ backgroundColor: value }}
           />
-          <span className="font-mono text-xs">{value}</span>
+          <span className="oui:font-mono oui:text-xs">{value}</span>
         </PopoverButton>
         <PopoverPanel
           anchor="bottom start"
-          className="z-[9997] mt-1 w-56 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] p-3 shadow-[var(--shadow-xl)] transition-opacity duration-[var(--motion-base)] ease-[var(--ease-standard)]"
+          className="oui:z-[9997] oui:mt-1 oui:w-56 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]"
         >
-          <div className="grid grid-cols-5 gap-2">
+          <div className="oui:grid oui:grid-cols-5 oui:gap-2">
             {presets.map((c) => (
               <button
                 key={c}
@@ -95,19 +95,19 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
                 aria-label={`Select ${c}`}
                 onClick={() => onChange(c)}
                 className={cn(
-                  'size-6 rounded-full border-2 transition-opacity duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:opacity-85',
-                  c === value ? 'border-[var(--color-fg-base)]' : 'border-transparent',
+                  'oui:size-6 oui:rounded-full oui:border-2 oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:opacity-85',
+                  c === value ? 'oui:border-[var(--color-fg-base)]' : 'oui:border-transparent',
                 )}
                 style={{ backgroundColor: c }}
               />
             ))}
           </div>
-          <div className="mt-3 flex items-center gap-2">
+          <div className="oui:mt-3 oui:flex oui:items-center oui:gap-2">
             <input
               type="color"
               value={value}
               onChange={(e) => onChange(e.target.value)}
-              className="size-8 cursor-pointer rounded border border-[var(--color-border)] bg-transparent"
+              className="oui:size-8 oui:cursor-pointer oui:rounded oui:border oui:border-[var(--color-border)] oui:bg-transparent"
               aria-label="Custom color"
             />
             <input
@@ -115,7 +115,7 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
               value={value}
               onChange={(e) => onChange(e.target.value)}
               pattern="^#[0-9a-fA-F]{6}$"
-              className="flex-1 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-base)] px-2 py-1 font-mono text-xs text-[var(--color-fg-base)]"
+              className="oui:flex-1 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:py-1 oui:font-mono oui:text-xs oui:text-[var(--color-fg-base)]"
               aria-label="Hex value"
             />
           </div>

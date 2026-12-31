@@ -42,7 +42,7 @@ export function TopProgressBar() {
       aria-valuemin={complete ? undefined : 0}
       aria-valuemax={complete ? undefined : 100}
       className={cn(
-        'fixed inset-x-0 top-0 z-50 h-0.5 bg-[var(--color-accent)] transition-all duration-200',
+        'oui:fixed oui:inset-x-0 oui:top-0 oui:z-50 oui:h-0.5 oui:bg-[var(--color-accent)] oui:transition-all oui:duration-200',
       )}
       style={{ width: `${String(progress)}%`, opacity: complete ? 0 : 1 }}
     />

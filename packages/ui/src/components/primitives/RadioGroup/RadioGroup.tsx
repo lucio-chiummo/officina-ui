@@ -65,8 +65,8 @@ function RadioGroupInner<T = string>(
       {...(onBlur !== undefined ? { onBlur } : {})}
       {...(onFocus !== undefined ? { onFocus } : {})}
       className={cn(
-        'flex gap-2',
-        orientation === 'vertical' ? 'flex-col' : 'flex-row flex-wrap',
+        'oui:flex oui:gap-2',
+        orientation === 'vertical' ? 'oui:flex-col' : 'oui:flex-row oui:flex-wrap',
         className,
       )}
     >
@@ -76,29 +76,29 @@ function RadioGroupInner<T = string>(
           value={option.value}
           {...(option.disabled !== undefined ? { disabled: option.disabled } : {})}
           className={cn(
-            'group flex min-h-16 cursor-pointer items-start gap-2 rounded-[var(--radius-md)] text-sm transition-[background-color,border-color,box-shadow,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)] outline-none disabled:cursor-not-allowed disabled:opacity-45 data-[focus]:ring-2 data-[focus]:ring-[var(--color-accent)] data-[focus]:ring-offset-2 data-[focus]:ring-offset-[var(--color-bg-base)]',
+            'oui:group oui:flex oui:min-h-16 oui:cursor-pointer oui:items-start oui:gap-2 oui:rounded-[var(--radius-md)] oui:text-sm oui:transition-[background-color,border-color,box-shadow,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none oui:disabled:cursor-not-allowed oui:disabled:opacity-45 oui:data-[focus]:ring-2 oui:data-[focus]:ring-[var(--color-accent)] oui:data-[focus]:ring-offset-2 oui:data-[focus]:ring-offset-[var(--color-bg-base)]',
             variant === 'card'
-              ? 'min-w-48 border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] p-3 hover:border-[var(--color-border)] data-[checked]:border-[var(--color-accent)] data-[checked]:bg-[var(--color-accent)]/5 data-[checked]:ring-2 data-[checked]:ring-[var(--color-accent)]/20'
-              : 'p-1',
+              ? 'oui:min-w-48 oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:hover:border-[var(--color-border)] oui:data-[checked]:border-[var(--color-accent)] oui:data-[checked]:bg-[var(--color-accent)]/5 oui:data-[checked]:ring-2 oui:data-[checked]:ring-[var(--color-accent)]/20'
+              : 'oui:p-1',
           )}
         >
-          <span className="mt-0.5 flex size-4 items-center justify-center rounded-full border border-[var(--color-border-strong)] group-data-[checked]:border-[var(--color-accent)] group-data-[checked]:bg-[var(--color-accent)]">
-            <span className="hidden size-1.5 rounded-full bg-[var(--color-bg-base)] group-data-[checked]:block" />
+          <span className="oui:mt-0.5 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:border oui:border-[var(--color-border-strong)] oui:group-data-[checked]:border-[var(--color-accent)] oui:group-data-[checked]:bg-[var(--color-accent)]">
+            <span className="oui:hidden oui:size-1.5 oui:rounded-full oui:bg-[var(--color-bg-base)] oui:group-data-[checked]:block" />
           </span>
           {option.icon ? (
-            <span className="inline-flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">
+            <span className="oui:inline-flex oui:size-4 oui:shrink-0 oui:items-center oui:justify-center oui:[&>svg]:size-4">
               {option.icon}
             </span>
           ) : null}
-          <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-1 font-medium text-[var(--color-fg-base)]">
+          <span className="oui:min-w-0 oui:flex-1">
+            <span className="oui:flex oui:items-center oui:gap-1 oui:font-medium oui:text-[var(--color-fg-base)]">
               {option.label}
               {variant === 'card' ? (
-                <CheckCircle2 className="hidden size-4 text-[var(--color-accent)] group-data-[checked]:block" />
+                <CheckCircle2 className="oui:hidden oui:size-4 oui:text-[var(--color-accent)] oui:group-data-[checked]:block" />
               ) : null}
             </span>
             {option.description ? (
-              <span className="block text-xs text-[var(--color-fg-subtle)]">
+              <span className="oui:block oui:text-xs oui:text-[var(--color-fg-subtle)]">
                 {option.description}
               </span>
             ) : null}

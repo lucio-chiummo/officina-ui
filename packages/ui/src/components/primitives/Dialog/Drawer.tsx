@@ -21,7 +21,7 @@ export type DrawerProps = {
   width?: 'sm' | 'md' | 'lg';
 };
 
-const WIDTH = { sm: 'sm:max-w-sm', md: 'sm:max-w-md', lg: 'sm:max-w-lg' } as const;
+const WIDTH = { sm: 'oui:sm:max-w-sm', md: 'oui:sm:max-w-md', lg: 'oui:sm:max-w-lg' } as const;
 
 export function Drawer({ open, onClose, title, description, children, width = 'md' }: DrawerProps) {
   const closingRef = useRef(false);
@@ -48,45 +48,47 @@ export function Drawer({ open, onClose, title, description, children, width = 'm
 
   return (
     <Transition show={open} as={Fragment}>
-      <Dialog onClose={() => requestClose()} className="relative z-50">
+      <Dialog onClose={() => requestClose()} className="oui:relative oui:z-50">
         <TransitionChild
           as={Fragment}
-          enter="ease-out duration-200"
-          enterFrom="opacity-0"
-          enterTo="opacity-100"
-          leave="ease-in duration-150"
-          leaveFrom="opacity-100"
-          leaveTo="opacity-0"
+          enter="oui:ease-out oui:duration-200"
+          enterFrom="oui:opacity-0"
+          enterTo="oui:opacity-100"
+          leave="oui:ease-in oui:duration-150"
+          leaveFrom="oui:opacity-100"
+          leaveTo="oui:opacity-0"
         >
-          <div className="fixed inset-0 bg-black/40" aria-hidden="true" />
+          <div className="oui:fixed oui:inset-0 oui:bg-black/40" aria-hidden="true" />
         </TransitionChild>
-        <div className="fixed inset-0 flex justify-end">
+        <div className="oui:fixed oui:inset-0 oui:flex oui:justify-end">
           <TransitionChild
             as={Fragment}
-            enter="transform transition ease-out duration-300"
-            enterFrom="translate-x-full"
-            enterTo="translate-x-0"
-            leave="transform transition ease-in duration-200"
-            leaveFrom="translate-x-0"
-            leaveTo="translate-x-full"
+            enter="oui:transform oui:transition oui:ease-out oui:duration-300"
+            enterFrom="oui:translate-x-full"
+            enterTo="oui:translate-x-0"
+            leave="oui:transform oui:transition oui:ease-in oui:duration-200"
+            leaveFrom="oui:translate-x-0"
+            leaveTo="oui:translate-x-full"
           >
             <DialogPanel
               className={cn(
-                'flex w-full flex-col bg-[var(--color-bg-base)] shadow-xl',
-                'h-full max-h-[100dvh]',
+                'oui:flex oui:w-full oui:flex-col oui:bg-[var(--color-bg-base)] oui:shadow-xl',
+                'oui:h-full oui:max-h-[100dvh]',
                 WIDTH[width],
               )}
             >
-              <header className="border-b border-[var(--color-border)] px-6 py-4">
-                <DialogTitle className="text-base font-semibold text-[var(--color-fg-base)]">
+              <header className="oui:border-b oui:border-[var(--color-border)] oui:px-6 oui:py-4">
+                <DialogTitle className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
                   {title}
                 </DialogTitle>
                 {description ? (
-                  <p className="mt-1 text-sm text-[var(--color-fg-muted)]">{description}</p>
+                  <p className="oui:mt-1 oui:text-sm oui:text-[var(--color-fg-muted)]">
+                    {description}
+                  </p>
                 ) : null}
               </header>
               <div
-                className="flex-1 overflow-y-auto px-4 py-4 sm:px-6"
+                className="oui:flex-1 oui:overflow-y-auto oui:px-4 oui:py-4 oui:sm:px-6"
                 style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
               >
                 {children}

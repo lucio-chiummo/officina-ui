@@ -5,11 +5,11 @@ import { useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 export type InlineNoticeTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 
 const toneClass: Record<InlineNoticeTone, string> = {
-  info: 'text-[var(--color-info-fg)]',
-  success: 'text-[var(--color-success-fg)]',
-  warning: 'text-[var(--color-warning-fg)]',
-  danger: 'text-[var(--color-danger-fg)]',
-  neutral: 'text-[var(--color-fg-muted)]',
+  info: 'oui:text-[var(--color-info-fg)]',
+  success: 'oui:text-[var(--color-success-fg)]',
+  warning: 'oui:text-[var(--color-warning-fg)]',
+  danger: 'oui:text-[var(--color-danger-fg)]',
+  neutral: 'oui:text-[var(--color-fg-muted)]',
 };
 
 const ICONS: Record<InlineNoticeTone, typeof Info | null> = {
@@ -51,20 +51,27 @@ export function InlineNotice({
   if (dismissed) return null;
 
   const Icon = ICONS[tone];
-  const showIcon = icon !== undefined ? icon : Icon ? <Icon className="size-4" /> : null;
+  const showIcon = icon !== undefined ? icon : Icon ? <Icon className="oui:size-4" /> : null;
 
   return (
     <div
       {...props}
-      className={cn('flex items-center gap-2 text-xs leading-5', toneClass[tone], className)}
+      className={cn(
+        'oui:flex oui:items-center oui:gap-2 oui:text-xs oui:leading-5',
+        toneClass[tone],
+        className,
+      )}
     >
       {showIcon ? (
-        <span aria-hidden="true" className="inline-flex shrink-0 items-center [&>svg]:size-4">
+        <span
+          aria-hidden="true"
+          className="oui:inline-flex oui:shrink-0 oui:items-center oui:[&>svg]:size-4"
+        >
           {showIcon}
         </span>
       ) : null}
-      <span className="min-w-0 flex-1">{children}</span>
-      {action ? <span className="shrink-0">{action}</span> : null}
+      <span className="oui:min-w-0 oui:flex-1">{children}</span>
+      {action ? <span className="oui:shrink-0">{action}</span> : null}
       {dismissible ? (
         <button
           type="button"
@@ -73,9 +80,9 @@ export function InlineNotice({
             setDismissed(true);
             onDismiss?.();
           }}
-          className="shrink-0 rounded opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="oui:shrink-0 oui:rounded oui:opacity-70 oui:transition-opacity oui:hover:opacity-100 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         >
-          <X className="size-3.5" />
+          <X className="oui:size-3.5" />
         </button>
       ) : null}
     </div>

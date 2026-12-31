@@ -280,7 +280,7 @@ describe('BentoGrid', () => {
       </BentoGrid>,
     );
     expect(screen.getByText('Wide')).toBeInTheDocument();
-    expect(screen.getByTestId('wide')).toHaveClass('sm:col-span-2');
+    expect(screen.getByTestId('wide')).toHaveClass('oui:sm:col-span-2');
   });
 });
 

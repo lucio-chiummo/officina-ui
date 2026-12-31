@@ -38,19 +38,19 @@ export function FilterPopover({
   return (
     <Popover
       trigger={
-        <Button variant="secondary" size="sm" className="max-w-60 justify-start">
-          {icon ?? <Filter className="size-4" />}
-          <span className="truncate">{label}</span>
+        <Button variant="secondary" size="sm" className="oui:max-w-60 oui:justify-start">
+          {icon ?? <Filter className="oui:size-4" />}
+          <span className="oui:truncate">{label}</span>
           {activeCount > 0 ? <Badge tone="info">{activeCount}</Badge> : null}
         </Button>
       }
-      className="w-[min(28rem,94vw)]"
+      className="oui:w-[min(28rem,94vw)]"
     >
       {({ close }) => (
-        <div className="space-y-3">
+        <div className="oui:space-y-3">
           {children}
           {onApply || onClear ? (
-            <div className="flex justify-end gap-2 border-t border-[var(--color-border-subtle)] pt-3">
+            <div className="oui:flex oui:justify-end oui:gap-2 oui:border-t oui:border-[var(--color-border-subtle)] oui:pt-3">
               {onClear ? (
                 <Button variant="ghost" size="sm" onClick={onClear}>
                   {clearLabel}

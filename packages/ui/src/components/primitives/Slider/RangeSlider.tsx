@@ -58,13 +58,16 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
   const sliderId = id ?? generatedId;
   const fmt = formatValue ?? ((n: number) => String(n));
   return (
-    <div className={cn('flex flex-col gap-2', className)}>
+    <div className={cn('oui:flex oui:flex-col oui:gap-2', className)}>
       {label ? (
-        <div className="flex items-baseline justify-between">
-          <label htmlFor={sliderId} className="text-sm font-medium text-[var(--color-fg-base)]">
+        <div className="oui:flex oui:items-baseline oui:justify-between">
+          <label
+            htmlFor={sliderId}
+            className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
+          >
             {label}
           </label>
-          <span className="text-xs text-[var(--color-fg-muted)]">
+          <span className="oui:text-xs oui:text-[var(--color-fg-muted)]">
             {fmt(value[0])} – {fmt(value[1])}
           </span>
         </div>
@@ -79,10 +82,10 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
         max={max}
         step={step}
         minStepsBetweenThumbs={minStepsBetweenThumbs}
-        className="relative flex h-5 w-full touch-none items-center select-none"
+        className="oui:relative oui:flex oui:h-5 oui:w-full oui:touch-none oui:items-center oui:select-none"
       >
-        <RadixSlider.Track className="relative h-1 grow rounded-full bg-[var(--color-bg-muted)]">
-          <RadixSlider.Range className="absolute h-full rounded-full bg-[var(--color-accent)]" />
+        <RadixSlider.Track className="oui:relative oui:h-1 oui:grow oui:rounded-full oui:bg-[var(--color-bg-muted)]">
+          <RadixSlider.Range className="oui:absolute oui:h-full oui:rounded-full oui:bg-[var(--color-accent)]" />
         </RadixSlider.Track>
         <RadixSlider.Thumb
           id={sliderId}
@@ -92,8 +95,8 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
           onBlur={onBlur}
           onFocus={onFocus}
           className={cn(
-            'block size-4 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-base)] shadow focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/20 focus-visible:outline-none',
-            'aria-[invalid=true]:border-[var(--color-danger)]',
+            'oui:block oui:size-4 oui:rounded-full oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20 oui:focus-visible:outline-none',
+            'oui:aria-[invalid=true]:border-[var(--color-danger)]',
           )}
         />
         <RadixSlider.Thumb
@@ -103,8 +106,8 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
           onBlur={onBlur}
           onFocus={onFocus}
           className={cn(
-            'block size-4 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-base)] shadow focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/20 focus-visible:outline-none',
-            'aria-[invalid=true]:border-[var(--color-danger)]',
+            'oui:block oui:size-4 oui:rounded-full oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20 oui:focus-visible:outline-none',
+            'oui:aria-[invalid=true]:border-[var(--color-danger)]',
           )}
         />
       </RadixSlider.Root>

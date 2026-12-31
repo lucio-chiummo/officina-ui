@@ -12,9 +12,9 @@ export type MetadataItem = {
 };
 
 const columnClass = {
-  1: 'grid-cols-1',
-  2: 'grid-cols-1 sm:grid-cols-2',
-  3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+  1: 'oui:grid-cols-1',
+  2: 'oui:grid-cols-1 oui:sm:grid-cols-2',
+  3: 'oui:grid-cols-1 oui:sm:grid-cols-2 oui:lg:grid-cols-3',
 } as const;
 
 export type MetadataListProps = {
@@ -31,23 +31,23 @@ export type MetadataListProps = {
  */
 export function MetadataList({ items, columns = 1, className }: MetadataListProps) {
   return (
-    <dl className={cn('grid gap-x-6 gap-y-3', columnClass[columns], className)}>
+    <dl className={cn('oui:grid oui:gap-x-6 oui:gap-y-3', columnClass[columns], className)}>
       {items.map((item, index) => (
         // eslint-disable-next-line react/no-array-index-key -- metadata rows are positional and stable
-        <div key={index} className="min-w-0">
-          <dt className="flex items-center gap-1.5 text-xs font-medium text-[var(--color-fg-muted)]">
+        <div key={index} className="oui:min-w-0">
+          <dt className="oui:flex oui:items-center oui:gap-1.5 oui:text-xs oui:font-medium oui:text-[var(--color-fg-muted)]">
             {item.icon ? (
               <span
                 aria-hidden="true"
-                className="inline-flex size-4 shrink-0 items-center text-[var(--color-fg-subtle)] [&>svg]:size-4"
+                className="oui:inline-flex oui:size-4 oui:shrink-0 oui:items-center oui:text-[var(--color-fg-subtle)] oui:[&>svg]:size-4"
               >
                 {item.icon}
               </span>
             ) : null}
             {item.label}
           </dt>
-          <dd className="mt-0.5 flex items-center gap-1.5 text-sm text-[var(--color-fg-base)]">
-            <span className="min-w-0 truncate">{item.value}</span>
+          <dd className="oui:mt-0.5 oui:flex oui:items-center oui:gap-1.5 oui:text-sm oui:text-[var(--color-fg-base)]">
+            <span className="oui:min-w-0 oui:truncate">{item.value}</span>
             {item.copyValue ? <CopyInline value={item.copyValue} /> : null}
           </dd>
         </div>
@@ -63,12 +63,12 @@ function CopyInline({ value }: { value: string }) {
       type="button"
       aria-label={copied ? 'Copied' : 'Copy'}
       onClick={() => void copy(value)}
-      className="inline-flex size-5 shrink-0 items-center justify-center rounded text-[var(--color-fg-subtle)] transition-colors hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+      className="oui:inline-flex oui:size-5 oui:shrink-0 oui:items-center oui:justify-center oui:rounded oui:text-[var(--color-fg-subtle)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
     >
       {copied ? (
-        <Check className="size-3 text-[var(--color-success-fg)]" />
+        <Check className="oui:size-3 oui:text-[var(--color-success-fg)]" />
       ) : (
-        <Copy className="size-3" />
+        <Copy className="oui:size-3" />
       )}
     </button>
   );

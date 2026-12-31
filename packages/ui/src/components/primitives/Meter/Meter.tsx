@@ -4,12 +4,12 @@ import { useId, type ReactNode } from 'react';
 import type { StatusTone } from '../StatusLabel';
 
 const fillTone: Record<StatusTone, string> = {
-  neutral: 'bg-[var(--color-fg-subtle)]',
-  success: 'bg-[var(--color-success)]',
-  warning: 'bg-[var(--color-warning)]',
-  danger: 'bg-[var(--color-danger)]',
-  info: 'bg-[var(--color-info)]',
-  accent: 'bg-[var(--color-accent)]',
+  neutral: 'oui:bg-[var(--color-fg-subtle)]',
+  success: 'oui:bg-[var(--color-success)]',
+  warning: 'oui:bg-[var(--color-warning)]',
+  danger: 'oui:bg-[var(--color-danger)]',
+  info: 'oui:bg-[var(--color-info)]',
+  accent: 'oui:bg-[var(--color-accent)]',
 };
 
 export type MeterSegment = {
@@ -58,22 +58,22 @@ export function Meter({
 }: MeterProps) {
   const total = segments ? segments.reduce((sum, segment) => sum + segment.value, 0) : value;
   const safeMax = max > 0 ? max : 1;
-  const trackHeight = size === 'sm' ? 'h-1.5' : 'h-2.5';
+  const trackHeight = size === 'sm' ? 'oui:h-1.5' : 'oui:h-2.5';
   const labelId = useId();
   const hasVisibleLabel = Boolean(label);
   const fallbackLabel = ariaLabel ?? (typeof valueLabel === 'string' ? valueLabel : undefined);
 
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
+    <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
       {label || valueLabel ? (
-        <div className="flex items-baseline justify-between gap-2 text-sm">
+        <div className="oui:flex oui:items-baseline oui:justify-between oui:gap-2 oui:text-sm">
           {label ? (
-            <span id={labelId} className="font-medium text-[var(--color-fg-base)]">
+            <span id={labelId} className="oui:font-medium oui:text-[var(--color-fg-base)]">
               {label}
             </span>
           ) : null}
           {valueLabel ? (
-            <span className="text-xs text-[var(--color-fg-muted)]">{valueLabel}</span>
+            <span className="oui:text-xs oui:text-[var(--color-fg-muted)]">{valueLabel}</span>
           ) : null}
         </div>
       ) : null}
@@ -89,7 +89,7 @@ export function Meter({
             ? { 'aria-label': fallbackLabel }
             : {})}
         className={cn(
-          'flex w-full overflow-hidden rounded-full bg-[var(--color-bg-muted)]',
+          'oui:flex oui:w-full oui:overflow-hidden oui:rounded-full oui:bg-[var(--color-bg-muted)]',
           trackHeight,
         )}
       >
@@ -99,7 +99,7 @@ export function Meter({
               // eslint-disable-next-line react/no-array-index-key -- segment order is caller-controlled and stable
               key={index}
               className={cn(
-                'h-full transition-[width] duration-[var(--motion-base)]',
+                'oui:h-full oui:transition-[width] oui:duration-[var(--motion-base)]',
                 fillTone[segment.tone ?? 'accent'],
               )}
               style={{ width: `${Math.min((segment.value / safeMax) * 100, 100)}%` }}
@@ -108,7 +108,7 @@ export function Meter({
         ) : (
           <span
             className={cn(
-              'h-full rounded-full transition-[width] duration-[var(--motion-base)]',
+              'oui:h-full oui:rounded-full oui:transition-[width] oui:duration-[var(--motion-base)]',
               fillTone[tone],
             )}
             style={{ width: `${Math.min((value / safeMax) * 100, 100)}%` }}
@@ -117,14 +117,16 @@ export function Meter({
       </div>
 
       {showLegend && segments ? (
-        <div className="flex flex-wrap gap-x-4 gap-y-1 pt-0.5">
+        <div className="oui:flex oui:flex-wrap oui:gap-x-4 oui:gap-y-1 oui:pt-0.5">
           {segments.map((segment, index) => (
             <span
               // eslint-disable-next-line react/no-array-index-key -- legend mirrors stable segment order
               key={index}
-              className="inline-flex items-center gap-1.5 text-xs text-[var(--color-fg-muted)]"
+              className="oui:inline-flex oui:items-center oui:gap-1.5 oui:text-xs oui:text-[var(--color-fg-muted)]"
             >
-              <span className={cn('size-2 rounded-full', fillTone[segment.tone ?? 'accent'])} />
+              <span
+                className={cn('oui:size-2 oui:rounded-full', fillTone[segment.tone ?? 'accent'])}
+              />
               {segment.label}
             </span>
           ))}

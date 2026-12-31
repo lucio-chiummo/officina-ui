@@ -15,11 +15,11 @@ export const List = forwardRef<HTMLUListElement, ListProps>(function List(
       ref={ref}
       {...props}
       className={cn(
-        'min-w-0 list-none space-y-1 p-0',
-        dense && 'space-y-0.5',
+        'oui:min-w-0 oui:list-none oui:space-y-1 oui:p-0',
+        dense && 'oui:space-y-0.5',
         variant === 'outlined' &&
-          'rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-1',
-        variant === 'soft' && 'rounded-lg bg-[var(--color-bg-muted)] p-1',
+          'oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-1',
+        variant === 'soft' && 'oui:rounded-lg oui:bg-[var(--color-bg-muted)] oui:p-1',
         className,
       )}
     />
@@ -27,7 +27,7 @@ export const List = forwardRef<HTMLUListElement, ListProps>(function List(
 });
 
 export function ListItem({ className, ...props }: ComponentPropsWithoutRef<'li'>) {
-  return <li {...props} className={cn('min-w-0 rounded-md', className)} />;
+  return <li {...props} className={cn('oui:min-w-0 oui:rounded-md', className)} />;
 }
 
 export type ListItemButtonProps = ComponentPropsWithoutRef<'button'> & {
@@ -42,10 +42,10 @@ export const ListItemButton = forwardRef<HTMLButtonElement, ListItemButtonProps>
         type={type}
         {...props}
         className={cn(
-          'flex w-full min-w-0 items-center gap-3 rounded-md px-2.5 py-2 text-left text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none',
+          'oui:flex oui:w-full oui:min-w-0 oui:items-center oui:gap-3 oui:rounded-md oui:px-2.5 oui:py-2 oui:text-left oui:text-sm oui:font-medium oui:transition-colors oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
           selected
-            ? 'bg-[var(--color-accent-muted)] text-[var(--color-accent-fg)]'
-            : 'text-[var(--color-fg-base)] hover:bg-[var(--color-bg-muted)]',
+            ? 'oui:bg-[var(--color-accent-muted)] oui:text-[var(--color-accent-fg)]'
+            : 'oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)]',
           className,
         )}
       />
@@ -58,7 +58,7 @@ export function ListItemDecorator({ className, ...props }: ComponentPropsWithout
     <span
       {...props}
       className={cn(
-        'inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-[var(--color-bg-muted)] text-[var(--color-fg-muted)]',
+        'oui:inline-flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-md oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]',
         className,
       )}
     />
@@ -76,12 +76,16 @@ export function ListItemContent({
   title?: ReactNode;
 }) {
   return (
-    <div {...props} className={cn('min-w-0 flex-1', className)}>
+    <div {...props} className={cn('oui:min-w-0 oui:flex-1', className)}>
       {title ? (
-        <div className="truncate text-sm font-medium text-[var(--color-fg-base)]">{title}</div>
+        <div className="oui:truncate oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
+          {title}
+        </div>
       ) : null}
       {description ? (
-        <div className="truncate text-xs text-[var(--color-fg-muted)]">{description}</div>
+        <div className="oui:truncate oui:text-xs oui:text-[var(--color-fg-muted)]">
+          {description}
+        </div>
       ) : null}
       {children}
     </div>
@@ -93,7 +97,7 @@ export function ListDivider({ className, ...props }: ComponentPropsWithoutRef<'l
     <li
       role="separator"
       {...props}
-      className={cn('my-1 h-px bg-[var(--color-border)]', className)}
+      className={cn('oui:my-1 oui:h-px oui:bg-[var(--color-border)]', className)}
     />
   );
 }
@@ -103,7 +107,7 @@ export function ListSubheader({ className, ...props }: ComponentPropsWithoutRef<
     <li
       {...props}
       className={cn(
-        'px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[var(--color-fg-subtle)] uppercase',
+        'oui:px-2.5 oui:py-1 oui:text-[10px] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-subtle)] oui:uppercase',
         className,
       )}
     />

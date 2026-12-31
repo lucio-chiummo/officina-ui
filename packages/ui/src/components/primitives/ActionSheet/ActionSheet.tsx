@@ -40,28 +40,33 @@ export function ActionSheet({
   className,
 }: ActionSheetProps) {
   return (
-    <HeadlessDialog open={open} onClose={onClose} className="relative z-50">
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-[2px]" aria-hidden="true" />
-      <div className="fixed inset-0 flex items-end justify-center p-3 sm:p-4">
+    <HeadlessDialog open={open} onClose={onClose} className="oui:relative oui:z-50">
+      <div
+        className="oui:fixed oui:inset-0 oui:bg-black/40 oui:backdrop-blur-[2px]"
+        aria-hidden="true"
+      />
+      <div className="oui:fixed oui:inset-0 oui:flex oui:items-end oui:justify-center oui:p-3 oui:sm:p-4">
         <DialogPanel
           className={cn(
-            'animate-slide-in-up w-full max-w-md rounded-2xl bg-[var(--color-bg-base)] shadow-[var(--shadow-lg)]',
+            'oui:w-full oui:max-w-md oui:rounded-2xl oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)]',
             className,
           )}
         >
           {(title ?? description) ? (
-            <div className="border-b border-[var(--color-border)] px-4 py-3 text-center">
+            <div className="oui:border-b oui:border-[var(--color-border)] oui:px-4 oui:py-3 oui:text-center">
               {title ? (
-                <DialogTitle className="text-sm font-semibold text-[var(--color-fg-base)]">
+                <DialogTitle className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">
                   {title}
                 </DialogTitle>
               ) : null}
               {description ? (
-                <p className="mt-0.5 text-xs text-[var(--color-fg-muted)]">{description}</p>
+                <p className="oui:mt-0.5 oui:text-xs oui:text-[var(--color-fg-muted)]">
+                  {description}
+                </p>
               ) : null}
             </div>
           ) : null}
-          <div className="p-2">
+          <div className="oui:p-2">
             {actions.map((action) => (
               <button
                 key={action.label}
@@ -72,24 +77,24 @@ export function ActionSheet({
                   onClose();
                 }}
                 className={cn(
-                  'flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm font-medium transition-colors duration-[var(--motion-fast)]',
-                  'focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/40 focus-visible:outline-none',
-                  'disabled:cursor-not-allowed disabled:opacity-40',
+                  'oui:flex oui:w-full oui:items-center oui:gap-3 oui:rounded-lg oui:px-4 oui:py-3 oui:text-left oui:text-sm oui:font-medium oui:transition-colors oui:duration-[var(--motion-fast)]',
+                  'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none',
+                  'oui:disabled:cursor-not-allowed oui:disabled:opacity-40',
                   action.tone === 'danger'
-                    ? 'text-[var(--color-danger)] hover:bg-[var(--color-danger)]/8'
-                    : 'text-[var(--color-fg-base)] hover:bg-[var(--color-bg-subtle)]',
+                    ? 'oui:text-[var(--color-danger)] oui:hover:bg-[var(--color-danger)]/8'
+                    : 'oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-subtle)]',
                 )}
               >
-                {action.icon ? <span className="shrink-0">{action.icon}</span> : null}
+                {action.icon ? <span className="oui:shrink-0">{action.icon}</span> : null}
                 {action.label}
               </button>
             ))}
           </div>
-          <div className="border-t border-[var(--color-border)] p-2">
+          <div className="oui:border-t oui:border-[var(--color-border)] oui:p-2">
             <button
               type="button"
               onClick={onClose}
-              className="w-full rounded-lg px-4 py-3 text-sm font-semibold text-[var(--color-fg-muted)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--color-bg-subtle)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/40 focus-visible:outline-none"
+              className="oui:w-full oui:rounded-lg oui:px-4 oui:py-3 oui:text-sm oui:font-semibold oui:text-[var(--color-fg-muted)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:bg-[var(--color-bg-subtle)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
             >
               {cancelLabel}
             </button>

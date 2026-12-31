@@ -45,11 +45,11 @@ export function FacetedFilter<T = string>({
         : [...value, option.value],
     );
   const inlineContent = (
-    <div className="min-w-0 space-y-2">
+    <div className="oui:min-w-0 oui:space-y-2">
       {showSearch ? (
         <SearchInput value={query} onChange={setQuery} placeholder={searchPlaceholder} />
       ) : null}
-      <div className="flex max-h-24 min-w-0 flex-wrap gap-1.5 overflow-auto pr-1">
+      <div className="oui:flex oui:max-h-24 oui:min-w-0 oui:flex-wrap oui:gap-1.5 oui:overflow-auto oui:pr-1">
         {filtered.map((option) => {
           const active = value.some((item) => Object.is(item, option.value));
           return (
@@ -59,22 +59,22 @@ export function FacetedFilter<T = string>({
               onClick={() => toggle(option)}
               aria-pressed={active}
               className={cn(
-                'inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium',
-                'transition-[background-color,border-color,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)]',
+                'oui:inline-flex oui:max-w-full oui:items-center oui:gap-1.5 oui:rounded-full oui:border oui:px-2.5 oui:py-1 oui:text-xs oui:font-medium',
+                'oui:transition-[background-color,border-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
                 active
-                  ? 'border-[var(--color-accent)] bg-[var(--color-accent-muted)] text-[var(--color-accent-fg)]'
-                  : 'border-[var(--color-border)] bg-[var(--color-bg-base)] text-[var(--color-fg-muted)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)]',
+                  ? 'oui:border-[var(--color-accent)] oui:bg-[var(--color-accent-muted)] oui:text-[var(--color-accent-fg)]'
+                  : 'oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]',
               )}
             >
-              <span className="truncate">{option.label}</span>
+              <span className="oui:truncate">{option.label}</span>
               {option.count !== undefined ? (
-                <span className="text-[var(--color-fg-subtle)]">{option.count}</span>
+                <span className="oui:text-[var(--color-fg-subtle)]">{option.count}</span>
               ) : null}
             </button>
           );
         })}
         {filtered.length === 0 ? (
-          <span className="text-xs text-[var(--color-fg-subtle)]">No options</span>
+          <span className="oui:text-xs oui:text-[var(--color-fg-subtle)]">No options</span>
         ) : null}
       </div>
     </div>
@@ -85,7 +85,7 @@ export function FacetedFilter<T = string>({
       {showSearch ? (
         <SearchInput value={query} onChange={setQuery} placeholder={searchPlaceholder} />
       ) : null}
-      <div className="max-h-60 space-y-0.5 overflow-auto">
+      <div className="oui:max-h-60 oui:space-y-0.5 oui:overflow-auto">
         {filtered.map((option) => {
           const active = value.some((item) => Object.is(item, option.value));
           return (
@@ -93,22 +93,24 @@ export function FacetedFilter<T = string>({
               key={String(option.value)}
               type="button"
               onClick={() => toggle(option)}
-              className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm transition-[background-color,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:bg-[var(--color-bg-muted)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+              className="oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-2 oui:text-left oui:text-sm oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
             >
-              <span className="flex size-4 items-center justify-center rounded border border-[var(--color-border)] bg-[var(--color-bg-base)]">
-                {active ? <Check className="size-3 text-[var(--color-accent)]" /> : null}
+              <span className="oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]">
+                {active ? <Check className="oui:size-3 oui:text-[var(--color-accent)]" /> : null}
               </span>
               <span
                 className={
                   active
-                    ? 'flex-1 text-[var(--color-fg-base)]'
-                    : 'flex-1 text-[var(--color-fg-muted)]'
+                    ? 'oui:flex-1 oui:text-[var(--color-fg-base)]'
+                    : 'oui:flex-1 oui:text-[var(--color-fg-muted)]'
                 }
               >
                 {option.label}
               </span>
               {option.count !== undefined ? (
-                <span className="text-xs text-[var(--color-fg-subtle)]">{option.count}</span>
+                <span className="oui:text-xs oui:text-[var(--color-fg-subtle)]">
+                  {option.count}
+                </span>
               ) : null}
             </button>
           );

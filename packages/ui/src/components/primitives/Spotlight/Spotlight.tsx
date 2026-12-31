@@ -39,19 +39,23 @@ export function Spotlight({
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 p-4" role="dialog" aria-modal="true">
+    <div
+      className="oui:fixed oui:inset-0 oui:z-50 oui:bg-black/40 oui:p-4"
+      role="dialog"
+      aria-modal="true"
+    >
       <button
         aria-label="Close search"
-        className="absolute inset-0 cursor-default"
+        className="oui:absolute oui:inset-0 oui:cursor-default"
         onClick={() => onOpenChange(false)}
       />
       <div
         className={cn(
-          'relative mx-auto mt-[10vh] max-w-2xl rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-base)] p-3 shadow-[var(--shadow-xl)]',
+          'oui:relative oui:mx-auto oui:mt-[10vh] oui:max-w-2xl oui:rounded-xl oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:shadow-[var(--shadow-xl)]',
         )}
       >
         <SearchInput ref={inputRef} value={value} onChange={onChange} placeholder={placeholder} />
-        <div className="mt-3 max-h-[55vh] overflow-auto">{children}</div>
+        <div className="oui:mt-3 oui:max-h-[55vh] oui:overflow-auto">{children}</div>
       </div>
     </div>
   );

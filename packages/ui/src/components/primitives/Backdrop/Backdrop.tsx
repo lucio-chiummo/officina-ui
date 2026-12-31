@@ -14,7 +14,11 @@ export function Backdrop({ blur, className, open = true, ...props }: BackdropPro
     <div
       aria-hidden="true"
       {...props}
-      className={cn('fixed inset-0 z-40 bg-black/45', blur && 'backdrop-blur-sm', className)}
+      className={cn(
+        'oui:fixed oui:inset-0 oui:z-40 oui:bg-black/45',
+        blur && 'oui:backdrop-blur-sm',
+        className,
+      )}
     />
   );
 }

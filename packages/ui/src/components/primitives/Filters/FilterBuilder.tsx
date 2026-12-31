@@ -162,7 +162,7 @@ function DateValueEditor<TRow>({
 }) {
   if (condition.op === 'relative') {
     return (
-      <div className="flex flex-wrap gap-1.5">
+      <div className="oui:flex oui:flex-wrap oui:gap-1.5">
         {RELATIVE_OPTIONS.map((option) => (
           <Button
             key={option.value}
@@ -203,7 +203,7 @@ function DateValueEditor<TRow>({
       value={toInputDate(condition.value)}
       onChange={(event) => onChange({ value: event.target.value })}
       aria-label={`${field.label} value`}
-      className="h-8 text-xs"
+      className="oui:h-8 oui:text-xs"
     />
   );
 }
@@ -220,7 +220,7 @@ function NumberValueEditor<TRow>({
   if (condition.op === 'between') {
     const [from, to] = asArray(condition.value);
     return (
-      <div className="grid grid-cols-2 gap-2">
+      <div className="oui:grid oui:grid-cols-2 oui:gap-2">
         <NumberInput
           value={asNumber(from)}
           onChange={(value) => onChange({ value: [value, to ?? ''] })}
@@ -261,7 +261,7 @@ function ValueEditor<TRow>({
 }) {
   if (isNullaryOp(condition.op)) {
     return (
-      <div className="flex h-8 items-center rounded-md border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-3 text-xs text-[var(--color-fg-subtle)]">
+      <div className="oui:flex oui:h-8 oui:items-center oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)] oui:px-3 oui:text-xs oui:text-[var(--color-fg-subtle)]">
         No value
       </div>
     );
@@ -286,7 +286,7 @@ function ValueEditor<TRow>({
           onChange({ value: value === '' ? '' : value === 'true' });
         }}
         aria-label={`${field.label} value`}
-        className="h-8 text-xs"
+        className="oui:h-8 oui:text-xs"
       >
         <option value="">Any</option>
         <option value="true">Yes</option>
@@ -319,7 +319,7 @@ function ValueEditor<TRow>({
       onChange={(event) => onChange({ value: event.target.value })}
       placeholder="Value"
       aria-label={`${field.label} value`}
-      className="h-8 text-xs"
+      className="oui:h-8 oui:text-xs"
     />
   );
 }
@@ -346,9 +346,9 @@ export function FilterBuilder<TRow = unknown>({
   if (!field) return null;
 
   return (
-    <div className="grid min-w-0 gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-2 md:grid-cols-[minmax(9rem,1fr)_minmax(10rem,1fr)_minmax(12rem,1.4fr)_auto]">
+    <div className="oui:grid oui:min-w-0 oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)] oui:p-2 oui:md:grid-cols-[minmax(9rem,1fr)_minmax(10rem,1fr)_minmax(12rem,1.4fr)_auto]">
       <Combobox
-        className="min-w-0"
+        className="oui:min-w-0"
         options={fieldOptions}
         value={condition.field}
         onChange={(fieldId) => {
@@ -366,7 +366,7 @@ export function FilterBuilder<TRow = unknown>({
         clearable={false}
       />
       <Combobox
-        className="min-w-0"
+        className="oui:min-w-0"
         options={operatorOptions}
         value={
           operatorOptions.some((option) => option.value === condition.op)
@@ -381,7 +381,7 @@ export function FilterBuilder<TRow = unknown>({
         size="sm"
         clearable={false}
       />
-      <div className="min-w-0">
+      <div className="oui:min-w-0">
         <ValueEditor
           condition={condition}
           field={field}
@@ -393,9 +393,9 @@ export function FilterBuilder<TRow = unknown>({
         size="icon-sm"
         aria-label={`Remove filter: ${field.label}`}
         onClick={() => onRemove(condition.id)}
-        className="self-start"
+        className="oui:self-start"
       >
-        <X className="size-4" />
+        <X className="oui:size-4" />
       </Button>
     </div>
   );

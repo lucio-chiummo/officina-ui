@@ -54,7 +54,7 @@ export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T
       role={props.type === 'single' ? 'radiogroup' : 'group'}
       aria-label={props.ariaLabel}
       className={cn(
-        'inline-flex overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg-base)]',
+        'oui:inline-flex oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)]',
         props.className,
       )}
     >
@@ -68,10 +68,10 @@ export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T
           role={props.type === 'single' ? 'radio' : undefined}
           onClick={() => toggle(option.value)}
           className={cn(
-            'inline-flex h-9 items-center gap-2 border-r border-[var(--color-border)] px-3 text-sm font-medium text-[var(--color-fg-muted)] last:border-r-0',
-            'transition-[background-color,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-45',
+            'oui:inline-flex oui:h-9 oui:items-center oui:gap-2 oui:border-r oui:border-[var(--color-border)] oui:px-3 oui:text-sm oui:font-medium oui:text-[var(--color-fg-muted)] oui:last:border-r-0',
+            'oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-45',
             active(option.value) &&
-              'bg-[var(--color-accent)] text-[var(--color-accent-contrast)] hover:bg-[var(--color-accent-hover)] hover:text-[var(--color-accent-contrast)]',
+              'oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)] oui:hover:bg-[var(--color-accent-hover)] oui:hover:text-[var(--color-accent-contrast)]',
           )}
         >
           {option.icon}

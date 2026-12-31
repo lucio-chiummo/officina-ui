@@ -32,7 +32,7 @@ export function TreeView({ nodes, defaultExpandedIds = [], onSelect, className }
     });
 
   return (
-    <ul role="tree" className={cn('list-none text-sm', className)}>
+    <ul role="tree" className={cn('oui:list-none oui:text-sm', className)}>
       {nodes.map((node) => (
         <TreeItem
           key={node.id}
@@ -72,20 +72,24 @@ function TreeItem({
           onSelect?.(node.id);
         }}
         style={{ paddingInlineStart: `${String(depth * 16 + 8)}px` }}
-        className="flex w-full items-center gap-2 rounded-md px-2 py-1 text-left hover:bg-[var(--color-bg-muted)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+        className="oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-1 oui:text-left oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
       >
         {hasChildren ? (
-          <span aria-hidden="true" className="text-[var(--color-fg-muted)]">
-            {isOpen ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}
+          <span aria-hidden="true" className="oui:text-[var(--color-fg-muted)]">
+            {isOpen ? (
+              <ChevronDown className="oui:size-3.5" />
+            ) : (
+              <ChevronRight className="oui:size-3.5" />
+            )}
           </span>
         ) : (
-          <span aria-hidden="true" className="size-3" />
+          <span aria-hidden="true" className="oui:size-3" />
         )}
         {node.icon}
-        <span className="text-[var(--color-fg-muted)]">{node.label}</span>
+        <span className="oui:text-[var(--color-fg-muted)]">{node.label}</span>
       </button>
       {hasChildren && isOpen ? (
-        <ul role="group" className="list-none">
+        <ul role="group" className="oui:list-none">
           {node.children!.map((child) => (
             <TreeItem
               key={child.id}

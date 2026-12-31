@@ -87,9 +87,9 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
   };
 
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
+    <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
       {label ? (
-        <label htmlFor={id} className="text-sm font-medium text-[var(--color-fg-base)]">
+        <label htmlFor={id} className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
           {label}
         </label>
       ) : null}
@@ -112,14 +112,14 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
         aria-describedby={ariaDescribedby}
         maxLength={mask.length}
         className={cn(
-          'block h-9 w-full rounded-md border bg-[var(--color-bg-base)] px-3 py-2 text-sm text-[var(--color-fg-base)]',
-          'transition-[border-color,box-shadow] duration-[var(--motion-fast)] ease-[var(--ease-standard)]',
-          'placeholder:text-[var(--color-fg-subtle)]',
-          'focus:outline-none focus-visible:border-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/20',
-          'disabled:cursor-not-allowed disabled:opacity-50',
+          'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)]',
+          'oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
+          'oui:placeholder:text-[var(--color-fg-subtle)]',
+          'oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20',
+          'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
           invalid
-            ? 'border-[var(--color-danger)] focus-visible:border-[var(--color-danger)] focus-visible:ring-[var(--color-danger)]/20'
-            : 'border-[var(--color-border-strong)]',
+            ? 'oui:border-[var(--color-danger)] oui:focus-visible:border-[var(--color-danger)] oui:focus-visible:ring-[var(--color-danger)]/20'
+            : 'oui:border-[var(--color-border-strong)]',
         )}
       />
     </div>

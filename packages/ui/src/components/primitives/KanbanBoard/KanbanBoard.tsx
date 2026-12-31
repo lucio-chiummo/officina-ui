@@ -43,7 +43,7 @@ export function KanbanBoard({ columns, cards, onMoveCard, className }: KanbanBoa
     <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
       <div
         className={cn(
-          'flex gap-4 overflow-x-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-4',
+          'oui:flex oui:gap-4 oui:overflow-x-auto oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-4',
           className,
         )}
       >
@@ -69,14 +69,16 @@ function KanbanColumn({ column, cards }: { column: KanbanColumnItem; cards: Kanb
     <div
       ref={setNodeRef}
       className={cn(
-        'w-72 shrink-0 rounded-lg bg-[var(--color-bg-muted)] p-3 transition-colors duration-[var(--duration-fast)]',
-        isOver && 'bg-[var(--color-bg-subtle)] ring-2 ring-[var(--color-accent)]',
+        'oui:w-72 oui:shrink-0 oui:rounded-lg oui:bg-[var(--color-bg-muted)] oui:p-3 oui:transition-colors oui:duration-[var(--duration-fast)]',
+        isOver && 'oui:bg-[var(--color-bg-subtle)] oui:ring-2 oui:ring-[var(--color-accent)]',
       )}
     >
-      <h3 className="mb-3 text-sm font-semibold text-[var(--color-fg-base)]">{column.title}</h3>
+      <h3 className="oui:mb-3 oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">
+        {column.title}
+      </h3>
       <SortableContext items={cards.map((card) => card.id)} strategy={verticalListSortingStrategy}>
         {/* Keeps an empty column a large enough drop target to aim at. */}
-        <div className="min-h-16 space-y-2">
+        <div className="oui:min-h-16 oui:space-y-2">
           {cards.map((card) => (
             <KanbanCard key={card.id} card={card} />
           ))}
@@ -97,10 +99,13 @@ function KanbanCard({ card }: { card: KanbanCardItem }) {
       }}
       {...sortable.attributes}
       {...sortable.listeners}
-      className="flex cursor-grab items-start gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-base)] p-3 text-sm text-[var(--color-fg-base)] shadow-[var(--shadow-sm)]"
+      className="oui:flex oui:cursor-grab oui:items-start oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:text-sm oui:text-[var(--color-fg-base)] oui:shadow-[var(--shadow-sm)]"
     >
-      <GripVertical className="mt-0.5 size-4 text-[var(--color-fg-subtle)]" aria-hidden />
-      <div className="min-w-0 flex-1">{card.content}</div>
+      <GripVertical
+        className="oui:mt-0.5 oui:size-4 oui:text-[var(--color-fg-subtle)]"
+        aria-hidden
+      />
+      <div className="oui:min-w-0 oui:flex-1">{card.content}</div>
     </div>
   );
 }

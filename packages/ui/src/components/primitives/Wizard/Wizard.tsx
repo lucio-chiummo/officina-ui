@@ -115,27 +115,27 @@ export function Wizard({
     <WizardContext.Provider value={api}>
       <div
         className={cn(
-          'flex gap-6',
-          orientation === 'vertical' ? 'flex-row' : 'flex-col',
+          'oui:flex oui:gap-6',
+          orientation === 'vertical' ? 'oui:flex-row' : 'oui:flex-col',
           className,
         )}
       >
         <Stepper steps={stepperSteps} current={currentIndex} orientation={orientation} />
 
-        <div className="flex flex-1 flex-col gap-4">
-          <div className="flex-1">{content}</div>
+        <div className="oui:flex oui:flex-1 oui:flex-col oui:gap-4">
+          <div className="oui:flex-1">{content}</div>
 
-          <div className="flex items-center justify-between border-t border-[var(--color-border)] pt-4">
+          <div className="oui:flex oui:items-center oui:justify-between oui:border-t oui:border-[var(--color-border)] oui:pt-4">
             <button
               type="button"
               onClick={back}
               disabled={isFirst || busy}
-              className="rounded-[var(--radius-md)] border border-[var(--color-border)] px-4 py-2 text-sm font-medium text-[var(--color-fg-base)] transition-colors hover:bg-[var(--color-bg-muted)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-40"
+              className="oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)] oui:px-4 oui:py-2 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
             >
               {backLabel}
             </button>
 
-            <div className="text-xs text-[var(--color-fg-muted)]">
+            <div className="oui:text-xs oui:text-[var(--color-fg-muted)]">
               {currentIndex + 1} / {steps.length}
             </div>
 
@@ -145,7 +145,7 @@ export function Wizard({
                 void next();
               }}
               disabled={busy}
-              className="rounded-[var(--radius-md)] bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--color-accent-contrast)] transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-40"
+              className="oui:rounded-[var(--radius-md)] oui:bg-[var(--color-accent)] oui:px-4 oui:py-2 oui:text-sm oui:font-medium oui:text-[var(--color-accent-contrast)] oui:transition-opacity oui:hover:opacity-90 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
             >
               {busy ? 'Please wait…' : isLast ? completeLabel : nextLabel}
             </button>

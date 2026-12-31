@@ -53,9 +53,9 @@ export type DataGridProps<TData extends object> = {
 type EditingCell = { rowIndex: number; columnId: string } | null;
 
 function SortIcon({ sorted }: { sorted: false | 'asc' | 'desc' }) {
-  if (sorted === 'asc') return <ChevronUp className="size-3.5 shrink-0" />;
-  if (sorted === 'desc') return <ChevronDown className="size-3.5 shrink-0" />;
-  return <ChevronsUpDown className="size-3.5 shrink-0 opacity-40" />;
+  if (sorted === 'asc') return <ChevronUp className="oui:size-3.5 oui:shrink-0" />;
+  if (sorted === 'desc') return <ChevronDown className="oui:size-3.5 oui:shrink-0" />;
+  return <ChevronsUpDown className="oui:size-3.5 oui:shrink-0 oui:opacity-40" />;
 }
 
 function EditableCell({
@@ -84,7 +84,7 @@ function EditableCell({
       defaultValue={value}
       onBlur={(e) => onCommit(e.currentTarget.value)}
       onKeyDown={handleKeyDown}
-      className="w-full rounded border border-[var(--color-accent)] bg-[var(--color-bg-base)] px-1.5 py-0.5 text-sm ring-2 ring-[var(--color-accent)]/25 outline-none"
+      className="oui:w-full oui:rounded oui:border oui:border-[var(--color-accent)] oui:bg-[var(--color-bg-base)] oui:px-1.5 oui:py-0.5 oui:text-sm oui:ring-2 oui:ring-[var(--color-accent)]/25 oui:outline-none"
     />
   );
 }
@@ -130,33 +130,33 @@ function DataGridBase<TData extends object>({
     return JSON.stringify(v);
   };
 
-  const tdClass = density === 'compact' ? 'px-3 py-1' : 'px-4 py-2.5';
+  const tdClass = density === 'compact' ? 'oui:px-3 oui:py-1' : 'oui:px-4 oui:py-2.5';
 
   return (
     <div
       className={cn(
-        'overflow-auto rounded-[var(--radius-md)] border border-[var(--color-border)]',
+        'oui:overflow-auto oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)]',
         className,
       )}
     >
-      <table className="w-full min-w-max border-collapse text-sm">
-        <thead className={cn(stickyHeader && 'sticky top-0 z-10')}>
+      <table className="oui:w-full oui:min-w-max oui:border-collapse oui:text-sm">
+        <thead className={cn(stickyHeader && 'oui:sticky oui:top-0 oui:z-10')}>
           {table.getHeaderGroups().map((hg) => (
             <tr
               key={hg.id}
-              className="border-b border-[var(--color-border)] bg-[var(--color-bg-muted)]"
+              className="oui:border-b oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)]"
             >
               {hg.headers.map((header) => (
                 <th
                   key={header.id}
                   className={cn(
-                    'text-left text-xs font-semibold tracking-wider whitespace-nowrap text-[var(--color-fg-muted)] uppercase',
+                    'oui:text-left oui:text-xs oui:font-semibold oui:tracking-wider oui:whitespace-nowrap oui:text-[var(--color-fg-muted)] oui:uppercase',
                     tdClass,
-                    header.column.getCanSort() && 'cursor-pointer select-none',
+                    header.column.getCanSort() && 'oui:cursor-pointer oui:select-none',
                   )}
                   onClick={header.column.getToggleSortingHandler()}
                 >
-                  <div className="flex items-center gap-1">
+                  <div className="oui:flex oui:items-center oui:gap-1">
                     {flexRender(header.column.columnDef.header, header.getContext())}
                     {header.column.getCanSort() && (
                       <SortIcon sorted={header.column.getIsSorted()} />
@@ -171,7 +171,7 @@ function DataGridBase<TData extends object>({
           {table.getRowModel().rows.map((row, rowIndex) => (
             <tr
               key={row.id}
-              className="border-b border-[var(--color-border)] bg-[var(--color-bg-base)] transition-colors last:border-0 hover:bg-[var(--color-bg-muted)]"
+              className="oui:border-b oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:transition-colors oui:last:border-0 oui:hover:bg-[var(--color-bg-muted)]"
             >
               {row.getVisibleCells().map((cell) => {
                 const isEditingThis =
@@ -182,11 +182,11 @@ function DataGridBase<TData extends object>({
                   <td
                     key={cell.id}
                     className={cn(
-                      'text-[var(--color-fg-base)]',
+                      'oui:text-[var(--color-fg-base)]',
                       tdClass,
                       canEdit &&
                         !isEditingThis &&
-                        'cursor-pointer hover:bg-[var(--color-accent-muted)]',
+                        'oui:cursor-pointer oui:hover:bg-[var(--color-accent-muted)]',
                     )}
                     onDoubleClick={() => {
                       if (canEdit) setEditing({ rowIndex, columnId: cell.column.id });
@@ -213,16 +213,16 @@ function DataGridBase<TData extends object>({
       </table>
 
       {table.getPageCount() > 1 && (
-        <div className="flex items-center justify-between border-t border-[var(--color-border)] bg-[var(--color-bg-muted)] px-4 py-2 text-xs text-[var(--color-fg-muted)]">
+        <div className="oui:flex oui:items-center oui:justify-between oui:border-t oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-4 oui:py-2 oui:text-xs oui:text-[var(--color-fg-muted)]">
           <span>
             Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
           </span>
-          <div className="flex gap-1">
+          <div className="oui:flex oui:gap-1">
             <button
               type="button"
               onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
-              className="rounded px-2 py-1 hover:bg-[var(--color-bg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-40"
+              className="oui:rounded oui:px-2 oui:py-1 oui:hover:bg-[var(--color-bg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
             >
               Prev
             </button>
@@ -230,7 +230,7 @@ function DataGridBase<TData extends object>({
               type="button"
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
-              className="rounded px-2 py-1 hover:bg-[var(--color-bg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-40"
+              className="oui:rounded oui:px-2 oui:py-1 oui:hover:bg-[var(--color-bg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
             >
               Next
             </button>
@@ -267,7 +267,7 @@ function DataGridWithFilters<TData extends object>({
 
   return (
     <FiltersProvider value={controls}>
-      <div className="space-y-2">
+      <div className="oui:space-y-2">
         <FilterBar />
         <DataGridBase data={visibleData} {...(className ? { className } : {})} {...props} />
       </div>

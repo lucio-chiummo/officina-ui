@@ -17,11 +17,11 @@ export function Toolbar({ groups, overflow }: ToolbarProps) {
   return (
     <div
       role="toolbar"
-      className="flex min-w-0 items-center gap-2 overflow-x-auto rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-base)] p-1 transition-[border-color,box-shadow] duration-[var(--motion-fast)] ease-[var(--ease-standard)]"
+      className="oui:flex oui:min-w-0 oui:items-center oui:gap-2 oui:overflow-x-auto oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]"
     >
       {groups.map((group, index) => (
-        <div key={`group-${String(index + 1)}`} className="flex items-center gap-1">
-          {index > 0 ? <Separator orientation="vertical" className="mx-1 h-6" /> : null}
+        <div key={`group-${String(index + 1)}`} className="oui:flex oui:items-center oui:gap-1">
+          {index > 0 ? <Separator orientation="vertical" className="oui:mx-1 oui:h-6" /> : null}
           {group}
         </div>
       ))}
@@ -29,7 +29,7 @@ export function Toolbar({ groups, overflow }: ToolbarProps) {
         <Dropdown
           trigger={
             <Button variant="ghost" size="icon-sm">
-              <MoreHorizontal className="size-4" />
+              <MoreHorizontal className="oui:size-4" />
             </Button>
           }
           sections={overflow}

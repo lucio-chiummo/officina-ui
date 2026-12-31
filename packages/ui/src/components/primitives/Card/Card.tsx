@@ -8,9 +8,9 @@ export type CardProps = ComponentPropsWithoutRef<'div'> & {
 
 const paddingMap = {
   none: '',
-  sm: 'p-3',
-  md: 'p-4',
-  lg: 'p-6',
+  sm: 'oui:p-3',
+  md: 'oui:p-4',
+  lg: 'oui:p-6',
 };
 
 export function Card({ className, padding = 'md', ...props }: CardProps) {
@@ -18,8 +18,8 @@ export function Card({ className, padding = 'md', ...props }: CardProps) {
     <div
       {...props}
       className={cn(
-        'rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] shadow-[var(--shadow-sm)]',
-        'transition-[border-color,box-shadow,background-color] duration-[var(--motion-base)] ease-[var(--ease-standard)]',
+        'oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-sm)]',
+        'oui:transition-[border-color,box-shadow,background-color] oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]',
         paddingMap[padding],
         className,
       )}
@@ -29,7 +29,10 @@ export function Card({ className, padding = 'md', ...props }: CardProps) {
 
 export function CardHeader({ className, ...props }: ComponentPropsWithoutRef<'div'>) {
   return (
-    <div {...props} className={cn('flex items-center justify-between gap-3 pb-4', className)} />
+    <div
+      {...props}
+      className={cn('oui:flex oui:items-center oui:justify-between oui:gap-3 oui:pb-4', className)}
+    />
   );
 }
 
@@ -37,7 +40,10 @@ export function CardTitle({ children, className, ...props }: ComponentPropsWitho
   return (
     <h3
       {...props}
-      className={cn('text-sm font-semibold tracking-tight text-[var(--color-fg-base)]', className)}
+      className={cn(
+        'oui:text-sm oui:font-semibold oui:tracking-tight oui:text-[var(--color-fg-base)]',
+        className,
+      )}
     >
       {children}
     </h3>
@@ -45,7 +51,9 @@ export function CardTitle({ children, className, ...props }: ComponentPropsWitho
 }
 
 export function CardDescription({ className, ...props }: ComponentPropsWithoutRef<'p'>) {
-  return <p {...props} className={cn('text-xs text-[var(--color-fg-subtle)]', className)} />;
+  return (
+    <p {...props} className={cn('oui:text-xs oui:text-[var(--color-fg-subtle)]', className)} />
+  );
 }
 
 export function CardContent({ className, ...props }: ComponentPropsWithoutRef<'div'>) {
@@ -57,7 +65,7 @@ export function CardFooter({ className, ...props }: ComponentPropsWithoutRef<'di
     <div
       {...props}
       className={cn(
-        'mt-4 flex items-center gap-2 border-t border-[var(--color-border)] pt-4',
+        'oui:mt-4 oui:flex oui:items-center oui:gap-2 oui:border-t oui:border-[var(--color-border)] oui:pt-4',
         className,
       )}
     />

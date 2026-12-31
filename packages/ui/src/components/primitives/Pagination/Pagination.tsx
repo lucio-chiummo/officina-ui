@@ -33,12 +33,12 @@ function buildPages(page: number, total: number, siblings: number): (number | 'e
 }
 
 const btnBase =
-  'inline-flex size-8 items-center justify-center rounded-md border text-xs font-medium transition-colors duration-[var(--duration-fast)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none';
+  'oui:inline-flex oui:size-8 oui:items-center oui:justify-center oui:rounded-md oui:border oui:text-xs oui:font-medium oui:transition-colors oui:duration-[var(--duration-fast)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none';
 const btnDefault =
-  'border-[var(--color-border)] bg-[var(--color-bg-base)] text-[var(--color-fg-muted)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)]';
+  'oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]';
 const btnActive =
-  'border-[var(--color-fg-base)] bg-[var(--color-fg-base)] text-[var(--color-bg-base)]';
-const btnDisabled = 'opacity-35 pointer-events-none';
+  'oui:border-[var(--color-fg-base)] oui:bg-[var(--color-fg-base)] oui:text-[var(--color-bg-base)]';
+const btnDisabled = 'oui:opacity-35 oui:pointer-events-none';
 
 export function Pagination({
   page,
@@ -51,7 +51,10 @@ export function Pagination({
   const pages = buildPages(page, totalPages, siblingCount);
 
   return (
-    <nav aria-label="Pagination" className={cn('flex flex-wrap items-center gap-1', className)}>
+    <nav
+      aria-label="Pagination"
+      className={cn('oui:flex oui:flex-wrap oui:items-center oui:gap-1', className)}
+    >
       <button
         type="button"
         onClick={() => onPageChange(page - 1)}
@@ -59,16 +62,16 @@ export function Pagination({
         aria-label="Previous page"
         className={cn(btnBase, btnDefault, page <= 1 && btnDisabled)}
       >
-        <ChevronLeft className="size-3.5" />
+        <ChevronLeft className="oui:size-3.5" />
       </button>
 
       {pages.map((p, i) =>
         p === 'ellipsis' ? (
           <span
             key={`ellipsis-${pages.slice(0, i).filter((item) => item === 'ellipsis').length}`}
-            className="inline-flex size-8 items-center justify-center text-[var(--color-fg-subtle)]"
+            className="oui:inline-flex oui:size-8 oui:items-center oui:justify-center oui:text-[var(--color-fg-subtle)]"
           >
-            <MoreHorizontal className="size-3.5" />
+            <MoreHorizontal className="oui:size-3.5" />
           </span>
         ) : (
           <button
@@ -90,7 +93,7 @@ export function Pagination({
         aria-label="Next page"
         className={cn(btnBase, btnDefault, page >= totalPages && btnDisabled)}
       >
-        <ChevronRight className="size-3.5" />
+        <ChevronRight className="oui:size-3.5" />
       </button>
     </nav>
   );

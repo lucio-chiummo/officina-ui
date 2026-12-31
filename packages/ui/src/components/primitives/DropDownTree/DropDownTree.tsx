@@ -60,7 +60,10 @@ function Branch({
 
   return (
     <li role="treeitem" aria-expanded={hasChildren ? isOpen : undefined} aria-selected={isSelected}>
-      <div className="flex items-center gap-1" style={{ paddingInlineStart: `${depth * 16}px` }}>
+      <div
+        className="oui:flex oui:items-center oui:gap-1"
+        style={{ paddingInlineStart: `${depth * 16}px` }}
+      >
         {hasChildren ? (
           <button
             type="button"
@@ -68,12 +71,16 @@ function Branch({
             onClick={() => {
               toggle(node.id);
             }}
-            className="rounded p-0.5 text-[var(--color-fg-subtle)] hover:text-[var(--color-fg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/40 focus-visible:outline-none"
+            className="oui:rounded oui:p-0.5 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
           >
-            {isOpen ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}
+            {isOpen ? (
+              <ChevronDown className="oui:size-3.5" />
+            ) : (
+              <ChevronRight className="oui:size-3.5" />
+            )}
           </button>
         ) : (
-          <span className="w-[18px]" aria-hidden="true" />
+          <span className="oui:w-[18px]" aria-hidden="true" />
         )}
         <button
           type="button"
@@ -82,19 +89,20 @@ function Branch({
             if (selectable) select(node.id);
           }}
           className={cn(
-            'flex grow items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors duration-[var(--motion-fast)]',
-            'focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/40 focus-visible:outline-none',
+            'oui:flex oui:grow oui:items-center oui:justify-between oui:gap-2 oui:rounded-md oui:px-2 oui:py-1.5 oui:text-left oui:text-sm oui:transition-colors oui:duration-[var(--motion-fast)]',
+            'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none',
             selectable
-              ? 'text-[var(--color-fg-base)] hover:bg-[var(--color-bg-subtle)]'
-              : 'cursor-default text-[var(--color-fg-muted)]',
-            isSelected && 'bg-[var(--color-accent)]/8 font-medium text-[var(--color-accent)]',
+              ? 'oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-subtle)]'
+              : 'oui:cursor-default oui:text-[var(--color-fg-muted)]',
+            isSelected &&
+              'oui:bg-[var(--color-accent)]/8 oui:font-medium oui:text-[var(--color-accent)]',
           )}
         >
-          <span className="inline-flex items-center gap-1.5">
+          <span className="oui:inline-flex oui:items-center oui:gap-1.5">
             {node.icon}
             {node.label}
           </span>
-          {isSelected ? <Check className="size-3.5 shrink-0" aria-hidden="true" /> : null}
+          {isSelected ? <Check className="oui:size-3.5 oui:shrink-0" aria-hidden="true" /> : null}
         </button>
       </div>
       {hasChildren && isOpen ? (
@@ -143,9 +151,9 @@ export function DropDownTree({
   };
 
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
+    <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
       {label ? (
-        <label htmlFor={id} className="text-sm font-medium text-[var(--color-fg-base)]">
+        <label htmlFor={id} className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
           {label}
         </label>
       ) : null}
@@ -156,15 +164,18 @@ export function DropDownTree({
           <button
             id={id}
             type="button"
-            className="flex h-9 w-full items-center justify-between rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] px-3 py-2 text-left text-sm text-[var(--color-fg-base)] transition-[border-color,box-shadow] duration-[var(--motion-fast)] focus:outline-none focus-visible:border-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/20"
+            className="oui:flex oui:h-9 oui:w-full oui:items-center oui:justify-between oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-left oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20"
           >
-            <span className={display ? '' : 'text-[var(--color-fg-subtle)]'}>
+            <span className={display ? '' : 'oui:text-[var(--color-fg-subtle)]'}>
               {display ?? placeholder}
             </span>
-            <ChevronDown className="size-4 text-[var(--color-fg-subtle)]" aria-hidden="true" />
+            <ChevronDown
+              className="oui:size-4 oui:text-[var(--color-fg-subtle)]"
+              aria-hidden="true"
+            />
           </button>
         }
-        className="max-h-72 w-[min(320px,94vw)] overflow-auto p-1.5"
+        className="oui:max-h-72 oui:w-[min(320px,94vw)] oui:overflow-auto oui:p-1.5"
       >
         <ul role="tree" aria-label={label ?? 'Tree options'}>
           {nodes.map((node) => (

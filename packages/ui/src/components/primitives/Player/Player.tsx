@@ -16,7 +16,12 @@ type PlayerProps = {
 
 export function Player({ src, poster, controls = true, className }: PlayerProps) {
   return (
-    <div className={cn('aspect-video w-full overflow-hidden rounded-lg bg-black', className)}>
+    <div
+      className={cn(
+        'oui:aspect-video oui:w-full oui:overflow-hidden oui:rounded-lg oui:bg-black',
+        className,
+      )}
+    >
       <Suspense fallback={null}>
         <ReactPlayer
           src={src}

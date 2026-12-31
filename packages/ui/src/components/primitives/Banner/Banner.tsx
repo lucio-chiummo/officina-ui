@@ -24,20 +24,20 @@ export type BannerProps = {
 };
 
 const toneClass = {
-  info: 'bg-[var(--color-info-muted)] text-[var(--color-info-fg)] border-[var(--color-info)]',
+  info: 'oui:bg-[var(--color-info-muted)] oui:text-[var(--color-info-fg)] oui:border-[var(--color-info)]',
   success:
-    'bg-[var(--color-success-muted)] text-[var(--color-success-fg)] border-[var(--color-success)]',
+    'oui:bg-[var(--color-success-muted)] oui:text-[var(--color-success-fg)] oui:border-[var(--color-success)]',
   warning:
-    'bg-[var(--color-warning-muted)] text-[var(--color-warning-fg)] border-[var(--color-warning)]',
+    'oui:bg-[var(--color-warning-muted)] oui:text-[var(--color-warning-fg)] oui:border-[var(--color-warning)]',
   danger:
-    'bg-[var(--color-danger-muted)] text-[var(--color-danger-fg)] border-[var(--color-danger)]',
+    'oui:bg-[var(--color-danger-muted)] oui:text-[var(--color-danger-fg)] oui:border-[var(--color-danger)]',
 };
 
 const icons = {
-  info: <Info className="size-4" />,
-  success: <CheckCircle2 className="size-4" />,
-  warning: <TriangleAlert className="size-4" />,
-  danger: <AlertCircle className="size-4" />,
+  info: <Info className="oui:size-4" />,
+  success: <CheckCircle2 className="oui:size-4" />,
+  warning: <TriangleAlert className="oui:size-4" />,
+  danger: <AlertCircle className="oui:size-4" />,
 };
 
 export function Banner({
@@ -54,26 +54,26 @@ export function Banner({
   return (
     <div
       className={cn(
-        'flex items-start gap-3 border p-3 text-sm',
-        full ? 'rounded-none' : 'rounded-[var(--radius-lg)]',
+        'oui:flex oui:items-start oui:gap-3 oui:border oui:p-3 oui:text-sm',
+        full ? 'oui:rounded-none' : 'oui:rounded-[var(--radius-lg)]',
         toneClass[tone],
         className,
       )}
     >
-      <span className="mt-0.5 shrink-0">{icon ?? icons[tone]}</span>
-      <div className="min-w-0 flex-1">
-        {title ? <p className="font-semibold">{title}</p> : null}
+      <span className="oui:mt-0.5 oui:shrink-0">{icon ?? icons[tone]}</span>
+      <div className="oui:min-w-0 oui:flex-1">
+        {title ? <p className="oui:font-semibold">{title}</p> : null}
         <div>{children}</div>
       </div>
-      {actions ? <div className="shrink-0">{actions}</div> : null}
+      {actions ? <div className="oui:shrink-0">{actions}</div> : null}
       {onDismiss ? (
         <button
           type="button"
           aria-label={dismissLabel}
           onClick={onDismiss}
-          className="rounded p-1 hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="oui:rounded oui:p-1 oui:hover:bg-black/10 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         >
-          <X className="size-4" />
+          <X className="oui:size-4" />
         </button>
       ) : null}
     </div>

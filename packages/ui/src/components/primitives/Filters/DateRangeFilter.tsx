@@ -42,7 +42,7 @@ export function DateRangeFilter({
       fallback={
         <div
           aria-busy="true"
-          className="h-80 rounded-md border border-dashed border-[var(--color-border)] bg-[var(--color-bg-subtle)]"
+          className="oui:h-80 oui:rounded-md oui:border oui:border-dashed oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)]"
         />
       }
     >

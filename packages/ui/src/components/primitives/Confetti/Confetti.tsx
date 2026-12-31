@@ -51,7 +51,7 @@ export function Confetti({ run = true, pieces = 80, height = 240 }: ConfettiProp
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none w-full"
+      className="oui:pointer-events-none oui:w-full"
       style={{ height }}
     />
   );

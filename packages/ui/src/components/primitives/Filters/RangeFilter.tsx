@@ -29,7 +29,7 @@ export function RangeFilter({
   inline = false,
 }: RangeFilterProps) {
   const content = (
-    <div className="space-y-3">
+    <div className="oui:space-y-3">
       <Slider
         value={value}
         onValueChange={(next) => onChange([next[0] ?? min, next[1] ?? max])}
@@ -37,7 +37,7 @@ export function RangeFilter({
         max={max}
         step={step}
       />
-      <div className="grid grid-cols-2 gap-2">
+      <div className="oui:grid oui:grid-cols-2 oui:gap-2">
         <NumberInput
           value={value[0]}
           onChange={(next) => onChange([next ?? min, value[1]])}

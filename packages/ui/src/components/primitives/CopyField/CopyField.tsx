@@ -44,22 +44,24 @@ export function CopyField({
   const { copied, copy } = useCopyToClipboard(1500);
 
   return (
-    <div className={cn('flex flex-col gap-1', className)}>
+    <div className={cn('oui:flex oui:flex-col oui:gap-1', className)}>
       {label ? (
-        <span className="text-xs font-medium text-[var(--color-fg-muted)]">{label}</span>
+        <span className="oui:text-xs oui:font-medium oui:text-[var(--color-fg-muted)]">
+          {label}
+        </span>
       ) : null}
       <div
         className={cn(
-          'flex items-center gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-muted)] pl-3',
-          size === 'sm' ? 'h-8 pr-1' : 'h-9 pr-1',
+          'oui:flex oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:pl-3',
+          size === 'sm' ? 'oui:h-8 oui:pr-1' : 'oui:h-9 oui:pr-1',
         )}
       >
         <span
           title={typeof displayValue === 'string' || displayValue == null ? value : undefined}
           className={cn(
-            'min-w-0 flex-1 text-sm text-[var(--color-fg-base)]',
-            truncate && 'truncate',
-            monospace && 'font-mono text-xs',
+            'oui:min-w-0 oui:flex-1 oui:text-sm oui:text-[var(--color-fg-base)]',
+            truncate && 'oui:truncate',
+            monospace && 'oui:font-mono oui:text-xs',
           )}
         >
           {displayValue ?? value}
@@ -70,7 +72,7 @@ export function CopyField({
           aria-label={copied ? copiedLabel : copyLabel}
           tooltip={copied ? copiedLabel : copyLabel}
           onClick={() => void copy(value)}
-          icon={copied ? <Check className="text-[var(--color-success-fg)]" /> : <Copy />}
+          icon={copied ? <Check className="oui:text-[var(--color-success-fg)]" /> : <Copy />}
         />
       </div>
     </div>

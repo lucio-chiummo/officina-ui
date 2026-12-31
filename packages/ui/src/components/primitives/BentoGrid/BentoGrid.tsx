@@ -3,10 +3,10 @@ import type { ComponentPropsWithoutRef } from 'react';
 import { cn } from '@lib/utils/cn';
 
 const gridColumns = {
-  2: 'sm:grid-cols-2',
-  3: 'sm:grid-cols-2 lg:grid-cols-3',
-  4: 'sm:grid-cols-2 lg:grid-cols-4',
-  6: 'sm:grid-cols-3 lg:grid-cols-6',
+  2: 'oui:sm:grid-cols-2',
+  3: 'oui:sm:grid-cols-2 oui:lg:grid-cols-3',
+  4: 'oui:sm:grid-cols-2 oui:lg:grid-cols-4',
+  6: 'oui:sm:grid-cols-3 oui:lg:grid-cols-6',
 } as const;
 
 export type BentoGridProps = ComponentPropsWithoutRef<'div'> & {
@@ -21,7 +21,11 @@ export function BentoGrid({ columns = 3, className, children, ...props }: BentoG
   return (
     <div
       {...props}
-      className={cn('grid auto-rows-[12rem] grid-cols-1 gap-4', gridColumns[columns], className)}
+      className={cn(
+        'oui:grid oui:auto-rows-[12rem] oui:grid-cols-1 oui:gap-4',
+        gridColumns[columns],
+        className,
+      )}
     >
       {children}
     </div>
@@ -29,16 +33,16 @@ export function BentoGrid({ columns = 3, className, children, ...props }: BentoG
 }
 
 const colSpan = {
-  1: 'sm:col-span-1',
-  2: 'sm:col-span-2',
-  3: 'sm:col-span-3',
-  4: 'sm:col-span-4',
+  1: 'oui:sm:col-span-1',
+  2: 'oui:sm:col-span-2',
+  3: 'oui:sm:col-span-3',
+  4: 'oui:sm:col-span-4',
 } as const;
 
 const rowSpan = {
-  1: 'row-span-1',
-  2: 'row-span-2',
-  3: 'row-span-3',
+  1: 'oui:row-span-1',
+  2: 'oui:row-span-2',
+  3: 'oui:row-span-3',
 } as const;
 
 export type BentoCardProps = ComponentPropsWithoutRef<'div'> & {
@@ -60,11 +64,11 @@ export function BentoCard({
     <div
       {...props}
       className={cn(
-        'relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-base)] p-5 shadow-[var(--shadow-xs)]',
+        'oui:relative oui:flex oui:flex-col oui:overflow-hidden oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-5 oui:shadow-[var(--shadow-xs)]',
         colSpan[col],
         rowSpan[row],
         interactive &&
-          'transition-[border-color,box-shadow,transform] duration-[var(--motion-base)] ease-[var(--ease-standard)] hover:-translate-y-0.5 hover:border-[var(--color-border-strong)] hover:shadow-[var(--shadow-md)]',
+          'oui:transition-[border-color,box-shadow,transform] oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)] oui:hover:-translate-y-0.5 oui:hover:border-[var(--color-border-strong)] oui:hover:shadow-[var(--shadow-md)]',
         className,
       )}
     >

@@ -51,7 +51,7 @@ export function RowActions({
   }));
 
   return (
-    <div className={cn('flex items-center gap-0.5', className)}>
+    <div className={cn('oui:flex oui:items-center oui:gap-0.5', className)}>
       {inline.map((action) => (
         <IconButton
           key={action.label}
@@ -62,7 +62,7 @@ export function RowActions({
           tooltip={action.label}
           disabled={action.disabled}
           {...(action.onClick ? { onClick: action.onClick } : {})}
-          className={action.danger ? 'text-[var(--color-danger-fg)]' : undefined}
+          className={action.danger ? 'oui:text-[var(--color-danger-fg)]' : undefined}
         />
       ))}
       {overflow.length > 0 ? (

@@ -93,7 +93,7 @@ export function FormControl({
         {...props}
         data-invalid={invalid ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
-        className={cn('flex flex-col gap-1.5', className)}
+        className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}
       >
         {typeof children === 'function' ? children(field) : children}
       </div>
@@ -115,14 +115,14 @@ export function FormLabel({ className, children, required, htmlFor, ...props }: 
       {...props}
       {...(target ? { htmlFor: target } : {})}
       className={cn(
-        'flex items-center gap-1 text-sm font-medium text-[var(--color-fg-base)] select-none',
-        ctx?.disabled && 'opacity-60',
+        'oui:flex oui:items-center oui:gap-1 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)] oui:select-none',
+        ctx?.disabled && 'oui:opacity-60',
         className,
       )}
     >
       {children}
       {isRequired ? (
-        <span aria-hidden="true" className="text-[var(--color-danger-fg)]">
+        <span aria-hidden="true" className="oui:text-[var(--color-danger-fg)]">
           *
         </span>
       ) : null}
@@ -131,9 +131,9 @@ export function FormLabel({ className, children, required, htmlFor, ...props }: 
 }
 
 const helperTone = {
-  muted: 'text-[var(--color-fg-muted)]',
-  danger: 'text-[var(--color-danger-fg)]',
-  success: 'text-[var(--color-success-fg)]',
+  muted: 'oui:text-[var(--color-fg-muted)]',
+  danger: 'oui:text-[var(--color-danger-fg)]',
+  success: 'oui:text-[var(--color-success-fg)]',
 } as const;
 
 export type FormHelperTextProps = ComponentPropsWithoutRef<'p'> & {
@@ -151,7 +151,7 @@ export function FormHelperText({
     <p
       {...props}
       {...(ctx?.descriptionId ? { id: ctx.descriptionId } : {})}
-      className={cn('text-xs leading-5', helperTone[tone], className)}
+      className={cn('oui:text-xs oui:leading-5', helperTone[tone], className)}
     >
       {children}
     </p>
@@ -170,7 +170,7 @@ export function FormError({ className, children, ...props }: FormErrorProps) {
       {...props}
       {...(ctx?.errorId ? { id: ctx.errorId } : {})}
       role="alert"
-      className={cn('text-xs leading-5 text-[var(--color-danger-fg)]', className)}
+      className={cn('oui:text-xs oui:leading-5 oui:text-[var(--color-danger-fg)]', className)}
     >
       {children}
     </p>

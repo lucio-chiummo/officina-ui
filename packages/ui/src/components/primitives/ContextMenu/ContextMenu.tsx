@@ -51,7 +51,7 @@ export function ContextMenu({ children, items, className }: ContextMenuProps) {
         <div
           ref={ref}
           role="menu"
-          className="fixed z-[9997] min-w-44 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] p-1 shadow-[var(--shadow-xl)] transition-opacity duration-[var(--motion-fast)] ease-[var(--ease-standard)]"
+          className="oui:fixed oui:z-[9997] oui:min-w-44 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]"
           style={{ left: point.x, top: point.y }}
         >
           {items.map((item) => (
@@ -65,8 +65,8 @@ export function ContextMenu({ children, items, className }: ContextMenuProps) {
                 setPoint(null);
               }}
               className={cn(
-                'flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm hover:bg-[var(--color-bg-muted)] disabled:opacity-45',
-                item.danger && 'text-[var(--color-danger-fg)]',
+                'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-1.5 oui:text-left oui:text-sm oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-45',
+                item.danger && 'oui:text-[var(--color-danger-fg)]',
               )}
             >
               {item.icon}

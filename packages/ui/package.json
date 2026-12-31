@@ -30,7 +30,7 @@
     "typecheck": "tsc -p tsconfig.build.json --noEmit",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
-    "build:css": "cp src/tokens.css dist/tokens.css && tailwindcss -i src/styles.css -o dist/styles.css --minify",
+    "build:css": "cp src/tokens.css dist/tokens.css && tailwindcss -i src/styles.css -o dist/styles.css --minify && node scripts/check-classes.mjs",
     "check:size": "node scripts/check-size.mjs"
   },
   "publishConfig": {

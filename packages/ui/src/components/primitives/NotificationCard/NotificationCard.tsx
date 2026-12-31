@@ -26,21 +26,25 @@ export function NotificationCard({
   actions,
 }: NotificationCardProps) {
   return (
-    <article className="flex gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-base)] p-3 transition-[border-color,box-shadow] duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:border-[var(--color-border-strong)] hover:shadow-[var(--shadow-xs)]">
-      <div className="flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-full)] bg-[var(--color-bg-muted)] text-[var(--color-fg-muted)]">
-        {icon ?? <Bell className="size-4" />}
+    <article className="oui:flex oui:gap-3 oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:border-[var(--color-border-strong)] oui:hover:shadow-[var(--shadow-xs)]">
+      <div className="oui:flex oui:size-9 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-[var(--radius-full)] oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]">
+        {icon ?? <Bell className="oui:size-4" />}
       </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2">
-          {unread ? <span className="size-2 rounded-full bg-[var(--color-accent)]" /> : null}
-          <h3 className="truncate text-sm font-semibold tracking-tight text-[var(--color-fg-base)]">
+      <div className="oui:min-w-0 oui:flex-1">
+        <div className="oui:flex oui:items-center oui:gap-2">
+          {unread ? (
+            <span className="oui:size-2 oui:rounded-full oui:bg-[var(--color-accent)]" />
+          ) : null}
+          <h3 className="oui:truncate oui:text-sm oui:font-semibold oui:tracking-tight oui:text-[var(--color-fg-base)]">
             {title}
           </h3>
         </div>
         {description ? (
-          <p className="mt-1 text-xs text-[var(--color-fg-muted)]">{description}</p>
+          <p className="oui:mt-1 oui:text-xs oui:text-[var(--color-fg-muted)]">{description}</p>
         ) : null}
-        {meta ? <div className="mt-2 text-xs text-[var(--color-fg-subtle)]">{meta}</div> : null}
+        {meta ? (
+          <div className="oui:mt-2 oui:text-xs oui:text-[var(--color-fg-subtle)]">{meta}</div>
+        ) : null}
       </div>
       {actions}
     </article>

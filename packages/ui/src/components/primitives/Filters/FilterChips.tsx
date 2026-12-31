@@ -15,7 +15,7 @@ export type FilterChipsProps = {
 export function FilterChips({ chips, onClearAll, clearAllLabel = 'Clear all' }: FilterChipsProps) {
   if (!chips.length) return null;
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="oui:flex oui:flex-wrap oui:items-center oui:gap-2">
       {chips.map((chip) => (
         <Chip key={chip.id} onRemove={chip.onRemove} removeLabel={`Remove filter: ${chip.label}`}>
           {chip.label}

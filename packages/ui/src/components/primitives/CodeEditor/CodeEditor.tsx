@@ -75,7 +75,7 @@ export function CodeEditor({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] text-sm',
+        'oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)] oui:text-sm',
         className,
       )}
     >

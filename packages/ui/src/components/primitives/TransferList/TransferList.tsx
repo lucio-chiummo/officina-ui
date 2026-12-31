@@ -39,14 +39,14 @@ export function TransferList({
   const selected = items.filter((item) => selectedSet.has(item.value));
 
   return (
-    <div className={cn('grid gap-3 md:grid-cols-[1fr_auto_1fr]', className)}>
+    <div className={cn('oui:grid oui:gap-3 oui:md:grid-cols-[1fr_auto_1fr]', className)}>
       <TransferColumn
         label={availableLabel}
         items={available}
         picked={pickedAvailable}
         onPicked={setPickedAvailable}
       />
-      <div className="flex items-center justify-center gap-2 md:flex-col">
+      <div className="oui:flex oui:items-center oui:justify-center oui:gap-2 oui:md:flex-col">
         <Button
           size="icon-sm"
           variant="secondary"
@@ -56,7 +56,7 @@ export function TransferList({
             setPickedAvailable([]);
           }}
         >
-          <ArrowRight className="size-4" />
+          <ArrowRight className="oui:size-4" />
         </Button>
         <Button
           size="icon-sm"
@@ -67,7 +67,7 @@ export function TransferList({
             setPickedSelected([]);
           }}
         >
-          <ArrowLeft className="size-4" />
+          <ArrowLeft className="oui:size-4" />
         </Button>
       </div>
       <TransferColumn
@@ -92,15 +92,15 @@ function TransferColumn({
   onPicked: (value: string[]) => void;
 }) {
   return (
-    <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)]">
-      <div className="border-b border-[var(--color-border)] px-3 py-2 text-sm font-medium text-[var(--color-fg-base)]">
+    <div className="oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]">
+      <div className="oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-2 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
         {label}
       </div>
-      <div className="max-h-72 overflow-auto p-2" role="group" aria-label={label}>
+      <div className="oui:max-h-72 oui:overflow-auto oui:p-2" role="group" aria-label={label}>
         {items.map((item) => (
           <label
             key={item.value}
-            className="flex cursor-pointer items-center gap-2 rounded px-2 py-2 text-sm text-[var(--color-fg-base)] hover:bg-[var(--color-bg-muted)]"
+            className="oui:flex oui:cursor-pointer oui:items-center oui:gap-2 oui:rounded oui:px-2 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)]"
           >
             <input
               type="checkbox"

@@ -15,22 +15,25 @@ export type BreadcrumbProps = {
 
 export function Breadcrumb({
   items,
-  separator = <ChevronRight className="size-3" />,
+  separator = <ChevronRight className="oui:size-3" />,
   className,
 }: BreadcrumbProps) {
   if (!items.length) return null;
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol className="flex flex-wrap items-center gap-1 text-xs text-[var(--color-fg-subtle)]">
+      <ol className="oui:flex oui:flex-wrap oui:items-center oui:gap-1 oui:text-xs oui:text-[var(--color-fg-subtle)]">
         {items.map((item, index) => (
-          <li key={`${item.label}-${String(index)}`} className="flex items-center gap-1">
+          <li
+            key={`${item.label}-${String(index)}`}
+            className="oui:flex oui:items-center oui:gap-1"
+          >
             {index > 0 ? <span aria-hidden="true">{separator}</span> : null}
             {item.href ? (
               <a
                 href={item.href}
                 className={cn(
-                  'hover:text-[var(--color-fg-base)]',
-                  index === items.length - 1 && 'font-medium text-[var(--color-fg-base)]',
+                  'oui:hover:text-[var(--color-fg-base)]',
+                  index === items.length - 1 && 'oui:font-medium oui:text-[var(--color-fg-base)]',
                 )}
               >
                 {item.label}
@@ -39,7 +42,9 @@ export function Breadcrumb({
               <span
                 aria-current={index === items.length - 1 ? 'page' : undefined}
                 className={
-                  index === items.length - 1 ? 'font-medium text-[var(--color-fg-base)]' : undefined
+                  index === items.length - 1
+                    ? 'oui:font-medium oui:text-[var(--color-fg-base)]'
+                    : undefined
                 }
               >
                 {item.label}

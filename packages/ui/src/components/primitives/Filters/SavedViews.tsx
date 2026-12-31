@@ -119,9 +119,9 @@ function LegacySavedViews({
     [views],
   );
   return (
-    <div className="flex min-w-0 items-center gap-2">
+    <div className="oui:flex oui:min-w-0 oui:items-center oui:gap-2">
       <Combobox
-        className="min-w-48 flex-1"
+        className="oui:min-w-48 oui:flex-1"
         options={options}
         value={value}
         onChange={(id) => onChange(views.find((view) => view.id === id) ?? null)}
@@ -151,7 +151,7 @@ function LegacySavedViews({
           window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
         }}
       >
-        <Save className="size-4" />
+        <Save className="oui:size-4" />
         {saveLabel}
       </Button>
     </div>
@@ -243,9 +243,13 @@ function ContextSavedViews({
   }));
 
   return (
-    <div className={cn('space-y-2', className)}>
+    <div className={cn('oui:space-y-2', className)}>
       {pinnedViews.length > 0 ? (
-        <div role="tablist" aria-label="Pinned filter views" className="flex flex-wrap gap-1.5">
+        <div
+          role="tablist"
+          aria-label="Pinned filter views"
+          className="oui:flex oui:flex-wrap oui:gap-1.5"
+        >
           {pinnedViews.map((view) => (
             <button
               key={view.id}
@@ -257,10 +261,10 @@ function ContextSavedViews({
                 setActiveViewId(view.id);
               }}
               className={cn(
-                'h-8 rounded-md border px-3 text-xs font-semibold transition-colors',
+                'oui:h-8 oui:rounded-md oui:border oui:px-3 oui:text-xs oui:font-semibold oui:transition-colors',
                 view.id === activeViewId
-                  ? 'border-[var(--color-accent)] bg-[var(--color-accent-muted)] text-[var(--color-accent-fg)]'
-                  : 'border-[var(--color-border)] bg-[var(--color-bg-base)] text-[var(--color-fg-muted)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)]',
+                  ? 'oui:border-[var(--color-accent)] oui:bg-[var(--color-accent-muted)] oui:text-[var(--color-accent-fg)]'
+                  : 'oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]',
               )}
             >
               {view.name}
@@ -269,9 +273,9 @@ function ContextSavedViews({
         </div>
       ) : null}
 
-      <div className="flex min-w-0 flex-wrap items-center gap-2">
+      <div className="oui:flex oui:min-w-0 oui:flex-wrap oui:items-center oui:gap-2">
         <Combobox
-          className="min-w-48 flex-1"
+          className="oui:min-w-48 oui:flex-1"
           options={options}
           value={activeViewId}
           onChange={(id) => {
@@ -286,7 +290,7 @@ function ContextSavedViews({
           placeholder="Saved views"
         />
         <Button variant="secondary" size="sm" onClick={saveAs}>
-          <Save className="size-4" />
+          <Save className="oui:size-4" />
           {saveLabel}
         </Button>
         {activeView ? (
@@ -301,11 +305,11 @@ function ContextSavedViews({
             aria-label={activeView.pinned ? 'Unpin view' : 'Pin view'}
             onClick={togglePin}
           >
-            <Pin className="size-4" />
+            <Pin className="oui:size-4" />
           </Button>
         ) : null}
         <Button variant="ghost" size="sm" onClick={share}>
-          <Copy className="size-4" />
+          <Copy className="oui:size-4" />
           {shareLabel}
         </Button>
       </div>
