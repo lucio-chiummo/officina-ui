@@ -40,6 +40,9 @@ export function describeComponent(loaded: LoadedData, component: Component): str
   } else {
     lines.push(`${component.name} has no props of its own.`, '');
   }
+  if (component.otherProps) {
+    lines.push(`It also takes ${component.otherProps.map((p) => `\`${p}\``).join(', ')}.`, '');
+  }
   if (component.inheritsElement) {
     lines.push(`It accepts all standard \`<${component.inheritsElement}>\` attributes.`, '');
   } else if (component.forwardsInherited) {
@@ -47,6 +50,8 @@ export function describeComponent(loaded: LoadedData, component: Component): str
       'It also accepts standard HTML attributes, such as `id`, `aria-*` and event handlers.',
       '',
     );
+  } else {
+    lines.push('It accepts no other props: no `id`, `style` or `aria-*` attributes.', '');
   }
   if (page) {
     lines.push('## Documentation', '', `Source: ${page.url}`, '', page.markdown, '');

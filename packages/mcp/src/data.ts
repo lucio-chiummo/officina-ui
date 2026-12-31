@@ -20,6 +20,8 @@ export type Component = {
   props: Prop[];
   /** Also accepts the props in `inheritedProps`, such as HTML attributes. */
   forwardsInherited?: boolean;
+  /** Props it declares that the docs leave out, such as `className`. */
+  otherProps?: string[];
   /** The native element it renders, when it adds no props of its own. */
   inheritsElement?: string;
   /** For props typed as a union: the props of each alternative. Pass all required props of one. */

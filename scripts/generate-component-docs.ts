@@ -87,9 +87,7 @@ const isDomGlobal = (name: string): boolean =>
 const isDomEventHandler = (name: string, type: string): boolean =>
   /^on[A-Z]/.test(name) && /EventHandler</.test(type);
 
-/** Components that accept props the tables leave out, such as `id` or `onClick`. */
-const forwardsInherited = new Set<string>();
-/** Every prop left out of some table. Used to check props of components in `forwardsInherited`. */
+/** Every prop left out of some table, such as `id` or `onClick`. The agent data checks props against it. */
 const inheritedNames = new Set<string>();
 
 const parser = withCustomConfig(join(root, 'packages/ui/tsconfig.json'), {
@@ -100,20 +98,18 @@ const parser = withCustomConfig(join(root, 'packages/ui/tsconfig.json'), {
   // that leak through wide intersections like HTMLMotionProps<'div'> (parent-
   // less, alone +276 props). Component-specific props (variant, value, on*
   // callbacks, etc.) are kept.
-  propFilter: (prop, component) => {
+  propFilter: (prop) => {
     const fromNodeModules = prop.parent?.fileName.includes('node_modules') ?? false;
     // Explicit, component-authored prop: keep even if its name collides with an
     // HTML global (e.g. InputGroup's own `prefix`).
     if (prop.parent && !fromNodeModules) return true;
     // Parent-less or node_modules-inherited: strip DOM/ARIA globals and the
-    // leaked React event-handler surface. The component still accepts them,
-    // which the agent data needs to know.
+    // leaked React event-handler surface.
     const inherited =
       isDomGlobal(prop.name) ||
       isDomEventHandler(prop.name, prop.type?.name ?? '') ||
       fromNodeModules;
     if (inherited) {
-      forwardsInherited.add(component.name);
       inheritedNames.add(prop.name);
       return false;
     }
@@ -156,8 +152,6 @@ type ComponentDoc = {
   // props of its own (e.g. `ComponentPropsWithoutRef<'input'>`). Lets the docs
   // say "forwards all <input> attributes" instead of "no documented props".
   inheritsElement?: string;
-  // Accepts props left out of `props`: HTML attributes, or those of a wrapped library.
-  forwardsInherited?: boolean;
 };
 
 const elementMap: Record<string, string> = {
@@ -221,7 +215,6 @@ for (const file of files) {
       name: doc.displayName,
       description: doc.description,
       props,
-      ...(forwardsInherited.has(doc.displayName) ? { forwardsInherited: true } : {}),
       ...(props.length === 0
         ? (() => {
             const el = detectInheritedElement(file, doc.displayName);

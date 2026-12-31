@@ -32,7 +32,6 @@ type ComponentDoc = {
   description: string;
   props: PropDoc[];
   inheritsElement?: string;
-  forwardsInherited?: boolean;
 };
 
 const componentProps = JSON.parse(
@@ -61,13 +60,28 @@ const modules: Record<string, string> = {
 /** Props accepted by each alternative, for components whose props are a union of types. */
 type Variant = { required: string[]; optional: string[] };
 const variantsOf: Record<string, Variant[]> = {};
+/** What the props type of each component accepts besides its documented props. */
+const acceptsOf: Record<string, { inherited: boolean; own: string[] }> = {};
 
-function readVariants(checker: ts.TypeChecker, name: string, symbol: ts.Symbol, at: ts.Node): void {
-  if (variantsOf[name] || !/^[A-Z]/.test(name)) return;
+/** Props React gives every component, which say nothing about what it forwards. */
+const REACT_PROPS = new Set(['key', 'ref', 'children']);
+
+const fromLibrary = (prop: ts.Symbol) =>
+  prop.declarations?.every((d) => d.getSourceFile().fileName.includes('node_modules')) ?? false;
+
+function readProps(checker: ts.TypeChecker, name: string, symbol: ts.Symbol, at: ts.Node): void {
+  if (acceptsOf[name] || !/^[A-Z]/.test(name)) return;
   const type = checker.getTypeOfSymbolAtLocation(symbol, at);
   const props = type.getCallSignatures()[0]?.getParameters()[0];
   if (!props) return;
   const propsType = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(props, at));
+  const members = propsType.isUnion() ? propsType.types : [propsType];
+  const all = members.flatMap((member) => member.getProperties());
+  acceptsOf[name] = {
+    // HTML attributes, or the props of a wrapped library.
+    inherited: all.some((prop) => !REACT_PROPS.has(prop.name) && fromLibrary(prop)),
+    own: [...new Set(all.filter((prop) => !fromLibrary(prop)).map((prop) => prop.name))].sort(),
+  };
   if (!propsType.isUnion() || propsType.types.length < 2) return;
   const variants = propsType.types.map((member) => {
     const required: string[] = [];
@@ -77,7 +91,7 @@ function readVariants(checker: ts.TypeChecker, name: string, symbol: ts.Symbol, 
       const declaredHere = prop.declarations?.some(
         (d) => !d.getSourceFile().fileName.includes('node_modules'),
       );
-      if (!declaredHere || prop.name === 'ref' || prop.name === 'key') continue;
+      if (!declaredHere || REACT_PROPS.has(prop.name)) continue;
       (prop.flags & ts.SymbolFlags.Optional ? optional : required).push(prop.name);
     }
     return { required: required.sort(), optional: optional.sort() };
@@ -119,7 +133,7 @@ function readExports(): Record<string, { values: string[]; types: string[] }> {
         exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
       const isValue = (target.flags & ts.SymbolFlags.Value) !== 0;
       (isValue ? values : types).push(exported.name);
-      if (isValue && source) readVariants(checker, exported.name, target, source);
+      if (isValue && source) readProps(checker, exported.name, target, source);
     }
     result[specifier] = { values: values.sort(), types: types.sort() };
   }
@@ -232,6 +246,8 @@ type AgentComponent = {
   props: PropDoc[];
   /** Also accepts the props in `inheritedProps`, such as HTML attributes. */
   forwardsInherited?: boolean;
+  /** Props it declares that the docs leave out, such as `className`. */
+  otherProps?: string[];
   inheritsElement?: string;
 };
 
@@ -242,6 +258,11 @@ for (const [name, doc] of Object.entries(componentProps)) {
   if (!specifier) continue;
   const slug = pageOf[name];
   const variants = variantsOf[name];
+  const accepts = acceptsOf[name];
+  const documented = new Set(doc.props.map((prop) => prop.name));
+  const otherProps = (accepts?.own ?? []).filter(
+    (prop) => !documented.has(prop) && !REACT_PROPS.has(prop),
+  );
   const props = doc.props.map((prop) => ({
     ...prop,
     // Docgen merges a union of props types and calls a prop required if any alternative needs it.
@@ -254,7 +275,8 @@ for (const [name, doc] of Object.entries(componentProps)) {
     ...(slug ? { page: slug } : {}),
     props,
     ...(variants ? { variants } : {}),
-    ...(doc.forwardsInherited || doc.inheritsElement ? { forwardsInherited: true } : {}),
+    ...(accepts?.inherited || doc.inheritsElement ? { forwardsInherited: true } : {}),
+    ...(otherProps.length > 0 ? { otherProps } : {}),
     ...(doc.inheritsElement ? { inheritsElement: doc.inheritsElement } : {}),
   };
 }

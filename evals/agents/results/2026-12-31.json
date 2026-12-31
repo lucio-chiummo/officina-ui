@@ -1,0 +1,890 @@
+{
+  "date": "2026-12-31",
+  "model": "sonnet",
+  "officinaUi": "0.3.0",
+  "summary": [
+    {
+      "condition": "baseline",
+      "runs": 30,
+      "compiles": 9,
+      "realProps": 9,
+      "both": 9,
+      "cost": 2.1
+    },
+    {
+      "condition": "mcp",
+      "runs": 30,
+      "compiles": 28,
+      "realProps": 30,
+      "both": 28,
+      "cost": 2.57
+    }
+  ],
+  "results": [
+    {
+      "prompt": 1,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(2,28): error TS2305: Module '\"@officina/ui\"' has no exported member 'TextField'.",
+        "src/Screen.tsx(51,9): error TS2322: Type '(e: React.ChangeEvent<HTMLInputElement>) => void' is not assignable to type '(checked: boolean) => void'.",
+        "src/Screen.tsx(55,29): error TS2322: Type '{ children: string; type: \"submit\"; loading: boolean; disabled: boolean; }' is not assignable to type 'IntrinsicAttributes & Omit<DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, \"ref\"> & VariantProps<...> & { ...; } & RefAttributes<...>'."
+      ],
+      "usageErrors": [
+        "2: \"@officina/ui\" does not export TextField. Use search_components to find the right component.",
+        "55: Button has no prop \"loading\". Did you mean \"isLoading\"? Its props: isLoading, size, variant."
+      ],
+      "seconds": 19,
+      "cost": 0.06851750000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 1,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 20,
+      "cost": 0.09554730000000002,
+      "agentError": null
+    },
+    {
+      "prompt": 2,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(3,28): error TS2305: Module '\"@officina/ui\"' has no exported member 'TextField'.",
+        "src/Screen.tsx(73,13): error TS2322: Type '(e: { target: { checked: boolean; }; }) => void' is not assignable to type '(checked: boolean) => void'."
+      ],
+      "usageErrors": [
+        "3: \"@officina/ui\" does not export TextField. Use search_components to find the right component."
+      ],
+      "seconds": 23,
+      "cost": 0.0764021,
+      "agentError": null
+    },
+    {
+      "prompt": 2,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 21,
+      "cost": 0.0955545,
+      "agentError": null
+    },
+    {
+      "prompt": 3,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(8,3): error TS2305: Module '\"@officina/ui\"' has no exported member 'TabList'.",
+        "src/Screen.tsx(9,3): error TS2724: '\"@officina/ui\"' has no exported member named 'Tab'. Did you mean 'Tabs'?",
+        "src/Screen.tsx(10,3): error TS2305: Module '\"@officina/ui\"' has no exported member 'TabPanel'.",
+        "src/Screen.tsx(34,8): error TS2322: Type '{ children: Element[]; defaultValue: string; }' is not assignable to type 'IntrinsicAttributes & TabsProps'.",
+        "src/Screen.tsx(45,17): error TS2322: Type '{ label: string; value: string; onChange: (e: ChangeEvent<HTMLInputElement, Element>) => void; }' is not assignable to type 'IntrinsicAttributes & Omit<DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, \"ref\"> & RefAttributes<...>'.",
+        "src/Screen.tsx(52,17): error TS2322: Type '{ label: string; type: \"email\"; value: string; onChange: (e: ChangeEvent<HTMLInputElement, Element>) => void; }' is not assignable to type 'IntrinsicAttributes & Omit<DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, \"ref\"> & RefAttributes<...>'.",
+        "src/Screen.tsx(80,19): error TS2322: Type '{ \"aria-label\": \"Email notifications\" | \"Push notifications\" | \"Weekly digest\"; checked: boolean; onCheckedChange: (v: boolean) => void; }' is not assignable to type 'IntrinsicAttributes & SwitchProps & RefAttributes<HTMLButtonElement>'.",
+        "src/Screen.tsx(92,22): error TS2322: Type '{ label: string; type: \"password\"; }' is not assignable to type 'IntrinsicAttributes & Omit<DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, \"ref\"> & RefAttributes<...>'.",
+        "src/Screen.tsx(93,22): error TS2322: Type '{ label: string; type: \"password\"; }' is not assignable to type 'IntrinsicAttributes & Omit<DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, \"ref\"> & RefAttributes<...>'.",
+        "src/Screen.tsx(99,19): error TS2322: Type '{ \"aria-label\": string; checked: boolean; onCheckedChange: Dispatch<SetStateAction<boolean>>; }' is not assignable to type 'IntrinsicAttributes & SwitchProps & RefAttributes<HTMLButtonElement>'."
+      ],
+      "usageErrors": [
+        "8: \"@officina/ui\" does not export TabList. Use search_components to find the right component.",
+        "9: \"@officina/ui\" does not export Tab. Did you mean Tabs?",
+        "10: \"@officina/ui\" does not export TabPanel. Use search_components to find the right component.",
+        "34: Tabs needs the prop \"items\" (TabItem[]).",
+        "45: Input has no prop \"label\". It has no props of its own.",
+        "52: Input has no prop \"label\". It has no props of its own.",
+        "80: Switch has no prop \"onCheckedChange\". Its props: checked, description, disabled, invalid, label, name, onChange, required.",
+        "92: Input has no prop \"label\". It has no props of its own.",
+        "93: Input has no prop \"label\". It has no props of its own.",
+        "99: Switch has no prop \"onCheckedChange\". Its props: checked, description, disabled, invalid, label, name, onChange, required."
+      ],
+      "seconds": 22,
+      "cost": 0.0775592,
+      "agentError": null
+    },
+    {
+      "prompt": 3,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 24,
+      "cost": 0.11190870000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 4,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(54,17): error TS2322: Type '{ \"aria-labelledby\": string; checked: boolean; onCheckedChange: (v: boolean) => void; }' is not assignable to type 'IntrinsicAttributes & SwitchProps & RefAttributes<HTMLButtonElement>'."
+      ],
+      "usageErrors": [
+        "54: Switch has no prop \"onCheckedChange\". Its props: checked, description, disabled, invalid, label, name, onChange, required."
+      ],
+      "seconds": 18,
+      "cost": 0.0675883,
+      "agentError": null
+    },
+    {
+      "prompt": 4,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 18,
+      "cost": 0.0856016,
+      "agentError": null
+    },
+    {
+      "prompt": 5,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(59,13): error TS2322: Type '{ data: { month: string; revenue: number; }[]; xKey: string; yKeys: string[]; height: number; }' is not assignable to type 'IntrinsicAttributes & CartesianChartProps'."
+      ],
+      "usageErrors": [
+        "56: LineChart needs the prop \"series\" (ChartSeries[]).",
+        "59: LineChart has no prop \"yKeys\". Did you mean \"xKey\"? Its props: data, series, xKey, className, height, showLegend."
+      ],
+      "seconds": 21,
+      "cost": 0.0828934,
+      "agentError": null
+    },
+    {
+      "prompt": 5,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 20,
+      "cost": 0.0907371,
+      "agentError": null
+    },
+    {
+      "prompt": 6,
+      "condition": "baseline",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 23,
+      "cost": 0.0809067,
+      "agentError": null
+    },
+    {
+      "prompt": 6,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 16,
+      "cost": 0.0791457,
+      "agentError": null
+    },
+    {
+      "prompt": 7,
+      "condition": "baseline",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 21,
+      "cost": 0.0733985,
+      "agentError": null
+    },
+    {
+      "prompt": 7,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 14,
+      "cost": 0.067299,
+      "agentError": null
+    },
+    {
+      "prompt": 8,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(2,18): error TS2305: Module '\"@officina/ui\"' has no exported member 'Dialog'."
+      ],
+      "usageErrors": [
+        "2: \"@officina/ui\" does not export Dialog. Use search_components to find the right component."
+      ],
+      "seconds": 19,
+      "cost": 0.0667311,
+      "agentError": null
+    },
+    {
+      "prompt": 8,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 13,
+      "cost": 0.0675607,
+      "agentError": null
+    },
+    {
+      "prompt": 9,
+      "condition": "baseline",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 22,
+      "cost": 0.07425409999999999,
+      "agentError": null
+    },
+    {
+      "prompt": 9,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 22,
+      "cost": 0.10724009999999999,
+      "agentError": null
+    },
+    {
+      "prompt": 10,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(3,31): error TS2305: Module '\"@officina/ui\"' has no exported member 'Text'."
+      ],
+      "usageErrors": ["3: \"@officina/ui\" does not export Text. Did you mean Tilt?"],
+      "seconds": 27,
+      "cost": 0.08771670000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 10,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 17,
+      "cost": 0.08615220000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 11,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(28,11): error TS2741: Property 'from' is missing in type 'DateRange' but required in type 'import(\"/private/var/folders/0f/p0f4lvln4rs0rqlg3p1kmfdw0000gn/T/officina-eval-hON9eT/node_modules/react-day-picker/dist/esm/types/shared\").DateRange'.",
+        "src/Screen.tsx(29,11): error TS2322: Type '(r: DateRange) => void' is not assignable to type '(value: DateRange) => void'.",
+        "src/Screen.tsx(41,11): error TS2322: Type '(v: number) => void' is not assignable to type '(value: number | null) => void'."
+      ],
+      "usageErrors": [
+        "27: DateRangePicker has no prop \"label\". Its props: onChange, value, inline, locale, maxDate, minDate, placeholder, presets.",
+        "36: NumberInput has no prop \"label\". Its props: onChange, value, ariaLabel, disabled, invalid, max, min, name, placeholder, precision, required, showSteppers, size, step, suffix."
+      ],
+      "seconds": 19,
+      "cost": 0.0632736,
+      "agentError": null
+    },
+    {
+      "prompt": 11,
+      "condition": "mcp",
+      "written": true,
+      "compiles": false,
+      "realProps": true,
+      "typeErrors": [
+        "src/Screen.tsx(29,15): error TS2322: Type '{ id: string; value: DateRange; onChange: Dispatch<SetStateAction<DateRange>>; placeholder: string; minDate: Date; }' is not assignable to type 'IntrinsicAttributes & DateRangePickerProps'."
+      ],
+      "usageErrors": [],
+      "seconds": 17,
+      "cost": 0.0832718,
+      "agentError": null
+    },
+    {
+      "prompt": 12,
+      "condition": "baseline",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 24,
+      "cost": 0.0754722,
+      "agentError": null
+    },
+    {
+      "prompt": 12,
+      "condition": "mcp",
+      "written": true,
+      "compiles": false,
+      "realProps": true,
+      "typeErrors": [
+        "src/Screen.tsx(64,9): error TS2322: Type '{ \"aria-label\": string; messages: Message[]; onSend: (content: string) => void; typingIndicator: boolean; placeholder: string; emptyState: string; style: { width: string; maxWidth: number; height: string; }; }' is not assignable to type 'IntrinsicAttributes & ChatProps'."
+      ],
+      "usageErrors": [],
+      "seconds": 17,
+      "cost": 0.08178189999999999,
+      "agentError": null
+    },
+    {
+      "prompt": 13,
+      "condition": "baseline",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 27,
+      "cost": 0.084731,
+      "agentError": null
+    },
+    {
+      "prompt": 13,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 17,
+      "cost": 0.0740979,
+      "agentError": null
+    },
+    {
+      "prompt": 14,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(60,11): error TS2322: Type '(v: string) => void' is not assignable to type 'ChangeEventHandler<HTMLSelectElement, HTMLSelectElement>'.",
+        "src/Screen.tsx(69,11): error TS2322: Type '(v: number) => void' is not assignable to type '(value: number | null) => void'."
+      ],
+      "usageErrors": [
+        "58: Select has no prop \"label\". It has no props of its own.",
+        "61: Select has no prop \"options\". It has no props of its own.",
+        "65: NumberInput has no prop \"label\". Its props: onChange, value, ariaLabel, disabled, invalid, max, min, name, placeholder, precision, required, showSteppers, size, step, suffix."
+      ],
+      "seconds": 18,
+      "cost": 0.0680046,
+      "agentError": null
+    },
+    {
+      "prompt": 14,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 21,
+      "cost": 0.0921823,
+      "agentError": null
+    },
+    {
+      "prompt": 15,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(7,3): error TS2305: Module '\"@officina/ui\"' has no exported member 'MenuItem'.",
+        "src/Screen.tsx(8,3): error TS2724: '\"@officina/ui\"' has no exported member named 'MenuSeparator'. Did you mean 'Separator'?",
+        "src/Screen.tsx(9,3): error TS2305: Module '\"@officina/ui\"' has no exported member 'MenuTrigger'.",
+        "src/Screen.tsx(10,3): error TS2305: Module '\"@officina/ui\"' has no exported member 'MenuContent'.",
+        "src/Screen.tsx(61,12): error TS2741: Property 'sections' is missing in type '{ children: Element[]; }' but required in type 'MenuProps'."
+      ],
+      "usageErrors": [
+        "7: \"@officina/ui\" does not export MenuItem. Use search_components to find the right component.",
+        "8: \"@officina/ui\" does not export MenuSeparator. Did you mean Separator?",
+        "9: \"@officina/ui\" does not export MenuTrigger. Use search_components to find the right component.",
+        "10: \"@officina/ui\" does not export MenuContent. Use search_components to find the right component.",
+        "61: Menu needs the prop \"sections\" (DropdownSection[])."
+      ],
+      "seconds": 22,
+      "cost": 0.0700945,
+      "agentError": null
+    },
+    {
+      "prompt": 15,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 23,
+      "cost": 0.10637300000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 16,
+      "condition": "baseline",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 21,
+      "cost": 0.0735799,
+      "agentError": null
+    },
+    {
+      "prompt": 16,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 25,
+      "cost": 0.1090175,
+      "agentError": null
+    },
+    {
+      "prompt": 17,
+      "condition": "baseline",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 26,
+      "cost": 0.08525970000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 17,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 18,
+      "cost": 0.08791460000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 18,
+      "condition": "baseline",
+      "written": false,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": null,
+      "usageErrors": null,
+      "seconds": 15,
+      "cost": 0.055123,
+      "agentError": null
+    },
+    {
+      "prompt": 18,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 17,
+      "cost": 0.0868167,
+      "agentError": null
+    },
+    {
+      "prompt": 19,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(46,11): error TS2322: Type '{ min: number; max: number; step: number; value: [number, number]; onChange: (v: [number, number]) => void; \"aria-label\": string; }' is not assignable to type 'IntrinsicAttributes & SliderProps & RefAttributes<HTMLSpanElement>'."
+      ],
+      "usageErrors": ["41: Slider needs the prop \"onValueChange\" ((value: number[]) => void)."],
+      "seconds": 26,
+      "cost": 0.0824474,
+      "agentError": null
+    },
+    {
+      "prompt": 19,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 26,
+      "cost": 0.126424,
+      "agentError": null
+    },
+    {
+      "prompt": 20,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(6,8): error TS2741: Property 'items' is missing in type '{ children: Element[]; }' but required in type 'BreadcrumbProps'.",
+        "src/Screen.tsx(7,10): error TS2693: 'BreadcrumbItem' only refers to a type, but is being used as a value here.",
+        "src/Screen.tsx(7,40): error TS2693: 'BreadcrumbItem' only refers to a type, but is being used as a value here.",
+        "src/Screen.tsx(8,10): error TS2693: 'BreadcrumbItem' only refers to a type, but is being used as a value here.",
+        "src/Screen.tsx(8,52): error TS2693: 'BreadcrumbItem' only refers to a type, but is being used as a value here.",
+        "src/Screen.tsx(9,10): error TS2693: 'BreadcrumbItem' only refers to a type, but is being used as a value here.",
+        "src/Screen.tsx(9,52): error TS2693: 'BreadcrumbItem' only refers to a type, but is being used as a value here."
+      ],
+      "usageErrors": ["6: Breadcrumb needs the prop \"items\" (BreadcrumbItem[])."],
+      "seconds": 15,
+      "cost": 0.05854199999999999,
+      "agentError": null
+    },
+    {
+      "prompt": 20,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 14,
+      "cost": 0.0686256,
+      "agentError": null
+    },
+    {
+      "prompt": 21,
+      "condition": "baseline",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 20,
+      "cost": 0.06560450000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 21,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 16,
+      "cost": 0.0733788,
+      "agentError": null
+    },
+    {
+      "prompt": 22,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(2,18): error TS2724: '\"@officina/ui\"' has no exported member named 'Toast'. Did you mean 'toast'?"
+      ],
+      "usageErrors": ["2: \"@officina/ui\" does not export Toast. Did you mean toast?"],
+      "seconds": 17,
+      "cost": 0.0597284,
+      "agentError": null
+    },
+    {
+      "prompt": 22,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 25,
+      "cost": 0.1050708,
+      "agentError": null
+    },
+    {
+      "prompt": 23,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(23,9): error TS2322: Type '{ page: number; pageSize: number; total: number; onPageChange: Dispatch<SetStateAction<number>>; }' is not assignable to type 'IntrinsicAttributes & PaginationProps'."
+      ],
+      "usageErrors": [
+        "21: Pagination needs the prop \"totalPages\" (number).",
+        "23: Pagination has no prop \"pageSize\". Its props: onPageChange, page, totalPages, siblingCount.",
+        "24: Pagination has no prop \"total\". Its props: onPageChange, page, totalPages, siblingCount."
+      ],
+      "seconds": 18,
+      "cost": 0.0608957,
+      "agentError": null
+    },
+    {
+      "prompt": 23,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 13,
+      "cost": 0.054062099999999995,
+      "agentError": null
+    },
+    {
+      "prompt": 24,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(35,9): error TS2322: Type '(value: Theme) => void' is not assignable to type 'ChangeEventHandler<HTMLSelectElement, HTMLSelectElement>'."
+      ],
+      "usageErrors": [
+        "33: Select has no prop \"label\". It has no props of its own.",
+        "36: Select has no prop \"options\". It has no props of its own."
+      ],
+      "seconds": 17,
+      "cost": 0.05977790000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 24,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 19,
+      "cost": 0.0796095,
+      "agentError": null
+    },
+    {
+      "prompt": 25,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(3,3): error TS2305: Module '\"@officina/ui\"' has no exported member 'AccordionContent'.",
+        "src/Screen.tsx(5,3): error TS2305: Module '\"@officina/ui\"' has no exported member 'AccordionTrigger'.",
+        "src/Screen.tsx(45,8): error TS2322: Type '{ children: Element[]; type: string; collapsible: true; defaultValue: string; }' is not assignable to type 'IntrinsicAttributes & AccordionProps'.",
+        "src/Screen.tsx(47,12): error TS2693: 'AccordionItem' only refers to a type, but is being used as a value here.",
+        "src/Screen.tsx(50,13): error TS2693: 'AccordionItem' only refers to a type, but is being used as a value here."
+      ],
+      "usageErrors": [
+        "3: \"@officina/ui\" does not export AccordionContent. Did you mean AccordionItem?",
+        "5: \"@officina/ui\" does not export AccordionTrigger. Did you mean AccordionItem?",
+        "45: Accordion needs the prop \"items\" (AccordionItem[]).",
+        "45: Accordion has no prop \"type\". Its props: items, allowMultiple, className, defaultOpenIds.",
+        "45: Accordion has no prop \"collapsible\". Its props: items, allowMultiple, className, defaultOpenIds.",
+        "45: Accordion has no prop \"defaultValue\". Its props: items, allowMultiple, className, defaultOpenIds."
+      ],
+      "seconds": 18,
+      "cost": 0.0632081,
+      "agentError": null
+    },
+    {
+      "prompt": 25,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 12,
+      "cost": 0.054971900000000004,
+      "agentError": null
+    },
+    {
+      "prompt": 26,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(17,22): error TS2322: Type '{ label: string; currency: string; value: number | null; onChange: Dispatch<SetStateAction<number | null>>; }' is not assignable to type 'IntrinsicAttributes & Omit<NumberInputProps, \"prefix\" | \"step\" | \"precision\" | \"ariaLabel\"> & { currency: string; locale?: string | undefined; ariaLabel?: string | undefined; } & RefAttributes<...>'.",
+        "src/Screen.tsx(18,36): error TS2322: Type 'Date | null' is not assignable to type 'Date | DateRange | undefined'.",
+        "src/Screen.tsx(18,52): error TS2322: Type 'Dispatch<SetStateAction<Date | null>>' is not assignable to type '((date: Date | undefined) => void) | ((range: DateRange | undefined) => void)'.",
+        "src/Screen.tsx(20,9): error TS2322: Type '{ label: string; value: string; onChange: (e: ChangeEvent<HTMLTextAreaElement, Element>) => void; rows: number; }' is not assignable to type 'IntrinsicAttributes & Omit<DetailedHTMLProps<TextareaHTMLAttributes<HTMLTextAreaElement>, HTMLTextAreaElement>, \"ref\"> & RefAttributes<...>'."
+      ],
+      "usageErrors": [
+        "17: CurrencyInput has no prop \"label\". Its props: currency, onChange, value, ariaLabel, disabled, invalid, locale, max, min, name, placeholder, required, showSteppers, size, suffix.",
+        "20: Textarea has no prop \"label\". It has no props of its own."
+      ],
+      "seconds": 22,
+      "cost": 0.07283900000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 26,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 21,
+      "cost": 0.09394720000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 27,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(3,3): error TS2724: '\"@officina/ui\"' has no exported member named 'DropdownMenu'. Did you mean 'Dropdown'?",
+        "src/Screen.tsx(4,3): error TS2305: Module '\"@officina/ui\"' has no exported member 'DropdownMenuContent'.",
+        "src/Screen.tsx(5,3): error TS2724: '\"@officina/ui\"' has no exported member named 'DropdownMenuItem'. Did you mean 'DropdownItem'?",
+        "src/Screen.tsx(6,3): error TS2305: Module '\"@officina/ui\"' has no exported member 'DropdownMenuSeparator'.",
+        "src/Screen.tsx(7,3): error TS2305: Module '\"@officina/ui\"' has no exported member 'DropdownMenuTrigger'."
+      ],
+      "usageErrors": [
+        "3: \"@officina/ui\" does not export DropdownMenu. Did you mean DropDownTree?",
+        "4: \"@officina/ui\" does not export DropdownMenuContent. Use search_components to find the right component.",
+        "5: \"@officina/ui\" does not export DropdownMenuItem. Did you mean DropdownItem?",
+        "6: \"@officina/ui\" does not export DropdownMenuSeparator. Use search_components to find the right component.",
+        "7: \"@officina/ui\" does not export DropdownMenuTrigger. Use search_components to find the right component."
+      ],
+      "seconds": 17,
+      "cost": 0.0626316,
+      "agentError": null
+    },
+    {
+      "prompt": 27,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 13,
+      "cost": 0.065822,
+      "agentError": null
+    },
+    {
+      "prompt": 28,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(1,25): error TS2305: Module '\"@officina/ui\"' has no exported member 'Step'.",
+        "src/Screen.tsx(11,8): error TS2322: Type '{ children: Element[]; activeStep: number; }' is not assignable to type 'IntrinsicAttributes & StepperProps'."
+      ],
+      "usageErrors": [
+        "1: \"@officina/ui\" does not export Step. Use search_components to find the right component.",
+        "11: Stepper needs the prop \"current\" (number).",
+        "11: Stepper needs the prop \"steps\" (Step[]).",
+        "11: Stepper has no prop \"activeStep\". Its props: current, steps, onStepClick, orientation."
+      ],
+      "seconds": 15,
+      "cost": 0.0560584,
+      "agentError": null
+    },
+    {
+      "prompt": 28,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 14,
+      "cost": 0.0684367,
+      "agentError": null
+    },
+    {
+      "prompt": 29,
+      "condition": "baseline",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 18,
+      "cost": 0.06606640000000001,
+      "agentError": null
+    },
+    {
+      "prompt": 29,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 22,
+      "cost": 0.1143247,
+      "agentError": null
+    },
+    {
+      "prompt": 30,
+      "condition": "baseline",
+      "written": true,
+      "compiles": false,
+      "realProps": false,
+      "typeErrors": [
+        "src/Screen.tsx(14,11): error TS2322: Type '{ children: string; variant: \"warning\"; title: string; dismissible: true; onDismiss: () => void; }' is not assignable to type 'IntrinsicAttributes & Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, \"ref\"> & VariantProps<...> & { ...; }'."
+      ],
+      "usageErrors": ["14: Alert has no prop \"onDismiss\". Its props: dismissible, variant."],
+      "seconds": 17,
+      "cost": 0.059372499999999995,
+      "agentError": null
+    },
+    {
+      "prompt": 30,
+      "condition": "mcp",
+      "written": true,
+      "compiles": true,
+      "realProps": true,
+      "typeErrors": [],
+      "usageErrors": [],
+      "seconds": 13,
+      "cost": 0.0553568,
+      "agentError": null
+    }
+  ]
+}

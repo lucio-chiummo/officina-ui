@@ -86,8 +86,7 @@
         "defaultValue": null,
         "description": "Replace the default overflow trigger entirely."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ActionSheet": {
     "name": "ActionSheet",
@@ -128,8 +127,7 @@
         "defaultValue": null,
         "description": "Supporting text under the title."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ActivityFeed": {
     "name": "ActivityFeed",
@@ -225,8 +223,7 @@
         "defaultValue": null,
         "description": "Quick-start suggestion chips shown above the input."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Alert": {
     "name": "Alert",
@@ -246,8 +243,7 @@
         "defaultValue": "info",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "AnimatedList": {
     "name": "AnimatedList",
@@ -288,8 +284,7 @@
         "defaultValue": "0.04",
         "description": "Per-item enter delay for a cascading reveal."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "AnimatedNumber": {
     "name": "AnimatedNumber",
@@ -316,8 +311,7 @@
         "defaultValue": "(n) => Math.round(n).toLocaleString()",
         "description": "Format the displayed number. Defaults to locale integer formatting."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "AppBar": {
     "name": "AppBar",
@@ -337,20 +331,17 @@
         "defaultValue": "base",
         "description": "Background/foreground colour scheme."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "AppBarSection": {
     "name": "AppBarSection",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "AppBarTitle": {
     "name": "AppBarTitle",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "AreaChart": {
     "name": "AreaChart",
@@ -411,8 +402,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "AsyncSelect": {
     "name": "AsyncSelect",
@@ -523,8 +513,7 @@
         "defaultValue": null,
         "description": "Control size."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Avatar": {
     "name": "Avatar",
@@ -572,8 +561,7 @@
         "defaultValue": null,
         "description": "Image URL. Falls back to initials when absent or it fails to load."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "AvatarGroup": {
     "name": "AvatarGroup",
@@ -593,8 +581,7 @@
         "defaultValue": "md",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "AvatarStack": {
     "name": "AvatarStack",
@@ -628,8 +615,7 @@
         "defaultValue": "md",
         "description": "Size applied to every avatar in the stack. Defaults to `'md'`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Backdrop": {
     "name": "Backdrop",
@@ -649,8 +635,7 @@
         "defaultValue": "true",
         "description": "Whether the backdrop is shown."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Badge": {
     "name": "Badge",
@@ -684,8 +669,7 @@
         "defaultValue": null,
         "description": "Semantic colour. `error` is accepted as an alias of `danger`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Banner": {
     "name": "Banner",
@@ -740,8 +724,7 @@
         "defaultValue": null,
         "description": "Called when the dismiss button is clicked; omit to hide it."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "BarChart": {
     "name": "BarChart",
@@ -843,8 +826,7 @@
         "defaultValue": "1",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "BentoGrid": {
     "name": "BentoGrid",
@@ -857,8 +839,7 @@
         "defaultValue": "3",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "BorderBeam": {
     "name": "BorderBeam",
@@ -878,8 +859,7 @@
         "defaultValue": "2",
         "description": "Beam thickness in pixels."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "BottomNavigation": {
     "name": "BottomNavigation",
@@ -906,8 +886,7 @@
         "defaultValue": null,
         "description": "Value of the currently active destination."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Box": {
     "name": "Box",
@@ -920,8 +899,7 @@
         "defaultValue": "div",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Breadcrumb": {
     "name": "Breadcrumb",
@@ -941,8 +919,7 @@
         "defaultValue": "<ChevronRight className=\"oui:size-3\" />",
         "description": "Custom separator between items. Defaults to a chevron."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Button": {
     "name": "Button",
@@ -969,8 +946,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ButtonGroup": {
     "name": "ButtonGroup",
@@ -997,14 +973,12 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Calendar": {
     "name": "Calendar",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "CandlestickChart": {
     "name": "CandlestickChart",
@@ -1058,38 +1032,32 @@
         "defaultValue": "md",
         "description": "Inner padding scale."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "CardContent": {
     "name": "CardContent",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "CardDescription": {
     "name": "CardDescription",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "CardFooter": {
     "name": "CardFooter",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "CardHeader": {
     "name": "CardHeader",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "CardTitle": {
     "name": "CardTitle",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "Carousel": {
     "name": "Carousel",
@@ -1123,8 +1091,7 @@
         "defaultValue": "true",
         "description": "Show the dot pagination indicators."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Chat": {
     "name": "Chat",
@@ -1179,8 +1146,7 @@
         "defaultValue": "false",
         "description": "Show an animated typing indicator."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Checkbox": {
     "name": "Checkbox",
@@ -1249,8 +1215,7 @@
         "defaultValue": null,
         "description": "Marks the field as required for validation styling and `aria-required`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "CheckboxGroup": {
     "name": "CheckboxGroup",
@@ -1305,8 +1270,7 @@
         "defaultValue": "vertical",
         "description": "Stacking direction of the checkboxes. Defaults to `'vertical'`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Chip": {
     "name": "Chip",
@@ -1368,8 +1332,7 @@
         "defaultValue": "soft",
         "description": "Fill style: solid, soft, or outline."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "CircularProgress": {
     "name": "CircularProgress",
@@ -1410,8 +1373,7 @@
         "defaultValue": "8",
         "description": "Ring stroke width in pixels."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ClickAwayListener": {
     "name": "ClickAwayListener",
@@ -1424,8 +1386,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "CodeBlock": {
     "name": "CodeBlock",
@@ -1535,8 +1496,7 @@
         "defaultValue": "auto",
         "description": "Colour theme; `auto` follows the app theme."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Collapsible": {
     "name": "Collapsible",
@@ -1556,8 +1516,7 @@
         "defaultValue": null,
         "description": "Whether the panel starts open."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ColorPicker": {
     "name": "ColorPicker",
@@ -1612,8 +1571,7 @@
         "defaultValue": "[\n  '#6366f1', // indigo  (default)\n  '#7c3aed', // violet\n  '#2563eb', // blue\n  '#0891b2', // cyan\n  '#059669', // emerald\n  '#16a34a', // green\n  '#d97706', // amber\n  '#dc2626', // red\n  '#db2777', // pink\n  '#0f172a', // slate-near-black\n]",
         "description": "Swatch presets shown for quick selection. Falls back to a default palette."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ColumnsToggle": {
     "name": "ColumnsToggle",
@@ -1744,8 +1702,7 @@
         "defaultValue": "md",
         "description": "Control size."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "CommandPalette": {
     "name": "CommandPalette",
@@ -1854,8 +1811,7 @@
         "defaultValue": null,
         "description": "When set, user must type this value to enable the confirm button."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Container": {
     "name": "Container",
@@ -1868,8 +1824,7 @@
         "defaultValue": "xl",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ContextMenu": {
     "name": "ContextMenu",
@@ -1889,8 +1844,7 @@
         "defaultValue": null,
         "description": "Menu entries, including separators and nested items."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "CopyButton": {
     "name": "CopyButton",
@@ -1931,8 +1885,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "CopyField": {
     "name": "CopyField",
@@ -1994,8 +1947,7 @@
         "defaultValue": "true",
         "description": "Truncate the displayed value with an ellipsis when it overflows."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "CountdownTimer": {
     "name": "CountdownTimer",
@@ -2126,8 +2078,7 @@
         "defaultValue": null,
         "description": "Unit suffix shown inside the field (e.g. \"%\")."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "DataGrid": {
     "name": "DataGrid",
@@ -2196,8 +2147,7 @@
         "defaultValue": null,
         "description": "Keep the header visible while scrolling."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "DataTable": {
     "name": "DataTable",
@@ -2301,8 +2251,7 @@
         "defaultValue": null,
         "description": "Custom toolbar rendered above the table."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "DatePicker": {
     "name": "DatePicker",
@@ -2364,8 +2313,7 @@
         "defaultValue": null,
         "description": "Placeholder text when no date is selected.\nPlaceholder text when no range is selected."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "DateRange": {
     "name": "DateRange",
@@ -2500,8 +2448,7 @@
         "defaultValue": "[]",
         "description": "Quick-select preset ranges shown beside the calendar."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "DateTimePicker": {
     "name": "DateTimePicker",
@@ -2569,8 +2516,7 @@
         "defaultValue": "Start time",
         "description": "Label for the start date-time field."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "DescriptionList": {
     "name": "DescriptionList",
@@ -2590,8 +2536,7 @@
         "defaultValue": "inline",
         "description": "`stacked` puts the term above the value; `inline` puts them side by side."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "DiffViewer": {
     "name": "DiffViewer",
@@ -2693,8 +2638,7 @@
         "defaultValue": "md",
         "description": "Panel width preset. Defaults to `'md'`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Dropdown": {
     "name": "Dropdown",
@@ -2721,8 +2665,7 @@
         "defaultValue": "end",
         "description": "Menu alignment relative to the trigger. Defaults to `'start'`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "DropDownTree": {
     "name": "DropDownTree",
@@ -2777,8 +2720,7 @@
         "defaultValue": "Select…",
         "description": "Placeholder text when nothing is selected."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Editor": {
     "name": "Editor",
@@ -2805,8 +2747,7 @@
         "defaultValue": null,
         "description": "Placeholder shown while the editor is empty."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "EmptyState": {
     "name": "EmptyState",
@@ -2840,8 +2781,7 @@
         "defaultValue": "md",
         "description": "Overall scale of the block."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ErrorState": {
     "name": "ErrorState",
@@ -2861,8 +2801,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ExportToolbar": {
     "name": "ExportToolbar",
@@ -2992,8 +2931,7 @@
         "defaultValue": null,
         "description": "Marks the field required (adds the required indicator)."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Fieldset": {
     "name": "Fieldset",
@@ -3020,8 +2958,7 @@
         "defaultValue": null,
         "description": "Fieldset legend / group title."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "FileItem": {
     "name": "FileItem",
@@ -3083,8 +3020,7 @@
         "defaultValue": "idle",
         "description": "Current upload state — drives the status icon and styling."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "FileUpload": {
     "name": "FileUpload",
@@ -3272,8 +3208,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "FilterBar": {
     "name": "FilterBar",
@@ -3300,8 +3235,7 @@
         "defaultValue": null,
         "description": "Saved-views control rendered in the bar."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "FilterBuilder": {
     "name": "FilterBuilder",
@@ -3511,8 +3445,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Form": {
     "name": "Form",
@@ -3532,8 +3465,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "FormActions": {
     "name": "FormActions",
@@ -3553,8 +3485,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "FormControl": {
     "name": "FormControl",
@@ -3588,14 +3519,12 @@
         "defaultValue": "false",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "FormError": {
     "name": "FormError",
     "description": "",
     "props": [],
-    "forwardsInherited": true,
     "inheritsElement": "p"
   },
   "FormGrid": {
@@ -3609,8 +3538,7 @@
         "defaultValue": "2",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "FormHelperText": {
     "name": "FormHelperText",
@@ -3623,8 +3551,7 @@
         "defaultValue": "muted",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "FormLabel": {
     "name": "FormLabel",
@@ -3644,8 +3571,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "FunnelChart": {
     "name": "FunnelChart",
@@ -3761,8 +3687,7 @@
         "defaultValue": "arc",
         "description": "Visual style: arc (270° dial), semi (180° half circle), linear (horizontal bar)."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "GaugeChart": {
     "name": "GaugeChart",
@@ -3844,8 +3769,7 @@
         "defaultValue": "linear-gradient(90deg, var(--color-accent), var(--color-info), var(--color-accent))",
         "description": "Override the gradient. Defaults to an accent → info token sweep."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Grid": {
     "name": "Grid",
@@ -3872,8 +3796,7 @@
         "defaultValue": null,
         "description": "Min cell width (px) for an auto-responsive grid. Overrides `columns`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "HeatmapChart": {
     "name": "HeatmapChart",
@@ -3989,8 +3912,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ImageCropper": {
     "name": "ImageCropper",
@@ -4078,8 +4000,7 @@
         "defaultValue": "8",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ImageListItem": {
     "name": "ImageListItem",
@@ -4092,8 +4013,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ImagePreview": {
     "name": "ImagePreview",
@@ -4155,8 +4075,7 @@
         "defaultValue": "idle",
         "description": "Current upload state — drives the overlay and styling."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "InfiniteScroll": {
     "name": "InfiniteScroll",
@@ -4252,14 +4171,12 @@
         "defaultValue": "info",
         "description": "Semantic tone driving color and default icon. Defaults to `'info'`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Input": {
     "name": "Input",
     "description": "",
     "props": [],
-    "forwardsInherited": true,
     "inheritsElement": "input"
   },
   "InputGroup": {
@@ -4273,8 +4190,7 @@
         "defaultValue": null,
         "description": "Trailing addon rendered after the input."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "JSONViewer": {
     "name": "JSONViewer",
@@ -4341,7 +4257,6 @@
     "name": "Kbd",
     "description": "",
     "props": [],
-    "forwardsInherited": true,
     "inheritsElement": "kbd"
   },
   "LineChart": {
@@ -4410,20 +4325,17 @@
         "defaultValue": "plain",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ListDivider": {
     "name": "ListDivider",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "ListItem": {
     "name": "ListItem",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "ListItemButton": {
     "name": "ListItemButton",
@@ -4436,8 +4348,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ListItemContent": {
     "name": "ListItemContent",
@@ -4450,20 +4361,17 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ListItemDecorator": {
     "name": "ListItemDecorator",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "ListSubheader": {
     "name": "ListSubheader",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "LoadingOverlay": {
     "name": "LoadingOverlay",
@@ -4504,8 +4412,7 @@
         "defaultValue": "md",
         "description": "Spinner size. Defaults to `'md'`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "LoadingState": {
     "name": "LoadingState",
@@ -4518,8 +4425,7 @@
         "defaultValue": "Loading…",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Map": {
     "name": "Map",
@@ -4551,8 +4457,7 @@
   "Markdown": {
     "name": "Markdown",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "Marquee": {
     "name": "Marquee",
@@ -4565,8 +4470,7 @@
         "defaultValue": "24",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "MaskedInput": {
     "name": "MaskedInput",
@@ -4635,8 +4539,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Masonry": {
     "name": "Masonry",
@@ -4656,14 +4559,12 @@
         "defaultValue": "12",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "MasonryItem": {
     "name": "MasonryItem",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "Megamenu": {
     "name": "Megamenu",
@@ -4690,8 +4591,7 @@
         "defaultValue": null,
         "description": "Optional footer content below the columns."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "MentionInput": {
     "name": "MentionInput",
@@ -4745,8 +4645,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "MetadataList": {
     "name": "MetadataList",
@@ -4766,8 +4665,7 @@
         "defaultValue": "1",
         "description": "Number of grid columns."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Meter": {
     "name": "Meter",
@@ -4829,8 +4727,7 @@
         "defaultValue": null,
         "description": "Right-aligned value caption (e.g. \"12 of 25 GB\")."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Modal": {
     "name": "Modal",
@@ -4864,8 +4761,7 @@
         "defaultValue": null,
         "description": "Supporting text rendered under the title."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "MotionPreset": {
     "name": "MotionPreset",
@@ -4885,8 +4781,7 @@
         "defaultValue": "fadeIn",
         "description": "Named animation preset (fadeIn, slideUp, …). Defaults to \"fadeIn\"."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "MultiColumnCombobox": {
     "name": "MultiColumnCombobox",
@@ -4962,8 +4857,7 @@
         "defaultValue": "Search…",
         "description": "Placeholder when nothing is selected."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "MultiSelect": {
     "name": "MultiSelect",
@@ -5067,8 +4961,7 @@
         "defaultValue": null,
         "description": "Control size."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "MultiViewCalendar": {
     "name": "MultiViewCalendar",
@@ -5102,8 +4995,7 @@
         "defaultValue": null,
         "description": "Number of months rendered side by side. Defaults to `2`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "NavigationMenu": {
     "name": "NavigationMenu",
@@ -5177,8 +5069,7 @@
         "defaultValue": null,
         "description": "Mark as unread (adds an emphasis indicator)."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "NotificationCenter": {
     "name": "NotificationCenter",
@@ -5240,8 +5131,7 @@
         "defaultValue": null,
         "description": "Called when the \"see all\" footer link is pressed."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "NumberInput": {
     "name": "NumberInput",
@@ -5352,8 +5242,7 @@
         "defaultValue": null,
         "description": "Unit suffix shown inside the field (e.g. \"%\")."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "OnboardingTour": {
     "name": "OnboardingTour",
@@ -5412,8 +5301,7 @@
   "PageBody": {
     "name": "PageBody",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "PageHeader": {
     "name": "PageHeader",
@@ -5440,8 +5328,7 @@
         "defaultValue": null,
         "description": "Supporting text below the title."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "PageSection": {
     "name": "PageSection",
@@ -5461,8 +5348,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Pagination": {
     "name": "Pagination",
@@ -5496,8 +5382,7 @@
         "defaultValue": "1",
         "description": "Page buttons shown either side of the current page."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Panel": {
     "name": "Panel",
@@ -5580,8 +5465,7 @@
         "defaultValue": "hidden",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "PanelHandle": {
     "name": "PanelHandle",
@@ -5608,8 +5492,7 @@
         "defaultValue": null,
         "description": "Ref attached to the root `HTMLDivElement`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Paper": {
     "name": "Paper",
@@ -5629,8 +5512,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "PasswordInput": {
     "name": "PasswordInput",
@@ -5664,8 +5546,7 @@
         "defaultValue": null,
         "description": "Show a live password-strength meter below the field."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "PhoneInput": {
     "name": "PhoneInput",
@@ -5678,8 +5559,7 @@
         "defaultValue": null,
         "description": "Marks the field invalid for validation styling and `aria-invalid`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "PieChart": {
     "name": "PieChart",
@@ -5789,8 +5669,7 @@
         "defaultValue": null,
         "description": "Marks the field as required for validation styling and `aria-required`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Player": {
     "name": "Player",
@@ -5817,8 +5696,7 @@
         "defaultValue": null,
         "description": "Poster image shown before playback."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Popover": {
     "name": "Popover",
@@ -5887,8 +5765,7 @@
         "defaultValue": "8",
         "description": "Gap in pixels between trigger and panel."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Popper": {
     "name": "Popper",
@@ -5922,8 +5799,7 @@
         "defaultValue": "bottom-start",
         "description": "Preferred placement relative to the anchor."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Portal": {
     "name": "Portal",
@@ -5963,8 +5839,7 @@
         "defaultValue": null,
         "description": "Use muted foreground colour instead of the accent."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Progress": {
     "name": "Progress",
@@ -6019,8 +5894,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "PropertyItem": {
     "name": "PropertyItem",
@@ -6061,8 +5935,7 @@
         "defaultValue": "horizontal",
         "description": "Layout of label vs value; inherited from the list by default."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "PropertyList": {
     "name": "PropertyList",
@@ -6103,8 +5976,7 @@
         "defaultValue": "horizontal",
         "description": "`horizontal` puts label and value side by side; `vertical` stacks them."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "QRCode": {
     "name": "QRCode",
@@ -6131,8 +6003,7 @@
         "defaultValue": "160",
         "description": "Module size in pixels."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "RadarChart": {
     "name": "RadarChart",
@@ -6228,8 +6099,7 @@
         "defaultValue": null,
         "description": "Marks the field as required for validation styling and `aria-required`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "RadioGroup": {
     "name": "RadioGroup",
@@ -6291,8 +6161,7 @@
         "defaultValue": null,
         "description": "Plain radios or selectable cards."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "RangeFilter": {
     "name": "RangeFilter",
@@ -6430,8 +6299,7 @@
         "defaultValue": "1",
         "description": "Step increment between values."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Rating": {
     "name": "Rating",
@@ -6493,14 +6361,12 @@
         "defaultValue": "md",
         "description": "Star size."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "registerCommands": {
     "name": "registerCommands",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "ResizablePanels": {
     "name": "ResizablePanels",
@@ -6520,8 +6386,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Ripple": {
     "name": "Ripple",
@@ -6534,8 +6399,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "RowActions": {
     "name": "RowActions",
@@ -6569,8 +6433,7 @@
         "defaultValue": "sm",
         "description": "Size of the action buttons. Defaults to `'md'`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "SankeyChart": {
     "name": "SankeyChart",
@@ -6687,8 +6550,7 @@
         "defaultValue": null,
         "description": "Label for the update-current-view action."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ScatterChart": {
     "name": "ScatterChart",
@@ -6805,8 +6667,7 @@
         "defaultValue": "['day', 'week', 'month', 'agenda']",
         "description": "Views the user can switch between."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Scrollbar": {
     "name": "Scrollbar",
@@ -6840,8 +6701,7 @@
         "defaultValue": null,
         "description": "OverlayScrollbars options."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ScrollSpy": {
     "name": "ScrollSpy",
@@ -6875,8 +6735,7 @@
         "defaultValue": null,
         "description": "Root margin handed to IntersectionObserver — tune when a section counts as active."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "SearchFilter": {
     "name": "SearchFilter",
@@ -6917,8 +6776,7 @@
         "defaultValue": null,
         "description": "Placeholder text for the search input."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "SearchInput": {
     "name": "SearchInput",
@@ -6973,14 +6831,12 @@
         "defaultValue": "true",
         "description": "Show a clear (×) button when there is a value."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Select": {
     "name": "Select",
     "description": "",
     "props": [],
-    "forwardsInherited": true,
     "inheritsElement": "select"
   },
   "Separator": {
@@ -7001,8 +6857,7 @@
         "defaultValue": "horizontal",
         "description": "Divider axis. Defaults to horizontal."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Sheet": {
     "name": "Sheet",
@@ -7022,8 +6877,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Shortcut": {
     "name": "Shortcut",
@@ -7043,8 +6897,7 @@
         "defaultValue": "false",
         "description": "Render `+` separators between keys."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "SignaturePad": {
     "name": "SignaturePad",
@@ -7098,8 +6951,7 @@
         "defaultValue": null,
         "description": "Explicit width (px number or CSS length)."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "SkeletonRow": {
     "name": "SkeletonRow",
@@ -7112,8 +6964,7 @@
         "defaultValue": "3",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Slider": {
     "name": "Slider",
@@ -7189,8 +7040,7 @@
         "defaultValue": "1",
         "description": "Step increment. Defaults to 1."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "SortableList": {
     "name": "SortableList",
@@ -7258,8 +7108,7 @@
         "defaultValue": "120",
         "description": "Width in pixels."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "SpeedDial": {
     "name": "SpeedDial",
@@ -7286,8 +7135,7 @@
         "defaultValue": null,
         "description": "Custom trigger icon. Defaults to a plus."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Spinner": {
     "name": "Spinner",
@@ -7307,8 +7155,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "SplitButton": {
     "name": "SplitButton",
@@ -7349,8 +7196,7 @@
         "defaultValue": "primary",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Spotlight": {
     "name": "Spotlight",
@@ -7425,8 +7271,7 @@
         "defaultValue": "280",
         "description": "Glow radius in pixels."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Stack": {
     "name": "Stack",
@@ -7474,8 +7319,7 @@
         "defaultValue": null,
         "description": "Allow children to wrap onto multiple lines."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "StackedBarChart": {
     "name": "StackedBarChart",
@@ -7578,8 +7422,7 @@
         "defaultValue": null,
         "description": "Series rendered as an inline trend sparkline."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "StatusDot": {
     "name": "StatusDot",
@@ -7599,8 +7442,7 @@
         "defaultValue": "neutral",
         "description": "Semantic colour of the dot."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "StatusLabel": {
     "name": "StatusLabel",
@@ -7641,8 +7483,7 @@
         "defaultValue": "plain",
         "description": "`plain` is dot + text on the surface; `soft` wraps it in a tinted pill."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Stepper": {
     "name": "Stepper",
@@ -7676,8 +7517,7 @@
         "defaultValue": "horizontal",
         "description": "Layout direction. Defaults to `'horizontal'`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "SwatchPicker": {
     "name": "SwatchPicker",
@@ -7718,8 +7558,7 @@
         "defaultValue": "md",
         "description": "Swatch size. Defaults to `'md'`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Switch": {
     "name": "Switch",
@@ -7781,8 +7620,7 @@
         "defaultValue": null,
         "description": "Marks the field as required for validation styling and `aria-required`."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "SwitchGroup": {
     "name": "SwitchGroup",
@@ -7823,56 +7661,47 @@
         "defaultValue": null,
         "description": "Disables every switch in the group."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Table": {
     "name": "Table",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "TableBody": {
     "name": "TableBody",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "TableCaption": {
     "name": "TableCaption",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "TableCell": {
     "name": "TableCell",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "TableFooter": {
     "name": "TableFooter",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "TableHead": {
     "name": "TableHead",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "TableHeader": {
     "name": "TableHeader",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "TableRow": {
     "name": "TableRow",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "TableToolbar": {
     "name": "TableToolbar",
@@ -7954,8 +7783,7 @@
         "defaultValue": "underline",
         "description": "Visual style of the tab strip."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Tag": {
     "name": "Tag",
@@ -7975,8 +7803,7 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "TagInput": {
     "name": "TagInput",
@@ -8059,14 +7886,12 @@
         "defaultValue": null,
         "description": "Validate a candidate tag; return an error string to reject it."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Textarea": {
     "name": "Textarea",
     "description": "",
     "props": [],
-    "forwardsInherited": true,
     "inheritsElement": "textarea"
   },
   "TextareaAutosize": {
@@ -8087,8 +7912,7 @@
         "defaultValue": "2",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Tilt": {
     "name": "Tilt",
@@ -8108,8 +7932,7 @@
         "defaultValue": "1.02",
         "description": "Scale applied while hovering."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Timeline": {
     "name": "Timeline",
@@ -8129,8 +7952,7 @@
         "defaultValue": "vertical",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "TimePicker": {
     "name": "TimePicker",
@@ -8219,8 +8041,7 @@
         "defaultValue": "ghost",
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "ToggleGroup": {
     "name": "ToggleGroup",
@@ -8261,8 +8082,7 @@
         "defaultValue": null,
         "description": "Accessible label for the group (maps to `aria-label`)."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Toolbar": {
     "name": "Toolbar",
@@ -8330,8 +8150,7 @@
         "defaultValue": "6",
         "description": "Gap in pixels between trigger and tooltip."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "TransferList": {
     "name": "TransferList",
@@ -8434,8 +8253,7 @@
         "defaultValue": null,
         "description": "Highlighted row id."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "TreemapChart": {
     "name": "TreemapChart",
@@ -8489,8 +8307,7 @@
         "defaultValue": null,
         "description": "Called with the node id when a node is selected."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Typography": {
     "name": "Typography",
@@ -8566,14 +8383,12 @@
         "defaultValue": null,
         "description": ""
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "useCommandStore": {
     "name": "useCommandStore",
     "description": "",
-    "props": [],
-    "forwardsInherited": true
+    "props": []
   },
   "useFormControl": {
     "name": "useFormControl",
@@ -8729,8 +8544,7 @@
         "defaultValue": "50",
         "description": "Stack order among multiple windows."
       }
-    ],
-    "forwardsInherited": true
+    ]
   },
   "Wizard": {
     "name": "Wizard",
@@ -8778,7 +8592,6 @@
         "defaultValue": "horizontal",
         "description": "Layout of the step indicator."
       }
-    ],
-    "forwardsInherited": true
+    ]
   }
 }

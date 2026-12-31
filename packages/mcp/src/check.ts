@@ -163,6 +163,7 @@ function checkElement(
     if (!prop) {
       const passes =
         REACT_PROPS.has(name) ||
+        (component.otherProps?.includes(name) ?? false) ||
         (component.forwardsInherited &&
           (inherited.has(name) || name.startsWith('aria-') || name.startsWith('data-')));
       if (!passes) {

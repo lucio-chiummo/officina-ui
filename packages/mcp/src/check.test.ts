@@ -30,6 +30,25 @@ describe('checkUsage', () => {
     expect(issue).toMatch(/^error: Button has no prop "isLoadin". Did you mean "isLoading"\?/);
   });
 
+  it('flags HTML attributes on components that do not forward them', () => {
+    // Found by the agent eval: both compile errors passed the check before.
+    expect(
+      messages(`
+        import { DateRangePicker } from '@officina/ui/date-picker';
+        export const A = () => <DateRangePicker id="dates" className="w-full" value={{ from: undefined }} onChange={() => {}} />;
+      `),
+    ).toEqual([expect.stringMatching(/^error: DateRangePicker has no prop "id"/)]);
+    expect(
+      messages(`
+        import { Chat } from '@officina/ui/chat';
+        export const A = () => <Chat aria-label="Support" style={{}} messages={[]} onSend={() => {}} />;
+      `),
+    ).toEqual([
+      expect.stringMatching(/^error: Chat has no prop "aria-label"/),
+      expect.stringMatching(/^error: Chat has no prop "style"/),
+    ]);
+  });
+
   it('flags values outside a fixed set', () => {
     expect(
       messages(`

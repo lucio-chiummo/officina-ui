@@ -95,7 +95,9 @@
      "description": "Replace the default overflow trigger entirely."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "ActionSheet": {
    "name": "ActionSheet",
@@ -139,7 +141,10 @@
      "description": "Supporting text under the title."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "title"
+   ]
   },
   "ActivityFeed": {
    "name": "ActivityFeed",
@@ -240,7 +245,9 @@
      "description": "Quick-start suggestion chips shown above the input."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Alert": {
    "name": "Alert",
@@ -263,7 +270,10 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "title"
+   ]
   },
   "AnimatedList": {
    "name": "AnimatedList",
@@ -307,7 +317,9 @@
      "description": "Per-item enter delay for a cascading reveal."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "AnimatedNumber": {
    "name": "AnimatedNumber",
@@ -556,7 +568,13 @@
      "description": "Control size."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "Avatar": {
    "name": "Avatar",
@@ -785,7 +803,10 @@
      "description": "Called when the dismiss button is clicked; omit to hide it."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "title"
+   ]
   },
   "BarChart": {
    "name": "BarChart",
@@ -933,7 +954,10 @@
      "description": "Beam thickness in pixels."
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "color"
+   ]
   },
   "BottomNavigation": {
    "name": "BottomNavigation",
@@ -963,7 +987,9 @@
      "description": "Value of the currently active destination."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Box": {
    "name": "Box",
@@ -1002,7 +1028,9 @@
      "description": "Custom separator between items. Defaults to a chevron."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Button": {
    "name": "Button",
@@ -1062,7 +1090,9 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Calendar": {
    "name": "Calendar",
@@ -1070,7 +1100,10 @@
    "description": "Full month/week/day event calendar built on react-big-calendar, for scheduling UIs.",
    "page": "components/calendar",
    "props": [],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "className"
+   ]
   },
   "CandlestickChart": {
    "name": "CandlestickChart",
@@ -1206,7 +1239,9 @@
      "description": "Show the dot pagination indicators."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Chat": {
    "name": "Chat",
@@ -1264,7 +1299,9 @@
      "description": "Show an animated typing indicator."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Checkbox": {
    "name": "Checkbox",
@@ -1336,7 +1373,13 @@
      "description": "Marks the field as required for validation styling and `aria-required`."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "defaultChecked",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "CheckboxGroup": {
    "name": "CheckboxGroup",
@@ -1394,7 +1437,11 @@
      "description": "Stacking direction of the checkboxes. Defaults to `'vertical'`."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-label",
+    "aria-labelledby",
+    "className"
+   ]
   },
   "Chip": {
    "name": "Chip",
@@ -1519,7 +1566,9 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "CodeBlock": {
    "name": "CodeBlock",
@@ -1634,7 +1683,9 @@
      "description": "Colour theme; `auto` follows the app theme."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Collapsible": {
    "name": "Collapsible",
@@ -1657,7 +1708,9 @@
      "description": "Whether the panel starts open."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "title"
+   ]
   },
   "ColorPicker": {
    "name": "ColorPicker",
@@ -1715,7 +1768,13 @@
      "description": "Swatch presets shown for quick selection. Falls back to a default palette."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "ColumnsToggle": {
    "name": "ColumnsToggle",
@@ -1851,7 +1910,13 @@
      "description": "Control size."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "CommandPalette": {
    "name": "CommandPalette",
@@ -1967,7 +2032,9 @@
      "description": "When set, user must type this value to enable the confirm button."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "title"
+   ]
   },
   "Container": {
    "name": "Container",
@@ -2006,7 +2073,9 @@
      "description": "Menu entries, including separators and nested items."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "CopyButton": {
    "name": "CopyButton",
@@ -2050,7 +2119,10 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "value"
+   ]
   },
   "CopyField": {
    "name": "CopyField",
@@ -2115,7 +2187,9 @@
      "description": "Truncate the displayed value with an ellipsis when it overflows."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "CountdownTimer": {
    "name": "CountdownTimer",
@@ -2251,7 +2325,13 @@
      "description": "Unit suffix shown inside the field (e.g. \"%\")."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "DataGrid": {
    "name": "DataGrid",
@@ -2323,7 +2403,9 @@
      "description": "Keep the header visible while scrolling."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "DataTable": {
    "name": "DataTable",
@@ -2430,7 +2512,9 @@
      "description": "Custom toolbar rendered above the table."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "DatePicker": {
    "name": "DatePicker",
@@ -2535,7 +2619,13 @@
      ]
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "DateRangeFilter": {
    "name": "DateRangeFilter",
@@ -2650,7 +2740,9 @@
      "description": "Quick-select preset ranges shown beside the calendar."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "DateTimePicker": {
    "name": "DateTimePicker",
@@ -2723,7 +2815,9 @@
      "description": "Label for the start date-time field."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "DescriptionList": {
    "name": "DescriptionList",
@@ -2855,7 +2949,9 @@
      "description": "Panel width preset. Defaults to `'md'`."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "title"
+   ]
   },
   "Dropdown": {
    "name": "Dropdown",
@@ -2885,7 +2981,9 @@
      "description": "Menu alignment relative to the trigger. Defaults to `'start'`."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "DropDownTree": {
    "name": "DropDownTree",
@@ -2943,7 +3041,9 @@
      "description": "Placeholder text when nothing is selected."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Editor": {
    "name": "Editor",
@@ -2973,7 +3073,9 @@
      "description": "Placeholder shown while the editor is empty."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "EmptyState": {
    "name": "EmptyState",
@@ -3010,7 +3112,10 @@
      "description": "Overall scale of the block."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "title"
+   ]
   },
   "ErrorState": {
    "name": "ErrorState",
@@ -3033,7 +3138,10 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "title"
+   ]
   },
   "ExportToolbar": {
    "name": "ExportToolbar",
@@ -3170,7 +3278,10 @@
      "description": "Marks the field required (adds the required indicator)."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "id"
+   ]
   },
   "Fieldset": {
    "name": "Fieldset",
@@ -3265,7 +3376,9 @@
      "description": "Current upload state — drives the status icon and styling."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "FileUpload": {
    "name": "FileUpload",
@@ -3456,7 +3569,14 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "FilterBar": {
    "name": "FilterBar",
@@ -3486,7 +3606,9 @@
      "description": "Saved-views control rendered in the bar."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "FilterBuilder": {
    "name": "FilterBuilder",
@@ -3772,7 +3894,10 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "id"
+   ]
   },
   "FormError": {
    "name": "FormError",
@@ -3959,7 +4084,10 @@
      "description": "Visual style: arc (270° dial), semi (180° half circle), linear (horizontal bar)."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "color"
+   ]
   },
   "GaugeChart": {
    "name": "GaugeChart",
@@ -4199,7 +4327,10 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "aria-label"
+   ]
   },
   "ImageCropper": {
    "name": "ImageCropper",
@@ -4375,7 +4506,9 @@
      "description": "Current upload state — drives the overlay and styling."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "InfiniteScroll": {
    "name": "InfiniteScroll",
@@ -4501,7 +4634,10 @@
      "description": "Trailing addon rendered after the input."
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "prefix"
+   ]
   },
   "JSONViewer": {
    "name": "JSONViewer",
@@ -4696,7 +4832,10 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "title"
+   ]
   },
   "ListItemDecorator": {
    "name": "ListItemDecorator",
@@ -4756,7 +4895,9 @@
      "description": "Spinner size. Defaults to `'md'`."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "LoadingState": {
    "name": "LoadingState",
@@ -4772,7 +4913,9 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Map": {
    "name": "Map",
@@ -4809,7 +4952,9 @@
    "description": "Render a Markdown string as sanitized, prose-styled HTML with GitHub-flavored syntax.",
    "page": "components/markdown",
    "props": [],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Marquee": {
    "name": "Marquee",
@@ -4825,7 +4970,9 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "MaskedInput": {
    "name": "MaskedInput",
@@ -4897,7 +5044,14 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "aria-label",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "Masonry": {
    "name": "Masonry",
@@ -4958,7 +5112,9 @@
      "description": "Optional footer content below the columns."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "MentionInput": {
    "name": "MentionInput",
@@ -5017,7 +5173,9 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "MetadataList": {
    "name": "MetadataList",
@@ -5040,7 +5198,9 @@
      "description": "Number of grid columns."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Meter": {
    "name": "Meter",
@@ -5105,7 +5265,10 @@
      "description": "Right-aligned value caption (e.g. \"12 of 25 GB\")."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-label",
+    "className"
+   ]
   },
   "Modal": {
    "name": "Modal",
@@ -5142,7 +5305,10 @@
      "description": "Supporting text rendered under the title."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "title"
+   ]
   },
   "MotionPreset": {
    "name": "MotionPreset",
@@ -5165,7 +5331,281 @@
      "description": "Named animation preset (fadeIn, slideUp, …). Defaults to \"fadeIn\"."
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "about",
+    "accessKey",
+    "aria-activedescendant",
+    "aria-atomic",
+    "aria-autocomplete",
+    "aria-braillelabel",
+    "aria-brailleroledescription",
+    "aria-busy",
+    "aria-checked",
+    "aria-colcount",
+    "aria-colindex",
+    "aria-colindextext",
+    "aria-colspan",
+    "aria-controls",
+    "aria-current",
+    "aria-describedby",
+    "aria-description",
+    "aria-details",
+    "aria-disabled",
+    "aria-dropeffect",
+    "aria-errormessage",
+    "aria-expanded",
+    "aria-flowto",
+    "aria-grabbed",
+    "aria-haspopup",
+    "aria-hidden",
+    "aria-invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-level",
+    "aria-live",
+    "aria-modal",
+    "aria-multiline",
+    "aria-multiselectable",
+    "aria-orientation",
+    "aria-owns",
+    "aria-placeholder",
+    "aria-posinset",
+    "aria-pressed",
+    "aria-readonly",
+    "aria-relevant",
+    "aria-required",
+    "aria-roledescription",
+    "aria-rowcount",
+    "aria-rowindex",
+    "aria-rowindextext",
+    "aria-rowspan",
+    "aria-selected",
+    "aria-setsize",
+    "aria-sort",
+    "aria-valuemax",
+    "aria-valuemin",
+    "aria-valuenow",
+    "aria-valuetext",
+    "autoCapitalize",
+    "autoCorrect",
+    "autoFocus",
+    "autoSave",
+    "className",
+    "color",
+    "content",
+    "contentEditable",
+    "contextMenu",
+    "dangerouslySetInnerHTML",
+    "datatype",
+    "defaultChecked",
+    "defaultValue",
+    "dir",
+    "draggable",
+    "enterKeyHint",
+    "exportparts",
+    "hidden",
+    "id",
+    "inert",
+    "inlist",
+    "inputMode",
+    "is",
+    "itemID",
+    "itemProp",
+    "itemRef",
+    "itemScope",
+    "itemType",
+    "lang",
+    "nonce",
+    "onAbort",
+    "onAbortCapture",
+    "onAnimationEnd",
+    "onAnimationEndCapture",
+    "onAnimationIteration",
+    "onAnimationIterationCapture",
+    "onAnimationStartCapture",
+    "onAuxClick",
+    "onAuxClickCapture",
+    "onBeforeInput",
+    "onBeforeInputCapture",
+    "onBeforeToggle",
+    "onBlur",
+    "onBlurCapture",
+    "onCanPlay",
+    "onCanPlayCapture",
+    "onCanPlayThrough",
+    "onCanPlayThroughCapture",
+    "onChange",
+    "onChangeCapture",
+    "onClick",
+    "onClickCapture",
+    "onCompositionEnd",
+    "onCompositionEndCapture",
+    "onCompositionStart",
+    "onCompositionStartCapture",
+    "onCompositionUpdate",
+    "onCompositionUpdateCapture",
+    "onContextMenu",
+    "onContextMenuCapture",
+    "onCopy",
+    "onCopyCapture",
+    "onCut",
+    "onCutCapture",
+    "onDoubleClick",
+    "onDoubleClickCapture",
+    "onDragCapture",
+    "onDragEndCapture",
+    "onDragEnter",
+    "onDragEnterCapture",
+    "onDragExit",
+    "onDragExitCapture",
+    "onDragLeave",
+    "onDragLeaveCapture",
+    "onDragOver",
+    "onDragOverCapture",
+    "onDragStartCapture",
+    "onDrop",
+    "onDropCapture",
+    "onDurationChange",
+    "onDurationChangeCapture",
+    "onEmptied",
+    "onEmptiedCapture",
+    "onEncrypted",
+    "onEncryptedCapture",
+    "onEnded",
+    "onEndedCapture",
+    "onError",
+    "onErrorCapture",
+    "onFocus",
+    "onFocusCapture",
+    "onGotPointerCapture",
+    "onGotPointerCaptureCapture",
+    "onInput",
+    "onInputCapture",
+    "onInvalid",
+    "onInvalidCapture",
+    "onKeyDown",
+    "onKeyDownCapture",
+    "onKeyPress",
+    "onKeyPressCapture",
+    "onKeyUp",
+    "onKeyUpCapture",
+    "onLoad",
+    "onLoadCapture",
+    "onLoadStart",
+    "onLoadStartCapture",
+    "onLoadedData",
+    "onLoadedDataCapture",
+    "onLoadedMetadata",
+    "onLoadedMetadataCapture",
+    "onLostPointerCapture",
+    "onLostPointerCaptureCapture",
+    "onMouseDown",
+    "onMouseDownCapture",
+    "onMouseEnter",
+    "onMouseLeave",
+    "onMouseMove",
+    "onMouseMoveCapture",
+    "onMouseOut",
+    "onMouseOutCapture",
+    "onMouseOver",
+    "onMouseOverCapture",
+    "onMouseUp",
+    "onMouseUpCapture",
+    "onPaste",
+    "onPasteCapture",
+    "onPause",
+    "onPauseCapture",
+    "onPlay",
+    "onPlayCapture",
+    "onPlaying",
+    "onPlayingCapture",
+    "onPointerCancel",
+    "onPointerCancelCapture",
+    "onPointerDown",
+    "onPointerDownCapture",
+    "onPointerEnter",
+    "onPointerLeave",
+    "onPointerMove",
+    "onPointerMoveCapture",
+    "onPointerOut",
+    "onPointerOutCapture",
+    "onPointerOver",
+    "onPointerOverCapture",
+    "onPointerUp",
+    "onPointerUpCapture",
+    "onProgress",
+    "onProgressCapture",
+    "onRateChange",
+    "onRateChangeCapture",
+    "onReset",
+    "onResetCapture",
+    "onScroll",
+    "onScrollCapture",
+    "onScrollEnd",
+    "onScrollEndCapture",
+    "onSeeked",
+    "onSeekedCapture",
+    "onSeeking",
+    "onSeekingCapture",
+    "onSelect",
+    "onSelectCapture",
+    "onStalled",
+    "onStalledCapture",
+    "onSubmit",
+    "onSubmitCapture",
+    "onSuspend",
+    "onSuspendCapture",
+    "onTimeUpdate",
+    "onTimeUpdateCapture",
+    "onToggle",
+    "onTouchCancel",
+    "onTouchCancelCapture",
+    "onTouchEnd",
+    "onTouchEndCapture",
+    "onTouchMove",
+    "onTouchMoveCapture",
+    "onTouchStart",
+    "onTouchStartCapture",
+    "onTransitionCancel",
+    "onTransitionCancelCapture",
+    "onTransitionEnd",
+    "onTransitionEndCapture",
+    "onTransitionRun",
+    "onTransitionRunCapture",
+    "onTransitionStart",
+    "onTransitionStartCapture",
+    "onVolumeChange",
+    "onVolumeChangeCapture",
+    "onWaiting",
+    "onWaitingCapture",
+    "onWheel",
+    "onWheelCapture",
+    "part",
+    "popover",
+    "popoverTarget",
+    "popoverTargetAction",
+    "prefix",
+    "property",
+    "radioGroup",
+    "rel",
+    "resource",
+    "results",
+    "rev",
+    "role",
+    "security",
+    "slot",
+    "spellCheck",
+    "suppressContentEditableWarning",
+    "suppressHydrationWarning",
+    "tabIndex",
+    "title",
+    "translate",
+    "typeof",
+    "unselectable",
+    "vocab"
+   ]
   },
   "MultiColumnCombobox": {
    "name": "MultiColumnCombobox",
@@ -5244,7 +5684,9 @@
      "description": "Placeholder when nothing is selected."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "MultiSelect": {
    "name": "MultiSelect",
@@ -5351,7 +5793,13 @@
      "description": "Control size."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "MultiViewCalendar": {
    "name": "MultiViewCalendar",
@@ -5412,7 +5860,9 @@
      ]
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "NavigationMenu": {
    "name": "NavigationMenu",
@@ -5493,7 +5943,9 @@
      "description": "Mark as unread (adds an emphasis indicator)."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "title"
+   ]
   },
   "NotificationCenter": {
    "name": "NotificationCenter",
@@ -5558,7 +6010,9 @@
      "description": "Called when the \"see all\" footer link is pressed."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "NumberInput": {
    "name": "NumberInput",
@@ -5672,7 +6126,14 @@
      "description": "Unit suffix shown inside the field (e.g. \"%\")."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus",
+    "prefix"
+   ]
   },
   "OnboardingTour": {
    "name": "OnboardingTour",
@@ -5738,7 +6199,9 @@
    "description": "PageHeader, PageBody, and PageSection — the three parts that assemble a standard screen layout.",
    "page": "components/page",
    "props": [],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "PageHeader": {
    "name": "PageHeader",
@@ -5768,7 +6231,10 @@
      "description": "Supporting text below the title."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "title"
+   ]
   },
   "PageSection": {
    "name": "PageSection",
@@ -5791,7 +6257,10 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "title"
+   ]
   },
   "Pagination": {
    "name": "Pagination",
@@ -5828,7 +6297,9 @@
      "description": "Page buttons shown either side of the current page."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Panel": {
    "name": "Panel",
@@ -6020,7 +6491,11 @@
      "description": "Marks the field invalid for validation styling and `aria-invalid`."
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "aria-describedby",
+    "id"
+   ]
   },
   "PieChart": {
    "name": "PieChart",
@@ -6135,7 +6610,13 @@
      "description": "Marks the field as required for validation styling and `aria-required`."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "Player": {
    "name": "Player",
@@ -6165,7 +6646,9 @@
      "description": "Poster image shown before playback."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Popover": {
    "name": "Popover",
@@ -6237,7 +6720,9 @@
      "description": "Gap in pixels between trigger and panel."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Popper": {
    "name": "Popper",
@@ -6274,7 +6759,9 @@
      "description": "Preferred placement relative to the anchor."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Portal": {
    "name": "Portal",
@@ -6377,7 +6864,9 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "PropertyItem": {
    "name": "PropertyItem",
@@ -6421,7 +6910,9 @@
      "description": "Layout of label vs value; inherited from the list by default."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "PropertyList": {
    "name": "PropertyList",
@@ -6596,7 +7087,12 @@
      "description": "Marks the field as required for validation styling and `aria-required`."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "RadioGroup": {
    "name": "RadioGroup",
@@ -6661,7 +7157,12 @@
      "description": "Plain radios or selectable cards."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "RangeFilter": {
    "name": "RangeFilter",
@@ -6804,7 +7305,13 @@
      "description": "Step increment between values."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "Rating": {
    "name": "Rating",
@@ -6869,14 +7376,19 @@
      "description": "Star size."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "registerCommands": {
    "name": "registerCommands",
    "import": "@officina/ui/command-palette",
    "description": "",
-   "props": [],
-   "forwardsInherited": true
+   "props": []
   },
   "ResizablePanels": {
    "name": "ResizablePanels",
@@ -6899,7 +7411,9 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Ripple": {
    "name": "Ripple",
@@ -6915,7 +7429,10 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "color"
+   ]
   },
   "RowActions": {
    "name": "RowActions",
@@ -6952,7 +7469,9 @@
      "description": "Size of the action buttons. Defaults to `'md'`."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "SankeyChart": {
    "name": "SankeyChart",
@@ -7101,7 +7620,9 @@
      ]
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "ScatterChart": {
    "name": "ScatterChart",
@@ -7223,7 +7744,9 @@
      "description": "Views the user can switch between."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Scrollbar": {
    "name": "Scrollbar",
@@ -7260,7 +7783,10 @@
      "description": "OverlayScrollbars options."
     }
    ],
-   "forwardsInherited": true
+   "forwardsInherited": true,
+   "otherProps": [
+    "className"
+   ]
   },
   "ScrollSpy": {
    "name": "ScrollSpy",
@@ -7297,7 +7823,9 @@
      "description": "Root margin handed to IntersectionObserver — tune when a section counts as active."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "SearchFilter": {
    "name": "SearchFilter",
@@ -7341,7 +7869,9 @@
      "description": "Placeholder text for the search input."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "SearchInput": {
    "name": "SearchInput",
@@ -7454,7 +7984,9 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "title"
+   ]
   },
   "Shortcut": {
    "name": "Shortcut",
@@ -7477,7 +8009,9 @@
      "description": "Render `+` separators between keys."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "SignaturePad": {
    "name": "SignaturePad",
@@ -7552,7 +8086,9 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Slider": {
    "name": "Slider",
@@ -7631,7 +8167,13 @@
      "description": "Step increment. Defaults to 1."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "SortableList": {
    "name": "SortableList",
@@ -7704,7 +8246,11 @@
      "description": "Width in pixels."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-label",
+    "className",
+    "color"
+   ]
   },
   "SpeedDial": {
    "name": "SpeedDial",
@@ -7734,7 +8280,9 @@
      "description": "Custom trigger icon. Defaults to a plus."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Spinner": {
    "name": "Spinner",
@@ -8040,7 +8588,9 @@
      "description": "Series rendered as an inline trend sparkline."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "StatusDot": {
    "name": "StatusDot",
@@ -8144,7 +8694,9 @@
      "description": "Layout direction. Defaults to `'horizontal'`."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "SwatchPicker": {
    "name": "SwatchPicker",
@@ -8188,7 +8740,10 @@
      "description": "Swatch size. Defaults to `'md'`."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-label",
+    "className"
+   ]
   },
   "Switch": {
    "name": "Switch",
@@ -8253,7 +8808,15 @@
      "description": "Marks the field as required for validation styling and `aria-required`."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-label",
+    "aria-labelledby",
+    "className",
+    "defaultChecked",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "SwitchGroup": {
    "name": "SwitchGroup",
@@ -8297,7 +8860,11 @@
      "description": "Disables every switch in the group."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-label",
+    "aria-labelledby",
+    "className"
+   ]
   },
   "Table": {
    "name": "Table",
@@ -8448,7 +9015,9 @@
      "description": "Visual style of the tab strip."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Tag": {
    "name": "Tag",
@@ -8471,7 +9040,9 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "TagInput": {
    "name": "TagInput",
@@ -8557,7 +9128,13 @@
      "description": "Validate a candidate tag; return an error string to reject it."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "aria-describedby",
+    "className",
+    "id",
+    "onBlur",
+    "onFocus"
+   ]
   },
   "Textarea": {
    "name": "Textarea",
@@ -8635,7 +9212,9 @@
      "description": ""
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "TimePicker": {
    "name": "TimePicker",
@@ -8773,7 +9352,9 @@
      "description": "Accessible label for the group (maps to `aria-label`)."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Toolbar": {
    "name": "Toolbar",
@@ -8846,7 +9427,9 @@
      "description": "Gap in pixels between trigger and tooltip."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "content"
+   ]
   },
   "TransferList": {
    "name": "TransferList",
@@ -8954,7 +9537,9 @@
      "description": "Highlighted row id."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "TreemapChart": {
    "name": "TreemapChart",
@@ -9013,7 +9598,9 @@
      "description": "Called with the node id when a node is selected."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   },
   "Typography": {
    "name": "Typography",
@@ -9098,8 +9685,7 @@
    "name": "useCommandStore",
    "import": "@officina/ui/command-palette",
    "description": "",
-   "props": [],
-   "forwardsInherited": true
+   "props": []
   },
   "useFormControl": {
    "name": "useFormControl",
@@ -9263,7 +9849,10 @@
      "description": "Stack order among multiple windows."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className",
+    "title"
+   ]
   },
   "Wizard": {
    "name": "Wizard",
@@ -9314,7 +9903,9 @@
      "description": "Layout of the step indicator."
     }
    ],
-   "forwardsInherited": true
+   "otherProps": [
+    "className"
+   ]
   }
  },
  "exports": {
