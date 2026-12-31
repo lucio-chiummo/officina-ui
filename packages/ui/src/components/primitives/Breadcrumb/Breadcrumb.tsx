@@ -15,7 +15,7 @@ export type BreadcrumbProps = {
 
 export function Breadcrumb({
   items,
-  separator = <ChevronRight className="oui:size-3" />,
+  separator = <ChevronRight className="oui:size-3 oui:rtl:-scale-x-100" />,
   className,
 }: BreadcrumbProps) {
   if (!items.length) return null;

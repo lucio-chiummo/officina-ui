@@ -55,7 +55,7 @@ export function Carousel({
             type="button"
             aria-label="Previous slide"
             onClick={() => emblaApi?.scrollPrev()}
-            className="oui:absolute oui:top-1/2 oui:left-2 oui:-translate-y-1/2 oui:rounded-full oui:bg-[var(--color-bg-base)]/80 oui:p-2 oui:text-[var(--color-fg-muted)] oui:shadow oui:hover:bg-[var(--color-bg-base)]/80 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+            className="oui:absolute oui:start-2 oui:top-1/2 oui:-translate-y-1/2 oui:rounded-full oui:bg-[var(--color-bg-base)]/80 oui:p-2 oui:text-[var(--color-fg-muted)] oui:shadow oui:hover:bg-[var(--color-bg-base)]/80 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
             ‹
           </button>
@@ -63,7 +63,7 @@ export function Carousel({
             type="button"
             aria-label="Next slide"
             onClick={() => emblaApi?.scrollNext()}
-            className="oui:absolute oui:top-1/2 oui:right-2 oui:-translate-y-1/2 oui:rounded-full oui:bg-[var(--color-bg-base)]/80 oui:p-2 oui:text-[var(--color-fg-muted)] oui:shadow oui:hover:bg-[var(--color-bg-base)]/80 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+            className="oui:absolute oui:end-2 oui:top-1/2 oui:-translate-y-1/2 oui:rounded-full oui:bg-[var(--color-bg-base)]/80 oui:p-2 oui:text-[var(--color-fg-muted)] oui:shadow oui:hover:bg-[var(--color-bg-base)]/80 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
             ›
           </button>

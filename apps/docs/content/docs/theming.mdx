@@ -47,3 +47,17 @@ it, set the attribute from your app:
 const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 ```
+
+## Right-to-left languages
+
+Components follow the reading direction. Set `dir="rtl"` on the `<html>` element,
+or on any container, for languages such as Arabic and Hebrew:
+
+```html
+<html dir="rtl" lang="ar"></html>
+```
+
+Spacing, borders, rounded corners, text alignment and positions flip, and
+chevrons and arrows point the other way. In your own styles, use the same
+direction-aware properties: `margin-inline-start` instead of `margin-left`, or
+`ms-2` instead of `ml-2` in Tailwind.

@@ -168,13 +168,13 @@ export function Combobox<T = string>({
             }
           }}
           className={cn(
-            'oui:block oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:pr-16 oui:text-[var(--color-fg-base)]',
+            'oui:block oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:pe-16 oui:text-[var(--color-fg-base)]',
             'oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15 oui:focus:outline-none',
             'oui:aria-[invalid=true]:border-[var(--color-danger)] oui:aria-[invalid=true]:focus:ring-[var(--color-danger)]/15',
             size === 'sm' ? 'oui:h-8 oui:px-2 oui:text-xs' : 'oui:h-9 oui:px-3 oui:text-sm',
           )}
         />
-        <div className="oui:absolute oui:inset-y-0 oui:right-1 oui:flex oui:items-center oui:gap-1">
+        <div className="oui:absolute oui:inset-y-0 oui:end-1 oui:flex oui:items-center oui:gap-1">
           {loading ? (
             <Loader2 className="oui:size-4 oui:animate-spin oui:text-[var(--color-fg-subtle)]" />
           ) : null}
@@ -225,7 +225,7 @@ export function Combobox<T = string>({
                 disabled={option.disabled}
                 aria-selected={isSameValue(value, option.value)}
                 className={cn(
-                  'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-2 oui:text-left oui:text-sm oui:disabled:opacity-45',
+                  'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-2 oui:text-start oui:text-sm oui:disabled:opacity-45',
                   isSameValue(value, option.value) && 'oui:bg-[var(--color-accent)]/10',
                   index === activeIndex
                     ? 'oui:bg-[var(--color-bg-muted)]'

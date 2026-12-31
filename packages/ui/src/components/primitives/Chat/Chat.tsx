@@ -119,8 +119,8 @@ export function Chat({
                       className={cn(
                         'oui:rounded-[var(--radius-lg)] oui:px-3 oui:py-2 oui:text-sm oui:leading-relaxed',
                         isUser
-                          ? 'oui:rounded-br-sm oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)]'
-                          : 'oui:rounded-bl-sm oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)]',
+                          ? 'oui:rounded-ee-sm oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)]'
+                          : 'oui:rounded-es-sm oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)]',
                         msg.status === 'error' && 'oui:opacity-60',
                       )}
                     >
@@ -140,7 +140,7 @@ export function Chat({
         {typingIndicator && (
           <div className="oui:flex oui:items-end oui:gap-2">
             <Avatar />
-            <div className="oui:flex oui:items-center oui:gap-1 oui:rounded-[var(--radius-lg)] oui:rounded-bl-sm oui:bg-[var(--color-bg-muted)] oui:px-3 oui:py-2.5">
+            <div className="oui:flex oui:items-center oui:gap-1 oui:rounded-[var(--radius-lg)] oui:rounded-es-sm oui:bg-[var(--color-bg-muted)] oui:px-3 oui:py-2.5">
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}

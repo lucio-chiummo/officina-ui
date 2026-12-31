@@ -92,7 +92,7 @@ export function ImagePreview({
           type="button"
           aria-label={name ? `Remove ${name}` : 'Remove image'}
           onClick={onRemove}
-          className="oui:absolute oui:top-1 oui:right-1 oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-base)]/90 oui:text-[var(--color-fg-muted)] oui:opacity-0 oui:shadow-[var(--shadow-sm)] oui:transition-opacity oui:group-hover:opacity-100 oui:hover:text-[var(--color-fg-base)] oui:focus-visible:opacity-100 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+          className="oui:absolute oui:end-1 oui:top-1 oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-base)]/90 oui:text-[var(--color-fg-muted)] oui:opacity-0 oui:shadow-[var(--shadow-sm)] oui:transition-opacity oui:group-hover:opacity-100 oui:hover:text-[var(--color-fg-base)] oui:focus-visible:opacity-100 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         >
           <X className="oui:size-3.5" />
         </button>

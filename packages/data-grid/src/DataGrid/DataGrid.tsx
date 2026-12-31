@@ -150,7 +150,7 @@ function DataGridBase<TData extends object>({
                 <th
                   key={header.id}
                   className={cn(
-                    'oui:text-left oui:text-xs oui:font-semibold oui:tracking-wider oui:whitespace-nowrap oui:text-[var(--color-fg-muted)] oui:uppercase',
+                    'oui:text-start oui:text-xs oui:font-semibold oui:tracking-wider oui:whitespace-nowrap oui:text-[var(--color-fg-muted)] oui:uppercase',
                     tdClass,
                     header.column.getCanSort() && 'oui:cursor-pointer oui:select-none',
                   )}

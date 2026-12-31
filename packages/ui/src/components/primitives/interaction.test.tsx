@@ -104,6 +104,23 @@ describe('primitive interactions', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it('Rating swaps the arrow keys in right-to-left text', () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<Rating value={2} onChange={onChange} label="Score" />);
+    fireEvent.keyDown(screen.getByRole('slider'), { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith(3);
+
+    rerender(
+      <div dir="rtl">
+        <Rating value={2} onChange={onChange} label="Score" />
+      </div>,
+    );
+    fireEvent.keyDown(screen.getByRole('slider'), { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith(1);
+    fireEvent.keyDown(screen.getByRole('slider'), { key: 'ArrowUp' });
+    expect(onChange).toHaveBeenLastCalledWith(3);
+  });
+
   it('Popover anchors to trigger even when the trigger owns a ref', async () => {
     const readReferenceRect = vi.fn();
     const rect = {

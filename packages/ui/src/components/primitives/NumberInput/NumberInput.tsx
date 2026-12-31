@@ -82,7 +82,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   return (
     <div className={cn('oui:relative', className)}>
       {prefix ? (
-        <span className="oui:absolute oui:top-1/2 oui:left-3 oui:-translate-y-1/2 oui:text-sm oui:text-[var(--color-fg-subtle)]">
+        <span className="oui:absolute oui:start-3 oui:top-1/2 oui:-translate-y-1/2 oui:text-sm oui:text-[var(--color-fg-subtle)]">
           {prefix}
         </span>
       ) : null}
@@ -117,22 +117,22 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
           'oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15 oui:disabled:opacity-50',
           'oui:aria-[invalid=true]:border-[var(--color-danger)] oui:aria-[invalid=true]:focus:ring-[var(--color-danger)]/15',
           size === 'sm' ? 'oui:h-8 oui:px-2 oui:text-xs' : 'oui:h-9 oui:px-3 oui:text-sm',
-          prefix && 'oui:pl-7',
-          showSteppers ? 'oui:pr-14' : suffix ? 'oui:pr-10' : undefined,
+          prefix && 'oui:ps-7',
+          showSteppers ? 'oui:pe-14' : suffix ? 'oui:pe-10' : undefined,
         )}
       />
       {suffix ? (
         <span
           className={cn(
             'oui:absolute oui:top-1/2 oui:-translate-y-1/2 oui:text-sm oui:text-[var(--color-fg-subtle)]',
-            showSteppers ? 'oui:right-10' : 'oui:right-3',
+            showSteppers ? 'oui:end-10' : 'oui:end-3',
           )}
         >
           {suffix}
         </span>
       ) : null}
       {showSteppers ? (
-        <span className="oui:absolute oui:top-1 oui:right-1 oui:bottom-1 oui:flex oui:w-7 oui:flex-col oui:overflow-hidden oui:rounded-[var(--radius-sm)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)]">
+        <span className="oui:absolute oui:end-1 oui:top-1 oui:bottom-1 oui:flex oui:w-7 oui:flex-col oui:overflow-hidden oui:rounded-[var(--radius-sm)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)]">
           <button
             type="button"
             aria-label="Increment"

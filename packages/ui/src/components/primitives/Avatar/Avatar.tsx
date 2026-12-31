@@ -142,7 +142,7 @@ export function AvatarStack({
           // eslint-disable-next-line react/no-array-index-key -- avatar stack order is caller-controlled and stable
           key={index}
           className={cn(
-            'oui:-ml-2 oui:rounded-full oui:first:ml-0',
+            'oui:-ms-2 oui:rounded-full oui:first:ms-0',
             ring,
             'oui:ring-[var(--color-bg-base)]',
           )}
@@ -153,7 +153,7 @@ export function AvatarStack({
       {overflow > 0 && (
         <span
           className={cn(
-            'oui:-ml-2 oui:inline-flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:font-semibold oui:text-[var(--color-fg-muted)]',
+            'oui:-ms-2 oui:inline-flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:font-semibold oui:text-[var(--color-fg-muted)]',
             ring,
             'oui:ring-[var(--color-bg-base)]',
             avatarVariants({ size }),
@@ -198,7 +198,7 @@ export function AvatarGroup({
         <span
           key={String((child as ReactElement).key)}
           className={cn(
-            'oui:-ml-2 oui:first:ml-0',
+            'oui:-ms-2 oui:first:ms-0',
             ring,
             'oui:rounded-full oui:ring-[var(--color-bg-base)]',
           )}
@@ -209,7 +209,7 @@ export function AvatarGroup({
       {overflow > 0 && (
         <span
           className={cn(
-            'oui:-ml-2 oui:inline-flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:font-semibold oui:text-[var(--color-fg-muted)]',
+            'oui:-ms-2 oui:inline-flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:font-semibold oui:text-[var(--color-fg-muted)]',
             ring,
             'oui:ring-[var(--color-bg-base)]',
             avatarVariants({ size }),

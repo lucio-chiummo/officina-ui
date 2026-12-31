@@ -53,7 +53,7 @@ export function Field({
       <label htmlFor={id} className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
         {label}
         {required ? (
-          <span className="oui:ml-1 oui:text-[var(--color-danger)]" aria-hidden="true">
+          <span className="oui:ms-1 oui:text-[var(--color-danger)]" aria-hidden="true">
             *
           </span>
         ) : null}

@@ -22,7 +22,7 @@ export const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(function I
       )}
     >
       {prefix ? (
-        <span className="oui:flex oui:items-center oui:border-r oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-3 oui:text-[var(--color-fg-muted)]">
+        <span className="oui:flex oui:items-center oui:border-e oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-3 oui:text-[var(--color-fg-muted)]">
           {prefix}
         </span>
       ) : null}
@@ -30,7 +30,7 @@ export const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(function I
         {children}
       </div>
       {suffix ? (
-        <span className="oui:flex oui:items-center oui:border-l oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-3 oui:text-[var(--color-fg-muted)]">
+        <span className="oui:flex oui:items-center oui:border-s oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-3 oui:text-[var(--color-fg-muted)]">
           {suffix}
         </span>
       ) : null}

@@ -72,14 +72,14 @@ function TreeItem({
           onSelect?.(node.id);
         }}
         style={{ paddingInlineStart: `${String(depth * 16 + 8)}px` }}
-        className="oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-1 oui:text-left oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+        className="oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-1 oui:text-start oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
       >
         {hasChildren ? (
           <span aria-hidden="true" className="oui:text-[var(--color-fg-muted)]">
             {isOpen ? (
               <ChevronDown className="oui:size-3.5" />
             ) : (
-              <ChevronRight className="oui:size-3.5" />
+              <ChevronRight className="oui:size-3.5 oui:rtl:-scale-x-100" />
             )}
           </span>
         ) : (
