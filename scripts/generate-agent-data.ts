@@ -211,6 +211,8 @@ function readTokens(): Token[] {
   const css = readFileSync(join(root, 'packages/ui/src/tokens.css'), 'utf8');
   const tokens = new Map<string, Token>();
   for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    // Themes with more contrast only adjust some colours: agents should use the plain tokens.
+    if (selector.includes('contrast')) continue;
     const dark = selector.includes('dark');
     let group = '';
     for (const line of body.split('\n')) {
