@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Badge } from '@officina/ui/badge';
 import { Button } from '@officina/ui/button';
+import { useMessages, commonText, filtersText } from '@officina/ui/internal';
 import { Popover } from '@officina/ui/popover';
 import { Filter } from 'lucide-react';
 
@@ -31,9 +32,13 @@ export function FilterPopover({
   onClear,
   children,
   icon,
-  applyLabel = 'Apply',
-  clearLabel = 'Clear',
+  applyLabel: applyLabelProp,
+  clearLabel: clearLabelProp,
 }: FilterPopoverProps) {
+  const t = useMessages('filters', filtersText);
+  const common = useMessages('common', commonText);
+  const applyLabel = applyLabelProp ?? t.apply;
+  const clearLabel = clearLabelProp ?? common.clear;
   return (
     <Popover
       trigger={

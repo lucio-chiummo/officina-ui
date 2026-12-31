@@ -1,6 +1,6 @@
 import { Button } from '@officina/ui/button';
 import { Combobox, type ComboboxOption } from '@officina/ui/combobox';
-import { cn } from '@officina/ui/internal';
+import { cn, useMessages, savedViewsText } from '@officina/ui/internal';
 import { Copy, Pin, Save } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -89,9 +89,11 @@ function LegacySavedViews({
   value,
   onChange,
   currentFilters,
-  saveLabel = 'Save',
+  saveLabel: saveLabelProp,
   placeholder,
 }: LegacySavedViewsProps) {
+  const t = useMessages('savedViews', savedViewsText);
+  const saveLabel = saveLabelProp ?? t.save;
   const [views, setViews] = useState<LegacySavedView[]>([]);
 
   const encodeFilters = (filters: unknown) => {
@@ -161,12 +163,16 @@ function LegacySavedViews({
 function ContextSavedViews({
   urlKey,
   storage,
-  saveLabel = 'Save as...',
-  updateLabel = 'Update view',
-  shareLabel = 'Share view',
+  saveLabel: saveLabelProp,
+  updateLabel: updateLabelProp,
+  shareLabel: shareLabelProp,
   onShare,
   className,
 }: ContextSavedViewsProps) {
+  const t = useMessages('savedViews', savedViewsText);
+  const saveLabel = saveLabelProp ?? t.saveAs;
+  const updateLabel = updateLabelProp ?? t.update;
+  const shareLabel = shareLabelProp ?? t.share;
   const filters = useOptionalFiltersContext();
   const [views, setViews] = useState<SavedView[]>([]);
   const [activeViewId, setActiveViewId] = useState<string | null>(null);
@@ -198,7 +204,7 @@ function ContextSavedViews({
   const pinnedViews = views.filter((view) => view.pinned);
 
   const saveAs = () => {
-    const fallbackName = `View ${views.length + 1}`;
+    const fallbackName = t.defaultName(views.length + 1);
     const name =
       typeof window === 'undefined'
         ? fallbackName
@@ -245,11 +251,7 @@ function ContextSavedViews({
   return (
     <div className={cn('oui:space-y-2', className)}>
       {pinnedViews.length > 0 ? (
-        <div
-          role="tablist"
-          aria-label="Pinned filter views"
-          className="oui:flex oui:flex-wrap oui:gap-1.5"
-        >
+        <div role="tablist" aria-label={t.pinned} className="oui:flex oui:flex-wrap oui:gap-1.5">
           {pinnedViews.map((view) => (
             <button
               key={view.id}
@@ -287,7 +289,7 @@ function ContextSavedViews({
             filters.setState(view.state);
             setActiveViewId(view.id);
           }}
-          placeholder="Saved views"
+          placeholder={t.label}
         />
         <Button variant="secondary" size="sm" onClick={saveAs}>
           <Save className="oui:size-4" />
@@ -302,7 +304,7 @@ function ContextSavedViews({
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label={activeView.pinned ? 'Unpin view' : 'Pin view'}
+            aria-label={activeView.pinned ? t.unpin : t.pin}
             onClick={togglePin}
           >
             <Pin className="oui:size-4" />

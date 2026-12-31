@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { actionMenuText } from '@lib/i18n/messages';
 import { MoreHorizontal } from 'lucide-react';
 import { type ReactNode } from 'react';
 
@@ -33,13 +35,15 @@ export type ActionMenuProps = {
 export function ActionMenu({
   items,
   sections,
-  label = 'Actions',
+  label: labelProp,
   align = 'end',
   trigger,
   icon,
   size = 'sm',
   className,
 }: ActionMenuProps) {
+  const t = useMessages('actionMenu', actionMenuText);
+  const label = labelProp ?? t.label;
   const resolvedSections: DropdownSection[] = sections ?? [{ items: items ?? [] }];
   const resolvedTrigger = trigger ?? (
     <IconButton variant="ghost" size={size} aria-label={label} icon={icon ?? <MoreHorizontal />} />

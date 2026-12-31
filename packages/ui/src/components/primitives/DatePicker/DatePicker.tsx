@@ -1,5 +1,7 @@
 import type { Locale } from 'date-fns';
 
+import { useMessages, useOfficina } from '@lib/i18n/context';
+import { datePickerText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { format } from 'date-fns';
 import { forwardRef, useId, type FocusEventHandler } from 'react';
@@ -60,14 +62,17 @@ function show(date: Date | undefined, locale: Locale | undefined): string {
 
 export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
   function DatePicker(props, ref) {
+    const t = useMessages('datePicker', datePickerText);
+    const { dateLocale } = useOfficina();
+    const locale = props.locale ?? dateLocale;
     const generatedId = useId();
     const id = props.id ?? generatedId;
     const display =
       props.mode === 'range'
         ? props.value?.from
-          ? `${show(props.value.from, props.locale)} → ${show(props.value.to, props.locale) || '…'}`
+          ? `${show(props.value.from, locale)} → ${show(props.value.to, locale) || '…'}`
           : ''
-        : show(props.value, props.locale);
+        : show(props.value, locale);
 
     return (
       <div className={cn('oui:flex oui:flex-col oui:gap-1.5', props.className)}>
@@ -96,7 +101,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
                 'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
               )}
             >
-              {display || (props.placeholder ?? 'Select a date')}
+              {display || (props.placeholder ?? t.placeholder)}
             </button>
           }
           className="oui:w-[min(360px,94vw)] oui:p-3"
@@ -108,7 +113,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               onSelect={props.onChange}
               numberOfMonths={2}
               classNames={dayPickerClassNames}
-              {...(props.locale ? { locale: props.locale } : {})}
+              {...(locale ? { locale } : {})}
             />
           ) : (
             <DayPicker
@@ -116,7 +121,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               selected={props.value}
               onSelect={props.onChange}
               classNames={dayPickerClassNames}
-              {...(props.locale ? { locale: props.locale } : {})}
+              {...(locale ? { locale } : {})}
             />
           )}
         </Popover>

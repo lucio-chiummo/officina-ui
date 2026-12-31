@@ -1,6 +1,6 @@
 import type { Locale } from 'date-fns';
 
-import { cn } from '@officina/ui/internal';
+import { cn, useMessages, useOfficina, calendarText } from '@officina/ui/internal';
 import {
   Calendar as BigCalendar,
   type CalendarProps as BigCalendarProps,
@@ -17,8 +17,10 @@ export type CalendarProps = Omit<BigCalendarProps<CalendarEvent>, 'localizer' | 
   locale?: Locale;
 };
 
-export function Calendar({ className, style, locale, ...props }: CalendarProps) {
-  const { localizer, culture } = localizerFor(locale);
+export function Calendar({ className, style, locale, messages, ...props }: CalendarProps) {
+  const t = useMessages('calendar', calendarText);
+  const { dateLocale } = useOfficina();
+  const { localizer, culture } = localizerFor(locale ?? dateLocale);
   return (
     <div
       className={cn(
@@ -27,7 +29,13 @@ export function Calendar({ className, style, locale, ...props }: CalendarProps) 
       )}
       style={style}
     >
-      <BigCalendar localizer={localizer} culture={culture} style={{ minHeight: 500 }} {...props} />
+      <BigCalendar
+        localizer={localizer}
+        culture={culture}
+        messages={{ ...t, ...messages }}
+        style={{ minHeight: 500 }}
+        {...props}
+      />
     </div>
   );
 }

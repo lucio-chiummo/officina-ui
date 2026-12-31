@@ -5,8 +5,9 @@ import { json } from '@codemirror/lang-json';
 import { markdown } from '@codemirror/lang-markdown';
 import { python } from '@codemirror/lang-python';
 import { oneDark } from '@codemirror/theme-one-dark';
-import { cn } from '@officina/ui/internal';
-import ReactCodeMirror, { type Extension } from '@uiw/react-codemirror';
+import { cn, useMessages, useOfficina, codeEditorText } from '@officina/ui/internal';
+import ReactCodeMirror, { EditorView, type Extension } from '@uiw/react-codemirror';
+import { useMemo } from 'react';
 
 export type CodeEditorLanguage =
   | 'javascript'
@@ -61,7 +62,14 @@ export function CodeEditor({
   placeholder,
   className,
 }: CodeEditorProps) {
-  const langExtension = LANG_MAP[language]();
+  const t = useMessages('codeEditor', codeEditorText);
+  const { nonce } = useOfficina();
+  const langExtension = useMemo(() => LANG_MAP[language](), [language]);
+  // CodeMirror inserts <style> tags: a strict content security policy needs their nonce.
+  const extensions = useMemo(
+    () => (nonce ? [langExtension, EditorView.cspNonce.of(nonce)] : [langExtension]),
+    [langExtension, nonce],
+  );
 
   const resolvedTheme =
     theme === 'auto'
@@ -84,12 +92,12 @@ export function CodeEditor({
         height={height}
         {...(minHeight !== undefined ? { minHeight } : {})}
         theme={resolvedTheme}
-        extensions={[langExtension]}
+        extensions={extensions}
         readOnly={readOnly}
         {...(placeholder !== undefined ? { placeholder } : {})}
         basicSetup={{ lineNumbers, foldGutter: true, autocompletion: true }}
         {...(onChange !== undefined ? { onChange } : {})}
-        aria-label="Code editor"
+        aria-label={t.label}
       />
     </div>
   );

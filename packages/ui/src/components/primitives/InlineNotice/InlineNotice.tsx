@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { AlertCircle, AlertTriangle, CheckCircle, Info, X } from 'lucide-react';
 import { useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
@@ -47,6 +49,7 @@ export function InlineNotice({
   children,
   ...props
 }: InlineNoticeProps) {
+  const t = useMessages('common', commonText);
   const [dismissed, setDismissed] = useState(false);
   if (dismissed) return null;
 
@@ -75,7 +78,7 @@ export function InlineNotice({
       {dismissible ? (
         <button
           type="button"
-          aria-label="Dismiss"
+          aria-label={t.dismiss}
           onClick={() => {
             setDismissed(true);
             onDismiss?.();

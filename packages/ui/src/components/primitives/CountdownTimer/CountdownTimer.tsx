@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { countdownText } from '@lib/i18n/messages';
 import { useEffect, useState } from 'react';
 
 export type CountdownTimerProps = {
@@ -5,7 +7,9 @@ export type CountdownTimerProps = {
   doneLabel?: string;
 };
 
-export function CountdownTimer({ target, doneLabel = 'Done' }: CountdownTimerProps) {
+export function CountdownTimer({ target, doneLabel: doneLabelProp }: CountdownTimerProps) {
+  const t = useMessages('countdown', countdownText);
+  const doneLabel = doneLabelProp ?? t.done;
   // `now` (and a time-based `target`) differ between server and client, so the
   // first client render must match the server: render a stable placeholder
   // until mounted, then start ticking. Avoids a hydration mismatch under SSR.

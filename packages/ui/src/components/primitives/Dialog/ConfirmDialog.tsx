@@ -3,6 +3,8 @@
  * Why: PLAN.md §9.5/§9.6 — typed-confirm pattern for delete-team / danger-zone.
  */
 import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from '@headlessui/react';
+import { useMessages } from '@lib/i18n/context';
+import { commonText, confirmDialogText } from '@lib/i18n/messages';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 
 import { Button } from '../Button';
@@ -34,11 +36,15 @@ export function ConfirmDialog({
   onConfirm,
   title,
   description,
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  confirmLabel: confirmLabelProp,
+  cancelLabel: cancelLabelProp,
   typeToConfirm,
   destructive,
 }: ConfirmDialogProps) {
+  const t = useMessages('common', commonText);
+  const confirm = useMessages('confirmDialog', confirmDialogText);
+  const confirmLabel = confirmLabelProp ?? confirm.confirm;
+  const cancelLabel = cancelLabelProp ?? t.cancel;
   const [typed, setTyped] = useState('');
   const closingRef = useRef(false);
   const ignoreInitialCloseRef = useRef(false);
@@ -96,7 +102,7 @@ export function ConfirmDialog({
               {typeToConfirm ? (
                 <label className="oui:mt-4 oui:block oui:text-sm">
                   <span className="oui:text-[var(--color-fg-muted)]">
-                    Type <code className="oui:font-mono">{typeToConfirm}</code> to confirm
+                    {confirm.typeToConfirm(<code className="oui:font-mono">{typeToConfirm}</code>)}
                   </span>
                   <input
                     // eslint-disable-next-line jsx-a11y/no-autofocus -- destructive confirm requires immediate focus

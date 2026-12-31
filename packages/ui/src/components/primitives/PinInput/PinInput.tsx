@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { pinInputText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { OTPInput } from 'input-otp';
 import { forwardRef, type FocusEventHandler } from 'react';
@@ -32,7 +34,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
     value,
     onChange,
     length = 6,
-    label = 'Security code',
+    label: labelProp,
     disabled,
     invalid,
     className,
@@ -45,6 +47,8 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
   },
   ref,
 ) {
+  const t = useMessages('pinInput', pinInputText);
+  const label = labelProp ?? t.label;
   return (
     <OTPInput
       ref={ref}

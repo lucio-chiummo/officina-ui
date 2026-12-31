@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { ratingText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Star } from 'lucide-react';
 import { forwardRef, type FocusEventHandler } from 'react';
@@ -40,7 +42,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     onChange,
     max = 5,
     precision = 1,
-    label = 'Rating',
+    label: labelProp,
     readOnly,
     size = 'md',
     className,
@@ -52,6 +54,8 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   },
   ref,
 ) {
+  const t = useMessages('rating', ratingText);
+  const label = labelProp ?? t.label;
   const interactive = !readOnly && Boolean(onChange);
 
   return (

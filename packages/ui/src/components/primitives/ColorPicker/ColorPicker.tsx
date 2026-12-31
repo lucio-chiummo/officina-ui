@@ -1,4 +1,6 @@
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
+import { useMessages } from '@lib/i18n/context';
+import { colorPickerText, commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { forwardRef, type FocusEventHandler } from 'react';
 
@@ -56,6 +58,8 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
   },
   ref,
 ) {
+  const t = useMessages('colorPicker', colorPickerText);
+  const common = useMessages('common', commonText);
   return (
     <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
       {label ? (
@@ -75,7 +79,7 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
             invalid && 'oui:border-[var(--color-danger)]',
             'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
           )}
-          aria-label={`Color: ${value}`}
+          aria-label={t.current(value)}
         >
           <span
             className="oui:size-5 oui:rounded-full oui:border oui:border-[var(--color-border)]"
@@ -92,7 +96,7 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
               <button
                 key={c}
                 type="button"
-                aria-label={`Select ${c}`}
+                aria-label={t.pick(c)}
                 onClick={() => onChange(c)}
                 className={cn(
                   'oui:size-6 oui:rounded-full oui:border-2 oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:opacity-85',
@@ -108,7 +112,7 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
               value={value}
               onChange={(e) => onChange(e.target.value)}
               className="oui:size-8 oui:cursor-pointer oui:rounded oui:border oui:border-[var(--color-border)] oui:bg-transparent"
-              aria-label="Custom color"
+              aria-label={common.customColor}
             />
             <input
               type="text"
@@ -116,7 +120,7 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
               onChange={(e) => onChange(e.target.value)}
               pattern="^#[0-9a-fA-F]{6}$"
               className="oui:flex-1 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:py-1 oui:font-mono oui:text-xs oui:text-[var(--color-fg-base)]"
-              aria-label="Hex value"
+              aria-label={t.hex}
             />
           </div>
         </PopoverPanel>

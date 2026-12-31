@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, ChevronRight, Check } from 'lucide-react';
 import { useId, useMemo, useState, type ReactNode } from 'react';
@@ -53,6 +55,7 @@ function Branch({
   select: (id: string) => void;
   leafOnly: boolean;
 }) {
+  const t = useMessages('common', commonText);
   const hasChildren = (node.children?.length ?? 0) > 0;
   const isOpen = expanded.has(node.id);
   const selectable = !leafOnly || !hasChildren;
@@ -67,7 +70,7 @@ function Branch({
         {hasChildren ? (
           <button
             type="button"
-            aria-label={isOpen ? 'Collapse' : 'Expand'}
+            aria-label={isOpen ? t.collapse : t.expand}
             onClick={() => {
               toggle(node.id);
             }}
@@ -131,11 +134,13 @@ export function DropDownTree({
   value,
   onChange,
   label,
-  placeholder = 'Select…',
+  placeholder: placeholderProp,
   leafOnly = false,
   defaultExpandedIds = [],
   className,
 }: DropDownTreeProps) {
+  const common = useMessages('common', commonText);
+  const placeholder = placeholderProp ?? common.select;
   const id = useId();
   const [expanded, setExpanded] = useState<Set<string>>(new Set(defaultExpandedIds));
   const [open, setOpen] = useState(false);

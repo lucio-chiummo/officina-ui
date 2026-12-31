@@ -2,6 +2,7 @@ import type { Table } from '@tanstack/react-table';
 
 import { Button } from '@officina/ui/button';
 import { Checkbox } from '@officina/ui/checkbox';
+import { useMessages, filtersText } from '@officina/ui/internal';
 import { Popover } from '@officina/ui/popover';
 import { Columns3 } from 'lucide-react';
 
@@ -10,7 +11,9 @@ export type ColumnsToggleProps<TData> = {
   label?: string;
 };
 
-export function ColumnsToggle<TData>({ table, label = 'Columns' }: ColumnsToggleProps<TData>) {
+export function ColumnsToggle<TData>({ table, label: labelProp }: ColumnsToggleProps<TData>) {
+  const t = useMessages('filters', filtersText);
+  const label = labelProp ?? t.columns;
   const columns = table.getAllLeafColumns().filter((column) => column.getCanHide());
   return (
     <Popover

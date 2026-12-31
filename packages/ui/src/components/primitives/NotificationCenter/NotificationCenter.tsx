@@ -11,6 +11,8 @@ import {
   useInteractions,
   useRole,
 } from '@floating-ui/react';
+import { useMessages } from '@lib/i18n/context';
+import { commonText, notificationCenterText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Bell, Check } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -74,9 +76,12 @@ export function NotificationCenter({
   onSeeAll,
   maxVisible = 8,
   emptyState,
-  label = 'Notifications',
+  label: labelProp,
   className,
 }: NotificationCenterProps) {
+  const t = useMessages('notificationCenter', notificationCenterText);
+  const common = useMessages('common', commonText);
+  const label = labelProp ?? t.title;
   const [open, setOpen] = useState(false);
   const unreadCount = notifications.filter((n) => n.unread).length;
   const sorted = sortByTimestamp(notifications);
@@ -142,7 +147,7 @@ export function NotificationCenter({
                       className="oui:flex oui:items-center oui:gap-1 oui:text-xs oui:text-[var(--color-accent)] oui:hover:underline oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
                     >
                       <Check className="oui:size-3" />
-                      Mark all read
+                      {t.markAllRead}
                     </button>
                   )}
                   {onClear && notifications.length > 0 && (
@@ -151,7 +156,7 @@ export function NotificationCenter({
                       onClick={onClear}
                       className="oui:text-xs oui:text-[var(--color-fg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
                     >
-                      Clear
+                      {common.clear}
                     </button>
                   )}
                 </div>
@@ -234,9 +239,7 @@ export function NotificationCenter({
                     }}
                     className="oui:w-full oui:text-center oui:text-xs oui:font-medium oui:text-[var(--color-accent)] oui:hover:underline"
                   >
-                    {hasMore
-                      ? `See all ${notifications.length} notifications`
-                      : 'See all notifications'}
+                    {hasMore ? t.seeAllCount(notifications.length) : t.seeAll}
                   </button>
                 </div>
               )}

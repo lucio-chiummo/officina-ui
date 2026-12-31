@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { gaugeText } from '@lib/i18n/messages';
 import { clamp } from '@lib/utils/clamp';
 import { cn } from '@lib/utils/cn';
 import { useId } from 'react';
@@ -51,6 +53,7 @@ export function Gauge({
   thresholds,
   className,
 }: GaugeProps) {
+  const t = useMessages('gauge', gaugeText);
   const titleId = useId();
   const clamped = clamp(value, min, max);
   const ratio = (clamped - min) / (max - min || 1);
@@ -72,7 +75,7 @@ export function Gauge({
         aria-valuemin={min}
         aria-valuemax={max}
         aria-labelledby={label ? titleId : undefined}
-        aria-label={label ? undefined : 'Gauge'}
+        aria-label={label ? undefined : t.label}
       >
         <div className="oui:flex oui:items-baseline oui:justify-between">
           {label ? (
@@ -118,7 +121,7 @@ export function Gauge({
       aria-valuemin={min}
       aria-valuemax={max}
       aria-labelledby={label ? titleId : undefined}
-      aria-label={label ? undefined : 'Gauge'}
+      aria-label={label ? undefined : t.label}
     >
       <svg width={size} height={viewHeight} viewBox={`0 0 ${size} ${viewHeight}`}>
         <path

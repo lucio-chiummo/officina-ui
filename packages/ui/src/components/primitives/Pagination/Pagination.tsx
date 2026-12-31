@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { paginationText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react';
 
@@ -47,19 +49,20 @@ export function Pagination({
   siblingCount = 1,
   className,
 }: PaginationProps) {
+  const t = useMessages('pagination', paginationText);
   if (totalPages <= 1) return null;
   const pages = buildPages(page, totalPages, siblingCount);
 
   return (
     <nav
-      aria-label="Pagination"
+      aria-label={t.label}
       className={cn('oui:flex oui:flex-wrap oui:items-center oui:gap-1', className)}
     >
       <button
         type="button"
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
-        aria-label="Previous page"
+        aria-label={t.previous}
         className={cn(btnBase, btnDefault, page <= 1 && btnDisabled)}
       >
         <ChevronLeft className="oui:size-3.5" />
@@ -90,7 +93,7 @@ export function Pagination({
         type="button"
         onClick={() => onPageChange(page + 1)}
         disabled={page >= totalPages}
-        aria-label="Next page"
+        aria-label={t.next}
         className={cn(btnBase, btnDefault, page >= totalPages && btnDisabled)}
       >
         <ChevronRight className="oui:size-3.5" />

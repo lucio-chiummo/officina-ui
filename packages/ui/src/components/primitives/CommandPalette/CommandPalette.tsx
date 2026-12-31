@@ -1,4 +1,6 @@
 import { Dialog as HeadlessDialog, DialogPanel, DialogTitle } from '@headlessui/react';
+import { useMessages } from '@lib/i18n/context';
+import { commandPaletteText } from '@lib/i18n/messages';
 import { Command } from 'cmdk';
 import { useEffect, type ReactNode } from 'react';
 import { create } from 'zustand';
@@ -42,12 +44,15 @@ export function registerCommands(actions: CommandAction[]) {
 }
 
 export function CommandPalette({
-  label = 'Command palette',
-  placeholder = 'Search commands',
+  label: labelProp,
+  placeholder: placeholderProp,
 }: {
   label?: string;
   placeholder?: string;
 }) {
+  const t = useMessages('commandPalette', commandPaletteText);
+  const label = labelProp ?? t.label;
+  const placeholder = placeholderProp ?? t.placeholder;
   const { actions, open, setOpen } = useCommandStore();
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {

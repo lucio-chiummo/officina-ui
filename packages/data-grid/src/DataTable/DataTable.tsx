@@ -1,4 +1,4 @@
-import { cn } from '@officina/ui/internal';
+import { cn, useMessages, commonText, dataTableText } from '@officina/ui/internal';
 import { EmptyState, SkeletonRow } from '@officina/ui/states';
 /**
  * DataTable — TanStack Table v8 wrapper.
@@ -94,7 +94,7 @@ function DataTableBase<TData extends object>({
   data,
   columns,
   isLoading,
-  emptyTitle = 'No results',
+  emptyTitle: emptyTitleProp,
   emptyDescription,
   density = 'comfortable',
   enableRowSelection,
@@ -106,6 +106,9 @@ function DataTableBase<TData extends object>({
   exportable,
   className,
 }: DataTableBaseProps<TData>) {
+  const t = useMessages('dataTable', dataTableText);
+  const common = useMessages('common', commonText);
+  const emptyTitle = emptyTitleProp ?? t.empty;
   const [sorting, setSorting] = useState<SortingState>([]);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const tableColumns = useMemo<ColumnDef<TData, unknown>[]>(
@@ -117,7 +120,7 @@ function DataTableBase<TData extends object>({
               enableSorting: false,
               header: ({ table }) => (
                 <input
-                  aria-label="Select all rows"
+                  aria-label={t.selectAll}
                   checked={table.getIsAllPageRowsSelected()}
                   className="oui:size-4 oui:rounded oui:border-[var(--color-border-strong)]"
                   type="checkbox"
@@ -127,7 +130,7 @@ function DataTableBase<TData extends object>({
               ),
               cell: ({ row }) => (
                 <input
-                  aria-label="Select row"
+                  aria-label={t.selectRow}
                   checked={row.getIsSelected()}
                   className="oui:size-4 oui:rounded oui:border-[var(--color-border-strong)]"
                   disabled={!row.getCanSelect()}
@@ -140,7 +143,7 @@ function DataTableBase<TData extends object>({
             ...columns,
           ]
         : columns,
-    [columns, enableRowSelection],
+    [columns, enableRowSelection, t],
   );
 
   const table = useReactTable<TData>({
@@ -283,7 +286,7 @@ function DataTableBase<TData extends object>({
             disabled={!table.getCanPreviousPage()}
             className="oui:rounded oui:border oui:border-[var(--color-border-strong)] oui:px-2 oui:py-1 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-50"
           >
-            Previous
+            {common.previous}
           </button>
           <button
             type="button"
@@ -291,7 +294,7 @@ function DataTableBase<TData extends object>({
             disabled={!table.getCanNextPage()}
             className="oui:rounded oui:border oui:border-[var(--color-border-strong)] oui:px-2 oui:py-1 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-50"
           >
-            Next
+            {common.next}
           </button>
         </div>
       </div>

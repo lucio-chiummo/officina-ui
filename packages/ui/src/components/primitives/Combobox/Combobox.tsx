@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { comboboxText, commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Check, ChevronDown, Loader2, X } from 'lucide-react';
 import { matchSorter } from 'match-sorter';
@@ -67,7 +69,7 @@ export function Combobox<T = string>({
   value,
   onChange,
   placeholder,
-  emptyMessage = 'No results',
+  emptyMessage: emptyMessageProp,
   loading,
   onInputChange,
   renderOption,
@@ -87,6 +89,9 @@ export function Combobox<T = string>({
   /** Ref forwarded to the underlying text input. */
   inputRef?: Ref<HTMLInputElement>;
 }) {
+  const t = useMessages('common', commonText);
+  const combobox = useMessages('combobox', comboboxText);
+  const emptyMessage = emptyMessageProp ?? t.noResults;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -181,7 +186,7 @@ export function Combobox<T = string>({
           {clearable && value !== null ? (
             <button
               type="button"
-              aria-label="Clear"
+              aria-label={t.clear}
               onClick={() => {
                 onChange(null);
                 setQuery('');
@@ -193,7 +198,7 @@ export function Combobox<T = string>({
           ) : null}
           <button
             type="button"
-            aria-label="Toggle"
+            aria-label={combobox.toggle}
             disabled={disabled}
             onClick={() => {
               setOpen((next) => !next);

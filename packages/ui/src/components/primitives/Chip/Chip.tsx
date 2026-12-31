@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { X } from 'lucide-react';
 import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
@@ -61,12 +63,14 @@ export const Chip = forwardRef<HTMLSpanElement | HTMLButtonElement, ChipProps>(f
     size = 'md',
     variant = 'soft',
     interactive,
-    removeLabel = 'Remove',
+    removeLabel: removeLabelProp,
     className,
     ...props
   },
   ref,
 ) {
+  const t = useMessages('common', commonText);
+  const removeLabel = removeLabelProp ?? t.remove;
   const classes = cn(
     'oui:inline-flex oui:max-w-full oui:items-center oui:gap-1.5 oui:rounded-[var(--radius-full)] oui:border oui:border-transparent oui:font-medium',
     size === 'sm' ? 'oui:h-6 oui:px-2 oui:text-xs' : 'oui:h-7 oui:px-2.5 oui:text-sm',

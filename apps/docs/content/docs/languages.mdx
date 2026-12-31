@@ -1,0 +1,68 @@
+---
+title: Languages
+description: Translate the text components show by themselves, and set number and date formats, with one OfficinaProvider.
+---
+
+Components show some text by themselves: "Next page" on `Pagination`, "No results"
+in an empty `DataTable`, "Close modal" for screen readers. It is in English until
+you translate it. Wrap your app in `OfficinaProvider` once:
+
+```tsx
+import { OfficinaProvider } from '@officina/ui/officina-provider';
+import { de } from 'date-fns/locale/de';
+
+export function App() {
+  return (
+    <OfficinaProvider
+      locale="de-DE"
+      dateLocale={de}
+      messages={{
+        common: { cancel: 'Abbrechen', close: 'Schließen', noResults: 'Keine Ergebnisse' },
+        pagination: { label: 'Seiten', previous: 'Vorherige Seite', next: 'Nächste Seite' },
+        carousel: { goTo: (slide) => `Zu Folie ${slide}` },
+      }}
+    >
+      <Routes />
+    </OfficinaProvider>
+  );
+}
+```
+
+It covers every package: `@officina/data-grid`, `@officina/editor` and the others
+read the same provider.
+
+| Prop         | What it sets                                                                                              |
+| ------------ | --------------------------------------------------------------------------------------------------------- |
+| `messages`   | Translations of the built-in text, by group. What you leave out stays in English.                         |
+| `locale`     | Language tag for numbers, currencies and times, such as `de-DE`. Defaults to the user's.                  |
+| `dateLocale` | [date-fns locale](https://date-fns.org/docs/I18n) for date pickers and calendars. Defaults to US English. |
+| `nonce`      | Nonce for the `<style>` tags of `Editor` and `CodeEditor`, for a strict content security policy.          |
+
+## What to translate
+
+`englishMessages` holds every piece of text, by group, with its English value.
+Copy it as the starting point of a translation:
+
+```ts
+import { englishMessages } from '@officina/ui/officina-provider';
+```
+
+Text with a value in it, such as "Go to slide 3", is a function, so you can put
+the value where your language needs it. A prop on a component still wins over
+the provider: `<Spinner label="Saving" />` says "Saving" in any language.
+
+## Nested providers
+
+A provider inside another changes only what it sets. Use one to give part of a
+page another language, or to change a single label:
+
+```tsx
+<OfficinaProvider messages={{ dataTable: { empty: 'Noch keine Rechnungen' } }}>
+  <DataTable columns={columns} data={invoices} />
+</OfficinaProvider>
+```
+
+## Right-to-left languages
+
+Set `dir="rtl"` on `<html>` for Arabic, Hebrew and other right-to-left languages.
+See [Theming](/docs/theming#right-to-left-languages).
