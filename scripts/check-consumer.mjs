@@ -293,6 +293,69 @@ async function checkPage(browser, mode, args) {
   }
 }
 
+/** Runs the installed MCP server and checks it describes the installed @officina/ui. */
+async function checkMcp() {
+  const version = JSON.parse(
+    readFileSync(join(app, 'node_modules/@officina/ui/package.json'), 'utf8'),
+  ).version;
+  const server = spawn(join(app, 'node_modules/.bin/officina-mcp'), [], { cwd: app });
+  let stdout = '';
+  let stderr = '';
+  server.stdout.on('data', (chunk) => (stdout += chunk));
+  server.stderr.on('data', (chunk) => (stderr += chunk));
+  const send = (message) =>
+    server.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`);
+  const reply = async (id) => {
+    for (let waited = 0; waited < 10_000; waited += 50) {
+      const line = stdout.split('\n').find((l) => l.includes(`"id":${id}`));
+      if (line) return JSON.parse(line);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    throw new Error(`officina-mcp did not answer request ${id}. stderr: ${stderr}`);
+  };
+  try {
+    send({
+      id: 1,
+      method: 'initialize',
+      params: {
+        protocolVersion: '2025-06-18',
+        capabilities: {},
+        clientInfo: { name: 'check', version: '1' },
+      },
+    });
+    const init = await reply(1);
+    assert.match(
+      init.result.instructions,
+      new RegExp(`@officina/ui ${version} installed in this project`),
+    );
+    send({ method: 'notifications/initialized' });
+    send({
+      id: 2,
+      method: 'tools/call',
+      params: { name: 'get_component', arguments: { name: 'Button' } },
+    });
+    const button = await reply(2);
+    assert.match(
+      button.result.content[0].text,
+      /import \{ Button \} from '@officina\/ui\/button';/,
+    );
+    send({
+      id: 3,
+      method: 'tools/call',
+      params: { name: 'check_usage', arguments: { code: EXAMPLE } },
+    });
+    const check = await reply(3);
+    assert.match(
+      check.result.content[0].text,
+      /^(No problems|0 errors)/,
+      check.result.content[0].text,
+    );
+    console.log(`✓ officina-mcp serves @officina/ui ${version}`);
+  } finally {
+    server.kill();
+  }
+}
+
 let browser;
 try {
   writeApp();
@@ -310,6 +373,7 @@ try {
     `react-dom@${react}`,
   ]);
   run('npm', ['audit', '--omit=dev', '--audit-level=high']);
+  await checkMcp();
   run('npm', [
     'install',
     '-D',

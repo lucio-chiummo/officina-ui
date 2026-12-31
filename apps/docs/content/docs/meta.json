@@ -1,4 +1,4 @@
 {
   "title": "Documentation",
-  "pages": ["index", "installation", "theming", "peer-dependencies", "components"]
+  "pages": ["index", "installation", "theming", "peer-dependencies", "ai-agents", "components"]
 }
