@@ -69,7 +69,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
     <div className={className}>
       <div
         className={cn(
-          'oui:flex oui:min-h-9 oui:w-full oui:flex-wrap oui:items-center oui:gap-1 oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:py-1 oui:focus-within:border-[var(--color-accent)] oui:focus-within:ring-3 oui:focus-within:ring-[var(--color-accent)]/15',
+          'oui:flex oui:min-h-9 oui:w-full oui:flex-wrap oui:items-center oui:gap-1 oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:py-1 oui:focus-within:border-[var(--color-accent)] oui:focus-within:ring-3 oui:focus-within:ring-[var(--color-accent)]/15',
           invalid && 'oui:border-[var(--color-danger)]',
           disabled && 'oui:cursor-not-allowed oui:opacity-50',
         )}

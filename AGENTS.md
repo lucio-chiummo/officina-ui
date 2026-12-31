@@ -37,7 +37,12 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
   exported from that folder's `index.ts` and from `primitives/index.ts`. The
   folder also becomes an entry point: `JSONViewer` → `@officina/ui/json-viewer`.
 - Colors, radii and motion come from the variables in `src/tokens.css`. Do not
-  hardcode them.
+  hardcode them. Form controls take their border from `--color-border-input`.
+- `src/tokens.css` and `src/tokens.ts` are generated: edit
+  `packages/ui/tokens/*.tokens.json` and run
+  `pnpm --filter @officina/ui build:tokens`. Then run `pnpm check:contrast`:
+  text needs 4.5:1 and control borders 3:1 in the light and dark themes, and
+  7:1 and 4.5:1 with more contrast.
 - Tailwind classes in `packages/ui` start with `oui:`, before any variant:
   `oui:hover:bg-[…]`. An unprefixed class gets no styles. The docs site uses its
   own, unprefixed Tailwind.

@@ -26,7 +26,7 @@ the defaults:
 | Group  | Examples                                                                 |
 | ------ | ------------------------------------------------------------------------ |
 | Color  | `--color-bg-base`, `--color-fg-base`, `--color-accent`, `--color-danger` |
-| Border | `--color-border`, `--color-border-strong`                                |
+| Border | `--color-border`, `--color-border-strong`, `--color-border-input`        |
 | Radius | `--radius-sm`, `--radius-md`, `--radius-lg`                              |
 | Motion | `--motion-fast`, `--ease-standard`                                       |
 
@@ -46,4 +46,43 @@ it, set the attribute from your app:
 ```ts
 const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+```
+
+## More contrast
+
+For people who need stronger contrast, set `data-contrast="more"` on `<html>`.
+Text then meets WCAG AAA (7:1) and borders get darker, in the light and the dark
+theme. To follow the operating system's setting:
+
+```ts
+const more = window.matchMedia('(prefers-contrast: more)').matches;
+document.documentElement.dataset.contrast = more ? 'more' : 'normal';
+```
+
+## Compact density
+
+For dense screens, such as back offices, set `data-density="compact"` on `<html>`
+or a container. Buttons, inputs and textareas become one size smaller.
+
+## Design tokens for other tools
+
+The tokens ship as [Design Tokens Format](https://www.designtokens.org/) 2025.10
+files, which Figma variables, Tokens Studio and Style Dictionary can import:
+
+| File                                                 | Contents                                |
+| ---------------------------------------------------- | --------------------------------------- |
+| `@officina/ui/tokens/officina.tokens.json`           | Every token, light theme                |
+| `@officina/ui/tokens/dark.tokens.json`               | What the dark theme changes             |
+| `@officina/ui/tokens/high-contrast.tokens.json`      | What more contrast changes, light theme |
+| `@officina/ui/tokens/high-contrast-dark.tokens.json` | What more contrast changes, dark theme  |
+
+In TypeScript, `@officina/ui/tokens` gives each token as a CSS variable
+reference, and its value in each theme for places that cannot read CSS
+variables, such as a canvas:
+
+```ts
+import { tokens, tokenValues } from '@officina/ui/tokens';
+
+element.style.color = tokens['color-accent']; // 'var(--color-accent)'
+context.fillStyle = tokenValues.dark['color-accent'];
 ```

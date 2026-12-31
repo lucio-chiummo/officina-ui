@@ -18,6 +18,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
+      - run: pnpm check:contrast
       # Packages resolve each other through their built output.
       - run: pnpm build:ui
       - run: pnpm lint

@@ -16,6 +16,7 @@ const kebab = (name) =>
  */
 export const entries = {
   hooks: 'hooks/index.ts',
+  tokens: 'tokens.ts',
   ...Object.fromEntries(
     readdirSync(primitives)
       .filter((name) => existsSync(`${primitives}/${name}/index.ts`))

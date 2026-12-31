@@ -78,11 +78,11 @@ function RadioGroupInner<T = string>(
           className={cn(
             'oui:group oui:flex oui:min-h-16 oui:cursor-pointer oui:items-start oui:gap-2 oui:rounded-[var(--radius-md)] oui:text-sm oui:transition-[background-color,border-color,box-shadow,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none oui:disabled:cursor-not-allowed oui:disabled:opacity-45 oui:data-[focus]:ring-2 oui:data-[focus]:ring-[var(--color-accent)] oui:data-[focus]:ring-offset-2 oui:data-[focus]:ring-offset-[var(--color-bg-base)]',
             variant === 'card'
-              ? 'oui:min-w-48 oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:hover:border-[var(--color-border)] oui:data-[checked]:border-[var(--color-accent)] oui:data-[checked]:bg-[var(--color-accent)]/5 oui:data-[checked]:ring-2 oui:data-[checked]:ring-[var(--color-accent)]/20'
+              ? 'oui:min-w-48 oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:hover:border-[var(--color-border)] oui:data-[checked]:border-[var(--color-accent)] oui:data-[checked]:bg-[var(--color-accent)]/5 oui:data-[checked]:ring-2 oui:data-[checked]:ring-[var(--color-accent)]/20'
               : 'oui:p-1',
           )}
         >
-          <span className="oui:mt-0.5 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:border oui:border-[var(--color-border-strong)] oui:group-data-[checked]:border-[var(--color-accent)] oui:group-data-[checked]:bg-[var(--color-accent)]">
+          <span className="oui:mt-0.5 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:border oui:border-[var(--color-border-input)] oui:group-data-[checked]:border-[var(--color-accent)] oui:group-data-[checked]:bg-[var(--color-accent)]">
             <span className="oui:hidden oui:size-1.5 oui:rounded-full oui:bg-[var(--color-bg-base)] oui:group-data-[checked]:block" />
           </span>
           {option.icon ? (

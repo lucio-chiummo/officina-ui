@@ -11,7 +11,8 @@
   "files": [
     "agent",
     "codemods",
-    "dist"
+    "dist",
+    "tokens"
   ],
   "bin": {
     "officina-split-packages": "./codemods/split-packages.mjs"
@@ -27,6 +28,7 @@
     "./tokens.css": "./dist/tokens.css",
     "./package.json": "./package.json",
     "./agent/*": "./agent/*",
+    "./tokens/*.json": "./tokens/*.json",
     "./*": {
       "types": "./dist/entries/*.d.ts",
       "import": "./dist/entries/*.js"
@@ -37,7 +39,8 @@
     "typecheck": "tsc -p tsconfig.build.json --noEmit",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
-    "build:css": "cp src/tokens.css dist/tokens.css && tailwindcss -i src/styles.css -o dist/styles.css --minify && node scripts/check-classes.mjs",
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:css": "node scripts/build-tokens.mjs --check && cp src/tokens.css dist/tokens.css && tailwindcss -i src/styles.css -o dist/styles.css --minify && node scripts/check-classes.mjs",
     "check:size": "node scripts/check-size.mjs"
   },
   "publishConfig": {

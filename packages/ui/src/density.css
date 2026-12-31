@@ -1,0 +1,41 @@
+/*
+ * Compact density: data-density="compact" on <html> or any container makes
+ * buttons, inputs and textareas one size smaller, for dense screens such as
+ * back offices. Classes an app passes still win: this layer sits below theirs.
+ */
+@layer components.officina-density {
+  :where([data-density='compact'], [data-density='compact'] *) {
+    &[data-density-control='button'] {
+      &[data-density-size='lg'] {
+        height: 2.25rem;
+      }
+      &[data-density-size='md'] {
+        height: 2rem;
+      }
+      &[data-density-size='sm'] {
+        height: 1.75rem;
+      }
+      &[data-density-size='xs'] {
+        height: 1.5rem;
+      }
+      &[data-density-size='icon'] {
+        width: 2rem;
+        height: 2rem;
+      }
+      &[data-density-size='icon-sm'] {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+    &[data-density-control='input'] {
+      height: 2rem;
+      &[data-density-size='sm'] {
+        height: 1.75rem;
+      }
+    }
+    &[data-density-control='textarea'] {
+      min-height: 4rem;
+      padding-block: 0.375rem;
+    }
+  }
+}
