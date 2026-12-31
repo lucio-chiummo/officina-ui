@@ -176,12 +176,19 @@ async function serve(args) {
     detached: true,
   });
   const url = `http://127.0.0.1:${port}/`;
-  const stop = () => {
+  const signal = (name) => {
     try {
-      process.kill(-child.pid);
+      return process.kill(-child.pid, name);
     } catch {
-      // Already gone.
+      return false; // The whole group is gone.
     }
+  };
+  // Waits for the exit: a dev server still writes its cache while it shuts down,
+  // which makes deleting the app folder fail.
+  const stop = async () => {
+    signal('SIGTERM');
+    for (let i = 0; i < 100 && signal(0); i += 1) await new Promise((r) => setTimeout(r, 100));
+    signal('SIGKILL');
   };
   for (let i = 0; i < 120; i += 1) {
     if (child.exitCode !== null) break;
@@ -192,7 +199,7 @@ async function serve(args) {
     if (up) return { url, stop };
     await new Promise((r) => setTimeout(r, 500));
   }
-  stop();
+  await stop();
   throw new Error(`Server did not start: ${args.join(' ')}`);
 }
 
@@ -282,7 +289,7 @@ async function checkPage(browser, mode, args) {
     console.log(`✓ ${target} ${mode}`);
   } finally {
     await page.close();
-    server.stop();
+    await server.stop();
   }
 }
 
