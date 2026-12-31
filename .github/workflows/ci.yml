@@ -22,6 +22,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - run: pnpm check:size
       - name: Check drift manifest is up to date
         run: pnpm drift:check
       - name: Compare against admin-template manifest
@@ -39,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [vite6, vite7, vite8, next]
+        target: [vite6, vite7, vite8, react18, next]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

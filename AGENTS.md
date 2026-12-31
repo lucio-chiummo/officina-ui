@@ -13,7 +13,8 @@ pnpm lint
 pnpm test
 pnpm format:check
 pnpm drift:generate         # after changing a component's props; commit the result
-pnpm check:consumer vite8   # also: vite6, vite7, next
+pnpm check:consumer vite8   # also: vite6, vite7, react18, next
+pnpm check:size             # after build:ui; fails when a component outgrows its budget
 ```
 
 `check:consumer` packs the library, installs it in a new app outside the
@@ -25,11 +26,15 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
 ## Conventions
 
 - Components live in `packages/ui/src/components/primitives/<Name>/` and are
-  exported from that folder's `index.ts` and from `primitives/index.ts`.
+  exported from that folder's `index.ts` and from `primitives/index.ts`. The
+  folder also becomes an entry point: `JSONViewer` → `@officina/ui/json-viewer`.
 - Colors, radii and motion come from the variables in `src/tokens.css`. Do not
   hardcode them.
 - Classes must appear as complete strings in the source. `dist/styles.css` only
   contains classes Tailwind can find there.
+- React 18.3 and 19 are both supported. Use `forwardRef`, and read another
+  element's ref with `getElementRef`, not from its props.
+- No inline `<style>` tags: strict content security policies block them.
 - Document every prop with a JSDoc comment. The API tables and the Markdown docs
   for agents are generated from them.
 - Wrap default imports from CommonJS packages in `interopDefault`: some bundlers

@@ -3,7 +3,7 @@
  * that it works there: no known vulnerabilities, a clean build, and components
  * that render with their styles in both production and dev.
  *
- * Run: pnpm build:ui && pnpm check:consumer <vite6|vite7|vite8|next>
+ * Run: pnpm build:ui && pnpm check:consumer <vite6|vite7|vite8|react18|next>
  * Set CHROMIUM_PATH to use a specific browser instead of installed Chrome.
  */
 import assert from 'node:assert/strict';
@@ -20,6 +20,7 @@ const TARGETS = {
   vite6: ['vite@6', '@vitejs/plugin-react@4'],
   vite7: ['vite@7', '@vitejs/plugin-react@5'],
   vite8: ['vite@8', '@vitejs/plugin-react@6'],
+  react18: ['vite@8', '@vitejs/plugin-react@6'],
   next: ['next@16'],
 };
 
@@ -29,6 +30,10 @@ if (!Object.hasOwn(TARGETS, target ?? '')) {
   process.exit(1);
 }
 const isNext = target === 'next';
+const react = target === 'react18' ? '18' : '19';
+
+// No inline scripts or styles. The dev server needs both, so only production uses it.
+const CSP = "default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'";
 
 const uiDir = fileURLToPath(new URL('../packages/ui', import.meta.url));
 const app = mkdtempSync(join(tmpdir(), `officina-${target}-`));
@@ -43,17 +48,22 @@ function write(path, content) {
   writeFileSync(join(app, path), content);
 }
 
-const EXAMPLE = `import { Button, Card, CardContent, CardHeader, CardTitle, ExportToolbar, Input, LineChart, Modal, Scheduler } from '@officina/ui';
-import { useState } from 'react';
+const EXAMPLE = `import { Button } from '@officina/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, ExportToolbar, Input, LineChart, Modal, NumberInput, Scheduler, Tooltip } from '@officina/ui';
+import { useRef, useState } from 'react';
 
 export function Example() {
   const [open, setOpen] = useState(false);
+  const [count, setCount] = useState<number | null>(1);
+  const trigger = useRef<HTMLButtonElement>(null);
   return (
     <Card>
       <CardHeader><CardTitle>Workspace</CardTitle></CardHeader>
       <CardContent>
         <Input placeholder="Email" />
         <Button onClick={() => setOpen(true)}>Invite member</Button>
+        <NumberInput value={count} onChange={setCount} ariaLabel="Count" />
+        <Tooltip content="Help"><button ref={trigger} onClick={() => { document.title = String(trigger.current?.tagName); }}>Read ref</button></Tooltip>
         <ExportToolbar data={[{ name: 'Ada' }]} filename="people" formats={['xlsx', 'pdf']} columns={[{ key: 'name', header: 'Name' }]} />
         <LineChart data={[{ month: 'Jan', sales: 1 }, { month: 'Feb', sales: 2 }]} xKey="month" series={[{ dataKey: 'sales' }]} />
         <Scheduler events={[]} onEventsChange={() => {}} />
@@ -66,6 +76,31 @@ export function Example() {
 const STYLES = `import '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\n`;
 
 function writeApp() {
+  // skipLibCheck is off so errors in our own declarations, or in types they
+  // need but do not bring, fail the check.
+  for (const [name, module, moduleResolution] of [
+    ['bundler', 'esnext', 'bundler'],
+    ['nodenext', 'nodenext', 'nodenext'],
+  ]) {
+    write(
+      `types-${name}/tsconfig.json`,
+      JSON.stringify({
+        compilerOptions: {
+          strict: true,
+          noEmit: true,
+          skipLibCheck: false,
+          jsx: 'react-jsx',
+          target: 'es2022',
+          lib: ['es2023', 'dom', 'dom.iterable'],
+          types: ['react', 'react-dom'],
+          module,
+          moduleResolution,
+        },
+        include: ['./*.tsx'],
+      }),
+    );
+    write(`types-${name}/example.tsx`, EXAMPLE);
+  }
   write('package.json', JSON.stringify({ name: 'consumer', private: true, type: 'module' }));
   if (isNext) {
     write('app/example.tsx', `'use client';\n${EXAMPLE}`);
@@ -90,7 +125,7 @@ function writeApp() {
     );
     write(
       'vite.config.js',
-      `import react from '@vitejs/plugin-react';\nexport default { plugins: [react()], logLevel: 'warn', build: { chunkSizeWarningLimit: 1e6 } };\n`,
+      `import react from '@vitejs/plugin-react';\nexport default { plugins: [react()], logLevel: 'warn', preview: { headers: { 'Content-Security-Policy': ${JSON.stringify(CSP)} } }, build: { chunkSizeWarningLimit: 1e6 } };\n`,
     );
   }
 }
@@ -149,6 +184,9 @@ async function checkPage(browser, mode, args) {
   const server = await serve(args);
   const page = await browser.newPage();
   const errors = [];
+  page.on('console', (message) => {
+    if (message.text().includes('Content Security Policy')) errors.push(message.text());
+  });
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(server.url);
@@ -174,6 +212,10 @@ async function checkPage(browser, mode, args) {
       undefined,
       { timeout: 5000 },
     );
+
+    // On React 18 an element's ref is not in its props, so wrappers can lose it.
+    await page.getByRole('button', { name: 'Read ref' }).click();
+    assert.equal(await page.title(), 'BUTTON', 'Tooltip keeps the ref of its trigger');
 
     // XLSX and PDF writers are separate chunks; "PK" and "%PDF" are the file signatures.
     assert.equal((await download(page, 'Excel')).toString('latin1', 0, 2), 'PK');
@@ -204,7 +246,14 @@ try {
   run('pnpm', ['pack', '--pack-destination', app], uiDir);
   const tarball = readdirSync(app).find((file) => file.endsWith('.tgz'));
   // Peers are left to npm on purpose: it must be able to resolve them itself.
-  run('npm', ['install', '--no-fund', '--no-audit', `./${tarball}`, 'react@19', 'react-dom@19']);
+  run('npm', [
+    'install',
+    '--no-fund',
+    '--no-audit',
+    `./${tarball}`,
+    `react@${react}`,
+    `react-dom@${react}`,
+  ]);
   run('npm', ['audit', '--omit=dev', '--audit-level=high']);
   run('npm', [
     'install',
@@ -213,10 +262,15 @@ try {
     '--no-audit',
     ...TARGETS[target],
     'typescript@5',
-    '@types/react@19',
-    '@types/react-dom@19',
+    `@types/react@${react}`,
+    `@types/react-dom@${react}`,
     '@types/node@22',
   ]);
+  if (!isNext) {
+    for (const name of ['bundler', 'nodenext']) {
+      run(join(app, 'node_modules/.bin/tsc'), ['-p', `types-${name}`]);
+    }
+  }
   run(join(app, 'node_modules/.bin', isNext ? 'next' : 'vite'), ['build']);
 
   browser = await chromium.launch(

@@ -19,13 +19,13 @@ import {
   isValidElement,
   useRef,
   useState,
-  type Ref,
   type ReactElement,
   type ReactNode,
 } from 'react';
 
 import {
   composeRefs,
+  getElementRef,
   toPlacement,
   type FloatingAlign,
   type FloatingSide,
@@ -76,14 +76,12 @@ export function Tooltip({
   const { getReferenceProps, getFloatingProps } = useInteractions([hover, focus, dismiss, role]);
   const trigger = isValidElement(children)
     ? (() => {
-        const childProps = children.props as Record<string, unknown> & {
-          ref?: Ref<HTMLElement>;
-        };
+        const childProps = children.props as Record<string, unknown>;
         return cloneElement(
           children,
           getReferenceProps({
             ...childProps,
-            ref: composeRefs(childProps.ref, floating.refs.setReference),
+            ref: composeRefs(getElementRef<HTMLElement>(children), floating.refs.setReference),
           }),
         );
       })()

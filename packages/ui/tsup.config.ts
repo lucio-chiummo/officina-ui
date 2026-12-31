@@ -2,6 +2,8 @@ import { fileURLToPath } from 'node:url';
 
 import { defineConfig } from 'tsup';
 
+import { entries } from './scripts/entries.mjs';
+
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
 // Path aliases used inside the primitive source. The theme store is a
@@ -15,18 +17,24 @@ const alias: Record<string, string> = {
 };
 
 export default defineConfig({
-  entry: { index: 'src/index.tsx' },
+  entry: {
+    index: 'src/index.tsx',
+    ...Object.fromEntries(
+      Object.entries(entries).map(([name, path]) => [`entries/${name}`, `src/${path}`]),
+    ),
+  },
   format: ['esm'],
   target: 'es2022',
   tsconfig: 'tsconfig.build.json',
-  dts: true,
+  // Types come from scripts/build-types.mjs.
+  dts: false,
   clean: true,
   treeshake: true,
   // echarts + echarts-for-react ship CJS internals; keep them external so the
   // consumer's bundler resolves them directly (avoids __require shims).
   external: [/^echarts(\/|$)/, /^echarts-for-react(\/|$)/],
-  // Single client module — safe to import from React Server Components.
-  banner: { js: '"use client";' },
+  // scripts/finalize-js.mjs adds "use client" afterwards; a banner here
+  // would be stripped by the treeshake pass.
   esbuildOptions(options) {
     options.alias = alias;
     // Dependency CSS imports stay external for the consumer's bundler.

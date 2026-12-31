@@ -17,13 +17,13 @@ import {
   isValidElement,
   useEffect,
   useState,
-  type Ref,
   type ReactElement,
   type ReactNode,
 } from 'react';
 
 import {
   composeRefs,
+  getElementRef,
   toPlacement,
   type FloatingAlign,
   type FloatingSide,
@@ -96,14 +96,12 @@ export function Popover({
   ]);
   const renderedTrigger = isValidElement(trigger)
     ? (() => {
-        const triggerProps = trigger.props as Record<string, unknown> & {
-          ref?: Ref<HTMLElement>;
-        };
+        const triggerProps = trigger.props as Record<string, unknown>;
         return cloneElement(
           trigger,
           getReferenceProps({
             ...triggerProps,
-            ref: composeRefs(triggerProps.ref, floating.refs.setReference),
+            ref: composeRefs(getElementRef<HTMLElement>(trigger), floating.refs.setReference),
           }),
         );
       })()

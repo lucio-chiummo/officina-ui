@@ -19,14 +19,19 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
-    "./tokens.css": "./dist/tokens.css"
+    "./tokens.css": "./dist/tokens.css",
+    "./*": {
+      "types": "./dist/entries/*.d.ts",
+      "import": "./dist/entries/*.js"
+    }
   },
   "scripts": {
-    "build": "tsup && node scripts/ensure-use-client.mjs && pnpm build:css",
+    "build": "tsup && node scripts/finalize-js.mjs && node scripts/build-types.mjs && pnpm build:css",
     "typecheck": "tsc -p tsconfig.build.json --noEmit",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
-    "build:css": "cp src/tokens.css dist/tokens.css && tailwindcss -i src/styles.css -o dist/styles.css --minify"
+    "build:css": "cp src/tokens.css dist/tokens.css && tailwindcss -i src/styles.css -o dist/styles.css --minify",
+    "check:size": "node scripts/check-size.mjs"
   },
   "publishConfig": {
     "access": "public"
@@ -40,8 +45,8 @@
     "@tanstack/react-query": "^5.62.0",
     "@tanstack/react-router": "^1.95.0",
     "@tanstack/react-table": "^8.21.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
   },
   "dependencies": {
     "@codemirror/lang-css": "^6.3.1",
@@ -63,6 +68,7 @@
     "@tanstack/react-virtual": "^3.13.24",
     "@tiptap/react": "^3.22.5",
     "@tiptap/starter-kit": "^3.22.5",
+    "@types/react-big-calendar": "^1.16.3",
     "@uiw/react-codemirror": "^4.25.9",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
@@ -111,7 +117,6 @@
     "@types/jest-axe": "^3.5.9",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
-    "@types/react-big-calendar": "^1.16.3",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.0",
     "@vitest/coverage-v8": "^2.1.0",
