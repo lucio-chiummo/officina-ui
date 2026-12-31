@@ -1,3 +1,5 @@
+import type { Locale } from 'date-fns';
+
 import { cn } from '@lib/utils/cn';
 import 'react-day-picker/style.css';
 import { DayPicker, type DateRange } from 'react-day-picker';
@@ -15,6 +17,8 @@ type SingleProps = {
   months?: number;
   /** Extra classes for the calendar container. */
   className?: string;
+  /** date-fns locale for month names, weekdays and the first day of the week. */
+  locale?: Locale;
 };
 
 type RangeProps = {
@@ -28,6 +32,8 @@ type RangeProps = {
   months?: number;
   /** Extra classes for the calendar container. */
   className?: string;
+  /** date-fns locale for month names, weekdays and the first day of the week. */
+  locale?: Locale;
 };
 
 export type MultiViewCalendarProps = SingleProps | RangeProps;
@@ -48,6 +54,7 @@ export function MultiViewCalendar(props: MultiViewCalendarProps) {
     >
       {props.mode === 'range' ? (
         <DayPicker
+          {...(props.locale ? { locale: props.locale } : {})}
           mode="range"
           selected={props.value}
           onSelect={props.onChange}
@@ -56,6 +63,7 @@ export function MultiViewCalendar(props: MultiViewCalendarProps) {
         />
       ) : (
         <DayPicker
+          {...(props.locale ? { locale: props.locale } : {})}
           mode="single"
           selected={props.value}
           onSelect={props.onChange}

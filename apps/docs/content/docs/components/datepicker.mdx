@@ -27,6 +27,18 @@ function DueDate() {
 }
 ```
 
+## Other languages
+
+Pass a [date-fns locale](https://date-fns.org/docs/I18n) to show the date and the
+calendar in another language. It also sets the first day of the week.
+
+```tsx
+import { DatePicker } from '@officina/ui/date-picker';
+import { de } from 'date-fns/locale/de';
+
+<DatePicker value={date} onChange={setDate} locale={de} />;
+```
+
 ## API
 
 <PropsTable name="DatePicker" />

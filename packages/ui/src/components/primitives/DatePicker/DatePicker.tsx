@@ -1,4 +1,7 @@
+import type { Locale } from 'date-fns';
+
 import { cn } from '@lib/utils/cn';
+import { format } from 'date-fns';
 import { forwardRef, useId, type FocusEventHandler } from 'react';
 import 'react-day-picker/style.css';
 import { DayPicker, type DateRange } from 'react-day-picker';
@@ -7,6 +10,8 @@ import { Popover } from '../Popover';
 import { dayPickerClassNames } from './dayPickerStyles';
 
 type SharedProps = {
+  /** date-fns locale for the shown date and the calendar. Defaults to US English. */
+  locale?: Locale;
   /** Field label shown above the input. */
   label?: string;
   /** Extra classes for the field wrapper. */
@@ -48,8 +53,9 @@ type RangeProps = SharedProps & {
 
 export type DatePickerProps = SingleProps | RangeProps;
 
-function format(date?: Date): string {
-  return date ? date.toISOString().slice(0, 10) : '';
+/** The local date, such as "Jan 1, 2026". Not toISOString: that is the UTC date, a day off near midnight. */
+function show(date: Date | undefined, locale: Locale | undefined): string {
+  return date ? format(date, 'PP', locale ? { locale } : undefined) : '';
 }
 
 export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
@@ -59,9 +65,9 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
     const display =
       props.mode === 'range'
         ? props.value?.from
-          ? `${format(props.value.from)} → ${format(props.value.to) || '…'}`
+          ? `${show(props.value.from, props.locale)} → ${show(props.value.to, props.locale) || '…'}`
           : ''
-        : format(props.value);
+        : show(props.value, props.locale);
 
     return (
       <div className={cn('oui:flex oui:flex-col oui:gap-1.5', props.className)}>
@@ -102,6 +108,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               onSelect={props.onChange}
               numberOfMonths={2}
               classNames={dayPickerClassNames}
+              {...(props.locale ? { locale: props.locale } : {})}
             />
           ) : (
             <DayPicker
@@ -109,6 +116,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               selected={props.value}
               onSelect={props.onChange}
               classNames={dayPickerClassNames}
+              {...(props.locale ? { locale: props.locale } : {})}
             />
           )}
         </Popover>

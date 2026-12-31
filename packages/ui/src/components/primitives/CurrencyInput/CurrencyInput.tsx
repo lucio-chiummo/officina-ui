@@ -8,14 +8,14 @@ export type CurrencyInputProps = Omit<
 > & {
   /** ISO 4217 currency code (e.g. "USD"). */
   currency: string;
-  /** BCP 47 locale for formatting. Defaults to `'en-US'`. */
+  /** BCP 47 locale for the currency symbol, such as `'de-DE'`. Defaults to the user's locale. */
   locale?: string;
   /** Accessible name when no visible label is present. */
   ariaLabel?: string;
 };
 
 export const CurrencyInput = forwardRef<HTMLInputElement, CurrencyInputProps>(
-  function CurrencyInput({ currency, locale = 'en-US', ...props }, ref) {
+  function CurrencyInput({ currency, locale, ...props }, ref) {
     const symbol =
       new Intl.NumberFormat(locale, { style: 'currency', currency })
         .formatToParts(0)

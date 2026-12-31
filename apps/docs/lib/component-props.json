@@ -978,7 +978,15 @@
   "Calendar": {
     "name": "Calendar",
     "description": "",
-    "props": []
+    "props": [
+      {
+        "name": "locale",
+        "type": "Locale",
+        "required": false,
+        "defaultValue": null,
+        "description": "date-fns locale for dates, weekdays and the first day of the week. Defaults to US English."
+      }
+    ]
   },
   "CandlestickChart": {
     "name": "CandlestickChart",
@@ -2019,8 +2027,8 @@
         "name": "locale",
         "type": "string",
         "required": false,
-        "defaultValue": "en-US",
-        "description": "BCP 47 locale for formatting. Defaults to `'en-US'`."
+        "defaultValue": null,
+        "description": "BCP 47 locale for the currency symbol, such as `'de-DE'`. Defaults to the user's locale."
       },
       {
         "name": "max",
@@ -2291,6 +2299,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Field label shown above the input."
+      },
+      {
+        "name": "locale",
+        "type": "Locale",
+        "required": false,
+        "defaultValue": null,
+        "description": "date-fns locale for the shown date and the calendar. Defaults to US English."
       },
       {
         "name": "mode",
@@ -4982,6 +4997,13 @@
         "description": "Selected date, or `undefined` when empty (controlled).\nSelected start/end range, or `undefined` when empty (controlled)."
       },
       {
+        "name": "locale",
+        "type": "Locale",
+        "required": false,
+        "defaultValue": null,
+        "description": "date-fns locale for month names, weekdays and the first day of the week."
+      },
+      {
         "name": "mode",
         "type": "enum",
         "required": false,
@@ -6624,6 +6646,20 @@
         "required": false,
         "defaultValue": "week",
         "description": "Calendar view shown on first render."
+      },
+      {
+        "name": "locale",
+        "type": "Locale",
+        "required": false,
+        "defaultValue": null,
+        "description": "date-fns locale for dates, weekdays and the first day of the week. Defaults to US English."
+      },
+      {
+        "name": "messages",
+        "type": "Messages<Event>",
+        "required": false,
+        "defaultValue": null,
+        "description": "Toolbar and view labels, such as `{ today: 'Heute', next: 'Weiter' }`."
       },
       {
         "name": "minHeight",

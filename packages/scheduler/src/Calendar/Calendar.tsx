@@ -1,28 +1,24 @@
+import type { Locale } from 'date-fns';
+
 import { cn } from '@officina/ui/internal';
-import { format, getDay, parse, startOfWeek } from 'date-fns';
-import { enUS } from 'date-fns/locale/en-US';
 import {
   Calendar as BigCalendar,
-  dateFnsLocalizer,
   type CalendarProps as BigCalendarProps,
   type Event,
 } from 'react-big-calendar';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 
-const localizer = dateFnsLocalizer({
-  format,
-  parse,
-  startOfWeek,
-  getDay,
-  locales: { 'en-US': enUS },
-});
+import { localizerFor } from '../localizer';
 
 export type CalendarEvent = Event & { id?: string };
-export type CalendarProps = Omit<BigCalendarProps<CalendarEvent>, 'localizer'> & {
+export type CalendarProps = Omit<BigCalendarProps<CalendarEvent>, 'localizer' | 'culture'> & {
   className?: string;
+  /** date-fns locale for dates, weekdays and the first day of the week. Defaults to US English. */
+  locale?: Locale;
 };
 
-export function Calendar({ className, style, ...props }: CalendarProps) {
+export function Calendar({ className, style, locale, ...props }: CalendarProps) {
+  const { localizer, culture } = localizerFor(locale);
   return (
     <div
       className={cn(
@@ -31,7 +27,7 @@ export function Calendar({ className, style, ...props }: CalendarProps) {
       )}
       style={style}
     >
-      <BigCalendar localizer={localizer} style={{ minHeight: 500 }} {...props} />
+      <BigCalendar localizer={localizer} culture={culture} style={{ minHeight: 500 }} {...props} />
     </div>
   );
 }
