@@ -99,7 +99,7 @@ export function AIPrompt({
         <label htmlFor={id} className="oui:sr-only">
           {label}
         </label>
-        <div className="oui:flex oui:items-end oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-2 oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus-within:border-[var(--color-accent)] oui:focus-within:ring-2 oui:focus-within:ring-[var(--color-accent)]/20">
+        <div className="oui:flex oui:items-end oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:p-2 oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus-within:border-[var(--color-accent)] oui:focus-within:ring-2 oui:focus-within:ring-[var(--color-accent)]/20">
           <textarea
             id={id}
             rows={2}

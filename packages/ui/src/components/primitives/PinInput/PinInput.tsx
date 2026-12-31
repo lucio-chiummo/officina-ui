@@ -71,7 +71,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
                 'oui:flex oui:size-10 oui:items-center oui:justify-center oui:rounded-md oui:border oui:bg-[var(--color-bg-base)] oui:text-sm oui:font-semibold',
                 invalid
                   ? 'oui:border-[var(--color-danger)]'
-                  : 'oui:border-[var(--color-border-strong)]',
+                  : 'oui:border-[var(--color-border-input)]',
               )}
             >
               {slot.char}

@@ -19,6 +19,7 @@
     "test": "pnpm -r --no-sort --no-bail --workspace-concurrency=3 --filter './packages/*' test",
     "check:consumer": "node scripts/check-consumer.mjs",
     "check:size": "pnpm --filter @officina/ui check:size",
+    "check:contrast": "node scripts/check-contrast.mjs",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
