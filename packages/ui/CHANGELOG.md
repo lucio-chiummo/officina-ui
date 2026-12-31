@@ -1,5 +1,42 @@
 # @officina/ui
 
+## 0.3.0
+
+### Minor Changes
+
+- b0b2597: Add an entry point per component, and support React 18.3.
+
+  - **Entry points.** Import from `@officina/ui/button`, `@officina/ui/data-table`
+    and so on, or `@officina/ui/hooks`. The main entry still exports everything.
+  - **Smaller bundles.** Unused components can now be removed by bundlers. A single
+    `Button` costs about 8 kB gzipped next to React, down from 62 kB in 0.2.2.
+  - **React 18.3** is supported next to React 19.
+  - **Strict content security policies.** `NumberInput` no longer renders an inline
+    `<style>` tag.
+  - **Strict type checks.** The types pass with `skipLibCheck: false` and with
+    `moduleResolution: nodenext`.
+
+- 62c4464: Make the documented install work.
+
+  - **Compiled CSS.** `styles.css` now contains every style the components use, so
+    Tailwind is no longer needed. Add the `officina-ui` class to the element that
+    contains your app; it applies a reset to that element only.
+  - **Vite 8.** Importing anything from the package no longer crashes the app. The
+    drag-and-drop addon behind `Scheduler`, and the library behind every chart, were
+    imported in a way that fails under Vite 8's CommonJS handling.
+  - **TanStack peers are required.** `@tanstack/react-table`, `react-query` and
+    `react-router` were marked optional, but the build failed without them.
+  - **No more `xlsx`.** Excel export uses a small built-in writer, which removes two
+    high-severity advisories. The Excel and PDF writers now load on first use.
+  - **Dark mode.** `data-theme="dark"` now works as documented, next to the `dark`
+    class. `Scrollbar` follows the same rule and no longer reads the operating
+    system preference.
+  - **Charts** render in server-rendered apps without a client-only wrapper, and
+    redraw when the theme changes.
+  - `Portal` wraps its children in a `display: contents` element that carries the
+    reset.
+  - The package now includes a README.
+
 ## 0.2.2
 
 ### Patch Changes
