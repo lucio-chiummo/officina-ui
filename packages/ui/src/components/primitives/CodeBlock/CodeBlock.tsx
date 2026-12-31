@@ -39,7 +39,7 @@ export function CodeBlock({
               // eslint-disable-next-line react/no-array-index-key -- Prism returns positional token arrays.
               <div key={i} {...getLineProps({ line })}>
                 {showLineNumbers ? (
-                  <span className="oui:mr-4 oui:text-[var(--color-fg-subtle)] oui:select-none">
+                  <span className="oui:me-4 oui:text-[var(--color-fg-subtle)] oui:select-none">
                     {i + 1}
                   </span>
                 ) : null}

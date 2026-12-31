@@ -49,7 +49,7 @@ export function FacetedFilter<T = string>({
       {showSearch ? (
         <SearchInput value={query} onChange={setQuery} placeholder={searchPlaceholder} />
       ) : null}
-      <div className="oui:flex oui:max-h-24 oui:min-w-0 oui:flex-wrap oui:gap-1.5 oui:overflow-auto oui:pr-1">
+      <div className="oui:flex oui:max-h-24 oui:min-w-0 oui:flex-wrap oui:gap-1.5 oui:overflow-auto oui:pe-1">
         {filtered.map((option) => {
           const active = value.some((item) => Object.is(item, option.value));
           return (
@@ -93,7 +93,7 @@ export function FacetedFilter<T = string>({
               key={String(option.value)}
               type="button"
               onClick={() => toggle(option)}
-              className="oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-2 oui:text-left oui:text-sm oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+              className="oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-2 oui:text-start oui:text-sm oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
             >
               <span className="oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]">
                 {active ? <Check className="oui:size-3 oui:text-[var(--color-accent)]" /> : null}

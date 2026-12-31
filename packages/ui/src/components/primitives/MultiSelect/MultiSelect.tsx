@@ -136,7 +136,7 @@ function MultiSelectInner<T = string>(
           }
         }}
         className={cn(
-          'oui:flex oui:min-h-9 oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:text-left',
+          'oui:flex oui:min-h-9 oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:text-start',
           'oui:transition-[border-color,box-shadow,background-color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
           'oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15 oui:focus:outline-none oui:disabled:opacity-50',
           invalid && 'oui:border-[var(--color-danger)]',
@@ -186,7 +186,7 @@ function MultiSelectInner<T = string>(
                   value.length === options.length ? [] : options.map((option) => option.value),
                 )
               }
-              className="oui:mx-2 oui:mb-1 oui:w-[calc(100%-1rem)] oui:rounded-md oui:bg-[var(--color-bg-muted)] oui:px-3 oui:py-1.5 oui:text-left oui:text-xs oui:font-medium oui:text-[var(--color-fg-base)] oui:hover:brightness-110"
+              className="oui:mx-2 oui:mb-1 oui:w-[calc(100%-1rem)] oui:rounded-md oui:bg-[var(--color-bg-muted)] oui:px-3 oui:py-1.5 oui:text-start oui:text-xs oui:font-medium oui:text-[var(--color-fg-base)] oui:hover:brightness-110"
             >
               {value.length === options.length ? clearAllLabel : selectAllLabel}
             </button>
@@ -212,7 +212,7 @@ function MultiSelectInner<T = string>(
                   disabled={option.disabled}
                   onClick={() => setValue(option)}
                   className={cn(
-                    'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-2 oui:text-left oui:text-sm oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-45',
+                    'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-2 oui:text-start oui:text-sm oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-45',
                     active && 'oui:bg-[var(--color-accent)]/10',
                     index === activeIndex && 'oui:bg-[var(--color-bg-muted)]',
                   )}

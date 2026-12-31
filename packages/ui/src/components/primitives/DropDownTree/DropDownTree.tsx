@@ -89,7 +89,7 @@ function Branch({
             if (selectable) select(node.id);
           }}
           className={cn(
-            'oui:flex oui:grow oui:items-center oui:justify-between oui:gap-2 oui:rounded-md oui:px-2 oui:py-1.5 oui:text-left oui:text-sm oui:transition-colors oui:duration-[var(--motion-fast)]',
+            'oui:flex oui:grow oui:items-center oui:justify-between oui:gap-2 oui:rounded-md oui:px-2 oui:py-1.5 oui:text-start oui:text-sm oui:transition-colors oui:duration-[var(--motion-fast)]',
             'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none',
             selectable
               ? 'oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-subtle)]'
@@ -164,7 +164,7 @@ export function DropDownTree({
           <button
             id={id}
             type="button"
-            className="oui:flex oui:h-9 oui:w-full oui:items-center oui:justify-between oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-left oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20"
+            className="oui:flex oui:h-9 oui:w-full oui:items-center oui:justify-between oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-start oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20"
           >
             <span className={display ? '' : 'oui:text-[var(--color-fg-subtle)]'}>
               {display ?? placeholder}

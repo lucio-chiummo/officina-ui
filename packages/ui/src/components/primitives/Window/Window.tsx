@@ -196,7 +196,7 @@ export function Window({
           <div
             aria-hidden="true"
             onPointerDown={startDrag('resize')}
-            className="oui:absolute oui:right-0 oui:bottom-0 oui:h-4 oui:w-4 oui:cursor-nwse-resize"
+            className="oui:absolute oui:end-0 oui:bottom-0 oui:h-4 oui:w-4 oui:cursor-nwse-resize"
             style={{
               background:
                 'linear-gradient(135deg, transparent 50%, var(--color-border-strong) 50%)',

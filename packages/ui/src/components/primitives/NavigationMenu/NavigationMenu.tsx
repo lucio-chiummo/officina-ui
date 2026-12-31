@@ -32,7 +32,7 @@ export function NavigationMenu({ items, className }: NavigationMenuProps) {
                   {item.label}
                   <ChevronDown aria-hidden className="oui:size-3" />
                 </NavigationMenuPrimitive.Trigger>
-                <NavigationMenuPrimitive.Content className="oui:absolute oui:top-full oui:left-0 oui:mt-2 oui:min-w-72 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:shadow-[var(--shadow-lg)]">
+                <NavigationMenuPrimitive.Content className="oui:absolute oui:start-0 oui:top-full oui:mt-2 oui:min-w-72 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:shadow-[var(--shadow-lg)]">
                   {item.content}
                 </NavigationMenuPrimitive.Content>
               </>

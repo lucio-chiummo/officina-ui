@@ -52,8 +52,8 @@ export function CopyField({
       ) : null}
       <div
         className={cn(
-          'oui:flex oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:pl-3',
-          size === 'sm' ? 'oui:h-8 oui:pr-1' : 'oui:h-9 oui:pr-1',
+          'oui:flex oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:ps-3',
+          size === 'sm' ? 'oui:h-8 oui:pe-1' : 'oui:h-9 oui:pe-1',
         )}
       >
         <span

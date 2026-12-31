@@ -8,10 +8,10 @@ export type FloatingActionButtonProps = ButtonProps & {
 };
 
 const placementMap = {
-  'bottom-right': 'oui:bottom-6 oui:right-6',
-  'bottom-left': 'oui:bottom-6 oui:left-6',
-  'top-right': 'oui:right-6 oui:top-6',
-  'top-left': 'oui:left-6 oui:top-6',
+  'bottom-right': 'oui:bottom-6 oui:end-6',
+  'bottom-left': 'oui:bottom-6 oui:start-6',
+  'top-right': 'oui:end-6 oui:top-6',
+  'top-left': 'oui:start-6 oui:top-6',
 };
 
 export const FloatingActionButton = forwardRef<HTMLButtonElement, FloatingActionButtonProps>(

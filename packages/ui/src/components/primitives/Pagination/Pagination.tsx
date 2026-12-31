@@ -62,7 +62,7 @@ export function Pagination({
         aria-label="Previous page"
         className={cn(btnBase, btnDefault, page <= 1 && btnDisabled)}
       >
-        <ChevronLeft className="oui:size-3.5" />
+        <ChevronLeft className="oui:size-3.5 oui:rtl:-scale-x-100" />
       </button>
 
       {pages.map((p, i) =>
@@ -93,7 +93,7 @@ export function Pagination({
         aria-label="Next page"
         className={cn(btnBase, btnDefault, page >= totalPages && btnDisabled)}
       >
-        <ChevronRight className="oui:size-3.5" />
+        <ChevronRight className="oui:size-3.5 oui:rtl:-scale-x-100" />
       </button>
     </nav>
   );

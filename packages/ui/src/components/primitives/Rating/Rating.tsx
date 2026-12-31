@@ -71,8 +71,14 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       onFocus={onFocus}
       onKeyDown={(event) => {
         if (!interactive || !onChange) return;
-        if (event.key === 'ArrowRight') onChange(Math.min(max, value + precision));
-        if (event.key === 'ArrowLeft') onChange(Math.max(0, value - precision));
+        // In right-to-left text the stars fill from the right, so the arrows swap.
+        const dir = event.currentTarget.closest('[dir]')?.getAttribute('dir');
+        const rtl = dir ? dir === 'rtl' : getComputedStyle(event.currentTarget).direction === 'rtl';
+        const up = rtl ? 'ArrowLeft' : 'ArrowRight';
+        const down = rtl ? 'ArrowRight' : 'ArrowLeft';
+        if (event.key === up || event.key === 'ArrowUp') onChange(Math.min(max, value + precision));
+        if (event.key === down || event.key === 'ArrowDown')
+          onChange(Math.max(0, value - precision));
         if (event.key === 'Home' || event.key === 'Backspace' || event.key === 'Delete')
           onChange(0);
         if (event.key === 'End') onChange(max);

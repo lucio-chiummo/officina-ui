@@ -64,7 +64,7 @@ export function MentionInput({ value, onChange, options, placeholder }: MentionI
         className="oui:min-h-24 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15"
       />
       {active ? (
-        <div className="oui:absolute oui:top-full oui:left-0 oui:z-[9997] oui:mt-1 oui:w-56 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]">
+        <div className="oui:absolute oui:start-0 oui:top-full oui:z-[9997] oui:mt-1 oui:w-56 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]">
           {matches.length === 0 ? (
             <p className="oui:px-2 oui:py-2 oui:text-xs oui:text-[var(--color-fg-subtle)]">
               No matches
@@ -75,7 +75,7 @@ export function MentionInput({ value, onChange, options, placeholder }: MentionI
               key={option.id}
               type="button"
               onClick={() => commitMention(index)}
-              className={`oui:block oui:w-full oui:rounded-md oui:px-2 oui:py-1.5 oui:text-left oui:text-sm oui:hover:bg-[var(--color-bg-muted)] ${index === activeIndex ? 'oui:bg-[var(--color-bg-muted)]' : ''}`}
+              className={`oui:block oui:w-full oui:rounded-md oui:px-2 oui:py-1.5 oui:text-start oui:text-sm oui:hover:bg-[var(--color-bg-muted)] ${index === activeIndex ? 'oui:bg-[var(--color-bg-muted)]' : ''}`}
             >
               <Chip size="sm">@{option.label}</Chip>
             </button>

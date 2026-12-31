@@ -24,7 +24,7 @@ export function ButtonGroup({
         orientation === 'vertical' && 'oui:flex-col',
         attached &&
           orientation === 'horizontal' &&
-          'oui:[&>*:first-child]:rounded-r-none oui:[&>*:last-child]:rounded-l-none oui:[&>*:not(:first-child)]:-ml-px oui:[&>*:not(:first-child):not(:last-child)]:rounded-none',
+          'oui:[&>*:first-child]:rounded-e-none oui:[&>*:last-child]:rounded-s-none oui:[&>*:not(:first-child)]:-ms-px oui:[&>*:not(:first-child):not(:last-child)]:rounded-none',
         attached &&
           orientation === 'vertical' &&
           'oui:[&>*:first-child]:rounded-b-none oui:[&>*:last-child]:rounded-t-none oui:[&>*:not(:first-child)]:-mt-px oui:[&>*:not(:first-child):not(:last-child)]:rounded-none',

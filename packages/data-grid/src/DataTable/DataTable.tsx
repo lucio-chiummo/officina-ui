@@ -198,7 +198,7 @@ function DataTableBase<TData extends object>({
         </div>
       ) : null}
       <div className="oui:overflow-x-auto">
-        <table className="oui:w-full oui:text-left">
+        <table className="oui:w-full oui:text-start">
           <thead className="oui:sticky oui:top-0 oui:bg-[var(--color-bg-subtle)]/80">
             {table.getHeaderGroups().map((hg) => (
               <tr key={hg.id} className="oui:border-b oui:border-[var(--color-border)]">

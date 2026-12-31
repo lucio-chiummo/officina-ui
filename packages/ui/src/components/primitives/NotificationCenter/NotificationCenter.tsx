@@ -107,7 +107,7 @@ export function NotificationCenter({
       >
         <Bell className="oui:size-5" />
         {unreadCount > 0 && (
-          <span className="oui:absolute oui:top-1 oui:right-1 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-accent)] oui:text-[10px] oui:leading-none oui:font-bold oui:text-[var(--color-accent-contrast)]">
+          <span className="oui:absolute oui:end-1 oui:top-1 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-accent)] oui:text-[10px] oui:leading-none oui:font-bold oui:text-[var(--color-accent-contrast)]">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -184,14 +184,14 @@ export function NotificationCenter({
                             n.onClick?.();
                           }}
                           className={cn(
-                            'oui:flex oui:w-full oui:gap-3 oui:px-4 oui:py-3 oui:text-left oui:transition-colors oui:hover:bg-[var(--color-bg-muted)]',
+                            'oui:flex oui:w-full oui:gap-3 oui:px-4 oui:py-3 oui:text-start oui:transition-colors oui:hover:bg-[var(--color-bg-muted)]',
                             n.unread && 'oui:bg-[var(--color-accent-muted)]/20',
                           )}
                         >
                           <div className="oui:relative oui:mt-0.5 oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]">
                             {n.icon ?? <Bell className="oui:size-4" />}
                             {n.unread && (
-                              <span className="oui:absolute oui:-top-0.5 oui:-right-0.5 oui:size-2 oui:rounded-full oui:bg-[var(--color-accent)] oui:ring-2 oui:ring-[var(--color-bg-base)]" />
+                              <span className="oui:absolute oui:-end-0.5 oui:-top-0.5 oui:size-2 oui:rounded-full oui:bg-[var(--color-accent)] oui:ring-2 oui:ring-[var(--color-bg-base)]" />
                             )}
                           </div>
                           <div className="oui:min-w-0 oui:flex-1">

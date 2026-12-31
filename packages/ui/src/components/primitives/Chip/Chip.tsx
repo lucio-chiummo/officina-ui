@@ -89,7 +89,7 @@ export const Chip = forwardRef<HTMLSpanElement | HTMLButtonElement, ChipProps>(f
           type="button"
           aria-label={removeLabel}
           onClick={onRemove}
-          className="oui:-mr-1 oui:inline-flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+          className="oui:-me-1 oui:inline-flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         >
           <X className="oui:size-3" />
         </button>

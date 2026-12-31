@@ -46,6 +46,10 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
 - Tailwind classes in `packages/ui` start with `oui:`, before any variant:
   `oui:hover:bg-[…]`. An unprefixed class gets no styles. The docs site uses its
   own, unprefixed Tailwind.
+- Use direction-aware utilities (`ms-2`, `ps-3`, `start-0`, `border-s`,
+  `rounded-e`, `text-start`), not left/right ones, so components work in
+  right-to-left text. A test fails on physical ones. Mirror arrows and chevrons
+  that point forward or back with `oui:rtl:-scale-x-100`.
 - Classes must appear as complete strings in the source. `dist/styles.css` only
   contains classes Tailwind can find there.
 - React 18.3 and 19 are both supported. Use `forwardRef`, and read another

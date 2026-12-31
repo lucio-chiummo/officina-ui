@@ -56,7 +56,7 @@ export function TransferList({
             setPickedAvailable([]);
           }}
         >
-          <ArrowRight className="oui:size-4" />
+          <ArrowRight className="oui:size-4 oui:rtl:-scale-x-100" />
         </Button>
         <Button
           size="icon-sm"
@@ -67,7 +67,7 @@ export function TransferList({
             setPickedSelected([]);
           }}
         >
-          <ArrowLeft className="oui:size-4" />
+          <ArrowLeft className="oui:size-4 oui:rtl:-scale-x-100" />
         </Button>
       </div>
       <TransferColumn

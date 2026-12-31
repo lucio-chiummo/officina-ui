@@ -58,7 +58,7 @@ export function DateRangePicker({
   const content = (
     <div className="oui:flex oui:flex-col oui:gap-3 oui:p-4 oui:md:flex-row">
       {presets.length ? (
-        <div className="oui:flex oui:min-w-36 oui:flex-col oui:gap-1 oui:border-r oui:border-[var(--color-border)] oui:pr-3">
+        <div className="oui:flex oui:min-w-36 oui:flex-col oui:gap-1 oui:border-e oui:border-[var(--color-border)] oui:pe-3">
           {presets.map((preset) => (
             <button
               key={preset.label}
@@ -67,7 +67,7 @@ export function DateRangePicker({
                 onChange(preset.range);
                 setOpen(false);
               }}
-              className="oui:rounded-md oui:px-2 oui:py-1.5 oui:text-left oui:text-sm oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+              className="oui:rounded-md oui:px-2 oui:py-1.5 oui:text-start oui:text-sm oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
             >
               {preset.label}
             </button>

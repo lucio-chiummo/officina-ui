@@ -120,7 +120,7 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                 style={column.width ? { width: column.width } : undefined}
                 className={cn(
                   'oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-2 oui:text-[11px] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-muted)] oui:uppercase',
-                  column.align === 'right' ? 'oui:text-right' : 'oui:text-left',
+                  column.align === 'right' ? 'oui:text-end' : 'oui:text-start',
                 )}
               >
                 {column.header}
@@ -167,7 +167,7 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                         key={column.key}
                         className={cn(
                           'oui:px-3 oui:py-2 oui:text-[var(--color-fg-base)]',
-                          column.align === 'right' && 'oui:text-right oui:tabular-nums',
+                          column.align === 'right' && 'oui:text-end oui:tabular-nums',
                         )}
                       >
                         {isTreeCell ? (
@@ -188,7 +188,7 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                                 {isOpen ? (
                                   <ChevronDown className="oui:size-3.5" />
                                 ) : (
-                                  <ChevronRight className="oui:size-3.5" />
+                                  <ChevronRight className="oui:size-3.5 oui:rtl:-scale-x-100" />
                                 )}
                               </button>
                             ) : (

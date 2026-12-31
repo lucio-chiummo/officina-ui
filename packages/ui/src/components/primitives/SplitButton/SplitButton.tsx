@@ -31,7 +31,7 @@ export function SplitButton({
         variant={variant}
         size={size}
         onClick={onClick}
-        className="oui:rounded-r-none"
+        className="oui:rounded-e-none"
       >
         {label}
       </Button>
@@ -41,14 +41,14 @@ export function SplitButton({
         aria-label="More actions"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="oui:rounded-l-none oui:border-l-white/20 oui:px-2"
+        className="oui:rounded-s-none oui:border-s-white/20 oui:px-2"
       >
         <ChevronDown className="oui:size-4" aria-hidden />
       </Button>
       {open ? (
         <div
           role="menu"
-          className="oui:absolute oui:top-full oui:right-0 oui:z-20 oui:mt-1 oui:min-w-44 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-lg)]"
+          className="oui:absolute oui:end-0 oui:top-full oui:z-20 oui:mt-1 oui:min-w-44 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-lg)]"
         >
           {actions.map((action) => (
             <button
@@ -60,7 +60,7 @@ export function SplitButton({
                 action.onSelect();
                 setOpen(false);
               }}
-              className="oui:block oui:w-full oui:rounded oui:px-3 oui:py-2 oui:text-left oui:text-sm oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-50"
+              className="oui:block oui:w-full oui:rounded oui:px-3 oui:py-2 oui:text-start oui:text-sm oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-50"
             >
               {action.label}
             </button>
