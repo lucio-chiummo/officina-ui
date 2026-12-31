@@ -6,12 +6,44 @@ description: Add @officina/ui to a React app, import its two stylesheets in the 
 ## 1. Install
 
 ```bash
-pnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router @tanstack/react-table
+pnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router
 ```
 
 `@officina/ui` ships ESM with bundled TypeScript types. React 18.3 or 19 is a required
-peer dependency, and so are three TanStack libraries. [Peer
+peer dependency, and so are two TanStack libraries. [Peer
 dependencies](/docs/peer-dependencies) explains why.
+
+### Packages for larger components
+
+Components with large dependencies have their own packages, so you only download
+and audit what you use:
+
+| Package               | Components                                                     |
+| --------------------- | -------------------------------------------------------------- |
+| `@officina/charts`    | `LineChart`, `BarChart`, `PieChart` and the other charts       |
+| `@officina/data-grid` | `DataTable`, `DataGrid`, filters, saved views, `ExportToolbar` |
+| `@officina/editor`    | `Editor`, `CodeEditor`                                         |
+| `@officina/media`     | `Player`, `ImageLightbox`, `ImageCropper`                      |
+| `@officina/scheduler` | `Scheduler`, `Calendar`                                        |
+
+Install them at the same version as `@officina/ui`, and upgrade them together:
+
+```bash
+pnpm add @officina/data-grid @tanstack/react-table
+```
+
+Their styles are already part of `@officina/ui/styles.css`.
+
+### Upgrading from 0.3
+
+Until 0.3 these components were part of `@officina/ui`. This command rewrites the
+imports in a folder and lists the packages to install:
+
+```bash
+npx @officina/ui@latest src
+```
+
+Add `--dry` to see which files would change. Run your formatter afterwards.
 
 ## 2. Import the stylesheets
 
@@ -54,7 +86,7 @@ Every component also has its own entry point, named after it in kebab-case:
 
 ```tsx
 import { Button } from '@officina/ui/button';
-import { DataTable } from '@officina/ui/data-table';
+import { DatePicker } from '@officina/ui/date-picker';
 import { useDisclosure } from '@officina/ui/hooks';
 ```
 
@@ -75,6 +107,7 @@ Add it to `transpilePackages` so Next compiles the shipped JSX:
 ```js
 // next.config.mjs
 export default {
+  // Add the other @officina packages you use.
   transpilePackages: ['@officina/ui'],
 };
 ```
@@ -98,21 +131,47 @@ import '@officina/ui/styles.css';
 import './index.css';
 ```
 
+### Strict content security policies
+
+The components work without `unsafe-inline`, except `Editor` and `CodeEditor`.
+Tiptap and CodeMirror insert `<style>` tags, so a strict `style-src` blocks part
+of the editors' styling.
+
 ### Tailwind CSS
 
-Tailwind is optional. If your app uses Tailwind v4, let it scan the library so
-both sets of utilities are generated together, in the right order:
+Tailwind is optional. If your app uses Tailwind v4, import both. The order does
+not matter:
 
-```css
+```css title="app/globals.css"
 @import 'tailwindcss';
 @import '@officina/ui/tokens.css';
 @import '@officina/ui/styles.css';
-
-@source '../node_modules/@officina/ui/dist';
 ```
 
-The `@source` path is relative to the CSS file. Tailwind already resets browser
-defaults, so you can leave out the `officina-ui` class.
+Officina's own classes carry an `oui:` prefix, so they cannot clash with yours.
+They also sit below your utilities, so any class you pass wins:
+
+```tsx
+<Card className="p-10" />
+```
+
+The same goes for Tailwind Typography: inside a `prose` container, its rules for
+paragraphs, lists and headings also reach into components. Wrap those components
+in `not-prose`:
+
+```tsx
+<article className="prose">
+  <div className="not-prose">
+    <DataTable />
+  </div>
+</article>
+```
+
+Do not use the `oui:` classes in your own code. The stylesheet only contains the
+ones the components need, and they can change in any release.
+
+Tailwind already resets browser defaults, so you can leave out the
+`officina-ui` class.
 
 ### Apps with their own global CSS
 
@@ -126,6 +185,12 @@ Officina buttons too. Move broad element rules into a layer to avoid this:
     background: grey;
   }
 }
+```
+
+For a stylesheet you do not control, import it into a layer:
+
+```css
+@import 'bootstrap/dist/css/bootstrap.css' layer(base);
 ```
 
 ## Next steps

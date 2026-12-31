@@ -29,9 +29,9 @@ export type RatingProps = {
 };
 
 const starSize = {
-  sm: 'size-4',
-  md: 'size-5',
-  lg: 'size-6',
+  sm: 'oui:size-4',
+  md: 'oui:size-5',
+  lg: 'oui:size-6',
 } as const;
 
 export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
@@ -78,8 +78,8 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
         if (event.key === 'End') onChange(max);
       }}
       className={cn(
-        'inline-flex gap-1 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]',
-        invalid && 'rounded focus-visible:ring-[var(--color-danger)]',
+        'oui:inline-flex oui:gap-1 oui:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]',
+        invalid && 'oui:rounded oui:focus-visible:ring-[var(--color-danger)]',
         className,
       )}
     >
@@ -95,8 +95,8 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
               onChange?.(value === star ? 0 : star);
             }}
             className={cn(
-              'text-[var(--color-warning)]',
-              interactive ? 'cursor-pointer' : 'cursor-default',
+              'oui:text-[var(--color-warning)]',
+              interactive ? 'oui:cursor-pointer' : 'oui:cursor-default',
             )}
             tabIndex={interactive ? 0 : -1}
           >

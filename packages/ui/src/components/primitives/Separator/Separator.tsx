@@ -16,10 +16,16 @@ export function Separator({
 }: SeparatorProps) {
   if (label) {
     return (
-      <div role="separator" className={cn('flex items-center gap-3', className)} {...props}>
-        <span className="h-px flex-1 bg-[var(--color-border)]" />
-        <span className="text-xs font-medium text-[var(--color-fg-subtle)]">{label}</span>
-        <span className="h-px flex-1 bg-[var(--color-border)]" />
+      <div
+        role="separator"
+        className={cn('oui:flex oui:items-center oui:gap-3', className)}
+        {...props}
+      >
+        <span className="oui:h-px oui:flex-1 oui:bg-[var(--color-border)]" />
+        <span className="oui:text-xs oui:font-medium oui:text-[var(--color-fg-subtle)]">
+          {label}
+        </span>
+        <span className="oui:h-px oui:flex-1 oui:bg-[var(--color-border)]" />
       </div>
     );
   }
@@ -30,8 +36,8 @@ export function Separator({
       aria-orientation={orientation}
       {...props}
       className={cn(
-        'shrink-0 bg-[var(--color-border)]',
-        orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',
+        'oui:shrink-0 oui:bg-[var(--color-border)]',
+        orientation === 'horizontal' ? 'oui:h-px oui:w-full' : 'oui:h-full oui:w-px',
         className,
       )}
     />

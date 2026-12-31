@@ -27,7 +27,7 @@ export function Accordion({
   className,
 }: AccordionProps) {
   const rootClassName = cn(
-    'space-y-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-2',
+    'oui:space-y-2 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-2',
     className,
   );
 
@@ -39,39 +39,39 @@ export function Accordion({
             {({ open }) => (
               <div
                 className={cn(
-                  'overflow-hidden rounded-md border border-transparent transition-[background-color,border-color,box-shadow] duration-[var(--motion-base)] ease-[var(--ease-standard)]',
+                  'oui:overflow-hidden oui:rounded-md oui:border oui:border-transparent oui:transition-[background-color,border-color,box-shadow] oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]',
                   open
-                    ? 'border-[var(--color-border)] bg-[var(--color-bg-muted)]/45 shadow-[var(--shadow-xs)]'
-                    : 'hover:bg-[var(--color-bg-muted)]/55',
+                    ? 'oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)]/45 oui:shadow-[var(--shadow-xs)]'
+                    : 'oui:hover:bg-[var(--color-bg-muted)]/55',
                 )}
               >
                 <DisclosureButton
                   disabled={Boolean(item.disabled)}
-                  className="group flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-[var(--color-fg-base)] transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                  className="oui:group oui:flex oui:w-full oui:items-center oui:justify-between oui:gap-3 oui:px-4 oui:py-3 oui:text-left oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)] oui:transition-colors oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
                 >
                   <span>{item.title}</span>
-                  <span className="grid size-7 place-items-center rounded-full text-[var(--color-fg-muted)] transition-[background-color,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)] group-hover:bg-[var(--color-bg-base)] group-hover:text-[var(--color-fg-base)]">
+                  <span className="oui:grid oui:size-7 oui:place-items-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:group-hover:bg-[var(--color-bg-base)] oui:group-hover:text-[var(--color-fg-base)]">
                     <ChevronDown
                       aria-hidden="true"
                       className={cn(
-                        'size-4 transition-transform duration-[var(--motion-base)] ease-[var(--ease-emphasized)]',
-                        open && 'rotate-180 text-[var(--color-accent)]',
+                        'oui:size-4 oui:transition-transform oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]',
+                        open && 'oui:rotate-180 oui:text-[var(--color-accent)]',
                       )}
                     />
                   </span>
                 </DisclosureButton>
                 <Transition
                   show={open}
-                  enter="transition duration-[var(--motion-base)] ease-[var(--ease-standard)]"
-                  enterFrom="-translate-y-1 opacity-0"
-                  enterTo="translate-y-0 opacity-100"
-                  leave="transition duration-[var(--motion-fast)] ease-[var(--ease-standard)]"
-                  leaveFrom="translate-y-0 opacity-100"
-                  leaveTo="-translate-y-1 opacity-0"
+                  enter="oui:transition oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]"
+                  enterFrom="oui:-translate-y-1 oui:opacity-0"
+                  enterTo="oui:translate-y-0 oui:opacity-100"
+                  leave="oui:transition oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]"
+                  leaveFrom="oui:translate-y-0 oui:opacity-100"
+                  leaveTo="oui:-translate-y-1 oui:opacity-0"
                 >
                   <DisclosurePanel
                     static
-                    className="border-t border-[var(--color-border)] px-4 pt-3 pb-4 text-sm leading-6 text-[var(--color-fg-muted)]"
+                    className="oui:border-t oui:border-[var(--color-border)] oui:px-4 oui:pt-3 oui:pb-4 oui:text-sm oui:leading-6 oui:text-[var(--color-fg-muted)]"
                   >
                     {item.content}
                   </DisclosurePanel>
@@ -96,10 +96,10 @@ export function Accordion({
           {({ open, close }) => (
             <div
               className={cn(
-                'overflow-hidden rounded-md border border-transparent transition-[background-color,border-color,box-shadow] duration-[var(--motion-base)] ease-[var(--ease-standard)]',
+                'oui:overflow-hidden oui:rounded-md oui:border oui:border-transparent oui:transition-[background-color,border-color,box-shadow] oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]',
                 open
-                  ? 'border-[var(--color-border)] bg-[var(--color-bg-muted)]/45 shadow-[var(--shadow-xs)]'
-                  : 'hover:bg-[var(--color-bg-muted)]/55',
+                  ? 'oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)]/45 oui:shadow-[var(--shadow-xs)]'
+                  : 'oui:hover:bg-[var(--color-bg-muted)]/55',
               )}
             >
               <DisclosureButton
@@ -113,31 +113,31 @@ export function Accordion({
                   } else close();
                 }}
                 data-accordion-button="true"
-                className="group flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-[var(--color-fg-base)] transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                className="oui:group oui:flex oui:w-full oui:items-center oui:justify-between oui:gap-3 oui:px-4 oui:py-3 oui:text-left oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)] oui:transition-colors oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
               >
                 <span>{item.title}</span>
-                <span className="grid size-7 place-items-center rounded-full text-[var(--color-fg-muted)] transition-[background-color,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)] group-hover:bg-[var(--color-bg-base)] group-hover:text-[var(--color-fg-base)]">
+                <span className="oui:grid oui:size-7 oui:place-items-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:group-hover:bg-[var(--color-bg-base)] oui:group-hover:text-[var(--color-fg-base)]">
                   <ChevronDown
                     aria-hidden="true"
                     className={cn(
-                      'size-4 transition-transform duration-[var(--motion-base)] ease-[var(--ease-emphasized)]',
-                      open && 'rotate-180 text-[var(--color-accent)]',
+                      'oui:size-4 oui:transition-transform oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]',
+                      open && 'oui:rotate-180 oui:text-[var(--color-accent)]',
                     )}
                   />
                 </span>
               </DisclosureButton>
               <Transition
                 show={open}
-                enter="transition duration-[var(--motion-base)] ease-[var(--ease-standard)]"
-                enterFrom="-translate-y-1 opacity-0"
-                enterTo="translate-y-0 opacity-100"
-                leave="transition duration-[var(--motion-fast)] ease-[var(--ease-standard)]"
-                leaveFrom="translate-y-0 opacity-100"
-                leaveTo="-translate-y-1 opacity-0"
+                enter="oui:transition oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]"
+                enterFrom="oui:-translate-y-1 oui:opacity-0"
+                enterTo="oui:translate-y-0 oui:opacity-100"
+                leave="oui:transition oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]"
+                leaveFrom="oui:translate-y-0 oui:opacity-100"
+                leaveTo="oui:-translate-y-1 oui:opacity-0"
               >
                 <DisclosurePanel
                   static
-                  className="border-t border-[var(--color-border)] px-4 pt-3 pb-4 text-sm leading-6 text-[var(--color-fg-muted)]"
+                  className="oui:border-t oui:border-[var(--color-border)] oui:px-4 oui:pt-3 oui:pb-4 oui:text-sm oui:leading-6 oui:text-[var(--color-fg-muted)]"
                 >
                   {item.content}
                 </DisclosurePanel>

@@ -15,14 +15,14 @@ function renderValue(value: unknown, name?: string, defaultExpanded = true): Rea
     return (
       <span>
         <Key name={name} />
-        <span className="text-[var(--color-fg-subtle)]">null</span>
+        <span className="oui:text-[var(--color-fg-subtle)]">null</span>
       </span>
     );
   if (typeof value !== 'object')
     return (
       <span>
         <Key name={name} />
-        <span className="text-[var(--color-accent)]">{JSON.stringify(value)}</span>
+        <span className="oui:text-[var(--color-accent)]">{JSON.stringify(value)}</span>
       </span>
     );
 
@@ -30,12 +30,12 @@ function renderValue(value: unknown, name?: string, defaultExpanded = true): Rea
     ? value.map((item, index) => [String(index), item] as const)
     : Object.entries(value as Record<string, unknown>);
   return (
-    <details open={defaultExpanded} className="pl-3">
-      <summary className="cursor-pointer text-[var(--color-fg-muted)] select-none">
+    <details open={defaultExpanded} className="oui:pl-3">
+      <summary className="oui:cursor-pointer oui:text-[var(--color-fg-muted)] oui:select-none">
         <Key name={name} />
         {Array.isArray(value) ? `Array(${entries.length})` : `Object(${entries.length})`}
       </summary>
-      <div className="border-l border-[var(--color-border)] pl-3">
+      <div className="oui:border-l oui:border-[var(--color-border)] oui:pl-3">
         {entries.map(([key, item]) => (
           <div key={key}>{renderValue(item, key, false)}</div>
         ))}
@@ -46,7 +46,7 @@ function renderValue(value: unknown, name?: string, defaultExpanded = true): Rea
 
 function Key({ name }: { name?: string | undefined }) {
   return name ? (
-    <span className="mr-2 text-[var(--color-fg-base)]">{JSON.stringify(name)}:</span>
+    <span className="oui:mr-2 oui:text-[var(--color-fg-base)]">{JSON.stringify(name)}:</span>
   ) : null;
 }
 
@@ -54,7 +54,7 @@ export function JSONViewer({ value, defaultExpanded = true, className }: JSONVie
   return (
     <div
       className={cn(
-        'overflow-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-3 font-mono text-xs',
+        'oui:overflow-auto oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:font-mono oui:text-xs',
         className,
       )}
     >

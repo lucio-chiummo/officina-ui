@@ -101,7 +101,7 @@ const parser = withCustomConfig(join(root, 'packages/ui/tsconfig.json'), {
 });
 
 const files = glob
-  .sync('packages/ui/src/components/primitives/**/*.tsx', { cwd: root, absolute: true })
+  .sync('packages/{ui/src/components/primitives,!(ui)/src}/**/*.tsx', { cwd: root, absolute: true })
   .filter((f) => !f.includes('.test.') && !f.includes('.stories.') && !f.includes('__tests__'));
 
 const components: Record<string, string[]> = {};

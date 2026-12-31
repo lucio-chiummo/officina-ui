@@ -19,12 +19,14 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        'flex flex-col items-center justify-center gap-3 rounded-lg border border-[var(--color-danger-border)] bg-[var(--color-danger-bg)] p-8 text-center',
+        'oui:flex oui:flex-col oui:items-center oui:justify-center oui:gap-3 oui:rounded-lg oui:border oui:border-[var(--color-danger-border)] oui:bg-[var(--color-danger-bg)] oui:p-8 oui:text-center',
         className,
       )}
     >
-      <h3 className="text-sm font-semibold text-[var(--color-danger-fg)]">{title}</h3>
-      {message ? <p className="max-w-md text-sm text-[var(--color-danger)]">{message}</p> : null}
+      <h3 className="oui:text-sm oui:font-semibold oui:text-[var(--color-danger-fg)]">{title}</h3>
+      {message ? (
+        <p className="oui:max-w-md oui:text-sm oui:text-[var(--color-danger)]">{message}</p>
+      ) : null}
       {retry}
     </div>
   );

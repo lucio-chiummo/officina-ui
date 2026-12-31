@@ -916,7 +916,7 @@
         "name": "separator",
         "type": "ReactNode",
         "required": false,
-        "defaultValue": "<ChevronRight className=\"size-3\" />",
+        "defaultValue": "<ChevronRight className=\"oui:size-3\" />",
         "description": "Custom separator between items. Defaults to a chevron."
       }
     ]

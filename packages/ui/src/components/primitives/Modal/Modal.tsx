@@ -38,37 +38,45 @@ export function Modal({ children, className, description, onClose, open, title }
   return (
     <Portal>
       <Backdrop open />
-      <div className="fixed inset-0 z-50 grid place-items-center p-4">
+      <div className="oui:fixed oui:inset-0 oui:z-50 oui:grid oui:place-items-center oui:p-4">
         <div
           aria-describedby={description ? descriptionId : undefined}
           aria-labelledby={title ? titleId : undefined}
           aria-modal="true"
           role="dialog"
           className={cn(
-            'max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-base)] shadow-[var(--shadow-xl)]',
+            'oui:max-h-[calc(100dvh-2rem)] oui:w-full oui:max-w-lg oui:overflow-hidden oui:rounded-xl oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-xl)]',
             className,
           )}
         >
           {(title || description) && (
-            <header className="flex items-start justify-between gap-4 border-b border-[var(--color-border)] px-4 py-3">
-              <div className="min-w-0">
+            <header className="oui:flex oui:items-start oui:justify-between oui:gap-4 oui:border-b oui:border-[var(--color-border)] oui:px-4 oui:py-3">
+              <div className="oui:min-w-0">
                 {title ? (
-                  <h2 id={titleId} className="text-sm font-semibold text-[var(--color-fg-base)]">
+                  <h2
+                    id={titleId}
+                    className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]"
+                  >
                     {title}
                   </h2>
                 ) : null}
                 {description ? (
-                  <p id={descriptionId} className="mt-1 text-xs text-[var(--color-fg-muted)]">
+                  <p
+                    id={descriptionId}
+                    className="oui:mt-1 oui:text-xs oui:text-[var(--color-fg-muted)]"
+                  >
                     {description}
                   </p>
                 ) : null}
               </div>
               <Button size="icon-sm" variant="ghost" aria-label="Close modal" onClick={onClose}>
-                <X className="size-4" aria-hidden="true" />
+                <X className="oui:size-4" aria-hidden="true" />
               </Button>
             </header>
           )}
-          <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto p-4">{children}</div>
+          <div className="oui:max-h-[calc(100dvh-8rem)] oui:overflow-y-auto oui:p-4">
+            {children}
+          </div>
         </div>
       </div>
     </Portal>

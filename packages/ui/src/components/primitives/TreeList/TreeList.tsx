@@ -105,13 +105,13 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
   return (
     <div
       className={cn(
-        'overflow-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)]',
+        'oui:overflow-auto oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]',
         className,
       )}
     >
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role -- treegrid is the correct ARIA role for an expandable hierarchical table (WAI-ARIA treegrid pattern) */}
-      <table role="treegrid" className="w-full border-collapse text-sm">
-        <thead className="bg-[var(--color-bg-subtle)]">
+      <table role="treegrid" className="oui:w-full oui:border-collapse oui:text-sm">
+        <thead className="oui:bg-[var(--color-bg-subtle)]">
           <tr>
             {columns.map((column) => (
               <th
@@ -119,8 +119,8 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                 scope="col"
                 style={column.width ? { width: column.width } : undefined}
                 className={cn(
-                  'border-b border-[var(--color-border)] px-3 py-2 text-[11px] font-semibold tracking-wide text-[var(--color-fg-muted)] uppercase',
-                  column.align === 'right' ? 'text-right' : 'text-left',
+                  'oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-2 oui:text-[11px] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-muted)] oui:uppercase',
+                  column.align === 'right' ? 'oui:text-right' : 'oui:text-left',
                 )}
               >
                 {column.header}
@@ -128,12 +128,12 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-[var(--color-border-subtle)]">
+        <tbody className="oui:divide-y oui:divide-[var(--color-border-subtle)]">
           {flat.length === 0 ? (
             <tr>
               <td
                 colSpan={columns.length}
-                className="px-3 py-8 text-center text-[var(--color-fg-subtle)]"
+                className="oui:px-3 oui:py-8 oui:text-center oui:text-[var(--color-fg-subtle)]"
               >
                 {emptyMessage}
               </td>
@@ -152,9 +152,9 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                   aria-selected={isSelected}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
                   className={cn(
-                    'transition-colors duration-[var(--motion-fast)]',
-                    onRowClick && 'cursor-pointer hover:bg-[var(--color-bg-subtle)]',
-                    isSelected && 'bg-[var(--color-accent)]/8',
+                    'oui:transition-colors oui:duration-[var(--motion-fast)]',
+                    onRowClick && 'oui:cursor-pointer oui:hover:bg-[var(--color-bg-subtle)]',
+                    isSelected && 'oui:bg-[var(--color-accent)]/8',
                   )}
                 >
                   {columns.map((column) => {
@@ -166,13 +166,13 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                       <td
                         key={column.key}
                         className={cn(
-                          'px-3 py-2 text-[var(--color-fg-base)]',
-                          column.align === 'right' && 'text-right tabular-nums',
+                          'oui:px-3 oui:py-2 oui:text-[var(--color-fg-base)]',
+                          column.align === 'right' && 'oui:text-right oui:tabular-nums',
                         )}
                       >
                         {isTreeCell ? (
                           <span
-                            className="flex items-center gap-1"
+                            className="oui:flex oui:items-center oui:gap-1"
                             style={{ paddingInlineStart: `${depth * 20}px` }}
                           >
                             {hasChildren ? (
@@ -183,16 +183,16 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                                   event.stopPropagation();
                                   toggle(row.id);
                                 }}
-                                className="rounded p-0.5 text-[var(--color-fg-subtle)] hover:text-[var(--color-fg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/40 focus-visible:outline-none"
+                                className="oui:rounded oui:p-0.5 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
                               >
                                 {isOpen ? (
-                                  <ChevronDown className="size-3.5" />
+                                  <ChevronDown className="oui:size-3.5" />
                                 ) : (
-                                  <ChevronRight className="size-3.5" />
+                                  <ChevronRight className="oui:size-3.5" />
                                 )}
                               </button>
                             ) : (
-                              <span className="w-[18px]" aria-hidden="true" />
+                              <span className="oui:w-[18px]" aria-hidden="true" />
                             )}
                             {content}
                           </span>

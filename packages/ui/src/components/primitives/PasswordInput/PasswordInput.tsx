@@ -41,16 +41,16 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     const score = useMemo(() => scorePassword(String(value ?? '')), [value]);
     return (
       <div className={className}>
-        <div className="relative">
+        <div className="oui:relative">
           <input
             ref={ref}
             type={visible ? 'text' : 'password'}
             value={value}
             aria-invalid={invalid ? true : undefined}
             className={cn(
-              'block h-9 w-full rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] px-3 pr-10 text-sm outline-none focus:border-[var(--color-accent)] focus:ring-3 focus:ring-[var(--color-accent)]/15',
+              'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:pr-10 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15',
               invalid &&
-                'border-[var(--color-danger)] focus:border-[var(--color-danger)] focus:ring-[var(--color-danger)]/15',
+                'oui:border-[var(--color-danger)] oui:focus:border-[var(--color-danger)] oui:focus:ring-[var(--color-danger)]/15',
             )}
             {...props}
           />
@@ -58,14 +58,14 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             type="button"
             aria-label={visible ? hideLabel : revealLabel}
             onClick={() => setVisible((next) => !next)}
-            className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-[var(--color-fg-subtle)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)]"
+            className="oui:absolute oui:top-1/2 oui:right-2 oui:-translate-y-1/2 oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
           >
-            {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+            {visible ? <EyeOff className="oui:size-4" /> : <Eye className="oui:size-4" />}
           </button>
         </div>
         {showStrength ? (
           <Progress
-            className="mt-2"
+            className="oui:mt-2"
             value={score}
             size="sm"
             variant={score > 70 ? 'success' : score > 40 ? 'warning' : 'danger'}

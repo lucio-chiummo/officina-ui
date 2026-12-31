@@ -3,17 +3,17 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { cn } from '@lib/utils/cn';
 
 const gridColumns = {
-  1: 'grid-cols-1',
-  2: 'grid-cols-1 md:grid-cols-2',
-  3: 'grid-cols-1 md:grid-cols-3',
-  4: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4',
+  1: 'oui:grid-cols-1',
+  2: 'oui:grid-cols-1 oui:md:grid-cols-2',
+  3: 'oui:grid-cols-1 oui:md:grid-cols-3',
+  4: 'oui:grid-cols-1 oui:sm:grid-cols-2 oui:xl:grid-cols-4',
 } as const;
 
 const actionAlign = {
-  between: 'justify-between',
-  center: 'justify-center',
-  end: 'justify-end',
-  start: 'justify-start',
+  between: 'oui:justify-between',
+  center: 'oui:justify-center',
+  end: 'oui:justify-end',
+  start: 'oui:justify-start',
 } as const;
 
 export type FormGridProps = ComponentPropsWithoutRef<'div'> & {
@@ -22,7 +22,7 @@ export type FormGridProps = ComponentPropsWithoutRef<'div'> & {
 
 export function FormGrid({ children, className, columns = 2, ...props }: FormGridProps) {
   return (
-    <div {...props} className={cn('grid gap-4', gridColumns[columns], className)}>
+    <div {...props} className={cn('oui:grid oui:gap-4', gridColumns[columns], className)}>
       {children}
     </div>
   );
@@ -49,21 +49,25 @@ export function Fieldset({
     <fieldset
       {...props}
       className={cn(
-        'min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-4',
+        'oui:min-w-0 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-4',
         className,
       )}
     >
       {legend || description ? (
         <>
           {legend ? (
-            <legend className="text-sm font-semibold text-[var(--color-fg-base)]">{legend}</legend>
+            <legend className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">
+              {legend}
+            </legend>
           ) : null}
           {description ? (
-            <p className="mt-1 text-xs leading-5 text-[var(--color-fg-muted)]">{description}</p>
+            <p className="oui:mt-1 oui:text-xs oui:leading-5 oui:text-[var(--color-fg-muted)]">
+              {description}
+            </p>
           ) : null}
         </>
       ) : null}
-      <FormGrid columns={columns} className={legend || description ? 'mt-4' : undefined}>
+      <FormGrid columns={columns} className={legend || description ? 'oui:mt-4' : undefined}>
         {children}
       </FormGrid>
     </fieldset>
@@ -86,10 +90,10 @@ export function FormActions({
     <div
       {...props}
       className={cn(
-        'flex flex-wrap items-center gap-2 border-t border-[var(--color-border)] pt-4',
+        'oui:flex oui:flex-wrap oui:items-center oui:gap-2 oui:border-t oui:border-[var(--color-border)] oui:pt-4',
         actionAlign[align],
         sticky
-          ? 'sticky bottom-0 z-10 -mx-4 bg-[var(--color-bg-base)]/95 px-4 pb-4 backdrop-blur'
+          ? 'oui:sticky oui:bottom-0 oui:z-10 oui:-mx-4 oui:bg-[var(--color-bg-base)]/95 oui:px-4 oui:pb-4 oui:backdrop-blur'
           : undefined,
         className,
       )}

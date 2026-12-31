@@ -32,7 +32,7 @@ export function CopyButton({
         });
       }}
     >
-      {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+      {copied ? <Check className="oui:size-3.5" /> : <Copy className="oui:size-3.5" />}
       {children ?? (copied ? copiedLabel : copyLabel)}
     </Button>
   );

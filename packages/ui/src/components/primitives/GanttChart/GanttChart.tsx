@@ -17,7 +17,7 @@ export interface GanttChartProps {
 export function GanttChart({ items, className }: GanttChartProps) {
   if (items.length === 0)
     return (
-      <div className="rounded-lg border border-[var(--color-border)] p-4 text-sm text-[var(--color-fg-muted)]">
+      <div className="oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:p-4 oui:text-sm oui:text-[var(--color-fg-muted)]">
         No tasks
       </div>
     );
@@ -27,24 +27,29 @@ export function GanttChart({ items, className }: GanttChartProps) {
   return (
     <div
       className={cn(
-        'overflow-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-4',
+        'oui:overflow-auto oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-4',
         className,
       )}
     >
-      <div className="mb-3 text-xs text-[var(--color-fg-muted)]">
+      <div className="oui:mb-3 oui:text-xs oui:text-[var(--color-fg-muted)]">
         {format(start, 'MMM d')} - {totalDays} days
       </div>
-      <div className="space-y-3">
+      <div className="oui:space-y-3">
         {items.map((item) => {
           const left = (differenceInCalendarDays(item.start, start) / totalDays) * 100;
           const width =
             (Math.max(1, differenceInCalendarDays(item.end, item.start) + 1) / totalDays) * 100;
           return (
-            <div key={item.id} className="grid grid-cols-[10rem_1fr] items-center gap-3">
-              <span className="truncate text-sm text-[var(--color-fg-base)]">{item.label}</span>
-              <div className="h-7 rounded bg-[var(--color-bg-muted)]">
+            <div
+              key={item.id}
+              className="oui:grid oui:grid-cols-[10rem_1fr] oui:items-center oui:gap-3"
+            >
+              <span className="oui:truncate oui:text-sm oui:text-[var(--color-fg-base)]">
+                {item.label}
+              </span>
+              <div className="oui:h-7 oui:rounded oui:bg-[var(--color-bg-muted)]">
                 <div
-                  className="h-7 rounded bg-[var(--color-accent)]"
+                  className="oui:h-7 oui:rounded oui:bg-[var(--color-accent)]"
                   style={{ marginLeft: `${left}%`, width: `${width}%`, background: item.color }}
                 />
               </div>

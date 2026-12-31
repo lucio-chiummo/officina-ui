@@ -38,17 +38,17 @@ export type DropdownProps = {
 
 export function Dropdown({ trigger, sections, align = 'end', className }: DropdownProps) {
   return (
-    <Menu as="div" className={cn('relative inline-block', className)}>
+    <Menu as="div" className={cn('oui:relative oui:inline-block', className)}>
       <MenuButton as={Fragment}>{trigger}</MenuButton>
 
       <MenuItems
         anchor={{ to: `bottom ${align}`, gap: 6 }}
         className={cn(
-          'z-[9997] min-w-[180px] rounded-[var(--radius-md)] border border-[var(--color-border-strong)]',
-          'bg-[var(--color-bg-base)] p-1 shadow-[var(--shadow-xl)]',
-          'focus:outline-none',
-          'transition-opacity duration-[var(--motion-base)] ease-[var(--ease-standard)]',
-          'data-[closed]:opacity-0',
+          'oui:z-[9997] oui:min-w-[180px] oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)]',
+          'oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)]',
+          'oui:focus:outline-none',
+          'oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]',
+          'oui:data-[closed]:opacity-0',
         )}
         transition
       >
@@ -57,7 +57,7 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
             key={section.heading ?? `section-${section.items.map((item) => item.label).join('-')}`}
           >
             {section.heading && (
-              <MenuHeading className="px-2.5 py-1.5 text-[10px] font-semibold tracking-wider text-[var(--color-fg-subtle)] uppercase">
+              <MenuHeading className="oui:px-2.5 oui:py-1.5 oui:text-[10px] oui:font-semibold oui:tracking-wider oui:text-[var(--color-fg-subtle)] oui:uppercase">
                 {section.heading}
               </MenuHeading>
             )}
@@ -68,40 +68,44 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
               >
                 {({ focus }) => {
                   const base = cn(
-                    'flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium',
-                    'transition-colors duration-[var(--duration-fast)] cursor-pointer',
+                    'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-1.5 oui:text-xs oui:font-medium',
+                    'oui:transition-colors oui:duration-[var(--duration-fast)] oui:cursor-pointer',
                     focus &&
                       !item.danger &&
-                      'bg-[var(--color-accent)] text-[var(--color-accent-contrast)]',
+                      'oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)]',
                     focus &&
                       item.danger &&
-                      'bg-[var(--color-danger)] text-[var(--color-danger-contrast)]',
-                    !focus && item.danger && 'text-[var(--color-danger-fg)]',
-                    !focus && !item.danger && 'text-[var(--color-fg-base)]',
-                    item.disabled && 'opacity-40 cursor-not-allowed',
+                      'oui:bg-[var(--color-danger)] oui:text-[var(--color-danger-contrast)]',
+                    !focus && item.danger && 'oui:text-[var(--color-danger-fg)]',
+                    !focus && !item.danger && 'oui:text-[var(--color-fg-base)]',
+                    item.disabled && 'oui:opacity-40 oui:cursor-not-allowed',
                   );
                   return item.href ? (
                     <a href={item.href} className={base}>
                       {item.icon && (
-                        <span className="inline-flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">
+                        <span className="oui:inline-flex oui:size-4 oui:shrink-0 oui:items-center oui:justify-center oui:[&>svg]:size-4">
                           {item.icon}
                         </span>
                       )}
-                      <span className="flex-1">{item.label}</span>
+                      <span className="oui:flex-1">{item.label}</span>
                       {item.shortcut && (
-                        <span className="font-mono text-[10px] opacity-60">{item.shortcut}</span>
+                        <span className="oui:font-mono oui:text-[10px] oui:opacity-60">
+                          {item.shortcut}
+                        </span>
                       )}
                     </a>
                   ) : (
                     <button type="button" onClick={item.onClick} className={base}>
                       {item.icon && (
-                        <span className="inline-flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">
+                        <span className="oui:inline-flex oui:size-4 oui:shrink-0 oui:items-center oui:justify-center oui:[&>svg]:size-4">
                           {item.icon}
                         </span>
                       )}
-                      <span className="flex-1 text-left">{item.label}</span>
+                      <span className="oui:flex-1 oui:text-left">{item.label}</span>
                       {item.shortcut && (
-                        <span className="font-mono text-[10px] opacity-60">{item.shortcut}</span>
+                        <span className="oui:font-mono oui:text-[10px] oui:opacity-60">
+                          {item.shortcut}
+                        </span>
                       )}
                     </button>
                   );
@@ -109,7 +113,7 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
               </MenuItem>
             ))}
             {si < sections.length - 1 && (
-              <MenuSeparator className="my-1 h-px bg-[var(--color-border)]" />
+              <MenuSeparator className="oui:my-1 oui:h-px oui:bg-[var(--color-border)]" />
             )}
           </MenuSection>
         ))}

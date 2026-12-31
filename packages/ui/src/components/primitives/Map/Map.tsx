@@ -21,7 +21,7 @@ export function Map({ markers = [], height = 320, className }: MapProps) {
   return (
     <div
       className={cn(
-        'relative w-full overflow-hidden rounded-lg border border-[var(--color-border)] bg-[linear-gradient(135deg,var(--color-bg-muted)_25%,transparent_25%),linear-gradient(225deg,var(--color-bg-muted)_25%,transparent_25%),linear-gradient(45deg,var(--color-bg-muted)_25%,transparent_25%),linear-gradient(315deg,var(--color-bg-muted)_25%,var(--color-bg-base)_25%)] bg-[length:32px_32px] bg-[position:16px_0,16px_0,0_0,0_0]',
+        'oui:relative oui:w-full oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[linear-gradient(135deg,var(--color-bg-muted)_25%,transparent_25%),linear-gradient(225deg,var(--color-bg-muted)_25%,transparent_25%),linear-gradient(45deg,var(--color-bg-muted)_25%,transparent_25%),linear-gradient(315deg,var(--color-bg-muted)_25%,var(--color-bg-base)_25%)] oui:bg-[length:32px_32px] oui:bg-[position:16px_0,16px_0,0_0,0_0]',
         className,
       )}
       style={{ height }}
@@ -31,14 +31,14 @@ export function Map({ markers = [], height = 320, className }: MapProps) {
       {markers.map((marker) => (
         <span
           key={marker.id}
-          className="absolute flex -translate-x-1/2 -translate-y-full items-center gap-1 rounded-full bg-[var(--color-accent)] px-2 py-1 text-xs font-medium text-[var(--color-accent-contrast)] shadow-[var(--shadow-md)]"
+          className="oui:absolute oui:flex oui:-translate-x-1/2 oui:-translate-y-full oui:items-center oui:gap-1 oui:rounded-full oui:bg-[var(--color-accent)] oui:px-2 oui:py-1 oui:text-xs oui:font-medium oui:text-[var(--color-accent-contrast)] oui:shadow-[var(--shadow-md)]"
           style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
         >
           <span
             aria-hidden="true"
-            className="absolute top-full left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-[var(--color-accent)]/30"
+            className="oui:absolute oui:top-full oui:left-1/2 oui:size-5 oui:-translate-x-1/2 oui:-translate-y-1/2 oui:animate-ping oui:rounded-full oui:bg-[var(--color-accent)]/30"
           />
-          <MapPin className="size-3" aria-hidden />
+          <MapPin className="oui:size-3" aria-hidden />
           {marker.label}
         </span>
       ))}

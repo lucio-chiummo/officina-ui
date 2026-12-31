@@ -58,56 +58,66 @@ export function FileItem({
   return (
     <div
       className={cn(
-        'flex items-center gap-3 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-base)] px-3 py-2',
-        status === 'error' && 'border-[var(--color-danger-muted)]',
+        'oui:flex oui:items-center oui:gap-3 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2',
+        status === 'error' && 'oui:border-[var(--color-danger-muted)]',
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className="inline-flex size-8 shrink-0 items-center justify-center rounded bg-[var(--color-bg-muted)] text-[var(--color-fg-muted)] [&>svg]:size-4"
+        className="oui:inline-flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)] oui:[&>svg]:size-4"
       >
         {icon ?? <FileIcon />}
       </span>
 
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-2">
-          <p className="truncate text-sm font-medium text-[var(--color-fg-base)]">{name}</p>
+      <div className="oui:min-w-0 oui:flex-1">
+        <div className="oui:flex oui:items-center oui:justify-between oui:gap-2">
+          <p className="oui:truncate oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
+            {name}
+          </p>
           {size !== undefined ? (
-            <span className="shrink-0 text-xs text-[var(--color-fg-subtle)]">
+            <span className="oui:shrink-0 oui:text-xs oui:text-[var(--color-fg-subtle)]">
               {formatBytes(size)}
             </span>
           ) : null}
         </div>
         {status === 'uploading' && progress !== undefined ? (
-          <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-[var(--color-bg-muted)]">
+          <div className="oui:mt-1.5 oui:h-1 oui:overflow-hidden oui:rounded-full oui:bg-[var(--color-bg-muted)]">
             <div
-              className="h-full rounded-full bg-[var(--color-accent)] transition-[width] duration-[var(--motion-base)]"
+              className="oui:h-full oui:rounded-full oui:bg-[var(--color-accent)] oui:transition-[width] oui:duration-[var(--motion-base)]"
               style={{ width: `${Math.min(Math.max(progress, 0), 100)}%` }}
             />
           </div>
         ) : null}
         {status === 'error' && error ? (
-          <p className="mt-0.5 truncate text-xs text-[var(--color-danger-fg)]">{error}</p>
+          <p className="oui:mt-0.5 oui:truncate oui:text-xs oui:text-[var(--color-danger-fg)]">
+            {error}
+          </p>
         ) : null}
       </div>
 
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="oui:flex oui:shrink-0 oui:items-center oui:gap-1">
         {status === 'uploading' ? <Spinner size="xs" /> : null}
         {status === 'success' ? (
-          <CheckCircle2 aria-label="Uploaded" className="size-4 text-[var(--color-success-fg)]" />
+          <CheckCircle2
+            aria-label="Uploaded"
+            className="oui:size-4 oui:text-[var(--color-success-fg)]"
+          />
         ) : null}
         {status === 'error' ? (
-          <AlertCircle aria-label="Failed" className="size-4 text-[var(--color-danger-fg)]" />
+          <AlertCircle
+            aria-label="Failed"
+            className="oui:size-4 oui:text-[var(--color-danger-fg)]"
+          />
         ) : null}
         {status === 'error' && onRetry ? (
           <button
             type="button"
             aria-label="Retry"
             onClick={onRetry}
-            className="inline-flex size-6 items-center justify-center rounded text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded oui:text-[var(--color-fg-muted)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
-            <RotateCw className="size-3.5" />
+            <RotateCw className="oui:size-3.5" />
           </button>
         ) : null}
         {onRemove ? (
@@ -115,9 +125,9 @@ export function FileItem({
             type="button"
             aria-label="Remove"
             onClick={onRemove}
-            className="inline-flex size-6 items-center justify-center rounded text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded oui:text-[var(--color-fg-muted)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
-            <X className="size-3.5" />
+            <X className="oui:size-3.5" />
           </button>
         ) : null}
       </div>

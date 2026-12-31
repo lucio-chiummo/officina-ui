@@ -33,7 +33,7 @@ export function MentionInput({ value, onChange, options, placeholder }: MentionI
     setActiveIndex(0);
   };
   return (
-    <div className="relative">
+    <div className="oui:relative">
       <textarea
         value={value}
         placeholder={placeholder}
@@ -61,19 +61,21 @@ export function MentionInput({ value, onChange, options, placeholder }: MentionI
             setActiveIndex(0);
           }
         }}
-        className="min-h-24 w-full rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)] focus:ring-3 focus:ring-[var(--color-accent)]/15"
+        className="oui:min-h-24 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15"
       />
       {active ? (
-        <div className="absolute top-full left-0 z-[9997] mt-1 w-56 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] p-1 shadow-[var(--shadow-xl)] transition-opacity duration-[var(--motion-base)] ease-[var(--ease-emphasized)]">
+        <div className="oui:absolute oui:top-full oui:left-0 oui:z-[9997] oui:mt-1 oui:w-56 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]">
           {matches.length === 0 ? (
-            <p className="px-2 py-2 text-xs text-[var(--color-fg-subtle)]">No matches</p>
+            <p className="oui:px-2 oui:py-2 oui:text-xs oui:text-[var(--color-fg-subtle)]">
+              No matches
+            </p>
           ) : null}
           {matches.map((option, index) => (
             <button
               key={option.id}
               type="button"
               onClick={() => commitMention(index)}
-              className={`block w-full rounded-md px-2 py-1.5 text-left text-sm hover:bg-[var(--color-bg-muted)] ${index === activeIndex ? 'bg-[var(--color-bg-muted)]' : ''}`}
+              className={`oui:block oui:w-full oui:rounded-md oui:px-2 oui:py-1.5 oui:text-left oui:text-sm oui:hover:bg-[var(--color-bg-muted)] ${index === activeIndex ? 'oui:bg-[var(--color-bg-muted)]' : ''}`}
             >
               <Chip size="sm">@{option.label}</Chip>
             </button>

@@ -2,7 +2,6 @@
 
 import {
   AIPrompt,
-  Calendar,
   Checkbox,
   CheckboxGroup,
   ColorPicker,
@@ -39,6 +38,7 @@ import {
   TextareaAutosize,
   TimePicker,
 } from '@officina/ui';
+import { Calendar } from '@officina/scheduler';
 import { type ComponentProps, type ReactNode, useState } from 'react';
 
 const statusOptions = [

@@ -118,9 +118,9 @@ export function Popover({
               style={floating.floatingStyles}
               {...getFloatingProps({
                 className: cn(
-                  'z-[9998] min-w-52 max-w-[min(24rem,calc(100vw-1rem))] rounded-[var(--radius-md)] border border-[var(--color-border-strong)]',
-                  'bg-[var(--color-bg-base)] p-3.5 text-sm text-[var(--color-fg-base)] shadow-[var(--shadow-xl)] outline-none focus:outline-none focus-visible:outline-none',
-                  'transition-opacity duration-[var(--motion-fast)] ease-[var(--ease-standard)]',
+                  'oui:z-[9998] oui:min-w-52 oui:max-w-[min(24rem,calc(100vw-1rem))] oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)]',
+                  'oui:bg-[var(--color-bg-base)] oui:p-3.5 oui:text-sm oui:text-[var(--color-fg-base)] oui:shadow-[var(--shadow-xl)] oui:outline-none oui:focus:outline-none oui:focus-visible:outline-none',
+                  'oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
                   className,
                 ),
               })}

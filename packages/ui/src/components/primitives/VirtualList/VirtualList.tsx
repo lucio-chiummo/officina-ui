@@ -33,7 +33,7 @@ export function VirtualList<T>({
     <div
       ref={parentRef}
       className={cn(
-        'overflow-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)]',
+        'oui:overflow-auto oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]',
         className,
       )}
       style={{ height }}

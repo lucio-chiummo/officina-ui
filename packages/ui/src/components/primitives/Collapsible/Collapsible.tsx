@@ -15,12 +15,12 @@ export type CollapsibleProps = {
 export function Collapsible({ title, children, defaultOpen }: CollapsibleProps) {
   return (
     <Disclosure {...(defaultOpen !== undefined ? { defaultOpen } : {})}>
-      <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)]">
-        <DisclosureButton className="group flex w-full items-center justify-between px-3 py-2 text-left text-sm font-medium">
+      <div className="oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)]">
+        <DisclosureButton className="oui:group oui:flex oui:w-full oui:items-center oui:justify-between oui:px-3 oui:py-2 oui:text-left oui:text-sm oui:font-medium">
           {title}
-          <ChevronDown className="size-4 transition-transform group-data-[open]:rotate-180" />
+          <ChevronDown className="oui:size-4 oui:transition-transform oui:group-data-[open]:rotate-180" />
         </DisclosureButton>
-        <DisclosurePanel className="border-t border-[var(--color-border)] px-3 py-2 text-sm text-[var(--color-fg-muted)]">
+        <DisclosurePanel className="oui:border-t oui:border-[var(--color-border)] oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-muted)]">
           {children}
         </DisclosurePanel>
       </div>

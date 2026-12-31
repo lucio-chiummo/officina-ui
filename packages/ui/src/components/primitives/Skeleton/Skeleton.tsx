@@ -18,11 +18,11 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
 ) {
   if (variant === 'text' && lines > 1) {
     return (
-      <div ref={ref} className={cn('space-y-2', className)} style={style} {...props}>
+      <div ref={ref} className={cn('oui:space-y-2', className)} style={style} {...props}>
         {Array.from({ length: lines }, (_, index) => index + 1).map((lineNumber) => (
           <span
             key={`line-${String(lineNumber)}`}
-            className="block h-3 animate-pulse rounded-[var(--radius-sm)] bg-[var(--color-bg-muted)] motion-reduce:animate-none"
+            className="oui:block oui:h-3 oui:animate-pulse oui:rounded-[var(--radius-sm)] oui:bg-[var(--color-bg-muted)] oui:motion-reduce:animate-none"
             style={{ width: lineNumber === lines ? '70%' : width }}
           />
         ))}
@@ -34,9 +34,11 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
       ref={ref}
       aria-hidden="true"
       className={cn(
-        'animate-pulse bg-[var(--color-bg-muted)] motion-reduce:animate-none',
-        variant === 'circle' ? 'rounded-[var(--radius-full)]' : 'rounded-[var(--radius-md)]',
-        variant === 'text' && 'h-3',
+        'oui:animate-pulse oui:bg-[var(--color-bg-muted)] oui:motion-reduce:animate-none',
+        variant === 'circle'
+          ? 'oui:rounded-[var(--radius-full)]'
+          : 'oui:rounded-[var(--radius-md)]',
+        variant === 'text' && 'oui:h-3',
         className,
       )}
       style={{ width, height: height ?? (variant === 'circle' ? width : undefined), ...style }}

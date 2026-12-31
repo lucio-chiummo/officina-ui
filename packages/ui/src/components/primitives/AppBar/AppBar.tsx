@@ -2,17 +2,17 @@ import { cn } from '@lib/utils/cn';
 import { type ComponentPropsWithoutRef } from 'react';
 
 const positions = {
-  fixed: 'fixed inset-x-0 top-0 z-40',
-  sticky: 'sticky top-0 z-30',
-  static: 'relative',
+  fixed: 'oui:fixed oui:inset-x-0 oui:top-0 oui:z-40',
+  sticky: 'oui:sticky oui:top-0 oui:z-30',
+  static: 'oui:relative',
 } as const;
 
 const tones = {
-  base: 'border-[var(--color-border)] bg-[var(--color-bg-base)] text-[var(--color-fg-base)]',
+  base: 'oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:text-[var(--color-fg-base)]',
   subtle:
-    'border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] text-[var(--color-fg-base)]',
+    'oui:border-[var(--color-border-subtle)] oui:bg-[var(--color-bg-subtle)] oui:text-[var(--color-fg-base)]',
   accent:
-    'border-[var(--color-accent-hover)] bg-[var(--color-accent)] text-[var(--color-accent-contrast)]',
+    'oui:border-[var(--color-accent-hover)] oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)]',
 } as const;
 
 export type AppBarProps = ComponentPropsWithoutRef<'header'> & {
@@ -27,7 +27,7 @@ export function AppBar({ className, position = 'static', tone = 'base', ...props
     <header
       {...props}
       className={cn(
-        'flex min-h-14 min-w-0 items-center gap-3 border-b px-4 shadow-[var(--shadow-xs)]',
+        'oui:flex oui:min-h-14 oui:min-w-0 oui:items-center oui:gap-3 oui:border-b oui:px-4 oui:shadow-[var(--shadow-xs)]',
         positions[position],
         tones[tone],
         className,
@@ -40,11 +40,16 @@ export function AppBarTitle({ className, ...props }: ComponentPropsWithoutRef<'d
   return (
     <div
       {...props}
-      className={cn('min-w-0 flex-1 truncate text-sm font-semibold tracking-tight', className)}
+      className={cn(
+        'oui:min-w-0 oui:flex-1 oui:truncate oui:text-sm oui:font-semibold oui:tracking-tight',
+        className,
+      )}
     />
   );
 }
 
 export function AppBarSection({ className, ...props }: ComponentPropsWithoutRef<'div'>) {
-  return <div {...props} className={cn('flex shrink-0 items-center gap-2', className)} />;
+  return (
+    <div {...props} className={cn('oui:flex oui:shrink-0 oui:items-center oui:gap-2', className)} />
+  );
 }

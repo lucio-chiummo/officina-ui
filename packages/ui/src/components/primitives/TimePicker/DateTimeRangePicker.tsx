@@ -43,7 +43,7 @@ export function DateTimeRangePicker({
   const end = useMemo(() => toTime(value.to), [value.to]);
 
   return (
-    <div className={cn('space-y-2', className)}>
+    <div className={cn('oui:space-y-2', className)}>
       <DateRangePicker
         value={value}
         onChange={(next) =>
@@ -54,7 +54,7 @@ export function DateTimeRangePicker({
         }
         {...(placeholder ? { placeholder } : {})}
       />
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <div className="oui:grid oui:grid-cols-1 oui:gap-2 oui:sm:grid-cols-2">
         <TimePicker
           value={start}
           label={startLabel}

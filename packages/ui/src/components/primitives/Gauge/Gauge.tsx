@@ -66,7 +66,7 @@ export function Gauge({
   if (variant === 'linear') {
     return (
       <div
-        className={cn('flex flex-col gap-1.5', className)}
+        className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}
         role="meter"
         aria-valuenow={clamped}
         aria-valuemin={min}
@@ -74,17 +74,25 @@ export function Gauge({
         aria-labelledby={label ? titleId : undefined}
         aria-label={label ? undefined : 'Gauge'}
       >
-        <div className="flex items-baseline justify-between">
+        <div className="oui:flex oui:items-baseline oui:justify-between">
           {label ? (
-            <span id={titleId} className="text-sm font-medium text-[var(--color-fg-base)]">
+            <span
+              id={titleId}
+              className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
+            >
               {label}
             </span>
           ) : null}
-          <span className="text-sm font-semibold text-[var(--color-fg-base)]">{fmt(clamped)}</span>
+          <span className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">
+            {fmt(clamped)}
+          </span>
         </div>
-        <div className="h-2 overflow-hidden rounded-full" style={{ background: trackColor }}>
+        <div
+          className="oui:h-2 oui:overflow-hidden oui:rounded-full"
+          style={{ background: trackColor }}
+        >
           <div
-            className="h-full rounded-full transition-[width] duration-[var(--motion-slow)] ease-[var(--ease-standard)]"
+            className="oui:h-full oui:rounded-full oui:transition-[width] oui:duration-[var(--motion-slow)] oui:ease-[var(--ease-standard)]"
             style={{ width: `${ratio * 100}%`, background: activeColor }}
           />
         </div>
@@ -104,7 +112,7 @@ export function Gauge({
 
   return (
     <div
-      className={cn('inline-flex flex-col items-center', className)}
+      className={cn('oui:inline-flex oui:flex-col oui:items-center', className)}
       role="meter"
       aria-valuenow={clamped}
       aria-valuemin={min}
@@ -127,7 +135,7 @@ export function Gauge({
             stroke={activeColor}
             strokeWidth={strokeWidth}
             strokeLinecap="round"
-            className="transition-all duration-[var(--motion-slow)] ease-[var(--ease-standard)]"
+            className="oui:transition-all oui:duration-[var(--motion-slow)] oui:ease-[var(--ease-standard)]"
           />
         ) : null}
         <text
@@ -135,7 +143,7 @@ export function Gauge({
           y={isSemi ? cy - 4 : cy}
           textAnchor="middle"
           dominantBaseline={isSemi ? 'auto' : 'central'}
-          className="fill-[var(--color-fg-base)] font-bold"
+          className="oui:fill-[var(--color-fg-base)] oui:font-bold"
           style={{ fontSize: size * 0.18 }}
         >
           {fmt(clamped)}
@@ -145,7 +153,7 @@ export function Gauge({
             x={cx}
             y={cy + size * 0.16}
             textAnchor="middle"
-            className="fill-[var(--color-fg-muted)]"
+            className="oui:fill-[var(--color-fg-muted)]"
             style={{ fontSize: size * 0.08 }}
             id={titleId}
           >
@@ -154,7 +162,7 @@ export function Gauge({
         ) : null}
       </svg>
       {label && isSemi ? (
-        <span id={titleId} className="mt-1 text-sm text-[var(--color-fg-muted)]">
+        <span id={titleId} className="oui:mt-1 oui:text-sm oui:text-[var(--color-fg-muted)]">
           {label}
         </span>
       ) : null}

@@ -17,7 +17,7 @@ export function OrgChart({ node, className }: OrgChartProps) {
   return (
     <div
       className={cn(
-        'overflow-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-4',
+        'oui:overflow-auto oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-4',
         className,
       )}
     >
@@ -28,17 +28,21 @@ export function OrgChart({ node, className }: OrgChartProps) {
 
 function OrgNode({ node }: { node: OrgChartNode }) {
   return (
-    <div className="flex flex-col items-center">
-      <div className="min-w-40 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-muted)] px-4 py-3 text-center">
-        <div className="text-sm font-semibold text-[var(--color-fg-base)]">{node.label}</div>
+    <div className="oui:flex oui:flex-col oui:items-center">
+      <div className="oui:min-w-40 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-4 oui:py-3 oui:text-center">
+        <div className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">
+          {node.label}
+        </div>
         {node.description ? (
-          <div className="mt-1 text-xs text-[var(--color-fg-muted)]">{node.description}</div>
+          <div className="oui:mt-1 oui:text-xs oui:text-[var(--color-fg-muted)]">
+            {node.description}
+          </div>
         ) : null}
       </div>
       {node.children?.length ? (
         <>
-          <div className="h-5 w-px bg-[var(--color-border)]" />
-          <div className="flex gap-4">
+          <div className="oui:h-5 oui:w-px oui:bg-[var(--color-border)]" />
+          <div className="oui:flex oui:gap-4">
             {node.children.map((child) => (
               <OrgNode key={child.id} node={child} />
             ))}

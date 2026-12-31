@@ -8,10 +8,10 @@ export type FloatingActionButtonProps = ButtonProps & {
 };
 
 const placementMap = {
-  'bottom-right': 'bottom-6 right-6',
-  'bottom-left': 'bottom-6 left-6',
-  'top-right': 'right-6 top-6',
-  'top-left': 'left-6 top-6',
+  'bottom-right': 'oui:bottom-6 oui:right-6',
+  'bottom-left': 'oui:bottom-6 oui:left-6',
+  'top-right': 'oui:right-6 oui:top-6',
+  'top-left': 'oui:left-6 oui:top-6',
 };
 
 export const FloatingActionButton = forwardRef<HTMLButtonElement, FloatingActionButtonProps>(
@@ -25,7 +25,7 @@ export const FloatingActionButton = forwardRef<HTMLButtonElement, FloatingAction
         size={size}
         {...props}
         className={cn(
-          'fixed z-40 rounded-full shadow-[var(--shadow-lg)]',
+          'oui:fixed oui:z-40 oui:rounded-full oui:shadow-[var(--shadow-lg)]',
           placementMap[placement],
           className,
         )}

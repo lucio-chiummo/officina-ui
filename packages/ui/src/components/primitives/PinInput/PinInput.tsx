@@ -61,20 +61,22 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
       aria-describedby={ariaDescribedby}
       onBlur={onBlur}
       onFocus={onFocus}
-      containerClassName={cn('flex gap-2', className)}
+      containerClassName={cn('oui:flex oui:gap-2', className)}
       render={({ slots }) => (
         <>
           {slots.map((slot, index) => (
             <div
               key={`slot-${String(index + 1)}`}
               className={cn(
-                'flex size-10 items-center justify-center rounded-md border bg-[var(--color-bg-base)] text-sm font-semibold',
-                invalid ? 'border-[var(--color-danger)]' : 'border-[var(--color-border-strong)]',
+                'oui:flex oui:size-10 oui:items-center oui:justify-center oui:rounded-md oui:border oui:bg-[var(--color-bg-base)] oui:text-sm oui:font-semibold',
+                invalid
+                  ? 'oui:border-[var(--color-danger)]'
+                  : 'oui:border-[var(--color-border-strong)]',
               )}
             >
               {slot.char}
               {slot.hasFakeCaret ? (
-                <span className="h-5 w-px animate-pulse bg-[var(--color-fg-base)]" />
+                <span className="oui:h-5 oui:w-px oui:animate-pulse oui:bg-[var(--color-fg-base)]" />
               ) : null}
             </div>
           ))}

@@ -27,10 +27,13 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     <Button
       ref={ref}
       size={size === 'sm' ? 'icon-sm' : 'icon'}
-      className={cn('shrink-0', className)}
+      className={cn('oui:shrink-0', className)}
       {...props}
     >
-      <span aria-hidden="true" className={size === 'sm' ? '[&>svg]:size-3.5' : '[&>svg]:size-4'}>
+      <span
+        aria-hidden="true"
+        className={size === 'sm' ? 'oui:[&>svg]:size-3.5' : 'oui:[&>svg]:size-4'}
+      >
         {icon}
       </span>
     </Button>

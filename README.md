@@ -1,7 +1,7 @@
 # Officina UI
 
 The complete Officina React component library — 250+ primitives, token-driven
-theming, and composable components, shipped as a single install.
+theming, and composable components.
 
 - **Package:** `@officina/ui` (Apache-2.0)
 - **Docs:** [officina-ui-docs.vercel.app](https://officina-ui-docs.vercel.app/) —
@@ -11,7 +11,7 @@ theming, and composable components, shipped as a single install.
 ## Install
 
 ```bash
-pnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router @tanstack/react-table
+pnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router
 ```
 
 Import the token and component CSS once in your app entry:
@@ -24,6 +24,19 @@ import '@officina/ui/styles.css';
 Then add the `officina-ui` class to the element that contains your app, usually
 `<body>`. Tailwind is not required; if you use it, see the
 [installation guide](https://officina-ui-docs.vercel.app/docs/installation).
+
+## Packages
+
+Components with large dependencies have their own packages. Install the ones you
+use next to `@officina/ui`, at the same version. They need no extra stylesheet.
+
+| Package               | Components                                                     |
+| --------------------- | -------------------------------------------------------------- |
+| `@officina/charts`    | `LineChart`, `BarChart`, `PieChart` and the other charts       |
+| `@officina/data-grid` | `DataTable`, `DataGrid`, filters, saved views, `ExportToolbar` |
+| `@officina/editor`    | `Editor`, `CodeEditor`                                         |
+| `@officina/media`     | `Player`, `ImageLightbox`, `ImageCropper`                      |
+| `@officina/scheduler` | `Scheduler`, `Calendar`                                        |
 
 ## Usage
 
@@ -49,7 +62,8 @@ For dark mode, set `data-theme="dark"` on `<html>`.
 ## Repository layout
 
 ```
-packages/ui     # @officina/ui — the published component library
+packages/ui     # @officina/ui — the core library, and the CSS for every package
+packages/*      # charts, data-grid, editor, media and scheduler
 apps/docs       # documentation site (Next.js + fumadocs)
 ```
 
@@ -57,11 +71,11 @@ apps/docs       # documentation site (Next.js + fumadocs)
 
 ```bash
 pnpm install
-pnpm build:ui      # build the library
+pnpm build:ui      # build all the packages
 pnpm dev:docs      # run the docs site against the built library
 ```
 
-`pnpm check:consumer vite8` installs the packed library in a new app and checks
+`pnpm check:consumer vite8` installs the packed packages in a new app and checks
 that it renders. See [AGENTS.md](./AGENTS.md) for the other checks.
 
 ## License

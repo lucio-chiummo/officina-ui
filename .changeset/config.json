@@ -2,7 +2,16 @@
   "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [],
+  "fixed": [
+    [
+      "@officina/ui",
+      "@officina/charts",
+      "@officina/data-grid",
+      "@officina/editor",
+      "@officina/media",
+      "@officina/scheduler"
+    ]
+  ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",

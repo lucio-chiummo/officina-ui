@@ -8,7 +8,7 @@ export function AspectRatio({ className, ...props }: AspectRatioProps) {
   return (
     <AspectRatioPrimitive.Root
       {...props}
-      className={cn('overflow-hidden rounded-md bg-[var(--color-bg-muted)]', className)}
+      className={cn('oui:overflow-hidden oui:rounded-md oui:bg-[var(--color-bg-muted)]', className)}
     />
   );
 }

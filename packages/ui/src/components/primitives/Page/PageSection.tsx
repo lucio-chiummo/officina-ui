@@ -20,18 +20,22 @@ export function PageSection({
   return (
     <section
       className={cn(
-        'rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-6 shadow-sm',
+        'oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-6 oui:shadow-sm',
         className,
       )}
     >
       {(title || actions) && (
-        <div className="mb-4 flex items-start justify-between gap-3">
+        <div className="oui:mb-4 oui:flex oui:items-start oui:justify-between oui:gap-3">
           <div>
             {title ? (
-              <h2 className="text-base font-semibold text-[var(--color-fg-base)]">{title}</h2>
+              <h2 className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
+                {title}
+              </h2>
             ) : null}
             {description ? (
-              <p className="mt-0.5 text-sm text-[var(--color-fg-muted)]">{description}</p>
+              <p className="oui:mt-0.5 oui:text-sm oui:text-[var(--color-fg-muted)]">
+                {description}
+              </p>
             ) : null}
           </div>
           {actions}

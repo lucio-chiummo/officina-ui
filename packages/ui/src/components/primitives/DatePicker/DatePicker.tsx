@@ -64,9 +64,12 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
         : format(props.value);
 
     return (
-      <div className={cn('flex flex-col gap-1.5', props.className)}>
+      <div className={cn('oui:flex oui:flex-col oui:gap-1.5', props.className)}>
         {props.label ? (
-          <label htmlFor={id} className="text-sm font-medium text-[var(--color-fg-base)]">
+          <label
+            htmlFor={id}
+            className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
+          >
             {props.label}
           </label>
         ) : null}
@@ -82,15 +85,15 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               onBlur={props.onBlur}
               onFocus={props.onFocus}
               className={cn(
-                'block h-9 w-full rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] px-3 py-2 text-left text-sm text-[var(--color-fg-base)] transition-[border-color,box-shadow] duration-[var(--motion-fast)] ease-[var(--ease-standard)] focus:outline-none focus-visible:border-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/20',
-                props.invalid && 'border-[var(--color-danger)]',
-                'disabled:cursor-not-allowed disabled:opacity-50',
+                'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-left oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20',
+                props.invalid && 'oui:border-[var(--color-danger)]',
+                'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
               )}
             >
               {display || (props.placeholder ?? 'Select a date')}
             </button>
           }
-          className="w-[min(360px,94vw)] p-3"
+          className="oui:w-[min(360px,94vw)] oui:p-3"
         >
           {props.mode === 'range' ? (
             <DayPicker

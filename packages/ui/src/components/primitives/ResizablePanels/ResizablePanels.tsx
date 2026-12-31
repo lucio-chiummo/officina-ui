@@ -20,7 +20,7 @@ export function ResizablePanels({
   return (
     <Group
       orientation={direction}
-      className={cn('size-full min-h-0 min-w-0 overflow-hidden', className)}
+      className={cn('oui:size-full oui:min-h-0 oui:min-w-0 oui:overflow-hidden', className)}
       {...(autoSaveId ? { id: autoSaveId } : {})}
     >
       {children}
@@ -33,18 +33,18 @@ export function PanelHandle(props: ComponentProps<typeof PanelResizeHandle>) {
     <PanelResizeHandle
       {...props}
       className={cn(
-        'group relative flex shrink-0 items-center justify-center rounded-sm bg-[var(--color-bg-muted)] select-none',
-        'touch-none transition-[background-color,box-shadow,opacity] duration-[var(--motion-fast)] ease-[var(--ease-standard)]',
-        'hover:bg-[var(--color-accent-muted)] hover:shadow-[var(--shadow-sm)]',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/25',
-        'data-[separator=active]:bg-[var(--color-accent-muted)] data-[separator=focus]:bg-[var(--color-accent-muted)]',
-        'aria-[orientation=vertical]:w-3 aria-[orientation=vertical]:cursor-col-resize',
-        'aria-[orientation=horizontal]:h-3 aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:cursor-row-resize',
+        'oui:group oui:relative oui:flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-sm oui:bg-[var(--color-bg-muted)] oui:select-none',
+        'oui:touch-none oui:transition-[background-color,box-shadow,opacity] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
+        'oui:hover:bg-[var(--color-accent-muted)] oui:hover:shadow-[var(--shadow-sm)]',
+        'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/25',
+        'oui:data-[separator=active]:bg-[var(--color-accent-muted)] oui:data-[separator=focus]:bg-[var(--color-accent-muted)]',
+        'oui:aria-[orientation=vertical]:w-3 oui:aria-[orientation=vertical]:cursor-col-resize',
+        'oui:aria-[orientation=horizontal]:h-3 oui:aria-[orientation=horizontal]:w-full oui:aria-[orientation=horizontal]:cursor-row-resize',
         props.className,
       )}
     >
-      <span className="pointer-events-none absolute rounded-full bg-[var(--color-border-strong)] transition-colors duration-[var(--motion-fast)] ease-[var(--ease-standard)] group-hover:bg-[var(--color-accent)] group-data-[separator=active]:bg-[var(--color-accent)] group-data-[separator=focus]:bg-[var(--color-accent)] aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-10 aria-[orientation=vertical]:h-10 aria-[orientation=vertical]:w-px" />
-      <GripVertical className="pointer-events-none relative z-10 size-3 text-[var(--color-accent)] opacity-70 transition-[color,opacity,transform] duration-[var(--motion-fast)] ease-[var(--ease-standard)] group-hover:opacity-100 group-data-[separator=active]:opacity-100 group-data-[separator=focus]:opacity-100 aria-[orientation=horizontal]:rotate-90" />
+      <span className="oui:pointer-events-none oui:absolute oui:rounded-full oui:bg-[var(--color-border-strong)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:group-hover:bg-[var(--color-accent)] oui:group-data-[separator=active]:bg-[var(--color-accent)] oui:group-data-[separator=focus]:bg-[var(--color-accent)] oui:aria-[orientation=horizontal]:h-px oui:aria-[orientation=horizontal]:w-10 oui:aria-[orientation=vertical]:h-10 oui:aria-[orientation=vertical]:w-px" />
+      <GripVertical className="oui:pointer-events-none oui:relative oui:z-10 oui:size-3 oui:text-[var(--color-accent)] oui:opacity-70 oui:transition-[color,opacity,transform] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:group-hover:opacity-100 oui:group-data-[separator=active]:opacity-100 oui:group-data-[separator=focus]:opacity-100 oui:aria-[orientation=horizontal]:rotate-90" />
     </PanelResizeHandle>
   );
 }
@@ -66,7 +66,7 @@ export function Panel({ className, scroll = 'hidden', style, ...props }: PanelPr
   return (
     <BasePanel
       {...props}
-      className={cn('min-h-0 min-w-0 overflow-hidden', className)}
+      className={cn('oui:min-h-0 oui:min-w-0 oui:overflow-hidden', className)}
       style={{ ...overflowStyle, ...style }}
     />
   );

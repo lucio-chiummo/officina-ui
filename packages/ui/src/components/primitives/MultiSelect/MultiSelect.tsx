@@ -103,7 +103,7 @@ function MultiSelectInner<T = string>(
   }, []);
 
   return (
-    <div ref={rootRef} className={cn('relative', className)}>
+    <div ref={rootRef} className={cn('oui:relative', className)}>
       <button
         ref={ref}
         id={id}
@@ -136,16 +136,21 @@ function MultiSelectInner<T = string>(
           }
         }}
         className={cn(
-          'flex min-h-9 w-full items-center gap-2 rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] px-2 text-left',
-          'transition-[border-color,box-shadow,background-color] duration-[var(--motion-fast)] ease-[var(--ease-standard)]',
-          'focus:border-[var(--color-accent)] focus:ring-3 focus:ring-[var(--color-accent)]/15 focus:outline-none disabled:opacity-50',
-          invalid && 'border-[var(--color-danger)]',
-          size === 'sm' && 'min-h-8 text-xs',
+          'oui:flex oui:min-h-9 oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:text-left',
+          'oui:transition-[border-color,box-shadow,background-color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
+          'oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15 oui:focus:outline-none oui:disabled:opacity-50',
+          invalid && 'oui:border-[var(--color-danger)]',
+          size === 'sm' && 'oui:min-h-8 oui:text-xs',
         )}
       >
-        <span className={cn('flex min-w-0 flex-1 flex-wrap gap-1 py-1', chipsClassName)}>
+        <span
+          className={cn(
+            'oui:flex oui:min-w-0 oui:flex-1 oui:flex-wrap oui:gap-1 oui:py-1',
+            chipsClassName,
+          )}
+        >
           {selected.length === 0 ? (
-            <span className="text-sm text-[var(--color-fg-subtle)]">{placeholder}</span>
+            <span className="oui:text-sm oui:text-[var(--color-fg-subtle)]">{placeholder}</span>
           ) : null}
           {visible.map((option) => (
             <Chip key={String(option.value)} size="sm">
@@ -156,10 +161,10 @@ function MultiSelectInner<T = string>(
             <Chip size="sm">+{selected.length - maxBadgeCount}</Chip>
           ) : null}
         </span>
-        <ChevronDown className="size-4 text-[var(--color-fg-subtle)]" />
+        <ChevronDown className="oui:size-4 oui:text-[var(--color-fg-subtle)]" />
       </button>
       {open ? (
-        <div className="absolute z-[9997] mt-1 w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] shadow-[var(--shadow-xl)] transition-opacity duration-[var(--motion-base)] ease-[var(--ease-emphasized)]">
+        <div className="oui:absolute oui:z-[9997] oui:mt-1 oui:w-full oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]">
           <input
             value={query}
             placeholder={placeholder}
@@ -171,7 +176,7 @@ function MultiSelectInner<T = string>(
                 setActiveIndex(-1);
               }
             }}
-            className="m-2 mb-1 h-9 w-[calc(100%-1rem)] rounded-md border border-[var(--color-border)] bg-[var(--color-bg-base)] px-3 text-sm outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/20"
+            className="oui:m-2 oui:mb-1 oui:h-9 oui:w-[calc(100%-1rem)] oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-2 oui:focus:ring-[var(--color-accent)]/20"
           />
           {showSelectAll ? (
             <button
@@ -181,7 +186,7 @@ function MultiSelectInner<T = string>(
                   value.length === options.length ? [] : options.map((option) => option.value),
                 )
               }
-              className="mx-2 mb-1 w-[calc(100%-1rem)] rounded-md bg-[var(--color-bg-muted)] px-3 py-1.5 text-left text-xs font-medium text-[var(--color-fg-base)] hover:brightness-110"
+              className="oui:mx-2 oui:mb-1 oui:w-[calc(100%-1rem)] oui:rounded-md oui:bg-[var(--color-bg-muted)] oui:px-3 oui:py-1.5 oui:text-left oui:text-xs oui:font-medium oui:text-[var(--color-fg-base)] oui:hover:brightness-110"
             >
               {value.length === options.length ? clearAllLabel : selectAllLabel}
             </button>
@@ -189,10 +194,12 @@ function MultiSelectInner<T = string>(
           <div
             role="listbox"
             aria-multiselectable="true"
-            className="max-h-60 overflow-auto px-1 pb-1"
+            className="oui:max-h-60 oui:overflow-auto oui:px-1 oui:pb-1"
           >
             {filtered.length === 0 ? (
-              <div className="px-2 py-2 text-sm text-[var(--color-fg-subtle)]">{emptyMessage}</div>
+              <div className="oui:px-2 oui:py-2 oui:text-sm oui:text-[var(--color-fg-subtle)]">
+                {emptyMessage}
+              </div>
             ) : null}
             {filtered.map((option, index) => {
               const active = value.some((item) => Object.is(item, option.value));
@@ -205,14 +212,14 @@ function MultiSelectInner<T = string>(
                   disabled={option.disabled}
                   onClick={() => setValue(option)}
                   className={cn(
-                    'flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm hover:bg-[var(--color-bg-muted)] disabled:opacity-45',
-                    active && 'bg-[var(--color-accent)]/10',
-                    index === activeIndex && 'bg-[var(--color-bg-muted)]',
+                    'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-2 oui:text-left oui:text-sm oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-45',
+                    active && 'oui:bg-[var(--color-accent)]/10',
+                    index === activeIndex && 'oui:bg-[var(--color-bg-muted)]',
                   )}
                   onMouseEnter={() => setActiveIndex(index)}
                 >
-                  <span className="flex-1 truncate">{option.label}</span>
-                  {active ? <Check className="size-4 text-[var(--color-accent)]" /> : null}
+                  <span className="oui:flex-1 oui:truncate">{option.label}</span>
+                  {active ? <Check className="oui:size-4 oui:text-[var(--color-accent)]" /> : null}
                 </button>
               );
             })}

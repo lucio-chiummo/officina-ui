@@ -1,6 +1,9 @@
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+/**
+ * Shared by the other @officina packages, through `@officina/ui/internal`.
+ * Not a public API: it can change in any release.
+ */
+export { useOptionalTranslation } from '@hooks/useOptionalTranslation';
+export { cn } from '@lib/utils/cn';
+export { interopDefault } from '@lib/utils/interop-default';
+export { dayPickerClassNames } from '@primitives/DatePicker/dayPickerStyles';
+export { useThemeStore } from '@stores/theme.store';

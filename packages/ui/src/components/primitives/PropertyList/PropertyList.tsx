@@ -37,8 +37,8 @@ export function PropertyList({
     <dl
       {...props}
       className={cn(
-        'text-sm',
-        divided ? 'divide-y divide-[var(--color-border)]' : 'space-y-2',
+        'oui:text-sm',
+        divided ? 'oui:divide-y oui:divide-[var(--color-border)]' : 'oui:space-y-2',
         className,
       )}
     >
@@ -84,20 +84,20 @@ export function PropertyItem({
   return (
     <div
       className={cn(
-        divided ? 'py-2.5 first:pt-0 last:pb-0' : '',
+        divided ? 'oui:py-2.5 oui:first:pt-0 oui:last:pb-0' : '',
         orientation === 'horizontal'
-          ? 'flex flex-col gap-1 sm:flex-row sm:gap-4'
-          : 'flex flex-col gap-0.5',
+          ? 'oui:flex oui:flex-col oui:gap-1 oui:sm:flex-row oui:sm:gap-4'
+          : 'oui:flex oui:flex-col oui:gap-0.5',
         className,
       )}
     >
       <dt
-        className="shrink-0 font-medium text-[var(--color-fg-muted)]"
+        className="oui:shrink-0 oui:font-medium oui:text-[var(--color-fg-muted)]"
         style={orientation === 'horizontal' ? { width: labelWidth } : undefined}
       >
         {label}
       </dt>
-      <dd className="min-w-0 flex-1 text-[var(--color-fg-base)]">{children}</dd>
+      <dd className="oui:min-w-0 oui:flex-1 oui:text-[var(--color-fg-base)]">{children}</dd>
     </div>
   );
 }

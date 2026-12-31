@@ -39,13 +39,13 @@ export function Tabs({
   };
 
   return (
-    <TabGroup {...tabGroupProps} className={cn('w-full', className)}>
+    <TabGroup {...tabGroupProps} className={cn('oui:w-full', className)}>
       <TabList
         className={cn(
-          'flex gap-1',
+          'oui:flex oui:gap-1',
           variant === 'underline'
-            ? 'border-b border-[var(--color-border)]'
-            : 'rounded-lg bg-[var(--color-bg-muted)] p-1',
+            ? 'oui:border-b oui:border-[var(--color-border)]'
+            : 'oui:rounded-lg oui:bg-[var(--color-bg-muted)] oui:p-1',
         )}
       >
         {items.map((item) => (
@@ -54,42 +54,44 @@ export function Tabs({
             {...(item.disabled !== undefined ? { disabled: item.disabled } : {})}
             className={({ selected }) =>
               cn(
-                'group relative flex cursor-pointer items-center gap-1.5 px-3 py-2 text-sm font-medium',
-                'transition-[color,background-color,box-shadow,transform] duration-[var(--motion-fast)] ease-[var(--ease-standard)]',
-                'active:scale-[0.99]',
-                'focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]',
-                'disabled:cursor-not-allowed disabled:opacity-50',
+                'oui:group oui:relative oui:flex oui:cursor-pointer oui:items-center oui:gap-1.5 oui:px-3 oui:py-2 oui:text-sm oui:font-medium',
+                'oui:transition-[color,background-color,box-shadow,transform] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
+                'oui:active:scale-[0.99]',
+                'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]',
+                'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
                 variant === 'underline'
                   ? cn(
-                      '-mb-px border-b-2',
+                      'oui:-mb-px oui:border-b-2',
                       selected
-                        ? 'border-[var(--color-accent)] text-[var(--color-accent)]'
-                        : 'border-transparent text-[var(--color-fg-muted)] hover:text-[var(--color-fg-base)]',
+                        ? 'oui:border-[var(--color-accent)] oui:text-[var(--color-accent)]'
+                        : 'oui:border-transparent oui:text-[var(--color-fg-muted)] oui:hover:text-[var(--color-fg-base)]',
                     )
                   : cn(
-                      'rounded-md',
+                      'oui:rounded-md',
                       selected
-                        ? 'bg-[var(--color-bg-base)] text-[var(--color-fg-base)] shadow-[var(--shadow-sm)]'
-                        : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg-base)]',
+                        ? 'oui:bg-[var(--color-bg-base)] oui:text-[var(--color-fg-base)] oui:shadow-[var(--shadow-sm)]'
+                        : 'oui:text-[var(--color-fg-muted)] oui:hover:text-[var(--color-fg-base)]',
                     ),
               )
             }
           >
             {item.icon ? (
-              <span className="inline-flex shrink-0 items-center text-current">{item.icon}</span>
+              <span className="oui:inline-flex oui:shrink-0 oui:items-center oui:text-current">
+                {item.icon}
+              </span>
             ) : null}
             {item.label}
             {item.badge != null && (
-              <span className="inline-flex min-w-[18px] items-center justify-center rounded-full bg-[var(--color-bg-muted)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--color-fg-muted)]">
+              <span className="oui:inline-flex oui:min-w-[18px] oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:px-1.5 oui:py-0.5 oui:text-[10px] oui:font-semibold oui:text-[var(--color-fg-muted)]">
                 {item.badge}
               </span>
             )}
           </Tab>
         ))}
       </TabList>
-      <TabPanels className="mt-4">
+      <TabPanels className="oui:mt-4">
         {items.map((item) => (
-          <TabPanel key={item.label} className="focus:outline-none">
+          <TabPanel key={item.label} className="oui:focus:outline-none">
             {item.content}
           </TabPanel>
         ))}

@@ -1,5 +1,5 @@
 /**
- * Installs the packed library in a new app outside the workspace and checks
+ * Installs the packed packages in a new app outside the workspace and checks
  * that it works there: no known vulnerabilities, a clean build, and components
  * that render with their styles in both production and dev.
  *
@@ -35,7 +35,7 @@ const react = target === 'react18' ? '18' : '19';
 // No inline scripts or styles. The dev server needs both, so only production uses it.
 const CSP = "default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'";
 
-const uiDir = fileURLToPath(new URL('../packages/ui', import.meta.url));
+const packagesDir = fileURLToPath(new URL('../packages', import.meta.url));
 const app = mkdtempSync(join(tmpdir(), `officina-${target}-`));
 
 function run(command, args, cwd = app) {
@@ -49,11 +49,17 @@ function write(path, content) {
 }
 
 const EXAMPLE = `import { Button } from '@officina/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, ExportToolbar, Input, LineChart, Modal, NumberInput, Scheduler, Tooltip } from '@officina/ui';
+import { LineChart } from '@officina/charts';
+import { DataTable, ExportToolbar } from '@officina/data-grid';
+import { CodeEditor, Editor } from '@officina/editor';
+import { ImageCropper } from '@officina/media';
+import { Scheduler } from '@officina/scheduler';
+import { Card, CardContent, CardHeader, CardTitle, Input, Modal, NumberInput, Tooltip } from '@officina/ui';
 import { useRef, useState } from 'react';
 
 export function Example() {
   const [open, setOpen] = useState(false);
+  const [editors, setEditors] = useState(false);
   const [count, setCount] = useState<number | null>(1);
   const trigger = useRef<HTMLButtonElement>(null);
   return (
@@ -63,8 +69,14 @@ export function Example() {
         <Input placeholder="Email" />
         <Button onClick={() => setOpen(true)}>Invite member</Button>
         <NumberInput value={count} onChange={setCount} ariaLabel="Count" />
+        <Button className="bg-host">Restyled</Button>
         <Tooltip content="Help"><button ref={trigger} onClick={() => { document.title = String(trigger.current?.tagName); }}>Read ref</button></Tooltip>
         <ExportToolbar data={[{ name: 'Ada' }]} filename="people" formats={['xlsx', 'pdf']} columns={[{ key: 'name', header: 'Name' }]} />
+        <DataTable data={[{ name: 'Ada' }]} columns={[{ accessorKey: 'name', header: 'Name' }]} />
+        <Button onClick={() => setEditors(true)}>Show editors</Button>
+        {editors && <Editor value="<p>Rich text</p>" onChange={() => {}} />}
+        {editors && <CodeEditor value="const answer = 42;" />}
+        <ImageCropper src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" onCrop={() => {}} cropLabel="Crop photo" />
         <LineChart data={[{ month: 'Jan', sales: 1 }, { month: 'Feb', sales: 2 }]} xKey="month" series={[{ dataKey: 'sales' }]} />
         <Scheduler events={[]} onEventsChange={() => {}} />
         <Modal open={open} onClose={() => setOpen(false)} title="Invite"><p id="modal-text">Hello</p></Modal>
@@ -73,7 +85,19 @@ export function Example() {
   );
 }
 `;
-const STYLES = `import '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\n`;
+// Stands in for an app's own Tailwind, with a reset, a utility used to restyle a
+// component, and unlayered rules that clash with common utility names.
+const HOST_CSS = `
+@layer theme, base, components, utilities;
+@layer base { *, ::before, ::after { margin: 0; padding: 0; } button { background-color: transparent; } }
+@layer utilities { .bg-host { background-color: rgb(1, 2, 3); } }
+.flex, .inline-flex, .items-center, .text-sm, .rounded-md, .rounded-lg { padding: 99px; border-radius: 50px; }
+`;
+const officinaCss = ['@officina/ui/tokens.css', '@officina/ui/styles.css'];
+// The load order must not matter, so the two kinds of app use opposite ones.
+const STYLES = (isNext ? [...officinaCss, './host.css'] : ['./host.css', ...officinaCss])
+  .map((path) => `import '${path}';\n`)
+  .join('');
 
 function writeApp() {
   // skipLibCheck is off so errors in our own declarations, or in types they
@@ -102,6 +126,7 @@ function writeApp() {
     write(`types-${name}/example.tsx`, EXAMPLE);
   }
   write('package.json', JSON.stringify({ name: 'consumer', private: true, type: 'module' }));
+  write(isNext ? 'app/host.css' : 'src/host.css', HOST_CSS);
   if (isNext) {
     write('app/example.tsx', `'use client';\n${EXAMPLE}`);
     // Button is rendered from a Server Component to cover "use client".
@@ -151,12 +176,19 @@ async function serve(args) {
     detached: true,
   });
   const url = `http://127.0.0.1:${port}/`;
-  const stop = () => {
+  const signal = (name) => {
     try {
-      process.kill(-child.pid);
+      return process.kill(-child.pid, name);
     } catch {
-      // Already gone.
+      return false; // The whole group is gone.
     }
+  };
+  // Waits for the exit: a dev server still writes its cache while it shuts down,
+  // which makes deleting the app folder fail.
+  const stop = async () => {
+    signal('SIGTERM');
+    for (let i = 0; i < 100 && signal(0); i += 1) await new Promise((r) => setTimeout(r, 100));
+    signal('SIGKILL');
   };
   for (let i = 0; i < 120; i += 1) {
     if (child.exitCode !== null) break;
@@ -167,7 +199,7 @@ async function serve(args) {
     if (up) return { url, stop };
     await new Promise((r) => setTimeout(r, 500));
   }
-  stop();
+  await stop();
   throw new Error(`Server did not start: ${args.join(' ')}`);
 }
 
@@ -199,12 +231,25 @@ async function checkPage(browser, mode, args) {
 
     assert.equal(await style(button, 'background-color'), 'rgb(79, 70, 229)', 'Button color');
     assert.equal(await style(button, 'border-radius'), '8px', 'Button radius');
+    const padding = await style(button, 'padding-left');
+    assert.ok(padding !== '99px' && padding !== '0px', `Host classes do not leak in: ${padding}`);
+    const restyled = page.getByRole('button', { name: 'Restyled' });
+    assert.equal(
+      await style(restyled, 'background-color'),
+      'rgb(1, 2, 3)',
+      'A class passed through className wins',
+    );
     const input = page.getByPlaceholder('Email');
     assert.equal(await style(input, 'box-sizing'), 'border-box', 'Reset applies');
 
     // Both wrap CommonJS dependencies, which bundlers import in different ways.
     await page.locator('canvas').first().waitFor({ timeout: 15_000 });
     await page.locator('.rbc-calendar').waitFor({ timeout: 5000 });
+
+    // From the packages not covered above; the editors come last.
+    await page.getByRole('cell', { name: 'Ada' }).waitFor({ timeout: 5000 });
+    const crop = page.getByRole('button', { name: 'Crop photo' });
+    assert.equal(await style(crop, 'background-color'), 'rgb(79, 70, 229)', 'Shared styles');
 
     await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
     await page.waitForFunction(
@@ -233,24 +278,34 @@ async function checkPage(browser, mode, args) {
     );
 
     assert.deepEqual(errors, [], `${mode}: page errors`);
+
+    // Last, because Tiptap and CodeMirror insert <style> tags, which the strict
+    // policy blocks. The editors must still render.
+    await page.keyboard.press('Escape');
+    await page.locator('#modal-text').waitFor({ state: 'detached', timeout: 5000 });
+    await page.getByRole('button', { name: 'Show editors' }).click();
+    await page.getByText('Rich text').waitFor({ timeout: 5000 });
+    await page.locator('.cm-content').waitFor({ timeout: 5000 });
     console.log(`✓ ${target} ${mode}`);
   } finally {
     await page.close();
-    server.stop();
+    await server.stop();
   }
 }
 
 let browser;
 try {
   writeApp();
-  run('pnpm', ['pack', '--pack-destination', app], uiDir);
-  const tarball = readdirSync(app).find((file) => file.endsWith('.tgz'));
+  for (const name of readdirSync(packagesDir)) {
+    run('pnpm', ['pack', '--pack-destination', app], join(packagesDir, name));
+  }
+  const tarballs = readdirSync(app).filter((file) => file.endsWith('.tgz'));
   // Peers are left to npm on purpose: it must be able to resolve them itself.
   run('npm', [
     'install',
     '--no-fund',
     '--no-audit',
-    `./${tarball}`,
+    ...tarballs.map((file) => `./${file}`),
     `react@${react}`,
     `react-dom@${react}`,
   ]);

@@ -21,24 +21,24 @@ export function DescriptionList({
   ...props
 }: DescriptionListProps) {
   return (
-    <dl {...props} className={cn('border-t border-[var(--color-border)]', className)}>
+    <dl {...props} className={cn('oui:border-t oui:border-[var(--color-border)]', className)}>
       {items.map((item) => (
         <div
           key={item.term}
           className={cn(
-            'border-b border-[var(--color-border)] py-2.5',
-            layout === 'inline' ? 'flex gap-4' : 'flex flex-col gap-1',
+            'oui:border-b oui:border-[var(--color-border)] oui:py-2.5',
+            layout === 'inline' ? 'oui:flex oui:gap-4' : 'oui:flex oui:flex-col oui:gap-1',
           )}
         >
           <dt
             className={cn(
-              'text-xs font-medium text-[var(--color-fg-muted)]',
-              layout === 'inline' && 'w-36 shrink-0',
+              'oui:text-xs oui:font-medium oui:text-[var(--color-fg-muted)]',
+              layout === 'inline' && 'oui:w-36 oui:shrink-0',
             )}
           >
             {item.term}
           </dt>
-          <dd className="min-w-0 text-sm font-medium text-[var(--color-fg-base)]">
+          <dd className="oui:min-w-0 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
             {item.detail ?? item.description}
           </dd>
         </div>

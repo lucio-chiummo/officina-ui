@@ -68,23 +68,23 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
       ref={ref}
       {...checkboxProps}
       className={cn(
-        'group relative flex size-4 shrink-0 items-center justify-center rounded',
-        'border border-[var(--color-border-strong)] bg-[var(--color-bg-base)]',
-        'transition-colors duration-[var(--duration-fast)]',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2',
-        'data-[checked]:border-[var(--color-accent)] data-[checked]:bg-[var(--color-accent)]',
-        'data-[indeterminate]:border-[var(--color-accent)] data-[indeterminate]:bg-[var(--color-accent)]',
-        'aria-[invalid=true]:border-[var(--color-danger)]',
-        'disabled:cursor-not-allowed disabled:opacity-50',
+        'oui:group oui:relative oui:flex oui:size-4 oui:shrink-0 oui:items-center oui:justify-center oui:rounded',
+        'oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)]',
+        'oui:transition-colors oui:duration-[var(--duration-fast)]',
+        'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-offset-2',
+        'oui:data-[checked]:border-[var(--color-accent)] oui:data-[checked]:bg-[var(--color-accent)]',
+        'oui:data-[indeterminate]:border-[var(--color-accent)] oui:data-[indeterminate]:bg-[var(--color-accent)]',
+        'oui:aria-[invalid=true]:border-[var(--color-danger)]',
+        'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
         className,
       )}
       {...(indeterminate ? { 'data-indeterminate': true } : {})}
     >
       {indeterminate ? (
-        <Minus className="size-2.5 text-white" strokeWidth={3} aria-hidden="true" />
+        <Minus className="oui:size-2.5 oui:text-white" strokeWidth={3} aria-hidden="true" />
       ) : (
         <Check
-          className="hidden size-2.5 text-white group-data-[checked]:block"
+          className="oui:hidden oui:size-2.5 oui:text-white oui:group-data-[checked]:block"
           strokeWidth={3}
           aria-hidden="true"
         />
@@ -95,17 +95,17 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
   if (!label) return control;
 
   return (
-    <Field className="flex items-start gap-2.5">
-      <div className="mt-0.5">{control}</div>
-      <div className="min-w-0">
+    <Field className="oui:flex oui:items-start oui:gap-2.5">
+      <div className="oui:mt-0.5">{control}</div>
+      <div className="oui:min-w-0">
         <Label
           {...(id !== undefined ? { htmlFor: id } : {})}
-          className="block cursor-pointer text-sm font-medium text-[var(--color-fg-base)] select-none"
+          className="oui:block oui:cursor-pointer oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)] oui:select-none"
         >
           {label}
         </Label>
         {description && (
-          <Description className="mt-0.5 text-xs text-[var(--color-fg-subtle)]">
+          <Description className="oui:mt-0.5 oui:text-xs oui:text-[var(--color-fg-subtle)]">
             {description}
           </Description>
         )}

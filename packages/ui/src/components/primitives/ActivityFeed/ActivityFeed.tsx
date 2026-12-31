@@ -22,33 +22,35 @@ export interface ActivityFeedProps {
 export function ActivityFeed({ items, empty = null, className }: ActivityFeedProps) {
   if (items.length === 0)
     return (
-      <div className="rounded-lg border border-[var(--color-border)] p-4 text-sm text-[var(--color-fg-muted)]">
+      <div className="oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:p-4 oui:text-sm oui:text-[var(--color-fg-muted)]">
         {empty}
       </div>
     );
   return (
     <ol
       className={cn(
-        'divide-y divide-[var(--color-border)] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)]',
+        'oui:divide-y oui:divide-[var(--color-border)] oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]',
         className,
       )}
     >
       {items.map((item) => (
-        <li key={item.id} className="flex items-start gap-3 p-4">
+        <li key={item.id} className="oui:flex oui:items-start oui:gap-3 oui:p-4">
           <Avatar
             size="sm"
             src={item.avatarUrl}
             initials={item.actor.slice(0, 2).toUpperCase()}
             alt={item.actor}
           />
-          <div className="min-w-0 flex-1 text-sm">
-            <p className="text-[var(--color-fg-base)]">
-              <span className="font-medium">{item.actor}</span> {item.action}
+          <div className="oui:min-w-0 oui:flex-1 oui:text-sm">
+            <p className="oui:text-[var(--color-fg-base)]">
+              <span className="oui:font-medium">{item.actor}</span> {item.action}
               {item.target ? (
-                <span className="text-[var(--color-fg-muted)]"> · {item.target}</span>
+                <span className="oui:text-[var(--color-fg-muted)]"> · {item.target}</span>
               ) : null}
             </p>
-            <p className="mt-1 text-xs text-[var(--color-fg-subtle)]">{item.timestamp}</p>
+            <p className="oui:mt-1 oui:text-xs oui:text-[var(--color-fg-subtle)]">
+              {item.timestamp}
+            </p>
           </div>
         </li>
       ))}

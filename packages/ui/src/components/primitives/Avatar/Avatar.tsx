@@ -3,14 +3,14 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Children, type ComponentPropsWithoutRef, type ReactElement } from 'react';
 
 const AVATAR_COLORS = [
-  'bg-indigo-700',
-  'bg-emerald-700',
-  'bg-amber-800',
-  'bg-rose-700',
-  'bg-sky-700',
-  'bg-violet-700',
-  'bg-teal-700',
-  'bg-orange-700',
+  'oui:bg-indigo-700',
+  'oui:bg-emerald-700',
+  'oui:bg-amber-800',
+  'oui:bg-rose-700',
+  'oui:bg-sky-700',
+  'oui:bg-violet-700',
+  'oui:bg-teal-700',
+  'oui:bg-orange-700',
 ];
 
 function getColorClass(name: string): string {
@@ -28,19 +28,19 @@ function getInitials(name: string): string {
 }
 
 const avatarVariants = cva(
-  'inline-flex shrink-0 items-center justify-center overflow-hidden font-semibold text-white',
+  'oui:inline-flex oui:shrink-0 oui:items-center oui:justify-center oui:overflow-hidden oui:font-semibold oui:text-white',
   {
     variants: {
       size: {
-        xs: 'size-5 text-[9px]',
-        sm: 'size-7 text-[11px]',
-        md: 'size-9 text-sm',
-        lg: 'size-12 text-base',
-        xl: 'size-16 text-xl',
+        xs: 'oui:size-5 oui:text-[9px]',
+        sm: 'oui:size-7 oui:text-[11px]',
+        md: 'oui:size-9 oui:text-sm',
+        lg: 'oui:size-12 oui:text-base',
+        xl: 'oui:size-16 oui:text-xl',
       },
       shape: {
-        circle: 'rounded-full',
-        square: 'rounded-[22%]',
+        circle: 'oui:rounded-full',
+        square: 'oui:rounded-[22%]',
       },
     },
     defaultVariants: { size: 'md', shape: 'circle' },
@@ -85,7 +85,7 @@ export function Avatar({
           height={40}
           loading="lazy"
           decoding="async"
-          className="size-full object-cover"
+          className="oui:size-full oui:object-cover"
         />
       ) : (
         <span aria-label={label}>{fallback || '?'}</span>
@@ -95,11 +95,11 @@ export function Avatar({
 }
 
 const ringSizeMap: Record<string, string> = {
-  xs: 'ring-[1.5px]',
-  sm: 'ring-2',
-  md: 'ring-2',
-  lg: 'ring-[3px]',
-  xl: 'ring-[3px]',
+  xs: 'oui:ring-[1.5px]',
+  sm: 'oui:ring-2',
+  md: 'oui:ring-2',
+  lg: 'oui:ring-[3px]',
+  xl: 'oui:ring-[3px]',
 };
 
 export type AvatarStackItem = {
@@ -136,12 +136,16 @@ export function AvatarStack({
   const ring = ringSizeMap[size ?? 'md'];
 
   return (
-    <div {...props} className={cn('flex items-center', className)}>
+    <div {...props} className={cn('oui:flex oui:items-center', className)}>
       {visible.map((avatar, index) => (
         <span
           // eslint-disable-next-line react/no-array-index-key -- avatar stack order is caller-controlled and stable
           key={index}
-          className={cn('-ml-2 rounded-full first:ml-0', ring, 'ring-[var(--color-bg-base)]')}
+          className={cn(
+            'oui:-ml-2 oui:rounded-full oui:first:ml-0',
+            ring,
+            'oui:ring-[var(--color-bg-base)]',
+          )}
         >
           <Avatar size={size} shape={shape} src={avatar.src} name={avatar.name} alt={avatar.alt} />
         </span>
@@ -149,11 +153,11 @@ export function AvatarStack({
       {overflow > 0 && (
         <span
           className={cn(
-            '-ml-2 inline-flex shrink-0 items-center justify-center rounded-full bg-[var(--color-bg-muted)] font-semibold text-[var(--color-fg-muted)]',
+            'oui:-ml-2 oui:inline-flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:font-semibold oui:text-[var(--color-fg-muted)]',
             ring,
-            'ring-[var(--color-bg-base)]',
+            'oui:ring-[var(--color-bg-base)]',
             avatarVariants({ size }),
-            'text-[10px]',
+            'oui:text-[10px]',
           )}
         >
           +{overflow}
@@ -180,20 +184,24 @@ export function AvatarGroup({
   const overflow = childArray.length - max;
 
   const ringSize: Record<string, string> = {
-    xs: 'ring-[1.5px]',
-    sm: 'ring-2',
-    md: 'ring-2',
-    lg: 'ring-[3px]',
-    xl: 'ring-[3px]',
+    xs: 'oui:ring-[1.5px]',
+    sm: 'oui:ring-2',
+    md: 'oui:ring-2',
+    lg: 'oui:ring-[3px]',
+    xl: 'oui:ring-[3px]',
   };
   const ring = ringSize[size ?? 'md'];
 
   return (
-    <div {...props} className={cn('flex items-center', className)}>
+    <div {...props} className={cn('oui:flex oui:items-center', className)}>
       {visible.map((child) => (
         <span
           key={String((child as ReactElement).key)}
-          className={cn('-ml-2 first:ml-0', ring, 'rounded-full ring-[var(--color-bg-base)]')}
+          className={cn(
+            'oui:-ml-2 oui:first:ml-0',
+            ring,
+            'oui:rounded-full oui:ring-[var(--color-bg-base)]',
+          )}
         >
           {child}
         </span>
@@ -201,11 +209,11 @@ export function AvatarGroup({
       {overflow > 0 && (
         <span
           className={cn(
-            '-ml-2 inline-flex shrink-0 items-center justify-center rounded-full bg-[var(--color-bg-muted)] font-semibold text-[var(--color-fg-muted)]',
+            'oui:-ml-2 oui:inline-flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:font-semibold oui:text-[var(--color-fg-muted)]',
             ring,
-            'ring-[var(--color-bg-base)]',
+            'oui:ring-[var(--color-bg-base)]',
             avatarVariants({ size }),
-            'text-[10px]',
+            'oui:text-[10px]',
           )}
         >
           +{overflow}

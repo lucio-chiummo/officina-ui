@@ -29,14 +29,14 @@ export function BorderBeam({
     <div
       {...props}
       className={cn(
-        'relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-base)] p-5',
+        'oui:relative oui:overflow-hidden oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-5',
         className,
       )}
       style={style}
     >
       <span
         aria-hidden="true"
-        className="animate-border-beam pointer-events-none absolute inset-0 rounded-[inherit]"
+        className="officina-border-beam oui:pointer-events-none oui:absolute oui:inset-0 oui:rounded-[inherit]"
         style={
           {
             '--officina-beam-duration': `${duration}s`,
@@ -48,7 +48,7 @@ export function BorderBeam({
           } as CSSProperties
         }
       />
-      <div className="relative">{children}</div>
+      <div className="oui:relative">{children}</div>
     </div>
   );
 }

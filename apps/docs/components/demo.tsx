@@ -15,7 +15,7 @@ export function Demo({ children }: { children: ReactNode }) {
   const [dark, setDark] = useState(false);
 
   return (
-    <div className="border-fd-border my-4 rounded-lg border">
+    <div className="not-prose border-fd-border my-4 rounded-lg border">
       <div className="border-fd-border bg-fd-muted/40 flex items-center justify-between rounded-t-lg border-b px-3 py-1.5">
         <span className="text-fd-muted-foreground text-xs font-medium">Preview</span>
         <div className="bg-fd-background inline-flex items-center gap-0.5 rounded-md p-0.5">

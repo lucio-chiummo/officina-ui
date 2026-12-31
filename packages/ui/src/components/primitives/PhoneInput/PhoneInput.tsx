@@ -39,14 +39,15 @@ export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(functio
         'aria-invalid': invalid ? true : undefined,
         'aria-describedby': ariaDescribedby,
       }}
-      inputClassName="!h-9 !w-full !border-0 !bg-transparent !text-sm !text-[var(--color-fg-base)] !outline-none"
+      inputClassName="oui:!h-9 oui:!w-full oui:!border-0 oui:!bg-transparent oui:!text-sm oui:!text-[var(--color-fg-base)] oui:!outline-none"
       className={
         invalid
-          ? '!flex !h-9 !rounded-md !border !border-[var(--color-danger)] !bg-[var(--color-bg-base)] focus-within:!ring-3 focus-within:!ring-[var(--color-danger)]/15'
-          : '!flex !h-9 !rounded-md !border !border-[var(--color-border-strong)] !bg-[var(--color-bg-base)] focus-within:!border-[var(--color-accent)] focus-within:!ring-3 focus-within:!ring-[var(--color-accent)]/15'
+          ? 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-danger)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!ring-3 oui:focus-within:!ring-[var(--color-danger)]/15'
+          : 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-border-strong)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!border-[var(--color-accent)] oui:focus-within:!ring-3 oui:focus-within:!ring-[var(--color-accent)]/15'
       }
       countrySelectorStyleProps={{
-        buttonClassName: '!h-9 !border-0 !bg-transparent hover:!bg-[var(--color-bg-muted)]',
+        buttonClassName:
+          'oui:!h-9 oui:!border-0 oui:!bg-transparent oui:hover:!bg-[var(--color-bg-muted)]',
       }}
     />
   );

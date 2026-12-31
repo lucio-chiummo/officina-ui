@@ -18,10 +18,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
+      # Packages resolve each other through their built output.
+      - run: pnpm build:ui
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm build
+      - run: pnpm docs:props
+      - run: pnpm build:docs
       - run: pnpm check:size
       - name: Check drift manifest is up to date
         run: pnpm drift:check

@@ -20,14 +20,14 @@ export function ButtonGroup({
     <div
       role="group"
       className={cn(
-        'inline-flex',
-        orientation === 'vertical' && 'flex-col',
+        'oui:inline-flex',
+        orientation === 'vertical' && 'oui:flex-col',
         attached &&
           orientation === 'horizontal' &&
-          '[&>*:first-child]:rounded-r-none [&>*:last-child]:rounded-l-none [&>*:not(:first-child)]:-ml-px [&>*:not(:first-child):not(:last-child)]:rounded-none',
+          'oui:[&>*:first-child]:rounded-r-none oui:[&>*:last-child]:rounded-l-none oui:[&>*:not(:first-child)]:-ml-px oui:[&>*:not(:first-child):not(:last-child)]:rounded-none',
         attached &&
           orientation === 'vertical' &&
-          '[&>*:first-child]:rounded-b-none [&>*:last-child]:rounded-t-none [&>*:not(:first-child)]:-mt-px [&>*:not(:first-child):not(:last-child)]:rounded-none',
+          'oui:[&>*:first-child]:rounded-b-none oui:[&>*:last-child]:rounded-t-none oui:[&>*:not(:first-child)]:-mt-px oui:[&>*:not(:first-child):not(:last-child)]:rounded-none',
         className,
       )}
     >

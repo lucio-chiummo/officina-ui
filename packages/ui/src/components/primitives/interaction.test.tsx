@@ -4,7 +4,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { Combobox } from './Combobox';
 import { ContextMenu } from './ContextMenu';
-import { SavedViews } from './Filters';
 import { MentionInput } from './MentionInput';
 import { MultiSelect } from './MultiSelect';
 import { Popover } from './Popover';
@@ -46,30 +45,6 @@ describe('primitive interactions', () => {
     fireEvent.keyDown(input, { key: 'ArrowDown' });
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(onChange).toHaveBeenCalled();
-  });
-
-  it('SavedViews reuses existing filters instead of duplicating', () => {
-    const onChange = vi.fn();
-    const replaceState = vi.spyOn(window.history, 'replaceState');
-    const setItem = vi.spyOn(window.localStorage.__proto__, 'setItem');
-    localStorage.setItem(
-      'sv-test',
-      JSON.stringify([{ id: 'one', label: 'Save 1', filters: { a: 1 } }]),
-    );
-
-    render(
-      <SavedViews
-        storageKey="sv-test"
-        value={null}
-        onChange={onChange}
-        currentFilters={{ a: 1 }}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: /save/i }));
-    expect(onChange).toHaveBeenCalledWith({ id: 'one', label: 'Save 1', filters: { a: 1 } });
-    expect(setItem).not.toHaveBeenCalledWith('sv-test', expect.stringContaining('Save 2'));
-    expect(replaceState).not.toHaveBeenCalled();
   });
 
   it('MultiSelect toggles active option with keyboard enter', () => {

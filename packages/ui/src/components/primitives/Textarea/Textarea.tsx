@@ -13,14 +13,14 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       data-density-control="textarea"
       {...props}
       className={cn(
-        'block min-h-[80px] w-full rounded-md border border-[var(--color-border-strong)]',
-        'bg-[var(--color-bg-base)] text-sm text-[var(--color-fg-base)]',
-        'resize-vertical px-3 py-2',
-        'placeholder:text-[var(--color-fg-subtle)]',
-        'transition-[border-color,box-shadow] duration-[var(--duration-fast)]',
-        'focus:border-[var(--color-accent)] focus:ring-3 focus:ring-[var(--color-accent)]/15 focus:outline-none',
-        'disabled:cursor-not-allowed disabled:opacity-50',
-        'aria-[invalid=true]:border-[var(--color-danger)] aria-[invalid=true]:focus:ring-[var(--color-danger)]/15',
+        'oui:block oui:min-h-[80px] oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)]',
+        'oui:bg-[var(--color-bg-base)] oui:text-sm oui:text-[var(--color-fg-base)]',
+        'oui:px-3 oui:py-2',
+        'oui:placeholder:text-[var(--color-fg-subtle)]',
+        'oui:transition-[border-color,box-shadow] oui:duration-[var(--duration-fast)]',
+        'oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15 oui:focus:outline-none',
+        'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
+        'oui:aria-[invalid=true]:border-[var(--color-danger)] oui:aria-[invalid=true]:focus:ring-[var(--color-danger)]/15',
         className,
       )}
     />

@@ -27,7 +27,6 @@ import {
   MetadataList,
   OrgChart,
   PropertyList,
-  Scheduler,
   Shortcut,
   SortableList,
   StatCard,
@@ -36,6 +35,7 @@ import {
   TreeList,
   VirtualList,
 } from '@officina/ui';
+import { Scheduler } from '@officina/scheduler';
 import { Home, KeyRound, Mail, Settings } from 'lucide-react';
 import { type ComponentProps, useState } from 'react';
 

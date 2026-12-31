@@ -66,18 +66,18 @@ export function AIPrompt({
   return (
     <div
       className={cn(
-        'rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)]',
+        'oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]',
         className,
       )}
     >
       {output ? (
-        <div className="border-b border-[var(--color-border)] p-4 text-sm text-[var(--color-fg-base)]">
+        <div className="oui:border-b oui:border-[var(--color-border)] oui:p-4 oui:text-sm oui:text-[var(--color-fg-base)]">
           {output}
         </div>
       ) : null}
 
       {suggestions && suggestions.length > 0 && !output ? (
-        <div className="flex flex-wrap gap-1.5 px-4 pt-4">
+        <div className="oui:flex oui:flex-wrap oui:gap-1.5 oui:px-4 oui:pt-4">
           {suggestions.map((suggestion) => (
             <button
               key={suggestion}
@@ -86,20 +86,20 @@ export function AIPrompt({
               onClick={() => {
                 setValue(suggestion);
               }}
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-2.5 py-1 text-xs text-[var(--color-fg-muted)] transition-colors duration-[var(--motion-fast)] hover:border-[var(--color-accent)]/40 hover:text-[var(--color-fg-base)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/40 focus-visible:outline-none disabled:opacity-50"
+              className="oui:inline-flex oui:items-center oui:gap-1 oui:rounded-full oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)] oui:px-2.5 oui:py-1 oui:text-xs oui:text-[var(--color-fg-muted)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:border-[var(--color-accent)]/40 oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none oui:disabled:opacity-50"
             >
-              <Sparkles className="size-3 text-[var(--color-accent)]" aria-hidden="true" />
+              <Sparkles className="oui:size-3 oui:text-[var(--color-accent)]" aria-hidden="true" />
               {suggestion}
             </button>
           ))}
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="p-3">
-        <label htmlFor={id} className="sr-only">
+      <form onSubmit={handleSubmit} className="oui:p-3">
+        <label htmlFor={id} className="oui:sr-only">
           {label}
         </label>
-        <div className="flex items-end gap-2 rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] p-2 transition-[border-color,box-shadow] duration-[var(--motion-fast)] focus-within:border-[var(--color-accent)] focus-within:ring-2 focus-within:ring-[var(--color-accent)]/20">
+        <div className="oui:flex oui:items-end oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-2 oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus-within:border-[var(--color-accent)] oui:focus-within:ring-2 oui:focus-within:ring-[var(--color-accent)]/20">
           <textarea
             id={id}
             rows={2}
@@ -110,19 +110,19 @@ export function AIPrompt({
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
             disabled={busy || disabled}
-            className="max-h-40 min-h-9 grow resize-none bg-transparent text-sm text-[var(--color-fg-base)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none disabled:opacity-60"
+            className="oui:max-h-40 oui:min-h-9 oui:grow oui:resize-none oui:bg-transparent oui:text-sm oui:text-[var(--color-fg-base)] oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:outline-none oui:disabled:opacity-60"
           />
           {busy ? (
             <button
               type="button"
               onClick={onStop}
               aria-label="Stop generating"
-              className="flex size-8 shrink-0 items-center justify-center rounded-md bg-[var(--color-bg-muted)] text-[var(--color-fg-base)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--color-danger)]/10 hover:text-[var(--color-danger)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/40 focus-visible:outline-none"
+              className="oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-md oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:bg-[var(--color-danger)]/10 oui:hover:text-[var(--color-danger)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
             >
               {onStop ? (
-                <Square className="size-3.5" />
+                <Square className="oui:size-3.5" />
               ) : (
-                <Loader2 className="size-4 animate-spin" />
+                <Loader2 className="oui:size-4 oui:animate-spin" />
               )}
             </button>
           ) : (
@@ -130,19 +130,19 @@ export function AIPrompt({
               type="submit"
               disabled={!value.trim() || disabled}
               aria-label="Send prompt"
-              className="flex size-8 shrink-0 items-center justify-center rounded-md bg-[var(--color-accent)] text-[var(--color-accent-contrast)] transition-opacity duration-[var(--motion-fast)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/40 focus-visible:outline-none disabled:opacity-40"
+              className="oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-md oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none oui:disabled:opacity-40"
             >
-              <Send className="size-3.5" />
+              <Send className="oui:size-3.5" />
             </button>
           )}
         </div>
-        <div className="mt-1.5 flex items-center justify-between px-1">
-          <span className="text-[10px] text-[var(--color-fg-subtle)]">
+        <div className="oui:mt-1.5 oui:flex oui:items-center oui:justify-between oui:px-1">
+          <span className="oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
             {hint ?? 'Cmd/Ctrl + Enter to send'}
           </span>
           {busy ? (
-            <span className="inline-flex items-center gap-1 text-[10px] text-[var(--color-fg-muted)]">
-              <Loader2 className="size-3 animate-spin" aria-hidden="true" /> Generating…
+            <span className="oui:inline-flex oui:items-center oui:gap-1 oui:text-[10px] oui:text-[var(--color-fg-muted)]">
+              <Loader2 className="oui:size-3 oui:animate-spin" aria-hidden="true" /> Generating…
             </span>
           ) : null}
         </div>

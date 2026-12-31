@@ -69,25 +69,25 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
     <div className={className}>
       <div
         className={cn(
-          'flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] px-2 py-1 focus-within:border-[var(--color-accent)] focus-within:ring-3 focus-within:ring-[var(--color-accent)]/15',
-          invalid && 'border-[var(--color-danger)]',
-          disabled && 'cursor-not-allowed opacity-50',
+          'oui:flex oui:min-h-9 oui:w-full oui:flex-wrap oui:items-center oui:gap-1 oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:py-1 oui:focus-within:border-[var(--color-accent)] oui:focus-within:ring-3 oui:focus-within:ring-[var(--color-accent)]/15',
+          invalid && 'oui:border-[var(--color-danger)]',
+          disabled && 'oui:cursor-not-allowed oui:opacity-50',
         )}
       >
         {value.map((tag) => (
           <span
             key={tag}
-            className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[var(--color-bg-muted)] px-2.5 text-sm text-[var(--color-fg-base)]"
+            className="oui:inline-flex oui:h-7 oui:items-center oui:gap-1.5 oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:px-2.5 oui:text-sm oui:text-[var(--color-fg-base)]"
           >
-            <span className="truncate">{tag}</span>
+            <span className="oui:truncate">{tag}</span>
             <button
               type="button"
               aria-label={`Remove ${tag}`}
               disabled={disabled}
               onClick={() => onChange(value.filter((item) => item !== tag))}
-              className="inline-flex size-5 items-center justify-center rounded-full text-[var(--color-fg-muted)] transition-[background-color,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:bg-black/10 hover:text-[var(--color-fg-base)] disabled:cursor-not-allowed"
+              className="oui:inline-flex oui:size-5 oui:items-center oui:justify-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:hover:text-[var(--color-fg-base)] oui:disabled:cursor-not-allowed"
             >
-              <X className="size-3.5" />
+              <X className="oui:size-3.5" />
             </button>
           </span>
         ))}
@@ -116,11 +116,11 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
           }}
           onBlur={onBlur}
           onFocus={onFocus}
-          className="min-w-24 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--color-fg-subtle)] disabled:cursor-not-allowed"
+          className="oui:min-w-24 oui:flex-1 oui:bg-transparent oui:text-sm oui:outline-none oui:placeholder:text-[var(--color-fg-subtle)] oui:disabled:cursor-not-allowed"
         />
       </div>
       {suggestions.length > 0 && input ? (
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="oui:mt-1 oui:flex oui:flex-wrap oui:gap-1">
           {suggestions
             .filter((item) => item.toLowerCase().includes(input.toLowerCase()))
             .slice(0, 5)
@@ -130,14 +130,16 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
                 type="button"
                 disabled={disabled}
                 onClick={() => add(item)}
-                className="inline-flex h-6 cursor-pointer items-center rounded-full bg-[var(--color-bg-muted)] px-2 text-xs font-medium text-[var(--color-fg-base)] transition-[background-color,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:bg-[var(--color-accent-subtle)] hover:text-[var(--color-accent)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="oui:inline-flex oui:h-6 oui:cursor-pointer oui:items-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:px-2 oui:text-xs oui:font-medium oui:text-[var(--color-fg-base)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-accent-subtle)] oui:hover:text-[var(--color-accent)] oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
               >
                 {item}
               </button>
             ))}
         </div>
       ) : null}
-      {error ? <p className="mt-1 text-xs text-[var(--color-danger-fg)]">{error}</p> : null}
+      {error ? (
+        <p className="oui:mt-1 oui:text-xs oui:text-[var(--color-danger-fg)]">{error}</p>
+      ) : null}
     </div>
   );
 });

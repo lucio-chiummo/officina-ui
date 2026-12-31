@@ -97,9 +97,9 @@ export function Tooltip({
             style={floating.floatingStyles}
             {...getFloatingProps({
               className: cn(
-                'z-[9999] max-w-xs rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-tooltip-bg)] px-2 py-1',
-                'text-xs font-medium text-[var(--color-tooltip-fg)] shadow-[var(--shadow-lg)]',
-                'transition-opacity duration-[var(--motion-fast)] ease-[var(--ease-standard)]',
+                'oui:z-[9999] oui:max-w-xs oui:rounded-[var(--radius-sm)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-tooltip-bg)] oui:px-2 oui:py-1',
+                'oui:text-xs oui:font-medium oui:text-[var(--color-tooltip-fg)] oui:shadow-[var(--shadow-lg)]',
+                'oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
               ),
             })}
           >
@@ -107,7 +107,7 @@ export function Tooltip({
             <FloatingArrow
               ref={arrowRef}
               context={floating.context}
-              className="fill-[var(--color-tooltip-bg)]"
+              className="oui:fill-[var(--color-tooltip-bg)]"
             />
           </div>
         </FloatingPortal>

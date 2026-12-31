@@ -39,16 +39,18 @@ export function LoadingOverlay({
       role="status"
       aria-live="polite"
       className={cn(
-        'absolute inset-0 z-10 flex flex-col items-center justify-center gap-2',
-        'bg-[var(--color-bg-base)]/70',
-        blur && 'backdrop-blur-sm',
-        'transition-opacity duration-[var(--motion-fast)]',
+        'oui:absolute oui:inset-0 oui:z-10 oui:flex oui:flex-col oui:items-center oui:justify-center oui:gap-2',
+        'oui:bg-[var(--color-bg-base)]/70',
+        blur && 'oui:backdrop-blur-sm',
+        'oui:transition-opacity oui:duration-[var(--motion-fast)]',
         className,
       )}
     >
       <Spinner size={spinnerSize} {...(typeof label === 'string' ? { label } : {})} />
       {label ? (
-        <span className="text-xs font-medium text-[var(--color-fg-muted)]">{label}</span>
+        <span className="oui:text-xs oui:font-medium oui:text-[var(--color-fg-muted)]">
+          {label}
+        </span>
       ) : null}
     </div>
   ) : null;
@@ -56,8 +58,10 @@ export function LoadingOverlay({
   if (children === undefined) return overlay;
 
   return (
-    <div className="relative min-w-0" aria-busy={visible}>
-      <div className={cn(visible && blur && 'pointer-events-none select-none')}>{children}</div>
+    <div className="oui:relative oui:min-w-0" aria-busy={visible}>
+      <div className={cn(visible && blur && 'oui:pointer-events-none oui:select-none')}>
+        {children}
+      </div>
       {overlay}
     </div>
   );

@@ -18,7 +18,7 @@ export function DateTimePicker({ value, onChange, placeholder }: DateTimePickerP
     [value],
   );
   return (
-    <div className="flex flex-wrap items-start gap-2">
+    <div className="oui:flex oui:flex-wrap oui:items-start oui:gap-2">
       <DatePicker
         value={value}
         onChange={(date) => {
@@ -29,7 +29,7 @@ export function DateTimePicker({ value, onChange, placeholder }: DateTimePickerP
             onChange(next);
           }
         }}
-        className="min-w-52 flex-1"
+        className="oui:min-w-52 oui:flex-1"
         {...(placeholder ? { placeholder } : {})}
       />
       <TimePicker

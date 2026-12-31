@@ -49,11 +49,11 @@ export function Field({
     .join(' ');
 
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className="text-sm font-medium text-[var(--color-fg-base)]">
+    <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
+      <label htmlFor={id} className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
         {label}
         {required ? (
-          <span className="ml-1 text-[var(--color-danger)]" aria-hidden="true">
+          <span className="oui:ml-1 oui:text-[var(--color-danger)]" aria-hidden="true">
             *
           </span>
         ) : null}
@@ -68,12 +68,12 @@ export function Field({
             })
           : children}
       {hint && !errorMessage ? (
-        <p id={hintId} className="text-xs text-[var(--color-fg-muted)]">
+        <p id={hintId} className="oui:text-xs oui:text-[var(--color-fg-muted)]">
           {hint}
         </p>
       ) : null}
       {errorMessage ? (
-        <p id={errorId} role="alert" className="text-xs text-[var(--color-danger)]">
+        <p id={errorId} role="alert" className="oui:text-xs oui:text-[var(--color-danger)]">
           {errorMessage}
         </p>
       ) : null}

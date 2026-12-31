@@ -49,14 +49,14 @@ export function Ripple({
       {...props}
       ref={ref}
       onPointerDown={handlePointerDown}
-      className={cn('relative inline-flex overflow-hidden', className)}
+      className={cn('oui:relative oui:inline-flex oui:overflow-hidden', className)}
     >
       {children}
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <span aria-hidden="true" className="oui:pointer-events-none oui:absolute oui:inset-0">
         {ripples.map((ripple) => (
           <span
             key={ripple.key}
-            className="officina-ripple-dot absolute rounded-full opacity-30"
+            className="officina-ripple-dot oui:absolute oui:rounded-full oui:opacity-30"
             style={{
               left: ripple.x,
               top: ripple.y,

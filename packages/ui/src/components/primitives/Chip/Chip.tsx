@@ -26,29 +26,29 @@ export type ChipProps = {
 
 const toneClasses: Record<ChipTone, Record<ChipVariant, string>> = {
   neutral: {
-    solid: 'bg-[var(--color-fg-base)] text-[var(--color-bg-base)]',
-    soft: 'bg-[var(--color-bg-muted)] text-[var(--color-fg-base)]',
-    outline: 'border-[var(--color-border)] text-[var(--color-fg-base)]',
+    solid: 'oui:bg-[var(--color-fg-base)] oui:text-[var(--color-bg-base)]',
+    soft: 'oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)]',
+    outline: 'oui:border-[var(--color-border)] oui:text-[var(--color-fg-base)]',
   },
   info: {
-    solid: 'bg-[var(--color-info)] text-[var(--color-info-contrast)]',
-    soft: 'bg-[var(--color-info-muted)] text-[var(--color-info-fg)]',
-    outline: 'border-[var(--color-info)] text-[var(--color-info-fg)]',
+    solid: 'oui:bg-[var(--color-info)] oui:text-[var(--color-info-contrast)]',
+    soft: 'oui:bg-[var(--color-info-muted)] oui:text-[var(--color-info-fg)]',
+    outline: 'oui:border-[var(--color-info)] oui:text-[var(--color-info-fg)]',
   },
   success: {
-    solid: 'bg-[var(--color-success)] text-[var(--color-success-contrast)]',
-    soft: 'bg-[var(--color-success-muted)] text-[var(--color-success-fg)]',
-    outline: 'border-[var(--color-success)] text-[var(--color-success-fg)]',
+    solid: 'oui:bg-[var(--color-success)] oui:text-[var(--color-success-contrast)]',
+    soft: 'oui:bg-[var(--color-success-muted)] oui:text-[var(--color-success-fg)]',
+    outline: 'oui:border-[var(--color-success)] oui:text-[var(--color-success-fg)]',
   },
   warning: {
-    solid: 'bg-[var(--color-warning)] text-[var(--color-warning-contrast)]',
-    soft: 'bg-[var(--color-warning-muted)] text-[var(--color-warning-fg)]',
-    outline: 'border-[var(--color-warning)] text-[var(--color-warning-fg)]',
+    solid: 'oui:bg-[var(--color-warning)] oui:text-[var(--color-warning-contrast)]',
+    soft: 'oui:bg-[var(--color-warning-muted)] oui:text-[var(--color-warning-fg)]',
+    outline: 'oui:border-[var(--color-warning)] oui:text-[var(--color-warning-fg)]',
   },
   danger: {
-    solid: 'bg-[var(--color-danger)] text-[var(--color-danger-contrast)]',
-    soft: 'bg-[var(--color-danger-muted)] text-[var(--color-danger-fg)]',
-    outline: 'border-[var(--color-danger)] text-[var(--color-danger-fg)]',
+    solid: 'oui:bg-[var(--color-danger)] oui:text-[var(--color-danger-contrast)]',
+    soft: 'oui:bg-[var(--color-danger-muted)] oui:text-[var(--color-danger-fg)]',
+    outline: 'oui:border-[var(--color-danger)] oui:text-[var(--color-danger-fg)]',
   },
 };
 
@@ -68,30 +68,30 @@ export const Chip = forwardRef<HTMLSpanElement | HTMLButtonElement, ChipProps>(f
   ref,
 ) {
   const classes = cn(
-    'inline-flex max-w-full items-center gap-1.5 rounded-[var(--radius-full)] border border-transparent font-medium',
-    size === 'sm' ? 'h-6 px-2 text-xs' : 'h-7 px-2.5 text-sm',
+    'oui:inline-flex oui:max-w-full oui:items-center oui:gap-1.5 oui:rounded-[var(--radius-full)] oui:border oui:border-transparent oui:font-medium',
+    size === 'sm' ? 'oui:h-6 oui:px-2 oui:text-xs' : 'oui:h-7 oui:px-2.5 oui:text-sm',
     toneClasses[tone][variant],
-    variant === 'outline' && 'bg-transparent',
+    variant === 'outline' && 'oui:bg-transparent',
     (interactive || onRemove) &&
-      'transition-[background-color,color,border-color,box-shadow,transform] duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:bg-[var(--color-bg-muted)] active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none',
+      'oui:transition-[background-color,color,border-color,box-shadow,transform] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:active:scale-[0.985] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
     className,
   );
   const content = (
     <>
       {icon ? (
-        <span className="inline-flex size-3.5 shrink-0 items-center justify-center [&>svg]:size-3.5">
+        <span className="oui:inline-flex oui:size-3.5 oui:shrink-0 oui:items-center oui:justify-center oui:[&>svg]:size-3.5">
           {icon}
         </span>
       ) : null}
-      <span className="truncate">{children}</span>
+      <span className="oui:truncate">{children}</span>
       {onRemove ? (
         <button
           type="button"
           aria-label={removeLabel}
           onClick={onRemove}
-          className="-mr-1 inline-flex size-4 items-center justify-center rounded-full transition-colors duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="oui:-mr-1 oui:inline-flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         >
-          <X className="size-3" />
+          <X className="oui:size-3" />
         </button>
       ) : null}
     </>

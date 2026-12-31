@@ -23,15 +23,15 @@ export const PrimitiveLink = forwardRef<HTMLAnchorElement, PrimitiveLinkProps>(f
       target={nextTarget}
       {...props}
       className={cn(
-        'inline-flex min-w-0 items-center gap-1 rounded-sm font-medium underline-offset-4 transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none',
+        'oui:inline-flex oui:min-w-0 oui:items-center oui:gap-1 oui:rounded-sm oui:font-medium oui:underline-offset-4 oui:transition-colors oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
         muted
-          ? 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg-base)]'
-          : 'text-[var(--color-accent-fg)] hover:underline',
+          ? 'oui:text-[var(--color-fg-muted)] oui:hover:text-[var(--color-fg-base)]'
+          : 'oui:text-[var(--color-accent-fg)] oui:hover:underline',
         className,
       )}
     >
-      <span className="min-w-0 truncate">{children}</span>
-      {external ? <ExternalLink className="size-3 shrink-0" aria-hidden="true" /> : null}
+      <span className="oui:min-w-0 oui:truncate">{children}</span>
+      {external ? <ExternalLink className="oui:size-3 oui:shrink-0" aria-hidden="true" /> : null}
     </a>
   );
 });

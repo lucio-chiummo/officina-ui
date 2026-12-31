@@ -55,19 +55,21 @@ export function FileUpload({
         aria-label={ariaLabel}
         aria-describedby={ariaDescribedBy}
         className={cn(
-          'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-8 text-center transition-colors',
+          'oui:flex oui:cursor-pointer oui:flex-col oui:items-center oui:justify-center oui:gap-2 oui:rounded-lg oui:border-2 oui:border-dashed oui:p-8 oui:text-center oui:transition-colors',
           isDragActive
-            ? 'border-[var(--color-accent)] bg-[var(--color-accent-subtle)]'
-            : 'border-[var(--color-border-strong)] bg-[var(--color-bg-base)] hover:border-[var(--color-border-strong)]',
-          invalid && 'border-[var(--color-danger)]',
+            ? 'oui:border-[var(--color-accent)] oui:bg-[var(--color-accent-subtle)]'
+            : 'oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:hover:border-[var(--color-border-strong)]',
+          invalid && 'oui:border-[var(--color-danger)]',
           className,
         )}
       >
-        <span aria-hidden="true" className="text-2xl text-[var(--color-fg-subtle)]">
+        <span aria-hidden="true" className="oui:text-2xl oui:text-[var(--color-fg-subtle)]">
           ↑
         </span>
-        <p className="text-sm text-[var(--color-fg-muted)]">{isDragActive ? activeLabel : label}</p>
-        {hint ? <p className="text-xs text-[var(--color-fg-muted)]">{hint}</p> : null}
+        <p className="oui:text-sm oui:text-[var(--color-fg-muted)]">
+          {isDragActive ? activeLabel : label}
+        </p>
+        {hint ? <p className="oui:text-xs oui:text-[var(--color-fg-muted)]">{hint}</p> : null}
       </div>
     </>
   );

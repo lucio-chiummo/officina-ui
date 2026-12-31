@@ -1,5 +1,5 @@
 /**
- * Finishes every emitted chunk in two ways.
+ * Finishes every emitted chunk of the package in the working directory, in two ways.
  *
  * 1. Marks top-level forwardRef(), cva() and similar calls as pure, so an app's
  *    bundler can drop the ones it does not use. Without that, importing Button
@@ -11,10 +11,9 @@
  */
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 const DIRECTIVE = '"use client";';
-const distDir = fileURLToPath(new URL('../dist', import.meta.url));
+const distDir = join(process.cwd(), 'dist');
 
 const files = (await readdir(distDir, { recursive: true })).filter((f) => f.endsWith('.js'));
 if (files.length === 0) {

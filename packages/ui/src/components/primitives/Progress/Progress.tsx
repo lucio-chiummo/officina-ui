@@ -1,29 +1,35 @@
 import { cn } from '@lib/utils/cn';
 import { cva, type VariantProps } from 'class-variance-authority';
 
-const trackVariants = cva('w-full rounded-full bg-[var(--color-bg-muted)] overflow-hidden', {
-  variants: {
-    size: {
-      xs: 'h-1',
-      sm: 'h-1.5',
-      md: 'h-2',
-      lg: 'h-3',
+const trackVariants = cva(
+  'oui:w-full oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:overflow-hidden',
+  {
+    variants: {
+      size: {
+        xs: 'oui:h-1',
+        sm: 'oui:h-1.5',
+        md: 'oui:h-2',
+        lg: 'oui:h-3',
+      },
     },
+    defaultVariants: { size: 'md' },
   },
-  defaultVariants: { size: 'md' },
-});
+);
 
-const fillVariants = cva('h-full rounded-full transition-[width] duration-[var(--duration-slow)]', {
-  variants: {
-    variant: {
-      accent: 'bg-[var(--color-accent)]',
-      success: 'bg-[var(--color-success)]',
-      warning: 'bg-[var(--color-warning)]',
-      danger: 'bg-[var(--color-danger)]',
+const fillVariants = cva(
+  'oui:h-full oui:rounded-full oui:transition-[width] oui:duration-[var(--duration-slow)]',
+  {
+    variants: {
+      variant: {
+        accent: 'oui:bg-[var(--color-accent)]',
+        success: 'oui:bg-[var(--color-success)]',
+        warning: 'oui:bg-[var(--color-warning)]',
+        danger: 'oui:bg-[var(--color-danger)]',
+      },
     },
+    defaultVariants: { variant: 'accent' },
   },
-  defaultVariants: { variant: 'accent' },
-});
+);
 
 export type ProgressProps = VariantProps<typeof trackVariants> &
   VariantProps<typeof fillVariants> & {
@@ -53,14 +59,16 @@ export function Progress({
   const pct = Math.min(100, Math.max(0, (value / max) * 100));
 
   return (
-    <div className={cn('w-full', className)}>
+    <div className={cn('oui:w-full', className)}>
       {(label || showValue) && (
-        <div className="mb-1.5 flex items-center justify-between">
+        <div className="oui:mb-1.5 oui:flex oui:items-center oui:justify-between">
           {label && (
-            <span className="text-xs font-medium text-[var(--color-fg-muted)]">{label}</span>
+            <span className="oui:text-xs oui:font-medium oui:text-[var(--color-fg-muted)]">
+              {label}
+            </span>
           )}
           {showValue && (
-            <span className="text-xs font-semibold text-[var(--color-fg-base)]">
+            <span className="oui:text-xs oui:font-semibold oui:text-[var(--color-fg-base)]">
               {Math.round(pct)}%
             </span>
           )}

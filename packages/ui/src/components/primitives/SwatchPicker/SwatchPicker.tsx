@@ -37,14 +37,14 @@ export function SwatchPicker({
   className,
   'aria-label': ariaLabel = 'Color',
 }: SwatchPickerProps) {
-  const dot = size === 'sm' ? 'size-6' : 'size-8';
+  const dot = size === 'sm' ? 'oui:size-6' : 'oui:size-8';
   const normalized = value.toLowerCase();
 
   return (
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      className={cn('flex flex-wrap items-center gap-2', className)}
+      className={cn('oui:flex oui:flex-wrap oui:items-center oui:gap-2', className)}
     >
       {swatches.map((entry) => {
         const swatch = normalize(entry);
@@ -61,15 +61,15 @@ export function SwatchPicker({
             style={{ backgroundColor: swatch.value }}
             className={cn(
               dot,
-              'relative inline-flex items-center justify-center rounded-full transition-transform',
-              'focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-base)] focus-visible:outline-none',
+              'oui:relative oui:inline-flex oui:items-center oui:justify-center oui:rounded-full oui:transition-transform',
+              'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-offset-2 oui:focus-visible:ring-offset-[var(--color-bg-base)] oui:focus-visible:outline-none',
               selected
-                ? 'ring-2 ring-[var(--color-fg-base)] ring-offset-2 ring-offset-[var(--color-bg-base)]'
-                : 'hover:scale-110',
+                ? 'oui:ring-2 oui:ring-[var(--color-fg-base)] oui:ring-offset-2 oui:ring-offset-[var(--color-bg-base)]'
+                : 'oui:hover:scale-110',
             )}
           >
             {selected ? (
-              <Check className="size-3.5 text-white drop-shadow" strokeWidth={3} />
+              <Check className="oui:size-3.5 oui:text-white oui:drop-shadow" strokeWidth={3} />
             ) : null}
           </button>
         );
@@ -78,8 +78,8 @@ export function SwatchPicker({
         <label
           className={cn(
             dot,
-            'relative inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-full border border-[var(--color-border-strong)]',
-            'bg-[conic-gradient(from_0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)]',
+            'oui:relative oui:inline-flex oui:cursor-pointer oui:items-center oui:justify-center oui:overflow-hidden oui:rounded-full oui:border oui:border-[var(--color-border-strong)]',
+            'oui:bg-[conic-gradient(from_0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)]',
           )}
           title="Custom color"
         >
@@ -88,7 +88,7 @@ export function SwatchPicker({
             value={value}
             aria-label="Custom color"
             onChange={(event) => onChange(event.target.value)}
-            className="absolute inset-0 cursor-pointer opacity-0"
+            className="oui:absolute oui:inset-0 oui:cursor-pointer oui:opacity-0"
           />
         </label>
       ) : null}

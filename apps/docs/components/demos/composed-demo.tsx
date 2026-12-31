@@ -14,17 +14,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-  CodeEditor,
-  Editor,
-  ExportToolbar,
-  FilterBar,
-  FilterBuilder,
-  FilterGroupEditor,
-  FiltersProvider,
   FormError,
   FormHelperText,
   FormLabel,
-  ImageCropper,
   ImageList,
   ImageListItem,
   Input,
@@ -43,7 +35,6 @@ import {
   PhoneInput,
   PropertyItem,
   PropertyList,
-  SearchFilter,
   SkeletonRow,
   Table,
   TableBody,
@@ -53,8 +44,18 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  useFilters,
 } from '@officina/ui';
+import { CodeEditor, Editor } from '@officina/editor';
+import {
+  ExportToolbar,
+  FilterBar,
+  FilterBuilder,
+  FilterGroupEditor,
+  FiltersProvider,
+  SearchFilter,
+  useFilters,
+} from '@officina/data-grid';
+import { ImageCropper } from '@officina/media';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Home, Settings } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useState } from 'react';

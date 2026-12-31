@@ -19,6 +19,8 @@ const alias: Record<string, string> = {
 export default defineConfig({
   entry: {
     index: 'src/index.tsx',
+    // Reached through the ./* export, but left out of the documented entries.
+    'entries/internal': 'src/internal.ts',
     ...Object.fromEntries(
       Object.entries(entries).map(([name, path]) => [`entries/${name}`, `src/${path}`]),
     ),
@@ -30,9 +32,6 @@ export default defineConfig({
   dts: false,
   clean: true,
   treeshake: true,
-  // echarts + echarts-for-react ship CJS internals; keep them external so the
-  // consumer's bundler resolves them directly (avoids __require shims).
-  external: [/^echarts(\/|$)/, /^echarts-for-react(\/|$)/],
   // scripts/finalize-js.mjs adds "use client" afterwards; a banner here
   // would be stripped by the treeshake pass.
   esbuildOptions(options) {

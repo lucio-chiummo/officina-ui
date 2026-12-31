@@ -22,7 +22,7 @@ export function BottomNavigation({ className, items, onChange, value }: BottomNa
     <nav
       aria-label="Bottom navigation"
       className={cn(
-        'grid min-w-0 grid-flow-col overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-1 shadow-[var(--shadow-xs)]',
+        'oui:grid oui:min-w-0 oui:grid-flow-col oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xs)]',
         className,
       )}
     >
@@ -35,18 +35,18 @@ export function BottomNavigation({ className, items, onChange, value }: BottomNa
             aria-current={selected ? 'page' : undefined}
             onClick={() => onChange(item.value)}
             className={cn(
-              'inline-flex min-w-0 flex-col items-center justify-center gap-1 rounded-md px-2 py-2 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none',
+              'oui:inline-flex oui:min-w-0 oui:flex-col oui:items-center oui:justify-center oui:gap-1 oui:rounded-md oui:px-2 oui:py-2 oui:text-xs oui:font-medium oui:transition-colors oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
               selected
-                ? 'bg-[var(--color-accent-muted)] text-[var(--color-accent-fg)]'
-                : 'text-[var(--color-fg-muted)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg-base)]',
+                ? 'oui:bg-[var(--color-accent-muted)] oui:text-[var(--color-accent-fg)]'
+                : 'oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]',
             )}
           >
             {item.icon ? (
-              <span className="inline-flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">
+              <span className="oui:inline-flex oui:size-4 oui:shrink-0 oui:items-center oui:justify-center oui:[&>svg]:size-4">
                 {item.icon}
               </span>
             ) : null}
-            <span className="truncate">{item.label}</span>
+            <span className="oui:truncate">{item.label}</span>
           </button>
         );
       })}

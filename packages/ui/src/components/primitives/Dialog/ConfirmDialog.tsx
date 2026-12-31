@@ -66,48 +66,48 @@ export function ConfirmDialog({
 
   return (
     <Transition show={open} as={Fragment}>
-      <Dialog onClose={() => requestClose()} className="relative z-50">
+      <Dialog onClose={() => requestClose()} className="oui:relative oui:z-50">
         <TransitionChild
           as={Fragment}
-          enter="ease-out duration-150"
-          enterFrom="opacity-0"
-          enterTo="opacity-100"
-          leave="ease-in duration-100"
-          leaveFrom="opacity-100"
-          leaveTo="opacity-0"
+          enter="oui:ease-out oui:duration-150"
+          enterFrom="oui:opacity-0"
+          enterTo="oui:opacity-100"
+          leave="oui:ease-in oui:duration-100"
+          leaveFrom="oui:opacity-100"
+          leaveTo="oui:opacity-0"
         >
-          <div className="fixed inset-0 bg-black/40" aria-hidden="true" />
+          <div className="oui:fixed oui:inset-0 oui:bg-black/40" aria-hidden="true" />
         </TransitionChild>
-        <div className="fixed inset-0 flex items-center justify-center p-4">
+        <div className="oui:fixed oui:inset-0 oui:flex oui:items-center oui:justify-center oui:p-4">
           <TransitionChild
             as={Fragment}
-            enter="transition duration-150 ease-out"
-            enterFrom="opacity-0 scale-95"
-            enterTo="opacity-100 scale-100"
-            leave="transition duration-100 ease-in"
-            leaveFrom="opacity-100 scale-100"
-            leaveTo="opacity-0 scale-95"
+            enter="oui:transition oui:duration-150 oui:ease-out"
+            enterFrom="oui:opacity-0 oui:scale-95"
+            enterTo="oui:opacity-100 oui:scale-100"
+            leave="oui:transition oui:duration-100 oui:ease-in"
+            leaveFrom="oui:opacity-100 oui:scale-100"
+            leaveTo="oui:opacity-0 oui:scale-95"
           >
-            <DialogPanel className="w-full max-w-md rounded-lg bg-[var(--color-bg-base)] p-6 shadow-xl">
-              <DialogTitle className="text-base font-semibold text-[var(--color-fg-base)]">
+            <DialogPanel className="oui:w-full oui:max-w-md oui:rounded-lg oui:bg-[var(--color-bg-base)] oui:p-6 oui:shadow-xl">
+              <DialogTitle className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
                 {title}
               </DialogTitle>
-              <p className="mt-2 text-sm text-[var(--color-fg-muted)]">{description}</p>
+              <p className="oui:mt-2 oui:text-sm oui:text-[var(--color-fg-muted)]">{description}</p>
               {typeToConfirm ? (
-                <label className="mt-4 block text-sm">
-                  <span className="text-[var(--color-fg-muted)]">
-                    Type <code className="font-mono">{typeToConfirm}</code> to confirm
+                <label className="oui:mt-4 oui:block oui:text-sm">
+                  <span className="oui:text-[var(--color-fg-muted)]">
+                    Type <code className="oui:font-mono">{typeToConfirm}</code> to confirm
                   </span>
                   <input
                     // eslint-disable-next-line jsx-a11y/no-autofocus -- destructive confirm requires immediate focus
                     autoFocus
                     value={typed}
                     onChange={(e) => setTyped(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-[var(--color-border-strong)] px-3 py-2"
+                    className="oui:mt-1 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:px-3 oui:py-2"
                   />
                 </label>
               ) : null}
-              <div className="mt-6 flex justify-end gap-2">
+              <div className="oui:mt-6 oui:flex oui:justify-end oui:gap-2">
                 <Button variant="secondary" onClick={() => requestClose(true)}>
                   {cancelLabel}
                 </Button>

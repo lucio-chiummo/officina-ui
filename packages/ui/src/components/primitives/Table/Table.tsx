@@ -10,7 +10,7 @@ export const Table = forwardRef<HTMLTableElement, ComponentPropsWithoutRef<'tabl
       ref={ref}
       {...props}
       className={cn(
-        'w-full caption-bottom border-collapse text-sm text-[var(--color-fg-base)]',
+        'oui:w-full oui:caption-bottom oui:border-collapse oui:text-sm oui:text-[var(--color-fg-base)]',
         className,
       )}
     />
@@ -23,7 +23,7 @@ export const TableHeader = forwardRef<HTMLTableSectionElement, ComponentPropsWit
       <thead
         ref={ref}
         {...props}
-        className={cn('border-b border-[var(--color-border)]', className)}
+        className={cn('oui:border-b oui:border-[var(--color-border)]', className)}
       />
     );
   },
@@ -35,7 +35,7 @@ export const TableBody = forwardRef<HTMLTableSectionElement, ComponentPropsWitho
       <tbody
         ref={ref}
         {...props}
-        className={cn('divide-y divide-[var(--color-border)]', className)}
+        className={cn('oui:divide-y oui:divide-[var(--color-border)]', className)}
       />
     );
   },
@@ -48,7 +48,7 @@ export const TableFooter = forwardRef<HTMLTableSectionElement, ComponentPropsWit
         ref={ref}
         {...props}
         className={cn(
-          'border-t border-[var(--color-border)] bg-[var(--color-bg-muted)] font-medium',
+          'oui:border-t oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:font-medium',
           className,
         )}
       />
@@ -62,7 +62,7 @@ export const TableRow = forwardRef<HTMLTableRowElement, ComponentPropsWithoutRef
       <tr
         ref={ref}
         {...props}
-        className={cn('transition-colors hover:bg-[var(--color-bg-muted)]', className)}
+        className={cn('oui:transition-colors oui:hover:bg-[var(--color-bg-muted)]', className)}
       />
     );
   },
@@ -75,7 +75,7 @@ export const TableHead = forwardRef<HTMLTableCellElement, ComponentPropsWithoutR
         ref={ref}
         {...props}
         className={cn(
-          'h-10 px-3 text-left align-middle text-xs font-semibold tracking-normal text-[var(--color-fg-muted)] uppercase',
+          'oui:h-10 oui:px-3 oui:text-left oui:align-middle oui:text-xs oui:font-semibold oui:tracking-normal oui:text-[var(--color-fg-muted)] oui:uppercase',
           className,
         )}
       />
@@ -85,7 +85,9 @@ export const TableHead = forwardRef<HTMLTableCellElement, ComponentPropsWithoutR
 
 export const TableCell = forwardRef<HTMLTableCellElement, ComponentPropsWithoutRef<'td'>>(
   function TableCell({ className, ...props }, ref) {
-    return <td ref={ref} {...props} className={cn('px-3 py-3 align-middle', className)} />;
+    return (
+      <td ref={ref} {...props} className={cn('oui:px-3 oui:py-3 oui:align-middle', className)} />
+    );
   },
 );
 
@@ -97,7 +99,7 @@ export const TableCaption = forwardRef<
     <caption
       ref={ref}
       {...props}
-      className={cn('mt-3 text-xs text-[var(--color-fg-subtle)]', className)}
+      className={cn('oui:mt-3 oui:text-xs oui:text-[var(--color-fg-subtle)]', className)}
     />
   );
 });

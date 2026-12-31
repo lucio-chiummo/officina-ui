@@ -20,7 +20,7 @@ export const QRCode = forwardRef<HTMLDivElement, QRCodeProps>(function QRCode(
       ref={ref}
       {...props}
       className={cn(
-        'inline-flex rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-3',
+        'oui:inline-flex oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
         className,
       )}
     >

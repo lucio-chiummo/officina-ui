@@ -25,12 +25,12 @@ export function SignaturePad({ onChange, clearLabel = 'Clear' }: SignaturePadPro
     onChange(canvas.toDataURL('image/png'));
   };
   return (
-    <div className="space-y-2">
+    <div className="oui:space-y-2">
       <canvas
         ref={canvasRef}
         width={640}
         height={180}
-        className="h-44 w-full rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-base)] text-[var(--color-fg-base)]"
+        className="oui:h-44 oui:w-full oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:text-[var(--color-fg-base)]"
         onPointerDown={(event) => {
           setDrawing(true);
           const ctx = canvasRef.current?.getContext('2d');

@@ -62,20 +62,20 @@ export function SpotlightCard({
         } as CSSProperties
       }
       className={cn(
-        'group relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-base)] p-5 shadow-[var(--shadow-xs)] transition-[border-color,box-shadow] duration-[var(--motion-base)] hover:border-[var(--color-border-strong)]',
+        'oui:group oui:relative oui:overflow-hidden oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-5 oui:shadow-[var(--shadow-xs)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-base)] oui:hover:border-[var(--color-border-strong)]',
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-[var(--motion-base)]"
+        className="oui:pointer-events-none oui:absolute oui:inset-0 oui:transition-opacity oui:duration-[var(--motion-base)]"
         style={{
           opacity: 'var(--spotlight-intensity)',
           background:
             'radial-gradient(var(--spotlight-radius) circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), var(--spotlight-color), transparent 65%)',
         }}
       />
-      <div className="relative">{children}</div>
+      <div className="oui:relative">{children}</div>
     </div>
   );
 }

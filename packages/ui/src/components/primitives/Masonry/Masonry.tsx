@@ -17,7 +17,7 @@ export function Masonry({
   return (
     <div
       {...props}
-      className={cn('min-w-0', className)}
+      className={cn('oui:min-w-0', className)}
       style={{ columnCount: columns, columnGap: gap, ...style }}
     >
       {children}
@@ -26,5 +26,5 @@ export function Masonry({
 }
 
 export function MasonryItem({ className, ...props }: ComponentPropsWithoutRef<'div'>) {
-  return <div {...props} className={cn('mb-3 break-inside-avoid', className)} />;
+  return <div {...props} className={cn('oui:mb-3 oui:break-inside-avoid', className)} />;
 }

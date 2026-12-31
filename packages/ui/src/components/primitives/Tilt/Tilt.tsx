@@ -56,7 +56,7 @@ export function Tilt({
         transition: 'transform var(--motion-base) var(--ease-standard)',
         transformStyle: 'preserve-3d',
       }}
-      className={cn('will-change-transform', className)}
+      className={cn('oui:will-change-transform', className)}
     >
       {children}
     </div>

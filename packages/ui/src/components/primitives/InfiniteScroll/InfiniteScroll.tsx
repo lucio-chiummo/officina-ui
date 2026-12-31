@@ -43,14 +43,18 @@ export function InfiniteScroll({
   }, [hasMore, isLoading, onLoadMore]);
 
   return (
-    <div className={cn('space-y-3', className)}>
+    <div className={cn('oui:space-y-3', className)}>
       {children}
       <div ref={sentinelRef} />
       {isLoading ? (
-        <div className="py-3 text-center text-sm text-[var(--color-fg-muted)]">{loader}</div>
+        <div className="oui:py-3 oui:text-center oui:text-sm oui:text-[var(--color-fg-muted)]">
+          {loader}
+        </div>
       ) : null}
       {!hasMore && end ? (
-        <div className="py-3 text-center text-sm text-[var(--color-fg-subtle)]">{end}</div>
+        <div className="oui:py-3 oui:text-center oui:text-sm oui:text-[var(--color-fg-subtle)]">
+          {end}
+        </div>
       ) : null}
     </div>
   );

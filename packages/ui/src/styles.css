@@ -1,32 +1,48 @@
 /*
  * Compiled by Tailwind into dist/styles.css, so consumers do not need Tailwind.
- * The layer names match Tailwind's own: in an app that does use it, both sets
- * of utilities still outrank that app's preflight.
+ *
+ * Every class and theme variable carries the `oui` prefix, so it cannot clash
+ * with an app's own Tailwind or Bootstrap. The layer names match Tailwind's:
+ * component styles outrank any preflight, and sit below `utilities` so that a
+ * class an app passes through `className` always wins.
  */
-@layer theme, base, components, utilities;
+@layer theme, base, components.officina-base, components.officina, utilities;
 
 @import './tokens.css';
 @import 'overlayscrollbars/styles/overlayscrollbars.css';
-@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/theme.css' layer(theme) prefix(oui);
 @import './reset.css' layer(base);
-@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import 'tailwindcss/utilities.css' layer(components.officina) source(none);
+
+/* rounded-md and the rest follow the design tokens, so changing one still works. */
+@theme inline {
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+}
 
 @plugin '@tailwindcss/typography';
 
 @source './components';
 @source './lib';
-@source not './**/*.test.*';
+/* One stylesheet for every Officina package. With one each, a class repeated in a
+   later file would override the responsive and state variants of an earlier one. */
+@source '../../*/src/**/*.{ts,tsx}';
+@source not '../../*/src/**/*.test.*';
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
 
 /* ── NumberInput draws its own stepper buttons, so hide the browser's ── */
-@layer components {
-  .number-input::-webkit-outer-spin-button,
-  .number-input::-webkit-inner-spin-button {
+@layer components.officina-base {
+  .officina-number-input::-webkit-outer-spin-button,
+  .officina-number-input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
   }
-  .number-input[type='number'] {
+  .officina-number-input[type='number'] {
     -moz-appearance: textfield;
     appearance: textfield;
   }

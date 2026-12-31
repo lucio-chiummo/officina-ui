@@ -3,19 +3,20 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { type ComponentPropsWithoutRef } from 'react';
 
 const paperVariants = cva(
-  'rounded-lg bg-[var(--color-bg-base)] transition-[background-color,border-color,box-shadow] duration-[var(--motion-base)] ease-[var(--ease-standard)]',
+  'oui:rounded-lg oui:bg-[var(--color-bg-base)] oui:transition-[background-color,border-color,box-shadow] oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]',
   {
     variants: {
       elevation: {
-        0: 'shadow-none',
-        1: 'shadow-[var(--shadow-xs)]',
-        2: 'shadow-[var(--shadow-sm)]',
-        3: 'shadow-[var(--shadow-md)]',
+        0: 'oui:shadow-none',
+        1: 'oui:shadow-[var(--shadow-xs)]',
+        2: 'oui:shadow-[var(--shadow-sm)]',
+        3: 'oui:shadow-[var(--shadow-md)]',
       },
       variant: {
-        elevated: 'border border-transparent',
-        outlined: 'border border-[var(--color-border)]',
-        subtle: 'border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]',
+        elevated: 'oui:border oui:border-transparent',
+        outlined: 'oui:border oui:border-[var(--color-border)]',
+        subtle:
+          'oui:border oui:border-[var(--color-border-subtle)] oui:bg-[var(--color-bg-subtle)]',
       },
     },
     defaultVariants: {

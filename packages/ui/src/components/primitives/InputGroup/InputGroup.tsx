@@ -17,20 +17,20 @@ export const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(function I
       ref={ref}
       {...props}
       className={cn(
-        'flex min-h-9 items-stretch overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-bg-base)] text-sm focus-within:ring-2 focus-within:ring-[var(--color-accent)]',
+        'oui:flex oui:min-h-9 oui:items-stretch oui:overflow-hidden oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:text-sm oui:focus-within:ring-2 oui:focus-within:ring-[var(--color-accent)]',
         className,
       )}
     >
       {prefix ? (
-        <span className="flex items-center border-r border-[var(--color-border)] bg-[var(--color-bg-muted)] px-3 text-[var(--color-fg-muted)]">
+        <span className="oui:flex oui:items-center oui:border-r oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-3 oui:text-[var(--color-fg-muted)]">
           {prefix}
         </span>
       ) : null}
-      <div className="min-w-0 flex-1 [&_input]:h-full [&_input]:w-full [&_input]:border-0 [&_input]:bg-transparent [&_input]:px-3 [&_input]:outline-none">
+      <div className="oui:min-w-0 oui:flex-1 oui:[&_input]:h-full oui:[&_input]:w-full oui:[&_input]:border-0 oui:[&_input]:bg-transparent oui:[&_input]:px-3 oui:[&_input]:outline-none">
         {children}
       </div>
       {suffix ? (
-        <span className="flex items-center border-l border-[var(--color-border)] bg-[var(--color-bg-muted)] px-3 text-[var(--color-fg-muted)]">
+        <span className="oui:flex oui:items-center oui:border-l oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-3 oui:text-[var(--color-fg-muted)]">
           {suffix}
         </span>
       ) : null}

@@ -39,8 +39,8 @@ export function GradientText({
         ...style,
       }}
       className={cn(
-        'inline-block bg-clip-text font-semibold',
-        animate && 'animate-gradient-x',
+        'oui:inline-block oui:bg-clip-text oui:font-semibold',
+        animate && 'officina-gradient-x',
         className,
       )}
     >

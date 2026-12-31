@@ -6,7 +6,7 @@ import {
   FilterChips,
   FilterPopover,
   RangeFilter,
-} from '@officina/ui';
+} from '@officina/data-grid';
 import { type ComponentProps, useState } from 'react';
 
 const statusOptions = [

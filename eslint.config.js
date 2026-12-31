@@ -22,6 +22,8 @@ export default tseslint.config(
       'apps/docs/**',
       // Build-time scripts, outside any package's tsconfig.
       '**/scripts/**',
+      'packages/ui/codemods/**',
+      'packages/ui/config/**',
     ],
   },
   js.configs.recommended,

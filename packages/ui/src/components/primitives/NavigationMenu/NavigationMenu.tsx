@@ -18,25 +18,28 @@ export interface NavigationMenuProps {
 export function NavigationMenu({ items, className }: NavigationMenuProps) {
   return (
     <NavigationMenuPrimitive.Root
-      className={cn('relative z-10 flex max-w-max flex-1 items-center justify-center', className)}
+      className={cn(
+        'oui:relative oui:z-10 oui:flex oui:max-w-max oui:flex-1 oui:items-center oui:justify-center',
+        className,
+      )}
     >
-      <NavigationMenuPrimitive.List className="flex items-center gap-1">
+      <NavigationMenuPrimitive.List className="oui:flex oui:items-center oui:gap-1">
         {items.map((item) => (
           <NavigationMenuPrimitive.Item key={item.label}>
             {item.content ? (
               <>
-                <NavigationMenuPrimitive.Trigger className="inline-flex h-9 items-center gap-1 rounded-md px-3 text-sm font-medium text-[var(--color-fg-base)] hover:bg-[var(--color-bg-muted)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none">
+                <NavigationMenuPrimitive.Trigger className="oui:inline-flex oui:h-9 oui:items-center oui:gap-1 oui:rounded-md oui:px-3 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none">
                   {item.label}
-                  <ChevronDown aria-hidden className="size-3" />
+                  <ChevronDown aria-hidden className="oui:size-3" />
                 </NavigationMenuPrimitive.Trigger>
-                <NavigationMenuPrimitive.Content className="absolute top-full left-0 mt-2 min-w-72 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-base)] p-3 shadow-[var(--shadow-lg)]">
+                <NavigationMenuPrimitive.Content className="oui:absolute oui:top-full oui:left-0 oui:mt-2 oui:min-w-72 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:shadow-[var(--shadow-lg)]">
                   {item.content}
                 </NavigationMenuPrimitive.Content>
               </>
             ) : (
               <NavigationMenuPrimitive.Link
                 href={item.href}
-                className="inline-flex h-9 items-center rounded-md px-3 text-sm font-medium text-[var(--color-fg-base)] hover:bg-[var(--color-bg-muted)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                className="oui:inline-flex oui:h-9 oui:items-center oui:rounded-md oui:px-3 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
               >
                 {item.label}
               </NavigationMenuPrimitive.Link>

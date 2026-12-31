@@ -43,7 +43,7 @@ export function AnimatedNumber({
   return (
     <span
       {...props}
-      className={cn('tabular-nums', className)}
+      className={cn('oui:tabular-nums', className)}
       aria-label={format(value)}
       role="status"
     >

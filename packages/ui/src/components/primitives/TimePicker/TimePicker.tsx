@@ -39,18 +39,24 @@ export function TimePicker({
       trigger={
         <Button
           variant="secondary"
-          className="min-w-40 justify-start font-normal"
+          className="oui:min-w-40 oui:justify-start oui:font-normal"
           {...(disabled !== undefined ? { disabled } : {})}
         >
-          <Clock className="size-4" />
+          <Clock className="oui:size-4" />
           {display}
         </Button>
       }
-      className="w-[min(360px,94vw)]"
+      className="oui:w-[min(360px,94vw)]"
     >
-      <div className="space-y-3">
-        <p className="text-sm font-medium text-[var(--color-fg-base)]">{label}</p>
-        <div className={showSeconds ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-2 gap-2'}>
+      <div className="oui:space-y-3">
+        <p className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">{label}</p>
+        <div
+          className={
+            showSeconds
+              ? 'oui:grid oui:grid-cols-3 oui:gap-2'
+              : 'oui:grid oui:grid-cols-2 oui:gap-2'
+          }
+        >
           <NumberInput
             value={value.hours}
             onChange={(hours) => onChange({ ...value, hours: hours ?? 0 })}

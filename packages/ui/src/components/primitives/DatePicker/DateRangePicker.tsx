@@ -56,9 +56,9 @@ export function DateRangePicker({
     maxDate ? { after: maxDate } : false,
   ].filter(Boolean);
   const content = (
-    <div className="flex flex-col gap-3 p-4 md:flex-row">
+    <div className="oui:flex oui:flex-col oui:gap-3 oui:p-4 oui:md:flex-row">
       {presets.length ? (
-        <div className="flex min-w-36 flex-col gap-1 border-r border-[var(--color-border)] pr-3">
+        <div className="oui:flex oui:min-w-36 oui:flex-col oui:gap-1 oui:border-r oui:border-[var(--color-border)] oui:pr-3">
           {presets.map((preset) => (
             <button
               key={preset.label}
@@ -67,7 +67,7 @@ export function DateRangePicker({
                 onChange(preset.range);
                 setOpen(false);
               }}
-              className="rounded-md px-2 py-1.5 text-left text-sm transition-[background-color,color] duration-[var(--motion-fast)] ease-[var(--ease-standard)] hover:bg-[var(--color-bg-muted)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+              className="oui:rounded-md oui:px-2 oui:py-1.5 oui:text-left oui:text-sm oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
             >
               {preset.label}
             </button>
@@ -92,7 +92,7 @@ export function DateRangePicker({
   );
 
   if (inline) {
-    return <div className={cn('w-full', className)}>{content}</div>;
+    return <div className={cn('oui:w-full', className)}>{content}</div>;
   }
 
   return (
@@ -100,12 +100,15 @@ export function DateRangePicker({
       open={open}
       onOpenChange={setOpen}
       trigger={
-        <Button variant="secondary" className={cn('w-full justify-start font-normal', className)}>
-          <Calendar className="size-4" />
-          <span className="truncate">{formatRange(value, placeholder, locale)}</span>
+        <Button
+          variant="secondary"
+          className={cn('oui:w-full oui:justify-start oui:font-normal', className)}
+        >
+          <Calendar className="oui:size-4" />
+          <span className="oui:truncate">{formatRange(value, placeholder, locale)}</span>
         </Button>
       }
-      className="w-[min(720px,96vw)] p-0"
+      className="oui:w-[min(720px,96vw)] oui:p-0"
     >
       {content}
     </Popover>

@@ -25,7 +25,7 @@ describe('form layout primitives', () => {
       </FormGrid>,
     );
 
-    expect(screen.getByTestId('form-grid')).toHaveClass('grid-cols-1', 'md:grid-cols-3');
+    expect(screen.getByTestId('form-grid')).toHaveClass('oui:grid-cols-1', 'oui:md:grid-cols-3');
   });
 
   it('aligns actions and supports sticky mode', () => {
@@ -36,7 +36,7 @@ describe('form layout primitives', () => {
       </FormActions>,
     );
 
-    expect(screen.getByTestId('form-actions')).toHaveClass('justify-between', 'sticky');
+    expect(screen.getByTestId('form-actions')).toHaveClass('oui:justify-between', 'oui:sticky');
     expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
   });
 });

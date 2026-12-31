@@ -8,10 +8,10 @@ export function Kbd({ className, ...props }: KbdProps) {
     <kbd
       {...props}
       className={cn(
-        'inline-flex h-[18px] items-center justify-center rounded px-1.5',
-        'border border-[var(--color-border)] bg-[var(--color-bg-subtle)]',
-        'font-mono text-[10px] font-semibold text-[var(--color-fg-muted)]',
-        'shadow-[0_1px_0_var(--color-border)]',
+        'oui:inline-flex oui:h-[18px] oui:items-center oui:justify-center oui:rounded oui:px-1.5',
+        'oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)]',
+        'oui:font-mono oui:text-[10px] oui:font-semibold oui:text-[var(--color-fg-muted)]',
+        'oui:shadow-[0_1px_0_var(--color-border)]',
         className,
       )}
     />
