@@ -14,7 +14,9 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('jspdf', () => ({
-  default: vi.fn(() => ({ save: mocks.pdfSave })),
+  default: vi.fn(function () {
+    return { save: mocks.pdfSave };
+  }),
 }));
 
 vi.mock('jspdf-autotable', () => ({
