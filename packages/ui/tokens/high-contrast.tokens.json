@@ -1,0 +1,179 @@
+{
+  "$description": "More contrast, light theme: what changes from officina.tokens.json. Text reaches 7:1 (WCAG AAA).",
+  "color": {
+    "fg": {
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2471, 0.2471, 0.2745],
+          "hex": "#3f3f46"
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2941, 0.2941, 0.3255],
+          "hex": "#4b4b53"
+        }
+      }
+    },
+    "border": {
+      "$root": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4431, 0.4431, 0.4784],
+          "hex": "#71717a"
+        }
+      },
+      "strong": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3216, 0.3216, 0.3569],
+          "hex": "#52525b"
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6314, 0.6314, 0.6667],
+          "hex": "#a1a1aa"
+        }
+      },
+      "input": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2471, 0.2471, 0.2745],
+          "hex": "#3f3f46"
+        }
+      }
+    },
+    "accent": {
+      "$root": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2157, 0.1882, 0.6392],
+          "hex": "#3730a3"
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1922, 0.1804, 0.5059],
+          "hex": "#312e81"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1922, 0.1804, 0.5059],
+          "hex": "#312e81"
+        }
+      }
+    },
+    "success": {
+      "$root": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0235, 0.3725, 0.2745],
+          "hex": "#065f46"
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0235, 0.3059, 0.2314],
+          "hex": "#064e3b"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0784, 0.3255, 0.1765],
+          "hex": "#14532d"
+        }
+      }
+    },
+    "warning": {
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9843, 0.749, 0.1412],
+          "hex": "#fbbf24"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4706, 0.2078, 0.0588],
+          "hex": "#78350f"
+        }
+      }
+    },
+    "danger": {
+      "$root": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5451, 0.1137, 0.1569],
+          "hex": "#8b1d28"
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.498, 0.1137, 0.1137],
+          "hex": "#7f1d1d"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.498, 0.1137, 0.1137],
+          "hex": "#7f1d1d"
+        }
+      }
+    },
+    "info": {
+      "$root": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1176, 0.251, 0.6863],
+          "hex": "#1e40af"
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1176, 0.2275, 0.5412],
+          "hex": "#1e3a8a"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1176, 0.2275, 0.5412],
+          "hex": "#1e3a8a"
+        }
+      }
+    }
+  }
+}
