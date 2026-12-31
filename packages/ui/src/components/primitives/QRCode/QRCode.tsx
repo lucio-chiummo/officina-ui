@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { qrCodeText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { QRCodeSVG } from 'qrcode.react';
 import { type ComponentPropsWithoutRef, forwardRef } from 'react';
@@ -12,9 +14,10 @@ export type QRCodeProps = ComponentPropsWithoutRef<'div'> & {
 };
 
 export const QRCode = forwardRef<HTMLDivElement, QRCodeProps>(function QRCode(
-  { value, size = 160, label = 'QR code', className, ...props },
+  { value, size = 160, label, className, ...props },
   ref,
 ) {
+  const t = useMessages('qrCode', qrCodeText);
   return (
     <div
       ref={ref}
@@ -24,7 +27,7 @@ export const QRCode = forwardRef<HTMLDivElement, QRCodeProps>(function QRCode(
         className,
       )}
     >
-      <QRCodeSVG value={value} size={size} role="img" aria-label={label} />
+      <QRCodeSVG value={value} size={size} role="img" aria-label={label ?? t.label} />
     </div>
   );
 });

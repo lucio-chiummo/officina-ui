@@ -55,6 +55,11 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
 - React 18.3 and 19 are both supported. Use `forwardRef`, and read another
   element's ref with `getElementRef`, not from its props.
 - No inline `<style>` tags: strict content security policies block them.
+- No English written into a component. Put the text in
+  `src/lib/i18n/messages.ts` and read it with
+  `useMessages('<group>', <group>Text)`, from `@lib/i18n/context` in the core or
+  `@officina/ui/internal` in the other packages. Text with a value in it is a
+  function. A test fails on hard-coded text.
 - Document every prop with a JSDoc comment. The API tables, the Markdown docs
   and the agent data (`packages/ui/agent/data.json`, served by `@officina/mcp`)
   are generated from them.

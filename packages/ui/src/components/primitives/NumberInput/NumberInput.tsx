@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { numberInputText } from '@lib/i18n/messages';
 import { clamp } from '@lib/utils/clamp';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, ChevronUp } from 'lucide-react';
@@ -68,6 +70,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   },
   ref,
 ) {
+  const t = useMessages('numberInput', numberInputText);
   const commit = (next: number | null) =>
     onChange(next === null ? null : Number(clamp(next, min, max).toFixed(precision ?? 10)));
   const bump = (factor: number) => commit((value ?? 0) + step * factor);
@@ -135,7 +138,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         <span className="oui:absolute oui:end-1 oui:top-1 oui:bottom-1 oui:flex oui:w-7 oui:flex-col oui:overflow-hidden oui:rounded-[var(--radius-sm)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)]">
           <button
             type="button"
-            aria-label="Increment"
+            aria-label={t.increment}
             disabled={disabled}
             onClick={() => bump(1)}
             className="oui:flex oui:flex-1 oui:cursor-pointer oui:items-center oui:justify-center oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
@@ -144,7 +147,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
           </button>
           <button
             type="button"
-            aria-label="Decrement"
+            aria-label={t.decrement}
             disabled={disabled}
             onClick={() => bump(-1)}
             className="oui:flex oui:flex-1 oui:cursor-pointer oui:items-center oui:justify-center oui:border-t oui:border-[var(--color-border)] oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:disabled:cursor-not-allowed oui:disabled:opacity-50"

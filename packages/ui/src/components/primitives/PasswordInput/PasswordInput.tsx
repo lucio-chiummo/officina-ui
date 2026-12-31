@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { passwordInputText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Eye, EyeOff } from 'lucide-react';
 import { forwardRef, useMemo, useState, type InputHTMLAttributes } from 'react';
@@ -28,8 +30,8 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
   function PasswordInput(
     {
       showStrength,
-      revealLabel = 'Show password',
-      hideLabel = 'Hide password',
+      revealLabel: revealLabelProp,
+      hideLabel: hideLabelProp,
       value,
       className,
       invalid,
@@ -37,6 +39,9 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     },
     ref,
   ) {
+    const t = useMessages('passwordInput', passwordInputText);
+    const revealLabel = revealLabelProp ?? t.show;
+    const hideLabel = hideLabelProp ?? t.hide;
     const [visible, setVisible] = useState(false);
     const score = useMemo(() => scorePassword(String(value ?? '')), [value]);
     return (

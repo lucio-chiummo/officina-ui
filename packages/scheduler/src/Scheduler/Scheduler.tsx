@@ -1,28 +1,17 @@
-import { cn, interopDefault } from '@officina/ui/internal';
-import { format, getDay, parse, startOfWeek } from 'date-fns';
-import { enUS } from 'date-fns/locale/en-US';
+import type { Locale } from 'date-fns';
+
+import { cn, interopDefault, useMessages, useOfficina, calendarText } from '@officina/ui/internal';
 import { useCallback, useMemo, useState } from 'react';
-import {
-  Calendar as BigCalendar,
-  dateFnsLocalizer,
-  type View,
-  type Event,
-} from 'react-big-calendar';
+import { Calendar as BigCalendar, type Messages, type View, type Event } from 'react-big-calendar';
 import withDragAndDropModule, {
   type withDragAndDropProps,
 } from 'react-big-calendar/lib/addons/dragAndDrop';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import 'react-big-calendar/lib/addons/dragAndDrop/styles.css';
 
-const withDragAndDrop = interopDefault(withDragAndDropModule);
+import { localizerFor } from '../localizer';
 
-const localizer = dateFnsLocalizer({
-  format,
-  parse,
-  startOfWeek,
-  getDay,
-  locales: { 'en-US': enUS },
-});
+const withDragAndDrop = interopDefault(withDragAndDropModule);
 
 export type SchedulerEvent = Event & {
   id: string;
@@ -59,6 +48,10 @@ export type SchedulerProps = {
   minHeight?: number;
   /** Extra classes for the calendar container. */
   className?: string;
+  /** date-fns locale for dates, weekdays and the first day of the week. Defaults to US English. */
+  locale?: Locale;
+  /** Toolbar and view labels, such as `{ today: 'Heute', next: 'Weiter' }`. */
+  messages?: Messages;
 };
 
 const DnDCalendar = withDragAndDrop<SchedulerEvent, SchedulerResource>(
@@ -82,7 +75,12 @@ export function Scheduler({
   readOnly = false,
   minHeight = 560,
   className,
+  locale,
+  messages,
 }: SchedulerProps) {
+  const t = useMessages('calendar', calendarText);
+  const { dateLocale } = useOfficina();
+  const { localizer, culture } = localizerFor(locale ?? dateLocale);
   const [view, setView] = useState<View>(defaultView);
   const [date, setDate] = useState<Date>(defaultDate ?? new Date());
 
@@ -135,6 +133,8 @@ export function Scheduler({
     >
       <DnDCalendar
         localizer={localizer}
+        culture={culture}
+        messages={{ ...t, ...messages }}
         events={events}
         view={view}
         onView={setView}

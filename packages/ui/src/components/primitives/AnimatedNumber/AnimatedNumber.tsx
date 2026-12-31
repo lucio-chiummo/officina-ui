@@ -1,3 +1,4 @@
+import { useOfficina } from '@lib/i18n/context';
 import { cn } from '@lib/utils/cn';
 import { animate, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from 'react';
@@ -16,11 +17,13 @@ export type AnimatedNumberProps = Omit<ComponentPropsWithoutRef<'span'>, 'childr
  */
 export function AnimatedNumber({
   value,
-  format = (n) => Math.round(n).toLocaleString(),
+  format: formatProp,
   duration = 0.8,
   className,
   ...props
 }: AnimatedNumberProps) {
+  const { locale } = useOfficina();
+  const format = formatProp ?? ((n: number) => Math.round(n).toLocaleString(locale));
   const reduceMotion = useReducedMotion();
   const [display, setDisplay] = useState(value);
   const previous = useRef(value);

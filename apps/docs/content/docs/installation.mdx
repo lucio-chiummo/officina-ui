@@ -133,9 +133,15 @@ import './index.css';
 
 ### Strict content security policies
 
-The components work without `unsafe-inline`, except `Editor` and `CodeEditor`.
-Tiptap and CodeMirror insert `<style>` tags, so a strict `style-src` blocks part
-of the editors' styling.
+The components work without `unsafe-inline`, except `Editor` and `CodeEditor`:
+Tiptap and CodeMirror insert `<style>` tags. Pass your policy's nonce to
+[`OfficinaProvider`](/docs/languages), and they put it on those tags:
+
+```tsx
+<OfficinaProvider nonce={nonce}>
+  <App />
+</OfficinaProvider>
+```
 
 ### Tailwind CSS
 

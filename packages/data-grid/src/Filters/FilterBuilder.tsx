@@ -3,6 +3,7 @@ import type { DateRange } from 'react-day-picker';
 import { Button } from '@officina/ui/button';
 import { Combobox, type ComboboxOption } from '@officina/ui/combobox';
 import { Input } from '@officina/ui/form';
+import { useMessages, filtersText } from '@officina/ui/internal';
 import { NumberInput } from '@officina/ui/number-input';
 import { Select } from '@officina/ui/select';
 import { TagInput } from '@officina/ui/tag-input';
@@ -34,35 +35,8 @@ export type FilterBuilderProps<TRow = unknown> = {
   onRemove: (id: string) => void;
 };
 
-const OPERATOR_LABEL: Record<FilterOperator, string> = {
-  eq: 'is',
-  neq: 'is not',
-  contains: 'contains',
-  notContains: 'does not contain',
-  startsWith: 'starts with',
-  endsWith: 'ends with',
-  in: 'is any of',
-  notIn: 'is none of',
-  gt: 'greater than',
-  gte: 'greater or equal',
-  lt: 'less than',
-  lte: 'less or equal',
-  between: 'between',
-  before: 'before',
-  after: 'after',
-  relative: 'within',
-  is: 'is',
-  isEmpty: 'is empty',
-  isNotEmpty: 'is not empty',
-};
-
-const RELATIVE_OPTIONS = [
-  { label: 'Today', value: 'today' },
-  { label: '7 days', value: '7d' },
-  { label: '30 days', value: '30d' },
-  { label: '90 days', value: '90d' },
-  { label: '1 year', value: '1y' },
-];
+/** Periods for "within" date filters. Their labels come from the messages. */
+const RELATIVE_PERIODS = ['today', '7d', '30d', '90d', '1y'];
 
 const toInputDate = (value: unknown): string => {
   if (value instanceof Date) return value.toISOString().slice(0, 10);
@@ -118,6 +92,7 @@ function EnumValueEditor<TRow>({
   field: FilterFieldDef<TRow>;
   onChange: (patch: Partial<Omit<FilterCondition, 'id'>>) => void;
 }) {
+  const t = useMessages('filters', filtersText);
   const options = optionsForField(field);
   if (isMultiValueOp(condition.op)) {
     return (
@@ -144,7 +119,7 @@ function EnumValueEditor<TRow>({
         comboOptions.find((option) => valuesEqual(option.value, condition.value))?.value ?? null
       }
       onChange={(value) => onChange({ value: value ?? '' })}
-      placeholder="Value"
+      placeholder={t.value}
       size="sm"
     />
   );
@@ -159,10 +134,14 @@ function DateValueEditor<TRow>({
   field: FilterFieldDef<TRow>;
   onChange: (patch: Partial<Omit<FilterCondition, 'id'>>) => void;
 }) {
+  const t = useMessages('filters', filtersText);
   if (condition.op === 'relative') {
     return (
       <div className="oui:flex oui:flex-wrap oui:gap-1.5">
-        {RELATIVE_OPTIONS.map((option) => (
+        {RELATIVE_PERIODS.map((period) => ({
+          value: period,
+          label: t.relative[period] ?? period,
+        })).map((option) => (
           <Button
             key={option.value}
             variant={condition.value === option.value ? 'soft' : 'ghost'}
@@ -201,7 +180,7 @@ function DateValueEditor<TRow>({
       type="date"
       value={toInputDate(condition.value)}
       onChange={(event) => onChange({ value: event.target.value })}
-      aria-label={`${field.label} value`}
+      aria-label={t.valueOf(field.label)}
       className="oui:h-8 oui:text-xs"
     />
   );
@@ -216,6 +195,7 @@ function NumberValueEditor<TRow>({
   field: FilterFieldDef<TRow>;
   onChange: (patch: Partial<Omit<FilterCondition, 'id'>>) => void;
 }) {
+  const t = useMessages('filters', filtersText);
   if (condition.op === 'between') {
     const [from, to] = asArray(condition.value);
     return (
@@ -225,14 +205,14 @@ function NumberValueEditor<TRow>({
           onChange={(value) => onChange({ value: [value, to ?? ''] })}
           size="sm"
           showSteppers={false}
-          ariaLabel={`${field.label} from`}
+          ariaLabel={t.rangeFrom(field.label)}
         />
         <NumberInput
           value={asNumber(to)}
           onChange={(value) => onChange({ value: [from ?? '', value] })}
           size="sm"
           showSteppers={false}
-          ariaLabel={`${field.label} to`}
+          ariaLabel={t.rangeTo(field.label)}
         />
       </div>
     );
@@ -244,7 +224,7 @@ function NumberValueEditor<TRow>({
       onChange={(value) => onChange({ value: value ?? '' })}
       size="sm"
       showSteppers={false}
-      ariaLabel={`${field.label} value`}
+      ariaLabel={t.valueOf(field.label)}
     />
   );
 }
@@ -258,10 +238,11 @@ function ValueEditor<TRow>({
   field: FilterFieldDef<TRow>;
   onChange: (patch: Partial<Omit<FilterCondition, 'id'>>) => void;
 }) {
+  const t = useMessages('filters', filtersText);
   if (isNullaryOp(condition.op)) {
     return (
       <div className="oui:flex oui:h-8 oui:items-center oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)] oui:px-3 oui:text-xs oui:text-[var(--color-fg-subtle)]">
-        No value
+        {t.noValue}
       </div>
     );
   }
@@ -284,12 +265,12 @@ function ValueEditor<TRow>({
           const { value } = event.target;
           onChange({ value: value === '' ? '' : value === 'true' });
         }}
-        aria-label={`${field.label} value`}
+        aria-label={t.valueOf(field.label)}
         className="oui:h-8 oui:text-xs"
       >
-        <option value="">Any</option>
-        <option value="true">Yes</option>
-        <option value="false">No</option>
+        <option value="">{t.any}</option>
+        <option value="true">{t.yes}</option>
+        <option value="false">{t.no}</option>
       </Select>
     );
   }
@@ -307,7 +288,7 @@ function ValueEditor<TRow>({
       <TagInput
         value={asStringArray(condition.value)}
         onChange={(value) => onChange({ value })}
-        placeholder="Add values"
+        placeholder={t.addValues}
       />
     );
   }
@@ -316,8 +297,8 @@ function ValueEditor<TRow>({
     <Input
       value={typeof condition.value === 'string' ? condition.value : ''}
       onChange={(event) => onChange({ value: event.target.value })}
-      placeholder="Value"
-      aria-label={`${field.label} value`}
+      placeholder={t.value}
+      aria-label={t.valueOf(field.label)}
       className="oui:h-8 oui:text-xs"
     />
   );
@@ -329,6 +310,7 @@ export function FilterBuilder<TRow = unknown>({
   onChange,
   onRemove,
 }: FilterBuilderProps<TRow>) {
+  const t = useMessages('filters', filtersText);
   const field = fields.find((item) => item.id === condition.field) ?? fields[0];
   const fieldOptions = useMemo<ComboboxOption<string>[]>(
     () => fields.map((item) => ({ value: item.id, label: item.label })),
@@ -338,9 +320,9 @@ export function FilterBuilder<TRow = unknown>({
     if (!field) return [];
     return operatorsFor(field.type, field.operators).map((op) => ({
       value: op,
-      label: OPERATOR_LABEL[op],
+      label: t.operators[op] ?? op,
     }));
-  }, [field]);
+  }, [field, t]);
 
   if (!field) return null;
 
@@ -360,7 +342,7 @@ export function FilterBuilder<TRow = unknown>({
             value: defaultValueForOperator(op, nextField),
           });
         }}
-        placeholder="Field"
+        placeholder={t.field}
         size="sm"
         clearable={false}
       />
@@ -376,7 +358,7 @@ export function FilterBuilder<TRow = unknown>({
           if (!op) return;
           onChange(condition.id, { op, value: defaultValueForOperator(op, field) });
         }}
-        placeholder="Operator"
+        placeholder={t.operator}
         size="sm"
         clearable={false}
       />
@@ -390,7 +372,7 @@ export function FilterBuilder<TRow = unknown>({
       <Button
         variant="ghost"
         size="icon-sm"
-        aria-label={`Remove filter: ${field.label}`}
+        aria-label={t.removeFilter(field.label)}
         onClick={() => onRemove(condition.id)}
         className="oui:self-start"
       >

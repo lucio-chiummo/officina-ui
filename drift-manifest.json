@@ -172,6 +172,9 @@
       "orientation",
       "size"
     ],
+    "Calendar": [
+      "locale"
+    ],
     "CandlestickChart": [
       "className",
       "data",
@@ -384,6 +387,7 @@
       "disabled",
       "invalid",
       "label",
+      "locale",
       "mode",
       "name",
       "onChange",
@@ -844,6 +848,7 @@
       "value"
     ],
     "MultiViewCalendar": [
+      "locale",
       "mode",
       "months",
       "onChange",
@@ -889,6 +894,11 @@
       "step",
       "suffix",
       "value"
+    ],
+    "OfficinaProvider": [
+      "dateLocale",
+      "locale",
+      "messages"
     ],
     "OnboardingTour": [
       "onClose",
@@ -1123,6 +1133,8 @@
       "defaultDate",
       "defaultView",
       "events",
+      "locale",
+      "messages",
       "minHeight",
       "onEventClick",
       "onEventsChange",

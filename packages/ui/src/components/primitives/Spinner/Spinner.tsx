@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type ComponentPropsWithoutRef } from 'react';
@@ -24,7 +26,9 @@ export type SpinnerProps = ComponentPropsWithoutRef<'span'> &
     label?: string;
   };
 
-export function Spinner({ className, size, label = 'Loading…', ...props }: SpinnerProps) {
+export function Spinner({ className, size, label: labelProp, ...props }: SpinnerProps) {
+  const t = useMessages('common', commonText);
+  const label = labelProp ?? t.loading;
   return (
     <span role="status" aria-label={label} {...props}>
       <span

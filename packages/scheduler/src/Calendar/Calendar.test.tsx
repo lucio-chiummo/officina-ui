@@ -19,3 +19,11 @@ it('renders Calendar events', () => {
 
   expect(screen.getByText('Launch review')).toBeInTheDocument();
 });
+
+it('formats dates in the locale it is given', async () => {
+  const { de } = await import('date-fns/locale/de');
+  render(
+    <Calendar defaultDate={new Date(2026, 4, 10)} defaultView="month" locale={de} events={[]} />,
+  );
+  expect(screen.getByText('Mai 2026')).toBeInTheDocument();
+});

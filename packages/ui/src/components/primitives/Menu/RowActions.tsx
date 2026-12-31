@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { type ReactNode } from 'react';
 
@@ -35,9 +37,11 @@ export function RowActions({
   actions,
   max = 3,
   size = 'sm',
-  menuLabel = 'More actions',
+  menuLabel: menuLabelProp,
   className,
 }: RowActionsProps) {
+  const t = useMessages('common', commonText);
+  const menuLabel = menuLabelProp ?? t.moreActions;
   const inline = actions.slice(0, max);
   const overflow = actions.slice(max);
 

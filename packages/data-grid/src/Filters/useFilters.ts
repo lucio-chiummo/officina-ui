@@ -1,3 +1,4 @@
+import { useMessages, filtersText } from '@officina/ui/internal';
 import { nanoid } from 'nanoid';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -99,7 +100,11 @@ const writeUrlState = (urlKey: string, state: FilterState): void => {
   window.history.replaceState(null, '', next);
 };
 
-const formatValue = <TRow>(field: FilterFieldDef<TRow>, value: unknown): string => {
+const formatValue = <TRow>(
+  field: FilterFieldDef<TRow>,
+  value: unknown,
+  words: { yes: string; no: string },
+): string => {
   if (field.format) return field.format(value);
   if (value == null) return '';
   if (Array.isArray(value)) {
@@ -112,36 +117,18 @@ const formatValue = <TRow>(field: FilterFieldDef<TRow>, value: unknown): string 
   }
   const opt = field.options?.find((o) => o.value === value);
   if (opt) return opt.label;
-  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+  if (typeof value === 'boolean') return value ? words.yes : words.no;
   if (typeof value === 'string' || typeof value === 'number') return String(value);
   if (value instanceof Date) return value.toISOString().slice(0, 10);
   return JSON.stringify(value);
 };
 
-const OPERATOR_LABEL: Record<string, string> = {
-  eq: 'is',
-  neq: 'is not',
-  contains: 'contains',
-  notContains: 'does not contain',
-  startsWith: 'starts with',
-  endsWith: 'ends with',
-  in: 'is any of',
-  notIn: 'is none of',
-  gt: '>',
-  gte: '≥',
-  lt: '<',
-  lte: '≤',
-  between: 'between',
-  before: 'before',
-  after: 'after',
-  relative: 'within',
-  is: 'is',
-  isEmpty: 'is empty',
-  isNotEmpty: 'is not empty',
-};
+/** Comparisons read the same in every language. */
+const OPERATOR_SYMBOL: Record<string, string> = { gt: '>', gte: '≥', lt: '<', lte: '≤' };
 
 export function useFilters<TRow>(opts: UseFiltersOptions<TRow>): UseFiltersReturn<TRow> {
   const { fields, mode, defaultState, urlKey, dialect = 'rest', onChange } = opts;
+  const t = useMessages('filters', filtersText);
 
   const [rawState, setRawState] = useState<FilterState>(() => {
     if (urlKey) {
@@ -238,16 +225,16 @@ export function useFilters<TRow>(opts: UseFiltersOptions<TRow>): UseFiltersRetur
         }
         const field = fields.find((f) => f.id === node.field);
         if (!field) continue;
-        const opLabel = OPERATOR_LABEL[node.op] ?? node.op;
+        const opLabel = OPERATOR_SYMBOL[node.op] ?? t.operators[node.op] ?? node.op;
         const label = isNullaryOp(node.op)
           ? `${field.label} ${opLabel}`
-          : `${field.label} ${opLabel} ${formatValue(field, node.value)}`;
+          : `${field.label} ${opLabel} ${formatValue(field, node.value, t)}`;
         out.push({ id: node.id, label, onRemove: () => removeCondition(node.id) });
       }
     };
     walk(validated.root);
     return out;
-  }, [validated, fields, removeCondition]);
+  }, [validated, fields, removeCondition, t]);
 
   const activeCount = useMemo(() => countActiveConditions(validated), [validated]);
   const encodedUrl = useMemo(() => toUrl(validated), [validated]);

@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { modalText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { X } from 'lucide-react';
 import { useEffect, useId, type ReactNode } from 'react';
@@ -21,6 +23,7 @@ export type ModalProps = {
 };
 
 export function Modal({ children, className, description, onClose, open, title }: ModalProps) {
+  const t = useMessages('modal', modalText);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -69,7 +72,7 @@ export function Modal({ children, className, description, onClose, open, title }
                   </p>
                 ) : null}
               </div>
-              <Button size="icon-sm" variant="ghost" aria-label="Close modal" onClick={onClose}>
+              <Button size="icon-sm" variant="ghost" aria-label={t.close} onClick={onClose}>
                 <X className="oui:size-4" aria-hidden="true" />
               </Button>
             </header>

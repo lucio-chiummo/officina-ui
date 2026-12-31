@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { progressBarText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 /**
  * ProgressBar (top-of-page) — driven by router state via TanStack Router events.
@@ -7,6 +9,7 @@ import { useRouterState } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 
 export function TopProgressBar() {
+  const t = useMessages('progressBar', progressBarText);
   const status = useRouterState({ select: (s) => s.status });
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -37,7 +40,7 @@ export function TopProgressBar() {
     <div
       role={complete ? undefined : 'progressbar'}
       aria-hidden={complete ? true : undefined}
-      aria-label={complete ? undefined : 'Page loading'}
+      aria-label={complete ? undefined : t.loading}
       aria-valuenow={complete ? undefined : progress}
       aria-valuemin={complete ? undefined : 0}
       aria-valuemax={complete ? undefined : 100}

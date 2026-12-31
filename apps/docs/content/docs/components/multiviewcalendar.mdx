@@ -28,6 +28,18 @@ function AvailabilityCalendar() {
 }
 ```
 
+## Other languages
+
+Pass a [date-fns locale](https://date-fns.org/docs/I18n) for month names, weekdays
+and the first day of the week:
+
+```tsx
+import { MultiViewCalendar } from '@officina/ui/date-picker';
+import { fr } from 'date-fns/locale/fr';
+
+<MultiViewCalendar value={date} onChange={setDate} locale={fr} />;
+```
+
 ## API
 
 <PropsTable name="MultiViewCalendar" />

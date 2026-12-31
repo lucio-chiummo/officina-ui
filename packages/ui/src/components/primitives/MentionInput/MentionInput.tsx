@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { mentionInputText } from '@lib/i18n/messages';
 import { useMemo, useState } from 'react';
 
 import { Chip } from '../Chip';
@@ -16,6 +18,7 @@ export type MentionInputProps = {
 };
 
 export function MentionInput({ value, onChange, options, placeholder }: MentionInputProps) {
+  const t = useMessages('mentionInput', mentionInputText);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const matches = useMemo(
@@ -67,7 +70,7 @@ export function MentionInput({ value, onChange, options, placeholder }: MentionI
         <div className="oui:absolute oui:start-0 oui:top-full oui:z-[9997] oui:mt-1 oui:w-56 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]">
           {matches.length === 0 ? (
             <p className="oui:px-2 oui:py-2 oui:text-xs oui:text-[var(--color-fg-subtle)]">
-              No matches
+              {t.empty}
             </p>
           ) : null}
           {matches.map((option, index) => (
