@@ -28,7 +28,9 @@ describe('hook regressions', () => {
     it('does not rebuild the observer when the caller passes an inline callback', () => {
       const observe = vi.fn();
       const disconnect = vi.fn();
-      const ctor = vi.fn(() => ({ observe, disconnect, unobserve: vi.fn() }));
+      const ctor = vi.fn(function () {
+        return { observe, disconnect, unobserve: vi.fn() };
+      });
       vi.stubGlobal('ResizeObserver', ctor);
 
       const { rerender } = renderHook(() => {
