@@ -263,17 +263,23 @@ function DataGridBase<TData extends object>({
           <div className="oui:flex oui:gap-1">
             <button
               type="button"
-              onClick={() => table.previousPage()}
-              disabled={!table.getCanPreviousPage()}
-              className="oui:rounded oui:px-2 oui:py-1 oui:hover:bg-[var(--color-bg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
+              // Not `disabled`: that would drop the focus from the button.
+              aria-disabled={!table.getCanPreviousPage()}
+              onClick={() => {
+                if (table.getCanPreviousPage()) table.previousPage();
+              }}
+              className="oui:rounded oui:px-2 oui:py-1 oui:hover:bg-[var(--color-bg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:aria-disabled:opacity-40"
             >
               {t.previous}
             </button>
             <button
               type="button"
-              onClick={() => table.nextPage()}
-              disabled={!table.getCanNextPage()}
-              className="oui:rounded oui:px-2 oui:py-1 oui:hover:bg-[var(--color-bg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
+              // Not `disabled`: that would drop the focus from the button.
+              aria-disabled={!table.getCanNextPage()}
+              onClick={() => {
+                if (table.getCanNextPage()) table.nextPage();
+              }}
+              className="oui:rounded oui:px-2 oui:py-1 oui:hover:bg-[var(--color-bg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:aria-disabled:opacity-40"
             >
               {t.next}
             </button>

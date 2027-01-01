@@ -8,6 +8,7 @@
  */
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -196,7 +197,39 @@ async function calendarKeys(page) {
 }
 
 const SCENARIOS = {
-  modal: dialogScenario('Open modal'),
+  modal: async (page) => {
+    await dialogScenario('Open modal')(page);
+    // A popup inside it: Tab reaches it, and Escape closes one layer at a time.
+    await page.keyboard.press('Enter');
+    await page.getByRole('button', { name: /^Due date/ }).focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () => assert.ok(await focusedDay(page), 'focus starts on a day'));
+    const inCalendar = () =>
+      page.evaluate(() => {
+        const dialog = document.activeElement?.closest('[role="dialog"]');
+        return Boolean(dialog && !dialog.hasAttribute('data-officina-modal'));
+      });
+    await page.keyboard.press('Shift+Tab');
+    assert.ok(await inCalendar(), 'Shift+Tab stays in the calendar');
+    await page.keyboard.press('Tab');
+    assert.ok(await focusedDay(page), 'Tab goes back to the days');
+    for (let i = 0; i < 8; i++) {
+      await page.keyboard.press('Tab');
+      assert.ok((await focused(page)).inDialog, `Tab ${i + 1} stays in the modal`);
+    }
+    if ((await grid(page).count()) === 0) {
+      await page.getByRole('button', { name: /^Due date/ }).focus();
+      await page.keyboard.press('Enter');
+      await eventually(async () => assert.ok(await focusedDay(page), 'opens again'));
+    }
+    await page.keyboard.press('Escape');
+    await eventually(async () => assert.equal(await grid(page).count(), 0, 'closes the calendar'));
+    assert.equal(await page.getByRole('dialog').count(), 1, 'the modal stays open');
+    await page.keyboard.press('Escape');
+    await eventually(async () =>
+      assert.equal(await page.getByRole('dialog').count(), 0, 'the next Escape closes the modal'),
+    );
+  },
   drawer: dialogScenario('Open drawer'),
 
   confirmdialog: async (page) => {
@@ -255,7 +288,12 @@ const SCENARIOS = {
     await eventually(async () => assert.ok((await options.count()) > 1, 'Enter opens the list'));
     const count = () => page.getByRole('option', { selected: true }).count();
     const before = await count();
+    assert.equal((await focused(page)).role, 'combobox', 'focus moves to the search field');
     await page.keyboard.press('ArrowDown');
+    const active = await page.evaluate(
+      () => document.activeElement?.getAttribute('aria-activedescendant') ?? '',
+    );
+    assert.ok(await page.locator(`[id="${active}"]`).isVisible(), 'it points at an option');
     await page.keyboard.press('Enter');
     await eventually(async () =>
       assert.equal(Math.abs((await count()) - before), 1, 'Enter changes one option'),
@@ -629,8 +667,20 @@ const SCENARIOS = {
     await eventually(async () =>
       assert.equal(await attr(input, 'aria-expanded'), 'false', 'Escape closes the list'),
     );
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await eventually(async () =>
+      assert.equal(await attr(input, 'aria-expanded'), 'false', 'so does leaving the field'),
+    );
   },
 };
+
+// The pages tell people which keys work, as these scenarios show.
+for (const slug of Object.keys(SCENARIOS)) {
+  const page = new URL(`../apps/docs/content/docs/components/${slug}.mdx`, import.meta.url);
+  assert.match(readFileSync(page, 'utf8'), /^## Keyboard$/m, `${slug}.mdx has a Keyboard section`);
+}
 
 const selected = Object.entries(SCENARIOS).filter(
   ([slug]) => !values.only || values.only.split(',').includes(slug),

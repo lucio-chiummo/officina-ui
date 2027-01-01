@@ -86,7 +86,7 @@ describe('primitive interactions', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: /open popover/i }));
     expect(screen.getByText('Popover body')).toBeInTheDocument();
-    fireEvent.keyDown(window, { key: 'Escape' });
+    fireEvent.keyDown(document.body, { key: 'Escape' });
     expect(screen.queryByText('Popover body')).not.toBeInTheDocument();
   });
 

@@ -1,9 +1,11 @@
 import { useMessages } from '@lib/i18n/context';
 import { comboboxText, commonText } from '@lib/i18n/messages';
+import { keepKey } from '@lib/keyboard';
+import { useActiveOption } from '@lib/useActiveOption';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, X } from 'lucide-react';
 import { matchSorter } from 'match-sorter';
-import { useEffect, useMemo, useRef, useState, useId } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useId } from 'react';
 
 export type MultiColumnComboboxColumn = {
   key: string;
@@ -62,7 +64,6 @@ export function MultiColumnCombobox({
   const id = useId();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [activeIndex, setActiveIndex] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
   const display = displayKey ?? columns[0]?.key ?? 'id';
 
@@ -73,31 +74,39 @@ export function MultiColumnCombobox({
     [items, query, searchKeys],
   );
 
+  const active = useActiveOption(filtered, open, id);
+  const { setIndex: setActiveIndex } = active;
+  const close = useCallback(() => {
+    setOpen(false);
+    setActiveIndex(-1);
+    setQuery('');
+  }, [setActiveIndex]);
+
   useEffect(() => {
     const onPointerDown = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-        setActiveIndex(-1);
-        setQuery('');
-      }
+      if (!rootRef.current?.contains(event.target as Node)) close();
     };
     document.addEventListener('mousedown', onPointerDown);
     return () => {
       document.removeEventListener('mousedown', onPointerDown);
     };
-  }, []);
+  }, [close]);
 
   const commit = (item: MultiColumnComboboxItem) => {
     onChange(item.id);
-    setOpen(false);
-    setQuery('');
-    setActiveIndex(-1);
+    close();
   };
 
   const inputValue = open ? query : (selected?.[display] ?? '');
 
   return (
-    <div ref={rootRef} className={cn('oui:relative oui:flex oui:flex-col oui:gap-1.5', className)}>
+    <div
+      ref={rootRef}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+      className={cn('oui:relative oui:flex oui:flex-col oui:gap-1.5', className)}
+    >
       {label ? (
         <label htmlFor={id} className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
           {label}
@@ -110,10 +119,8 @@ export function MultiColumnCombobox({
           role="combobox"
           aria-expanded={open}
           aria-haspopup="grid"
-          aria-controls={open ? `${id}-grid` : undefined}
-          aria-activedescendant={
-            open && filtered[activeIndex] ? `${id}-row-${activeIndex}` : undefined
-          }
+          aria-controls={active.controls}
+          aria-activedescendant={active.activeId}
           aria-autocomplete="list"
           value={inputValue}
           placeholder={selected ? (selected[display] ?? placeholder) : placeholder}
@@ -130,17 +137,17 @@ export function MultiColumnCombobox({
             if (event.key === 'ArrowDown') {
               event.preventDefault();
               setOpen(true);
-              setActiveIndex((i) => Math.min(i + 1, filtered.length - 1));
+              active.move(1);
             } else if (event.key === 'ArrowUp') {
               event.preventDefault();
-              setActiveIndex((i) => Math.max(i - 1, 0));
-            } else if (event.key === 'Enter' && open && activeIndex >= 0) {
+              active.move(-1);
+            } else if (event.key === 'Enter' && active.isUsable) {
               event.preventDefault();
-              const item = filtered[activeIndex];
+              const item = filtered[active.index];
               if (item) commit(item);
-            } else if (event.key === 'Escape') {
-              setOpen(false);
-              setQuery('');
+            } else if (event.key === 'Escape' && open) {
+              keepKey(event);
+              close();
             }
           }}
           className="oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:pe-14 oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20 oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
@@ -150,6 +157,7 @@ export function MultiColumnCombobox({
             <button
               type="button"
               aria-label={combobox.clearSelection}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={() => {
                 onChange(null);
                 setQuery('');
@@ -167,9 +175,14 @@ export function MultiColumnCombobox({
       </div>
 
       {open ? (
-        <div className="oui:absolute oui:start-0 oui:end-0 oui:top-full oui:z-30 oui:mt-1 oui:max-h-72 oui:overflow-auto oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-md)]">
+        <div
+          role="presentation"
+          // Focus stays in the field when the list or its scroll bar is pressed.
+          onMouseDown={(event) => event.preventDefault()}
+          className="oui:absolute oui:start-0 oui:end-0 oui:top-full oui:z-30 oui:mt-1 oui:max-h-72 oui:overflow-auto oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-md)]"
+        >
           <table
-            id={`${id}-grid`}
+            id={active.listId}
             role="grid"
             aria-label={label ?? t.options}
             className="oui:w-full oui:border-collapse oui:text-sm"
@@ -202,7 +215,7 @@ export function MultiColumnCombobox({
                 filtered.map((item, index) => (
                   <tr
                     key={item.id}
-                    id={`${id}-row-${index}`}
+                    id={active.optionId(index)}
                     aria-selected={item.id === value}
                     onClick={() => {
                       commit(item);
@@ -212,7 +225,7 @@ export function MultiColumnCombobox({
                     }}
                     className={cn(
                       'oui:cursor-pointer oui:transition-colors oui:duration-[var(--motion-fast)]',
-                      index === activeIndex && 'oui:bg-[var(--color-bg-subtle)]',
+                      index === active.index && 'oui:bg-[var(--color-bg-subtle)]',
                       item.id === value && 'oui:bg-[var(--color-accent)]/8',
                     )}
                   >

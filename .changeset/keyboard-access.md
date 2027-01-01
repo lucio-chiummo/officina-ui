@@ -7,7 +7,8 @@ Keyboard and screen reader fixes:
 
 - `DataGrid`: **`onCellChange` now reports the row's index in `data`.** After
   sorting, paging or filtering it reported the position on screen, so an edit
-  could be saved to the wrong row. Columns can be sorted, and cells edited with
+  could be saved to the wrong row. If your handler converts the position to a row
+  itself, remove that. Columns can be sorted, and cells edited with
   Enter or F2, without a mouse.
 - `DataTable` and `DataGrid` announce the sort direction, and "Page 1 of 3" can be
   translated (`common.pageOf`). So can the default labels of `Progress`, `Sparkline`,

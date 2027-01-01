@@ -4,7 +4,7 @@
 
 Design tokens now come from Design Tokens Format 2025.10 files, shipped in
 `@officina/ui/tokens/*.tokens.json` for Figma variables, Tokens Studio and Style
-Dictionary. `tokens.css` is generated from them and has the same values.
+Dictionary. `tokens.css` is generated from them.
 
 - New `data-contrast="more"`: text meets WCAG AAA (7:1) and borders get darker,
   in the light and the dark theme.

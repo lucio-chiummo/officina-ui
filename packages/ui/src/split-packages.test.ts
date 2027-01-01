@@ -1,3 +1,7 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { expect, it } from 'vitest';
 
 import { transform } from '../codemods/split-packages.mjs';
@@ -38,6 +42,42 @@ it('keeps line comments from swallowing code', () => {
     `import {\n  Button,\n  // the main table\n  DataTable,\n} from '@officina/ui';`,
   );
   expect(code).toContain(`{\n  // the main table\n  DataTable,\n} from '@officina/data-grid'`);
+});
+
+it('reads past commas and braces in comments', () => {
+  const { code } = transform(
+    `import {\n  Button,\n  // it's {odd}, and long\n  LineChart,\n} from '@officina/ui';`,
+  );
+  expect(code).toBe(
+    `import { Button } from '@officina/ui';\nimport {\n  // it's {odd}, and long\n  LineChart,\n} from '@officina/charts';`,
+  );
+});
+
+it('keeps a comment at the end of a line with the name before it', () => {
+  const { code } = transform(
+    `import {\n  Button, // main, primary\n  DataTable, // the grid\n} from '@officina/ui';`,
+  );
+  expect(code).toBe(
+    `import {\n  // main, primary\n  Button,\n} from '@officina/ui';\nimport {\n  // the grid\n  DataTable,\n} from '@officina/data-grid';`,
+  );
+  expect(transform(`import {\n  Editor, // rich text\n} from '@officina/ui';`).code).not.toContain(
+    `'@officina/ui'`,
+  );
+});
+
+it('tells you to upgrade @officina/ui together with the new packages', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'officina-codemod-'));
+  try {
+    const file = join(dir, 'app.tsx');
+    writeFileSync(file, `import { LineChart } from '@officina/ui';\n`);
+    const output = execFileSync(process.execPath, [resolve('codemods/split-packages.mjs'), dir], {
+      encoding: 'utf8',
+    });
+    expect(output).toContain('Install: @officina/ui@latest @officina/charts@latest');
+    expect(readFileSync(file, 'utf8')).toBe(`import { LineChart } from '@officina/charts';\n`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 it('leaves everything else alone', () => {

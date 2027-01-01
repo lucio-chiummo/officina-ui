@@ -16,7 +16,7 @@ import {
   type RowSelectionState,
   type SortingState,
 } from '@tanstack/react-table';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 
 import type { ExportColumn } from '../export/types';
 import type { FilterDialect, FilterFieldDef, FilterMode } from '../filters-core';
@@ -108,6 +108,7 @@ function DataTableBase<TData extends object>({
 }: DataTableBaseProps<TData>) {
   const t = useMessages('dataTable', dataTableText);
   const common = useMessages('common', commonText);
+  const tableId = useId();
   const emptyTitle = emptyTitleProp ?? t.empty;
   const [sorting, setSorting] = useState<SortingState>([]);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
@@ -131,6 +132,7 @@ function DataTableBase<TData extends object>({
               cell: ({ row }) => (
                 <input
                   aria-label={t.selectRow}
+                  aria-describedby={`${tableId}-${row.id}`}
                   checked={row.getIsSelected()}
                   className="oui:size-4 oui:rounded oui:border-[var(--color-border-strong)]"
                   disabled={!row.getCanSelect()}
@@ -143,7 +145,7 @@ function DataTableBase<TData extends object>({
             ...columns,
           ]
         : columns,
-    [columns, enableRowSelection, t],
+    [columns, enableRowSelection, t, tableId],
   );
 
   const table = useReactTable<TData>({
@@ -262,16 +264,44 @@ function DataTableBase<TData extends object>({
                   key={row.id}
                   className={cn(
                     'oui:border-b oui:border-[var(--color-border-subtle)] oui:hover:bg-[var(--color-bg-subtle)]',
-                    onRowClick && 'oui:cursor-pointer',
+                    onRowClick &&
+                      'oui:cursor-pointer oui:has-[[data-row-button]:focus-visible]:outline-2 oui:has-[[data-row-button]:focus-visible]:-outline-offset-2 oui:has-[[data-row-button]:focus-visible]:outline-[var(--color-accent)]',
                   )}
                   data-state={row.getIsSelected() ? 'selected' : undefined}
                   onClick={onRowClick ? () => onRowClick(row.original) : undefined}
                 >
-                  {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className={padCell}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
-                  ))}
+                  {row.getVisibleCells().map((cell, index, cells) => {
+                    const content = flexRender(cell.column.columnDef.cell, cell.getContext());
+                    const first = cells[0]?.column.id === '__select' ? 1 : 0;
+                    if (index !== first || !(onRowClick || enableRowSelection)) {
+                      return (
+                        <td key={cell.id} className={padCell}>
+                          {content}
+                        </td>
+                      );
+                    }
+                    // The first cell says which row it is.
+                    const contentId = `${tableId}-${row.id}`;
+                    return (
+                      <td key={cell.id} className={cn(padCell, 'oui:relative')}>
+                        <span id={contentId} className="oui:contents">
+                          {content}
+                        </span>
+                        {onRowClick ? (
+                          // For the keyboard. The row handles the click.
+                          <button
+                            type="button"
+                            id={`${contentId}-open`}
+                            data-row-button=""
+                            aria-labelledby={`${contentId}-open ${contentId}`}
+                            className="oui:sr-only"
+                          >
+                            {t.openRow}
+                          </button>
+                        ) : null}
+                      </td>
+                    );
+                  })}
                 </tr>
               ))
             )}
@@ -285,17 +315,23 @@ function DataTableBase<TData extends object>({
         <div className="oui:flex oui:items-center oui:gap-1">
           <button
             type="button"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-            className="oui:rounded oui:border oui:border-[var(--color-border-strong)] oui:px-2 oui:py-1 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-50"
+            // Not `disabled`: that would drop the focus from the button.
+            aria-disabled={!table.getCanPreviousPage()}
+            onClick={() => {
+              if (table.getCanPreviousPage()) table.previousPage();
+            }}
+            className="oui:rounded oui:border oui:border-[var(--color-border-strong)] oui:px-2 oui:py-1 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:aria-disabled:opacity-50"
           >
             {common.previous}
           </button>
           <button
             type="button"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-            className="oui:rounded oui:border oui:border-[var(--color-border-strong)] oui:px-2 oui:py-1 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-50"
+            // Not `disabled`: that would drop the focus from the button.
+            aria-disabled={!table.getCanNextPage()}
+            onClick={() => {
+              if (table.getCanNextPage()) table.nextPage();
+            }}
+            className="oui:rounded oui:border oui:border-[var(--color-border-strong)] oui:px-2 oui:py-1 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:aria-disabled:opacity-50"
           >
             {common.next}
           </button>

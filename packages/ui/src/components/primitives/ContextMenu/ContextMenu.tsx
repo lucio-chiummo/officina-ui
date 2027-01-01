@@ -1,4 +1,4 @@
-import { onMenuKeyDown } from '@lib/keyboard';
+import { keepKey, onMenuKeyDown } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
@@ -76,7 +76,7 @@ export function ContextMenu({
           onKeyDown={(event) => {
             if (event.key === 'Escape') {
               // Only the menu closes, not a dialog around it.
-              event.stopPropagation();
+              keepKey(event);
               close();
             } else if (event.key === 'Tab') {
               event.preventDefault();

@@ -31,6 +31,7 @@ export function ListItem({ className, ...props }: ComponentPropsWithoutRef<'li'>
 }
 
 export type ListItemButtonProps = ComponentPropsWithoutRef<'button'> & {
+  /** Marks the current item, also for screen readers (`aria-current`). */
   selected?: boolean;
 };
 
@@ -40,6 +41,7 @@ export const ListItemButton = forwardRef<HTMLButtonElement, ListItemButtonProps>
       <button
         ref={ref}
         type={type}
+        aria-current={selected ? 'true' : undefined}
         {...props}
         className={cn(
           'oui:flex oui:w-full oui:min-w-0 oui:items-center oui:gap-3 oui:rounded-md oui:px-2.5 oui:py-2 oui:text-start oui:text-sm oui:font-medium oui:transition-colors oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',

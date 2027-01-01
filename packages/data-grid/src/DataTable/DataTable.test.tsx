@@ -160,3 +160,47 @@ describe('toCsv', () => {
     expect(csv).toBe('a,b\nhi,"a,b"\n"q""","line\nbreak"');
   });
 });
+
+describe('DataTable with the keyboard', () => {
+  type Person = { name: string; role: string };
+  const people: Person[] = [
+    { name: 'Ada', role: 'Engineer' },
+    { name: 'Grace', role: 'Admiral' },
+  ];
+  const personColumns = [
+    { accessorKey: 'name', header: 'Name' },
+    { accessorKey: 'role', header: 'Role' },
+  ];
+
+  it('opens a row with Enter, and says which row each control is for', async () => {
+    const user = userEvent.setup();
+    const onRowClick = vi.fn();
+    render(
+      <DataTable
+        data={people}
+        columns={personColumns}
+        onRowClick={onRowClick}
+        enableRowSelection
+      />,
+    );
+    screen.getByRole('button', { name: 'Open row Grace' }).focus();
+    await user.keyboard('{Enter}');
+    expect(onRowClick).toHaveBeenCalledOnce();
+    expect(onRowClick).toHaveBeenCalledWith(people[1]);
+    expect(screen.getAllByRole('checkbox', { name: 'Select row' })[1]).toHaveAccessibleDescription(
+      /^Grace/,
+    );
+  });
+
+  it('keeps focus on Next at the last page', async () => {
+    const user = userEvent.setup();
+    render(<DataTable data={people} columns={personColumns} pageSize={1} />);
+    const next = screen.getByRole('button', { name: 'Next' });
+    await user.click(next);
+    expect(screen.getByText('Grace')).toBeInTheDocument();
+    expect(next).toHaveFocus();
+    expect(next).toHaveAttribute('aria-disabled', 'true');
+    await user.click(next);
+    expect(screen.getByText('Grace')).toBeInTheDocument();
+  });
+});

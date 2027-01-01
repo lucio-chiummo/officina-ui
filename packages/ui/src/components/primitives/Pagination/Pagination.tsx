@@ -40,6 +40,7 @@ const btnDefault =
   'oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]';
 const btnActive =
   'oui:border-[var(--color-fg-base)] oui:bg-[var(--color-fg-base)] oui:text-[var(--color-bg-base)]';
+// Not `disabled`: reaching the first or last page would drop the focus from the button.
 const btnDisabled = 'oui:opacity-35 oui:pointer-events-none';
 
 export function Pagination({
@@ -60,8 +61,10 @@ export function Pagination({
     >
       <button
         type="button"
-        onClick={() => onPageChange(page - 1)}
-        disabled={page <= 1}
+        onClick={() => {
+          if (!(page <= 1)) onPageChange(page - 1);
+        }}
+        aria-disabled={page <= 1}
         aria-label={t.previous}
         className={cn(btnBase, btnDefault, page <= 1 && btnDisabled)}
       >
@@ -91,8 +94,10 @@ export function Pagination({
 
       <button
         type="button"
-        onClick={() => onPageChange(page + 1)}
-        disabled={page >= totalPages}
+        onClick={() => {
+          if (!(page >= totalPages)) onPageChange(page + 1);
+        }}
+        aria-disabled={page >= totalPages}
         aria-label={t.next}
         className={cn(btnBase, btnDefault, page >= totalPages && btnDisabled)}
       >

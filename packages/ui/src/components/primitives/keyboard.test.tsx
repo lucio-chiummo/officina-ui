@@ -84,7 +84,7 @@ it('FileUpload is announced once', () => {
 it('DatePicker opens on the selected day and closes when one is picked', async () => {
   const onChange = vi.fn();
   render(<DatePicker label="Due date" value={new Date(2026, 4, 12)} onChange={onChange} />);
-  await userEvent.click(screen.getByRole('button', { name: 'Due date' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Due date May 12, 2026' }));
   expect(screen.getByRole('dialog', { name: 'Due date' })).toBeInTheDocument();
   expect(document.activeElement?.closest('[role="gridcell"]')).toHaveAttribute(
     'data-day',

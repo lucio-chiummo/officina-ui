@@ -79,6 +79,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
       <div className={cn('oui:flex oui:flex-col oui:gap-1.5', props.className)}>
         {props.label ? (
           <label
+            id={`${id}-label`}
             htmlFor={id}
             className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
           >
@@ -93,6 +94,8 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               name={props.name}
               type="button"
               disabled={props.disabled}
+              // The label alone would hide the chosen date from screen readers.
+              aria-labelledby={props.label ? `${id}-label ${id}-value` : undefined}
               aria-describedby={props['aria-describedby']}
               onBlur={props.onBlur}
               onFocus={props.onFocus}
@@ -102,7 +105,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
                 'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
               )}
             >
-              {display || (props.placeholder ?? t.placeholder)}
+              <span id={`${id}-value`}>{display || (props.placeholder ?? t.placeholder)}</span>
             </button>
           }
           className={

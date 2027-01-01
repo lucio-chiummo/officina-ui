@@ -170,6 +170,8 @@ export const dataTableText = {
   empty: 'No results',
   selectAll: 'Select all rows',
   selectRow: 'Select row',
+  /** Comes before the text of the first cell. */
+  openRow: 'Open row',
 };
 
 export const datePickerText = { placeholder: 'Select a date', rangePlaceholder: 'Select dates' };
@@ -284,7 +286,7 @@ export const imagePreviewText = { remove: 'Remove image' };
 
 export const mapText = { label: 'Map' };
 
-export const mentionInputText = { empty: 'No matches' };
+export const mentionInputText = { empty: 'No matches', label: 'Mentions' };
 
 export const modalText = { close: 'Close modal' };
 
@@ -351,6 +353,7 @@ export const timePickerText = {
   hours: 'Hours',
   minutes: 'Minutes',
   seconds: 'Seconds',
+  period: 'AM or PM',
 };
 
 export const transferListText = {

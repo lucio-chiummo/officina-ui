@@ -53,12 +53,39 @@ and production.
 
 ## Upgrading to 0.4
 
-- Charts, data grids, editors, media and schedulers moved into their own
-  packages. Run `npx @officina/ui@latest src` to rewrite the imports; it lists
-  the packages to install.
+1. Charts, data grids, editors, media and schedulers moved into their own
+   packages. Rewrite the imports:
+
+   ```bash
+   npx @officina/ui@latest src
+   ```
+
+   Add `--dry` to see which files would change. Run your formatter afterwards.
+
+2. Install the packages it lists, `@officina/ui` included. The new packages have no
+   styles with an older `@officina/ui`.
+3. Change the files under "Check by hand" yourself, such as
+   `import * as UI from '@officina/ui'` or `import('@officina/ui')`, and install
+   the packages they need. Your type checker finds what is left.
+4. If you use Tailwind, remove the `@source` line that points at `@officina/ui`.
+
+From 0.2, also:
+
+- Install `@tanstack/react-query` and `@tanstack/react-router`, which are
+  [required](/docs/peer-dependencies) since 0.3.
+- If you do not use Tailwind, add the `officina-ui` class to the element that
+  contains your app. See [Installation](/docs/installation#2-import-the-stylesheets).
+
+What looks or works differently:
+
 - All CSS classes carry the `oui:` prefix. If you used Tailwind to style
   Officina components through its classes, pass your own `className` instead.
+  Without Tailwind, classes such as `p-4` no longer come with `styles.css`.
+- `onCellChange` of `DataGrid` reports the row's index in `data`, not its position
+  on screen.
 - `DatePicker` shows dates as "Jan 1, 2026" (or your `locale`), not "2026-01-01".
+- `Popover` and the date, time and filter popups have the role `dialog`, not `menu`.
+  Tests that look for roles may need updating.
 - `NumberInput`'s up and down buttons leave the tab order: the field takes the
   arrow keys, as a native number field does.
 - Form controls have darker borders, from the new `--color-border-input` token.

@@ -1,5 +1,7 @@
 import { useMessages } from '@lib/i18n/context';
 import { mentionInputText } from '@lib/i18n/messages';
+import { keepKey } from '@lib/keyboard';
+import { useActiveOption } from '@lib/useActiveOption';
 import { useMemo, useState } from 'react';
 
 import { Chip } from '../Chip';
@@ -34,7 +36,7 @@ export function MentionInput({
 }: MentionInputProps) {
   const t = useMessages('mentionInput', mentionInputText);
   const [query, setQuery] = useState('');
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [isDismissed, setIsDismissed] = useState(false);
   const matches = useMemo(
     () =>
       options
@@ -42,12 +44,14 @@ export function MentionInput({
         .slice(0, 6),
     [options, query],
   );
-  const active = /@([\w-]*)$/.exec(value);
+  const isOpen = !isDismissed && /@([\w-]*)$/.test(value);
+  const active = useActiveOption(matches, isOpen, id);
+  const activeIndex = Math.max(active.index, 0);
   const commitMention = (index: number) => {
     const choice = matches[index];
     if (!choice) return;
     onChange(value.replace(/@([\w-]*)$/, `@[${choice.label}](${choice.id}) `));
-    setActiveIndex(0);
+    active.setIndex(0);
   };
   return (
     <div className="oui:relative">
@@ -55,51 +59,65 @@ export function MentionInput({
         id={id}
         aria-label={ariaLabel}
         aria-describedby={ariaDescribedBy}
+        aria-autocomplete="list"
+        aria-controls={active.controls}
+        aria-activedescendant={active.activeId}
         value={value}
         placeholder={placeholder}
         onChange={(event) => {
           onChange(event.target.value);
           setQuery(/@([\w-]*)$/.exec(event.target.value)?.[1] ?? '');
-          setActiveIndex(0);
+          setIsDismissed(false);
+          active.setIndex(0);
         }}
         onKeyDown={(event) => {
-          if (!active) return;
+          if (!isOpen) return;
           if (event.key === 'ArrowDown') {
             event.preventDefault();
-            setActiveIndex((index) => Math.min(index + 1, Math.max(0, matches.length - 1)));
+            active.move(1);
           }
           if (event.key === 'ArrowUp') {
             event.preventDefault();
-            setActiveIndex((index) => Math.max(index - 1, 0));
+            active.move(-1);
           }
           if (event.key === 'Enter' && matches.length > 0) {
             event.preventDefault();
             commitMention(activeIndex);
           }
           if (event.key === 'Escape') {
-            setQuery('');
-            setActiveIndex(0);
+            keepKey(event);
+            setIsDismissed(true);
           }
         }}
         className="oui:min-h-24 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15"
       />
-      {active ? (
+      {isOpen ? (
         <div className="oui:absolute oui:start-0 oui:top-full oui:z-[9997] oui:mt-1 oui:w-56 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]">
           {matches.length === 0 ? (
-            <p className="oui:px-2 oui:py-2 oui:text-xs oui:text-[var(--color-fg-subtle)]">
+            <p
+              role="status"
+              className="oui:px-2 oui:py-2 oui:text-xs oui:text-[var(--color-fg-subtle)]"
+            >
               {t.empty}
             </p>
           ) : null}
-          {matches.map((option, index) => (
-            <button
-              key={option.id}
-              type="button"
-              onClick={() => commitMention(index)}
-              className={`oui:block oui:w-full oui:rounded-md oui:px-2 oui:py-1.5 oui:text-start oui:text-sm oui:hover:bg-[var(--color-bg-muted)] ${index === activeIndex ? 'oui:bg-[var(--color-bg-muted)]' : ''}`}
-            >
-              <Chip size="sm">@{option.label}</Chip>
-            </button>
-          ))}
+          <div id={active.listId} role="listbox" aria-label={t.label} hidden={matches.length === 0}>
+            {matches.map((option, index) => (
+              <button
+                key={option.id}
+                type="button"
+                id={active.optionId(index)}
+                role="option"
+                aria-selected={index === activeIndex}
+                tabIndex={-1}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => commitMention(index)}
+                className={`oui:block oui:w-full oui:rounded-md oui:px-2 oui:py-1.5 oui:text-start oui:text-sm oui:hover:bg-[var(--color-bg-muted)] ${index === activeIndex ? 'oui:bg-[var(--color-bg-muted)]' : ''}`}
+              >
+                <Chip size="sm">@{option.label}</Chip>
+              </button>
+            ))}
+          </div>
         </div>
       ) : null}
     </div>

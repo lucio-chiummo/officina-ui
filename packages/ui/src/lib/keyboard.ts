@@ -105,3 +105,12 @@ export function onMenuKeyDown(event: KeyboardEvent<HTMLElement>) {
     focusByLetter(event, selector);
   }
 }
+
+/**
+ * Keeps a key for the element that handled it, so that Escape closes a list and not also the
+ * dialog around it. Dialogs listen on the document, where React may listen too.
+ */
+export function keepKey(event: KeyboardEvent<HTMLElement>) {
+  event.stopPropagation();
+  event.nativeEvent.stopImmediatePropagation();
+}
