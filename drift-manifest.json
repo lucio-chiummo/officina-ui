@@ -29,6 +29,31 @@
       "empty",
       "items"
     ],
+    "AIConversation": [
+      "assistantName",
+      "busy",
+      "disclosure",
+      "emptyState",
+      "imageDomains",
+      "linkDomains",
+      "messages",
+      "onApprove",
+      "onDeny",
+      "onFeedback",
+      "onRetry",
+      "onSend",
+      "onStop",
+      "placeholder",
+      "suggestions"
+    ],
+    "AILabel": [
+      "label"
+    ],
+    "AIMarkdown": [
+      "children",
+      "imageDomains",
+      "linkDomains"
+    ],
     "AIPrompt": [
       "busy",
       "disabled",
@@ -59,6 +84,12 @@
     "AppBar": [
       "position",
       "tone"
+    ],
+    "ApprovalCard": [
+      "approval",
+      "destructive",
+      "onApprove",
+      "onDeny"
     ],
     "AreaChart": [
       "className",
@@ -1015,6 +1046,9 @@
       "value",
       "variant"
     ],
+    "ProgressSteps": [
+      "steps"
+    ],
     "PropertyItem": [
       "children",
       "divided",
@@ -1215,6 +1249,10 @@
       "onChange",
       "renderItem"
     ],
+    "SourceList": [
+      "linkDomains",
+      "sources"
+    ],
     "Sparkline": [
       "data",
       "fill",
@@ -1279,6 +1317,9 @@
     "StatusDot": [
       "pulse",
       "tone"
+    ],
+    "StatusIcon": [
+      "status"
     ],
     "StatusLabel": [
       "dot",
@@ -1385,6 +1426,10 @@
     "Toolbar": [
       "groups",
       "overflow"
+    ],
+    "ToolCall": [
+      "defaultOpen",
+      "tool"
     ],
     "Tooltip": [
       "align",

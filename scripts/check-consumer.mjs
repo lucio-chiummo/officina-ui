@@ -49,6 +49,7 @@ function write(path, content) {
 }
 
 const EXAMPLE = `import { Button } from '@officina/ui/button';
+import { AIConversation } from '@officina/ai';
 import { LineChart } from '@officina/charts';
 import { DataTable, ExportToolbar } from '@officina/data-grid';
 import { CodeEditor, Editor } from '@officina/editor';
@@ -77,6 +78,7 @@ export function Example() {
         {editors && <Editor value="<p>Rich text</p>" onChange={() => {}} />}
         {editors && <CodeEditor value="const answer = 42;" />}
         <ImageCropper src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" onCrop={() => {}} cropLabel="Crop photo" />
+        <AIConversation messages={[{ id: '1', role: 'assistant', parts: [{ type: 'text', text: '**Hello** from the assistant' }] }]} onSend={() => {}} />
         <LineChart data={[{ month: 'Jan', sales: 1 }, { month: 'Feb', sales: 2 }]} xKey="month" series={[{ dataKey: 'sales' }]} />
         <Scheduler events={[]} onEventsChange={() => {}} />
         <Modal open={open} onClose={() => setOpen(false)} title="Invite"><p id="modal-text">Hello</p></Modal>

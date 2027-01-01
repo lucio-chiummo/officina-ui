@@ -29,7 +29,7 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
 ## Conventions
 
 - `packages/ui` is the core, published as `@officina/ui`. Components with large
-  dependencies live in `packages/{charts,data-grid,editor,media,scheduler}/src/<Name>/`
+  dependencies live in `packages/{ai,charts,data-grid,editor,media,scheduler}/src/<Name>/`
   and are exported from `src/index.ts`. Those packages import the core only as
   `@officina/ui/<entry>`, with shared helpers in `@officina/ui/internal`. The core
   never imports them.

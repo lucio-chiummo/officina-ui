@@ -96,7 +96,7 @@ function checkImport(data: AgentData, node: ImportDeclaration, issues: Issue[]):
         `"${specifier}" is not an Officina module.` +
         (suggestions.length > 0
           ? ` Import from ${suggestions.map((s) => `"${s}"`).join(' and ')} instead.`
-          : ` Modules: "@officina/ui", "@officina/ui/<component>" such as "@officina/ui/button", "@officina/charts", "@officina/data-grid", "@officina/editor", "@officina/media", "@officina/scheduler".`),
+          : ` Modules: "@officina/ui", "@officina/ui/<component>" such as "@officina/ui/button", "@officina/ai", "@officina/charts", "@officina/data-grid", "@officina/editor", "@officina/media", "@officina/scheduler".`),
       ...where,
     });
     return;

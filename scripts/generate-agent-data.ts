@@ -18,7 +18,7 @@ import { entries } from '../packages/ui/scripts/entries.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_URL = 'https://officina-ui-docs.vercel.app';
-const SPLIT_PACKAGES = ['charts', 'data-grid', 'editor', 'media', 'scheduler'];
+const SPLIT_PACKAGES = ['ai', 'charts', 'data-grid', 'editor', 'media', 'scheduler'];
 
 type PropDoc = {
   name: string;

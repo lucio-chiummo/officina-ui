@@ -1,0 +1,119 @@
+---
+title: AIConversation
+description: Conversation with an AI assistant, with streamed answers, tool calls, approvals, sources and ratings.
+status: beta
+---
+
+import { AIConversationDemo } from '@/components/demos/ai-demo';
+
+`AIConversation` shows a conversation between a person and an AI assistant. It
+works with any model or protocol: you keep the messages in your state, and it
+shows them. For conversations between people, use [Chat](/docs/components/chat).
+
+## Example
+
+<Demo>
+  <AIConversationDemo />
+</Demo>
+
+```tsx
+import { AIConversation, type AIMessage } from '@officina/ai';
+import { useState } from 'react';
+
+function Assistant() {
+  const [messages, setMessages] = useState<AIMessage[]>([]);
+
+  const send = async (text: string) => {
+    const id = crypto.randomUUID();
+    setMessages((list) => [
+      ...list,
+      { id: `${id}-question`, role: 'user', parts: [{ type: 'text', text }] },
+      { id, role: 'assistant', status: 'streaming', parts: [] },
+    ]);
+    const update = (change: Partial<AIMessage>) =>
+      setMessages((list) => list.map((m) => (m.id === id ? { ...m, ...change } : m)));
+    try {
+      let answer = '';
+      for await (const chunk of streamAnswer(text)) {
+        answer += chunk;
+        update({ parts: [{ type: 'text', text: answer }] });
+      }
+      update({ status: 'done' });
+    } catch {
+      update({ status: 'error' });
+    }
+  };
+
+  return <AIConversation messages={messages} onSend={send} linkDomains={['example.com']} />;
+}
+```
+
+## Parts of a message
+
+A message has a list of `parts`, shown in order:
+
+| Part       | Shows                                                                |
+| ---------- | -------------------------------------------------------------------- |
+| `text`     | Markdown for answers, plain text for the user                        |
+| `steps`    | How far a longer task has got                                        |
+| `tool`     | A tool the agent used, with its input and result                     |
+| `approval` | An action that waits for the user, with an approve and a deny button |
+| `sources`  | What the answer is based on                                          |
+
+Each part is also a component, for use elsewhere: `AIMarkdown`, `ProgressSteps`,
+`ToolCall`, `ApprovalCard` and `SourceList`. `AILabel` marks any other content as
+made by AI.
+
+## Keep agents in check
+
+What a model writes can be influenced by anyone whose text it reads, such as the
+sender of an email it summarises. These defaults limit the harm:
+
+- **HTML** in answers is not rendered.
+- **Links** only work for the domains in `linkDomains`. Others show as text, with
+  their domain.
+- **Images** only load from the domains in `imageDomains`. Loading an image sends a
+  request, so an agent could use its address to leak data.
+- **Actions** wait for a click on an approval card, which never takes the focus by
+  itself.
+
+The card cannot protect you alone. Run the action in `onApprove` and nowhere else,
+check the user's permission on your server, and fill `details` with the values of
+the tool call, not with the model's description of it.
+
+## Accessibility
+
+- A notice above the conversation says that it is an AI, and each answer is
+  labelled. Change the notice with `disclosure`.
+- Screen readers hear an answer sentence by sentence while it arrives. Approvals
+  and errors are announced too.
+- The list follows the answer, unless the user scrolls up.
+- The input keeps its focus and stays usable while an answer arrives.
+
+## API
+
+<PropsTable name="AIConversation" />
+
+### ApprovalCard
+
+<PropsTable name="ApprovalCard" />
+
+### ToolCall
+
+<PropsTable name="ToolCall" />
+
+### ProgressSteps
+
+<PropsTable name="ProgressSteps" />
+
+### SourceList
+
+<PropsTable name="SourceList" />
+
+### AIMarkdown
+
+<PropsTable name="AIMarkdown" />
+
+### AILabel
+
+<PropsTable name="AILabel" />

@@ -91,7 +91,13 @@ export function Chat({
       )}
     >
       {/* Message list */}
-      <div className="oui:flex oui:flex-1 oui:flex-col oui:gap-4 oui:overflow-y-auto oui:p-4">
+      <div
+        role="log"
+        aria-label={t.history}
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrollable region needs it
+        tabIndex={0}
+        className="oui:flex oui:flex-1 oui:flex-col oui:gap-4 oui:overflow-y-auto oui:p-4 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:focus-visible:ring-inset"
+      >
         {messages.length === 0
           ? (emptyState ?? (
               <p className="oui:m-auto oui:text-sm oui:text-[var(--color-fg-subtle)]">{t.empty}</p>
@@ -132,7 +138,7 @@ export function Chat({
                     {msg.timestamp && (
                       <span className="oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
                         {formatTime(msg.timestamp, locale)}
-                        {msg.status === 'error' && ' · Failed'}
+                        {msg.status === 'error' && ` · ${t.failed}`}
                       </span>
                     )}
                   </div>

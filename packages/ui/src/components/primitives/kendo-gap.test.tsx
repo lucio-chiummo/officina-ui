@@ -237,6 +237,19 @@ describe('AIPrompt', () => {
     await user.type(textarea, 'hello');
     await user.keyboard('{Meta>}{Enter}{/Meta}');
     expect(onSubmit).not.toHaveBeenCalled();
+    // The text is there to send once the answer is complete.
+    expect(textarea).toHaveValue('hello');
+  });
+
+  it('keeps the focus in the input after sending and stopping', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<AIPrompt onSubmit={vi.fn()} />);
+    await user.type(screen.getByRole('textbox'), 'hello');
+    await user.click(screen.getByRole('button', { name: 'Send prompt' }));
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    rerender(<AIPrompt onSubmit={vi.fn()} busy onStop={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: 'Stop generating' }));
+    expect(screen.getByRole('textbox')).toHaveFocus();
   });
 });
 

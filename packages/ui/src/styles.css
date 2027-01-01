@@ -27,7 +27,12 @@
   --radius-2xl: var(--radius-2xl);
 }
 
-@plugin '@tailwindcss/typography';
+/* Its own name: an app that wraps Officina in `not-prose`, as the installation guide says, must not
+   switch off the styles of Markdown inside Officina. */
+@plugin '@tailwindcss/typography' {
+  /* prettier-ignore */
+  className: richtext;
+}
 
 @source './components';
 @source './lib';
