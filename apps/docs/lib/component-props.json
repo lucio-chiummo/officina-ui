@@ -105,6 +105,13 @@
         "description": "Menu alignment relative to the trigger. Defaults to `'end'`."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the menu container."
+      },
+      {
         "name": "icon",
         "type": "ReactNode",
         "required": false,
@@ -186,6 +193,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Supporting text under the title."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Optional heading at the top of the sheet."
       }
     ]
   },
@@ -448,6 +462,13 @@
         "description": "Show a close button that hides the alert."
       },
       {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Bold heading shown above the message."
+      },
+      {
         "name": "variant",
         "type": "\"info\" | \"success\" | \"warning\" | \"danger\" | null",
         "required": false,
@@ -480,6 +501,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Renders a single item."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the list container."
       },
       {
         "name": "itemClassName",
@@ -682,6 +710,27 @@
         "description": "Currently selected value, or null."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible name, when no `<label>` points at the input through `id`."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the combobox container."
+      },
+      {
         "name": "clearable",
         "type": "boolean",
         "required": false,
@@ -701,6 +750,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Message shown when no options match the query."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Explicit id for the input."
       },
       {
         "name": "invalid",
@@ -968,6 +1024,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Called when the dismiss button is clicked; omit to hide it."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Bold leading title."
       }
     ]
   },
@@ -1090,6 +1153,13 @@
     "name": "BorderBeam",
     "description": "Surface with a light that travels around its border — a premium accent for\nupsell cards, active states, and hero panels. The beam is purely decorative\nand pauses under `prefers-reduced-motion`.",
     "props": [
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "defaultValue": "var(--color-accent)",
+        "description": "Beam color. Defaults to the accent token."
+      },
       {
         "name": "duration",
         "type": "number",
@@ -1324,6 +1394,13 @@
         "description": "Slides to render, one per child."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the carousel container."
+      },
+      {
         "name": "options",
         "type": "Partial<OptionsType>",
         "required": false,
@@ -1411,11 +1488,32 @@
     "description": "",
     "props": [
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Name for screen readers, in place of the visible `label`."
+      },
+      {
         "name": "checked",
         "type": "boolean",
         "required": false,
         "defaultValue": null,
         "description": "Controlled checked state."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Initial checked state when uncontrolled."
       },
       {
         "name": "description",
@@ -1430,6 +1528,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Disable interaction and dim the control."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, also associates the label."
       },
       {
         "name": "indeterminate",
@@ -1499,6 +1604,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Currently selected option values (controlled)."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the group container."
       },
       {
         "name": "disabled",
@@ -1608,7 +1720,7 @@
         "type": "string",
         "required": false,
         "defaultValue": null,
-        "description": "Accessible label / centre caption."
+        "description": "Name for screen readers. The center shows the percentage."
       },
       {
         "name": "max",
@@ -1768,6 +1880,13 @@
         "description": "Collapsible content."
       },
       {
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "defaultValue": null,
+        "description": "Clickable header that toggles the panel."
+      },
+      {
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -1795,11 +1914,32 @@
         "description": "Selected color as a hex string (controlled)."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the picker container."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "required": false,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, applied to the trigger button."
       },
       {
         "name": "invalid",
@@ -1877,6 +2017,27 @@
         "description": "Currently selected value, or null."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible name, when no `<label>` points at the input through `id`."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the combobox container."
+      },
+      {
         "name": "clearable",
         "type": "boolean",
         "required": false,
@@ -1896,6 +2057,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Message shown when no options match the query."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Explicit id for the input."
       },
       {
         "name": "inputRef",
@@ -2042,6 +2210,13 @@
         "description": "Whether the dialog is visible (controlled)."
       },
       {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Dialog heading."
+      },
+      {
         "name": "cancelLabel",
         "type": "string",
         "required": false,
@@ -2101,6 +2276,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Menu entries."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Name of the menu for screen readers, such as \"Actions for this file\"."
       }
     ]
   },
@@ -2137,6 +2319,13 @@
         "description": ""
       },
       {
+        "name": "value",
+        "type": "string | number | readonly string[]",
+        "required": false,
+        "defaultValue": null,
+        "description": "String written to the clipboard on click."
+      },
+      {
         "name": "variant",
         "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"soft\" | \"danger\" | \"success\" | null",
         "required": false,
@@ -2155,6 +2344,13 @@
         "required": true,
         "defaultValue": null,
         "description": "The exact string written to the clipboard."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the field wrapper."
       },
       {
         "name": "copiedLabel",
@@ -2253,6 +2449,13 @@
         "description": "Current value, or null when empty."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
         "name": "ariaLabel",
         "type": "string",
         "required": false,
@@ -2265,6 +2468,13 @@
         "required": false,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "DOM id, e.g. for wiring to a `FormControl` / external `<label>`."
       },
       {
         "name": "invalid",
@@ -2396,7 +2606,7 @@
         "type": "number",
         "required": false,
         "defaultValue": null,
-        "description": "Rows per page; enables pagination when set."
+        "description": "Rows per page. Longer data gets page buttons."
       },
       {
         "name": "stickyHeader",
@@ -2530,11 +2740,32 @@
         "description": "Selected date, or `undefined` when empty (controlled).\nSelected start/end range, or `undefined` when empty (controlled)."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the field wrapper."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "required": false,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, also used to associate the label."
       },
       {
         "name": "invalid",
@@ -2629,7 +2860,7 @@
         "type": "string",
         "required": false,
         "defaultValue": null,
-        "description": "Placeholder when no range is set."
+        "description": "Text on the button while no range is set. Defaults to `label`."
       }
     ]
   },
@@ -2761,6 +2992,13 @@
         "description": "Selected start/end date-time range (controlled)."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the picker container."
+      },
+      {
         "name": "endLabel",
         "type": "string",
         "required": false,
@@ -2890,6 +3128,13 @@
         "description": "Whether the drawer is open (controlled)."
       },
       {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Drawer heading."
+      },
+      {
         "name": "description",
         "type": "string",
         "required": false,
@@ -2928,7 +3173,14 @@
         "type": "\"start\" | \"end\"",
         "required": false,
         "defaultValue": "end",
-        "description": "Menu alignment relative to the trigger. Defaults to `'start'`."
+        "description": "Menu alignment relative to the trigger. Defaults to `'end'`."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the menu panel."
       }
     ]
   },
@@ -2956,6 +3208,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Id of the selected node, or `undefined` when empty (controlled)."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the control wrapper."
       },
       {
         "name": "defaultExpandedIds",
@@ -3006,6 +3265,13 @@
         "description": "Editor content as an HTML string (controlled)."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the editor wrapper."
+      },
+      {
         "name": "placeholder",
         "type": "string",
         "required": false,
@@ -3018,6 +3284,13 @@
     "name": "EmptyState",
     "description": "",
     "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Headline describing the empty condition."
+      },
       {
         "name": "action",
         "type": "ReactNode",
@@ -3065,6 +3338,13 @@
         "required": false,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Heading. Defaults to \"Something went wrong\", in the language of `OfficinaProvider`."
       }
     ]
   },
@@ -3169,6 +3449,13 @@
         "description": "Visible field label."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the field wrapper."
+      },
+      {
         "name": "error",
         "type": "string",
         "required": false,
@@ -3181,6 +3468,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Helper text shown below the control."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Explicit id for the control; auto-generated when omitted."
       },
       {
         "name": "name",
@@ -3235,6 +3529,13 @@
         "required": true,
         "defaultValue": null,
         "description": "File name shown as the primary label."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the row container."
       },
       {
         "name": "error",
@@ -3313,6 +3614,13 @@
         "description": ""
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
         "name": "ariaLabel",
         "type": "string",
         "required": false,
@@ -3339,6 +3647,13 @@
         "required": false,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, applied to the focusable drop zone."
       },
       {
         "name": "invalid",
@@ -3485,6 +3800,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Label for the add-filter control."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the filter bar container."
       },
       {
         "name": "clearLabel",
@@ -3897,6 +4219,13 @@
         "description": "Current value to display."
       },
       {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Fill colour of the value arc/bar."
+      },
+      {
         "name": "formatValue",
         "type": "(value: number) => string",
         "required": false,
@@ -4113,7 +4442,7 @@
         "type": "ReactNode",
         "required": true,
         "defaultValue": null,
-        "description": "Card content shown on hover."
+        "description": "Card content shown on hover. May hold links and buttons: Tab moves from the trigger to them."
       },
       {
         "name": "trigger",
@@ -4143,6 +4472,13 @@
         "description": ""
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Defines a string value that labels the current element.\nAccessible label is mandatory for icon-only buttons.\n@see aria-labelledby."
+      },
+      {
         "name": "isLoading",
         "type": "boolean",
         "required": false,
@@ -4161,7 +4497,7 @@
         "type": "ReactNode",
         "required": false,
         "defaultValue": null,
-        "description": "Optional tooltip; falls back to `aria-label` when omitted."
+        "description": "Text shown on hover and focus. Without it there is no tooltip."
       },
       {
         "name": "tooltipSide",
@@ -4313,6 +4649,13 @@
         "description": "Alt text for the thumbnail."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the tile container."
+      },
+      {
         "name": "name",
         "type": "string",
         "required": false,
@@ -4406,7 +4749,7 @@
         "name": "loader",
         "type": "ReactNode",
         "required": false,
-        "defaultValue": "Loading...",
+        "defaultValue": null,
         "description": "Node shown while loading the next page."
       }
     ]
@@ -4463,6 +4806,13 @@
     "description": "",
     "props": [
       {
+        "name": "prefix",
+        "type": "ReactNode",
+        "required": false,
+        "defaultValue": null,
+        "description": "Leading addon rendered before the input (icon, label, unit)."
+      },
+      {
         "name": "suffix",
         "type": "ReactNode",
         "required": false,
@@ -4494,7 +4844,7 @@
         "type": "boolean",
         "required": false,
         "defaultValue": "true",
-        "description": "Expand all nodes on first render."
+        "description": "Expand the top level on first render. Nested levels start closed."
       }
     ]
   },
@@ -4678,6 +5028,13 @@
         "description": "When provided, wraps the children in a positioned container and overlays\nthem. When omitted, renders only the overlay (parent must be `relative`)."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the overlay container."
+      },
+      {
         "name": "label",
         "type": "ReactNode",
         "required": false,
@@ -4777,11 +5134,25 @@
         "description": "Current (masked) value."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible name when no visible label is present."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "required": false,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Overrides the auto-generated id (e.g. to pair with `FormControl`)."
       },
       {
         "name": "invalid",
@@ -4864,6 +5235,13 @@
         "description": "Text label for the menu trigger."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the menu container."
+      },
+      {
         "name": "footer",
         "type": "ReactNode",
         "required": false,
@@ -4896,6 +5274,27 @@
         "required": true,
         "defaultValue": null,
         "description": "Current text value, including any\n@ -mentions."
+      },
+      {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id of an element that describes the field, such as help text."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible name, when no `<label>` points at the field."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, for a `<label htmlFor>`."
       },
       {
         "name": "placeholder",
@@ -4950,6 +5349,13 @@
     "name": "Meter",
     "description": "Usage/quota meter for dashboards — single fill or stacked segments. Uses the\nnative `meter` ARIA role so assistive tech reads progress correctly.",
     "props": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible name when no visible `label` is provided."
+      },
       {
         "name": "label",
         "type": "ReactNode",
@@ -5039,6 +5445,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Supporting text rendered under the title."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "required": false,
+        "defaultValue": null,
+        "description": "Heading shown at the top of the dialog."
       }
     ]
   },
@@ -5164,6 +5577,13 @@
         "description": "Currently selected values."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
         "name": "chipsClassName",
         "type": "string",
         "required": false,
@@ -5190,6 +5610,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Message shown when no options match."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, applied to the trigger button."
       },
       {
         "name": "invalid",
@@ -5261,6 +5688,13 @@
         "description": "Selected date, or `undefined` when empty (controlled).\nSelected start/end range, or `undefined` when empty (controlled)."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the calendar container."
+      },
+      {
         "name": "locale",
         "type": "Locale",
         "required": false,
@@ -5320,6 +5754,13 @@
     "name": "NotificationCard",
     "description": "",
     "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Notification headline."
+      },
       {
         "name": "actions",
         "type": "ReactNode",
@@ -5438,6 +5879,13 @@
         "description": "Current value, or null when empty."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
         "name": "ariaLabel",
         "type": "string",
         "required": false,
@@ -5450,6 +5898,13 @@
         "required": false,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "DOM id, e.g. for wiring to a `FormControl` / external `<label>`."
       },
       {
         "name": "invalid",
@@ -5492,6 +5947,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Number of decimal places to enforce."
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Prefix shown inside the field (e.g. \"$\")."
       },
       {
         "name": "required",
@@ -5554,6 +6016,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Translations of the built-in text, such as `{ pagination: { next: 'Weiter' } }`. What you leave out stays as it was."
+      },
+      {
+        "name": "nonce",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Nonce for the `<style>` tags that `Editor` and `CodeEditor` insert, when a content security policy requires one."
       }
     ]
   },
@@ -5621,6 +6090,13 @@
     "description": "",
     "props": [
       {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Page title shown as the heading."
+      },
+      {
         "name": "actions",
         "type": "ReactNode",
         "required": false,
@@ -5633,6 +6109,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Breadcrumb trail rendered above the title."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the header container."
       },
       {
         "name": "description",
@@ -5660,6 +6143,13 @@
         "required": false,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Heading of the section."
       }
     ]
   },
@@ -5866,6 +6356,27 @@
     "description": "",
     "props": [
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible name of the number field, when no `<label>` points at it through `id`."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, applied to the underlying input."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "required": false,
@@ -5941,11 +6452,25 @@
         "description": "Current code value."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the slot container."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "required": false,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, applied to the underlying input."
       },
       {
         "name": "invalid",
@@ -5994,6 +6519,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Media source URL."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the player element."
       },
       {
         "name": "controls",
@@ -6327,7 +6859,7 @@
         "type": "number",
         "required": false,
         "defaultValue": "160",
-        "description": "Module size in pixels."
+        "description": "Width and height of the code in pixels."
       }
     ]
   },
@@ -6391,11 +6923,39 @@
         "description": "Currently selected value."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible name when no visible label is present."
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id of the element that labels the group."
+      },
+      {
         "name": "columns",
         "type": "1 | 2 | 3 | 4",
         "required": false,
         "defaultValue": null,
         "description": "Lay cards out as a fixed-column grid instead of wrapping rows."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, e.g. for wiring to a `FormControl` / external `<label>`."
       },
       {
         "name": "invalid",
@@ -6451,6 +7011,34 @@
         "required": true,
         "defaultValue": null,
         "description": "Currently selected value."
+      },
+      {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible name when no visible label is present."
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id of the element that labels the group."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, e.g. for wiring to a `FormControl` / external `<label>`."
       },
       {
         "name": "invalid",
@@ -6563,6 +7151,13 @@
         "description": "Current [start, end] values."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -6575,6 +7170,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Format thumb/value captions (e.g. add a unit or currency)."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, e.g. for wiring to a `FormControl` / external `<label>`."
       },
       {
         "name": "invalid",
@@ -6637,6 +7239,20 @@
         "required": true,
         "defaultValue": null,
         "description": "Current rating value."
+      },
+      {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, applied to the rating group."
       },
       {
         "name": "invalid",
@@ -6703,14 +7319,14 @@
         "type": "\"horizontal\" | \"vertical\"",
         "required": true,
         "defaultValue": null,
-        "description": ""
+        "description": "Axis the panels are laid out along."
       },
       {
         "name": "autoSaveId",
         "type": "string",
         "required": false,
         "defaultValue": null,
-        "description": ""
+        "description": "Keeps the sizes the user chooses in `localStorage`, under this name. Use a different one for each layout."
       }
     ]
   },
@@ -6718,6 +7334,13 @@
     "name": "Ripple",
     "description": "Wraps interactive content with a material-style click ripple. Decorative and\nskipped under `prefers-reduced-motion`. Keep it around buttons, list rows, or\nany pressable surface.",
     "props": [
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "defaultValue": "currentColor",
+        "description": "Ripple color. Defaults to a translucent current-color tint."
+      },
       {
         "name": "disabled",
         "type": "boolean",
@@ -6739,6 +7362,13 @@
         "description": "Row actions; the first `max` show inline, the rest fold into a menu."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the actions container."
+      },
+      {
         "name": "max",
         "type": "number",
         "required": false,
@@ -6757,7 +7387,7 @@
         "type": "\"sm\" | \"md\"",
         "required": false,
         "defaultValue": "sm",
-        "description": "Size of the action buttons. Defaults to `'md'`."
+        "description": "Size of the action buttons. Defaults to `'sm'`."
       }
     ]
   },
@@ -6833,6 +7463,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Id of the active saved view, or null (controlled)."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the container."
       },
       {
         "name": "onShare",
@@ -6936,6 +7573,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Called with the next events array after a drag, resize, or edit."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the calendar container."
       },
       {
         "name": "defaultDate",
@@ -7096,6 +7740,13 @@
         "description": "Current search text (controlled)."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the input wrapper."
+      },
+      {
         "name": "debounceMs",
         "type": "number",
         "required": false,
@@ -7216,6 +7867,13 @@
         "required": true,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Heading shown at the top of the sheet."
       }
     ]
   },
@@ -7325,6 +7983,13 @@
         "description": "Current thumb value(s). One entry per thumb."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -7337,6 +8002,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Format a raw value for display (e.g. add a \"$\")."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, e.g. for wiring to a `FormControl` / external `<label>`."
       },
       {
         "name": "invalid",
@@ -7439,6 +8111,20 @@
         "required": true,
         "defaultValue": null,
         "description": "Series values to plot."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible description of the trend."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "defaultValue": "var(--color-accent)",
+        "description": "Stroke/bar colour."
       },
       {
         "name": "fill",
@@ -7877,6 +8563,13 @@
         "description": "Ordered steps to render."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the stepper container."
+      },
+      {
         "name": "onStepClick",
         "type": "(index: number) => void",
         "required": false,
@@ -7925,6 +8618,20 @@
         "description": "Append a native color input for arbitrary values."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible label for the swatch group."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the picker container."
+      },
+      {
         "name": "size",
         "type": "\"sm\" | \"md\"",
         "required": false,
@@ -7938,11 +8645,39 @@
     "description": "",
     "props": [
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Name for screen readers, in place of the visible `label`."
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id of an external element labelling the switch."
+      },
+      {
         "name": "checked",
         "type": "boolean",
         "required": false,
         "defaultValue": null,
         "description": "Controlled on/off state."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Initial state when uncontrolled."
       },
       {
         "name": "description",
@@ -7957,6 +8692,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Disable interaction and dim the control."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, also used to associate the label."
       },
       {
         "name": "invalid",
@@ -8021,11 +8763,32 @@
         "description": "Values of the switches currently on (controlled)."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible label for the group."
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id of an element labelling the group."
+      },
+      {
         "name": "bordered",
         "type": "boolean",
         "required": false,
         "defaultValue": "true",
         "description": "Wrap each row in a bordered settings panel."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the group container."
       },
       {
         "name": "disabled",
@@ -8197,6 +8960,20 @@
         "description": "Current list of tags."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible name, when no `<label>` points at the input through `id`."
+      },
+      {
         "name": "delimiter",
         "type": "RegExp",
         "required": false,
@@ -8209,6 +8986,13 @@
         "required": false,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, applied to the underlying text input."
       },
       {
         "name": "invalid",
@@ -8454,6 +9238,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Accessible label for the group (maps to `aria-label`)."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the toggle container."
       }
     ]
   },
@@ -8467,6 +9258,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Control groups; each inner array renders as a divided cluster."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Name of the toolbar for screen readers, such as \"Text formatting\"."
       },
       {
         "name": "overflow",
@@ -8507,6 +9305,13 @@
         "required": true,
         "defaultValue": null,
         "description": "The single trigger element the tooltip is attached to."
+      },
+      {
+        "name": "content",
+        "type": "ReactNode",
+        "required": true,
+        "defaultValue": null,
+        "description": "Tooltip body shown on hover/focus."
       },
       {
         "name": "align",
@@ -8612,6 +9417,13 @@
         "description": "Hierarchical row data; each row may carry nested children."
       },
       {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the tree container."
+      },
+      {
         "name": "defaultExpandAll",
         "type": "boolean",
         "required": false,
@@ -8685,6 +9497,20 @@
         "required": true,
         "defaultValue": null,
         "description": "Hierarchical nodes to render."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Name of the tree for screen readers, such as \"Folders\"."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the tree container."
       },
       {
         "name": "defaultExpandedIds",
@@ -8880,6 +9706,20 @@
         "required": true,
         "defaultValue": null,
         "description": "Whether the window is open (controlled)."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "defaultValue": null,
+        "description": "Window title bar content."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the window container."
       },
       {
         "name": "initialPosition",
