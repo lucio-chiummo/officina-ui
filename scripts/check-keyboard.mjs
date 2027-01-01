@@ -690,6 +690,8 @@ const SCENARIOS = {
     await eventually(async () =>
       assert.ok((await focused(page)).inDialog, 'focus moves into the step'),
     );
+    // driver.js ignores keys while it moves to a step, which takes 400 ms.
+    await page.waitForTimeout(500);
     await page.keyboard.press('ArrowRight');
     await eventually(async () =>
       assert.equal(await page.getByRole('dialog', { name: 'All set' }).count(), 1),
