@@ -24,7 +24,7 @@ export function ErrorState({ title: titleProp, message, retry, className }: Erro
     >
       <h3 className="oui:text-sm oui:font-semibold oui:text-[var(--color-danger-fg)]">{title}</h3>
       {message ? (
-        <p className="oui:max-w-md oui:text-sm oui:text-[var(--color-danger)]">{message}</p>
+        <p className="oui:max-w-md oui:text-sm oui:text-[var(--color-danger-fg)]">{message}</p>
       ) : null}
       {retry}
     </div>

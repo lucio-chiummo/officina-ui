@@ -24,7 +24,7 @@ export function Calendar({ className, style, locale, messages, ...props }: Calen
   return (
     <div
       className={cn(
-        'oui:min-h-[520px] oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
+        'officina-calendar oui:min-h-[520px] oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
         className,
       )}
       style={style}

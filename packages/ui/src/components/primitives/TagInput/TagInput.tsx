@@ -30,6 +30,8 @@ export type TagInputProps = {
   invalid?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Accessible name, when no `<label>` points at the input through `id`. */
+  'aria-label'?: string;
   onBlur?: FocusEventHandler<HTMLInputElement>;
   onFocus?: FocusEventHandler<HTMLInputElement>;
 };
@@ -50,6 +52,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
     required,
     invalid,
     'aria-describedby': ariaDescribedBy,
+    'aria-label': ariaLabel,
     onBlur,
     onFocus,
   },
@@ -104,6 +107,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
           aria-required={required ? true : undefined}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={ariaDescribedBy}
+          aria-label={ariaLabel}
           placeholder={value.length ? undefined : placeholder}
           onChange={(event) => {
             const next = event.target.value;

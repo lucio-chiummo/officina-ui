@@ -8,6 +8,8 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { useMessages } from '@lib/i18n/context';
+import { sortableListText } from '@lib/i18n/messages';
 import { GripVertical } from 'lucide-react';
 
 export type SortableListProps<T extends { id: string }> = {
@@ -26,6 +28,7 @@ function SortableRow<T extends { id: string }>({
   item: T;
   renderItem: (item: T) => ReactNode;
 }) {
+  const t = useMessages('sortableList', sortableListText);
   const sortable = useSortable({ id: item.id });
   return (
     <div
@@ -41,6 +44,7 @@ function SortableRow<T extends { id: string }>({
         ref={sortable.setActivatorNodeRef}
         {...sortable.attributes}
         {...sortable.listeners}
+        aria-label={t.handle}
         className="oui:cursor-grab oui:text-[var(--color-fg-subtle)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
       >
         <GripVertical className="oui:size-4" />

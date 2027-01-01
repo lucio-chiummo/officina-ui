@@ -84,10 +84,10 @@ export function ToggleButtonDemo() {
   const [italic, setItalic] = useState(false);
   return (
     <div className="flex items-center gap-2">
-      <ToggleButton pressed={bold} onPressedChange={setBold} size="icon-sm">
+      <ToggleButton pressed={bold} onPressedChange={setBold} size="icon-sm" aria-label="Bold">
         <Bold className="size-4" />
       </ToggleButton>
-      <ToggleButton pressed={italic} onPressedChange={setItalic} size="icon-sm">
+      <ToggleButton pressed={italic} onPressedChange={setItalic} size="icon-sm" aria-label="Italic">
         <Italic className="size-4" />
       </ToggleButton>
     </div>
@@ -183,10 +183,10 @@ export function ToolbarDemo() {
     <Toolbar
       groups={[
         [
-          <Button key="b" variant="ghost" size="icon-sm">
+          <Button key="b" variant="ghost" size="icon-sm" aria-label="Bold">
             <Bold className="size-4" />
           </Button>,
-          <Button key="i" variant="ghost" size="icon-sm">
+          <Button key="i" variant="ghost" size="icon-sm" aria-label="Italic">
             <Italic className="size-4" />
           </Button>,
         ],

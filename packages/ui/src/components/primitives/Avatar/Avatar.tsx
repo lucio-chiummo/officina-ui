@@ -153,10 +153,12 @@ export function AvatarStack({
       {overflow > 0 && (
         <span
           className={cn(
-            'oui:-ms-2 oui:inline-flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:font-semibold oui:text-[var(--color-fg-muted)]',
+            'oui:-ms-2 oui:inline-flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:font-semibold',
             ring,
             'oui:ring-[var(--color-bg-base)]',
             avatarVariants({ size }),
+            // After the variants, whose white text is for coloured initials.
+            'oui:text-[var(--color-fg-muted)]',
             'oui:text-[10px]',
           )}
         >
@@ -209,10 +211,12 @@ export function AvatarGroup({
       {overflow > 0 && (
         <span
           className={cn(
-            'oui:-ms-2 oui:inline-flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:font-semibold oui:text-[var(--color-fg-muted)]',
+            'oui:-ms-2 oui:inline-flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:font-semibold',
             ring,
             'oui:ring-[var(--color-bg-base)]',
             avatarVariants({ size }),
+            // After the variants, whose white text is for coloured initials.
+            'oui:text-[var(--color-fg-muted)]',
             'oui:text-[10px]',
           )}
         >

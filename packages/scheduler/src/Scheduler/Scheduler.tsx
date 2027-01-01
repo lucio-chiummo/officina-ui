@@ -126,7 +126,7 @@ export function Scheduler({
   return (
     <div
       className={cn(
-        'oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
+        'officina-calendar oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
         className,
       )}
       style={{ minHeight }}

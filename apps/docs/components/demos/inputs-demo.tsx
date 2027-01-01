@@ -75,8 +75,13 @@ export function TextareaDemo() {
   const [notes, setNotes] = useState('Release notes for v1.0');
   return (
     <div className="grid w-full gap-3">
-      <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
-      <Textarea value="Read-only changelog entry" readOnly rows={2} />
+      <Textarea
+        value={notes}
+        onChange={(e) => setNotes(e.target.value)}
+        rows={3}
+        aria-label="Notes"
+      />
+      <Textarea value="Read-only changelog entry" readOnly rows={2} aria-label="Changelog" />
     </div>
   );
 }
@@ -89,6 +94,7 @@ export function TextareaAutosizeDemo() {
       minRows={2}
       maxRows={5}
       onChange={(e) => setValue(e.target.value)}
+      aria-label="Message"
     />
   );
 }
@@ -97,8 +103,15 @@ export function NumberInputDemo() {
   const [num, setNum] = useState<number | null>(20);
   return (
     <div className="grid w-full gap-3 md:grid-cols-2">
-      <NumberInput value={num} onChange={setNum} min={0} max={100} suffix="%" />
-      <NumberInput value={8} onChange={() => {}} min={0} max={100} disabled />
+      <NumberInput
+        value={num}
+        onChange={setNum}
+        min={0}
+        max={100}
+        suffix="%"
+        ariaLabel="Discount"
+      />
+      <NumberInput value={8} onChange={() => {}} min={0} max={100} disabled ariaLabel="Seats" />
     </div>
   );
 }
@@ -129,11 +142,17 @@ export function PasswordInputDemo() {
   const [confirm, setConfirm] = useState('');
   return (
     <div className="grid w-full gap-3 md:grid-cols-2">
-      <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} showStrength />
+      <PasswordInput
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        showStrength
+        aria-label="Password"
+      />
       <PasswordInput
         value={confirm}
         onChange={(e) => setConfirm(e.target.value)}
         placeholder="Confirm password"
+        aria-label="Confirm password"
       />
     </div>
   );
@@ -144,8 +163,13 @@ export function CurrencyInputDemo() {
   const [eur, setEur] = useState<number | null>(2499);
   return (
     <div className="grid w-full gap-3 md:grid-cols-2">
-      <CurrencyInput value={currency} onChange={setCurrency} currency="USD" />
-      <CurrencyInput value={eur} onChange={setEur} currency="EUR" />
+      <CurrencyInput
+        value={currency}
+        onChange={setCurrency}
+        currency="USD"
+        ariaLabel="Price in US dollars"
+      />
+      <CurrencyInput value={eur} onChange={setEur} currency="EUR" ariaLabel="Price in euros" />
     </div>
   );
 }
@@ -168,6 +192,7 @@ export function TagInputDemo() {
       value={tags}
       onChange={setTags}
       placeholder="Add tag"
+      aria-label="Tags"
       suggestions={['react', 'router', 'table']}
     />
   );
@@ -280,8 +305,20 @@ export function ComboboxDemo() {
   const [value, setValue] = useState<string | null>(null);
   return (
     <div className="grid w-full gap-3 md:grid-cols-2">
-      <Combobox options={statusOptions} value={value} onChange={setValue} placeholder="Status" />
-      <Combobox options={statusOptions} value="live" onChange={() => {}} disabled />
+      <Combobox
+        options={statusOptions}
+        value={value}
+        onChange={setValue}
+        placeholder="Status"
+        aria-label="Status"
+      />
+      <Combobox
+        options={statusOptions}
+        value="live"
+        onChange={() => {}}
+        disabled
+        aria-label="Status (locked)"
+      />
     </div>
   );
 }
@@ -303,11 +340,11 @@ export function SelectDemo() {
   const [value, setValue] = useState('draft');
   return (
     <div className="grid w-full gap-3 md:grid-cols-2">
-      <Select value={value} onChange={(e) => setValue(e.target.value)}>
+      <Select value={value} onChange={(e) => setValue(e.target.value)} aria-label="Status">
         <option value="draft">Draft</option>
         <option value="live">Live</option>
       </Select>
-      <Select defaultValue="live" disabled>
+      <Select defaultValue="live" disabled aria-label="Status (locked)">
         <option value="draft">Draft</option>
         <option value="live">Live</option>
       </Select>
@@ -366,6 +403,7 @@ export function MentionInputDemo() {
     <MentionInput
       value={value}
       onChange={setValue}
+      aria-label="Comment"
       options={[
         { id: '1', label: 'Lucio' },
         { id: '2', label: 'Officina Bot' },

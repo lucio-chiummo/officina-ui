@@ -1,0 +1,84 @@
+/*
+ * react-big-calendar ships fixed light colours, outside any cascade layer, so
+ * Officina's layered styles cannot override them: in the dark theme its toolbar
+ * text had 1.5:1 contrast. These rules give Calendar and Scheduler the design
+ * tokens instead, so they follow every theme.
+ *
+ * :is() takes the specificity of its strongest argument. No element has the id,
+ * but it lifts every rule above react-big-calendar's, whichever loads first.
+ */
+:is(.officina-calendar, #officina-calendar-specificity) {
+  color: var(--color-fg-base);
+
+  & [class*='rbc-'] {
+    border-color: var(--color-border);
+  }
+  & .rbc-day-slot .rbc-time-slot {
+    border-top-color: var(--color-border-subtle);
+  }
+
+  & .rbc-toolbar button {
+    color: var(--color-fg-base);
+    background: var(--color-bg-base);
+    border-color: var(--color-border-strong);
+  }
+  & .rbc-toolbar button:hover,
+  & .rbc-toolbar button:focus {
+    color: var(--color-fg-base);
+    background: var(--color-bg-muted);
+    border-color: var(--color-border-strong);
+  }
+  & .rbc-toolbar button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  & .rbc-toolbar button:active,
+  & .rbc-toolbar button.rbc-active {
+    color: var(--color-accent-fg);
+    background: var(--color-accent-subtle);
+    border-color: var(--color-accent);
+    box-shadow: none;
+  }
+
+  & .rbc-off-range {
+    color: var(--color-fg-subtle);
+  }
+  & .rbc-off-range-bg {
+    background: var(--color-bg-subtle);
+  }
+  & .rbc-today {
+    background: var(--color-accent-subtle);
+  }
+  & .rbc-selected-cell,
+  & .rbc-slot-selection {
+    color: var(--color-fg-base);
+    background: var(--color-accent-muted);
+  }
+
+  & .rbc-event,
+  & .rbc-day-slot .rbc-background-event {
+    color: var(--color-accent-contrast);
+    background: var(--color-accent);
+  }
+  & .rbc-event.rbc-selected,
+  & .rbc-day-slot .rbc-selected.rbc-background-event {
+    background: var(--color-accent-hover);
+  }
+  & .rbc-event:focus,
+  & .rbc-day-slot .rbc-background-event:focus {
+    outline: 2px solid var(--color-fg-base);
+  }
+  & .rbc-show-more {
+    color: var(--color-accent-fg);
+    background: transparent;
+  }
+  & .rbc-current-time-indicator {
+    background: var(--color-danger);
+  }
+  & .rbc-overlay {
+    color: var(--color-fg-base);
+    background: var(--color-bg-base);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-lg);
+  }
+}

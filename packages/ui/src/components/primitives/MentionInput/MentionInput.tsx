@@ -15,9 +15,23 @@ export type MentionInputProps = {
   options: MentionOption[];
   /** Placeholder text when empty. */
   placeholder?: string;
+  /** Element id, for a `<label htmlFor>`. */
+  id?: string;
+  /** Accessible name, when no `<label>` points at the field. */
+  'aria-label'?: string;
+  /** Id of an element that describes the field, such as help text. */
+  'aria-describedby'?: string;
 };
 
-export function MentionInput({ value, onChange, options, placeholder }: MentionInputProps) {
+export function MentionInput({
+  value,
+  onChange,
+  options,
+  placeholder,
+  id,
+  'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
+}: MentionInputProps) {
   const t = useMessages('mentionInput', mentionInputText);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -38,6 +52,9 @@ export function MentionInput({ value, onChange, options, placeholder }: MentionI
   return (
     <div className="oui:relative">
       <textarea
+        id={id}
+        aria-label={ariaLabel}
+        aria-describedby={ariaDescribedBy}
         value={value}
         placeholder={placeholder}
         onChange={(event) => {

@@ -94,8 +94,10 @@ export function ListItemContent({
 
 export function ListDivider({ className, ...props }: ComponentPropsWithoutRef<'li'>) {
   return (
+    // A separator role would stop it being a list item, which a list may only hold:
+    // the line is decorative, so it stays out of the accessibility tree instead.
     <li
-      role="separator"
+      aria-hidden="true"
       {...props}
       className={cn('oui:my-1 oui:h-px oui:bg-[var(--color-border)]', className)}
     />

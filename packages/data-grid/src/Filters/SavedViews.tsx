@@ -128,6 +128,7 @@ function LegacySavedViews({
         value={value}
         onChange={(id) => onChange(views.find((view) => view.id === id) ?? null)}
         {...(placeholder ? { placeholder } : {})}
+        aria-label={t.label}
       />
       <Button
         variant="secondary"
@@ -290,6 +291,7 @@ function ContextSavedViews({
             setActiveViewId(view.id);
           }}
           placeholder={t.label}
+          aria-label={t.label}
         />
         <Button variant="secondary" size="sm" onClick={saveAs}>
           <Save className="oui:size-4" />

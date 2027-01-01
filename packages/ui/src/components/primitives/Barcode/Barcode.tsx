@@ -22,7 +22,8 @@ export function Barcode({ value, height = 72, className }: BarcodeProps) {
   return (
     <div
       className={cn(
-        'oui:inline-flex oui:flex-col oui:items-center oui:gap-2 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
+        // Always black on white, in every theme: scanners need dark bars on a light quiet zone.
+        'oui:inline-flex oui:flex-col oui:items-center oui:gap-2 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-white oui:p-3',
         className,
       )}
     >

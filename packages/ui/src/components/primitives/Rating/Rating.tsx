@@ -96,9 +96,12 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       {Array.from({ length: max }, (_, index) => index + 1).map((star) => {
         const active = value >= star;
         return (
+          // The slider takes the keyboard and announces the value, so the stars are for
+          // the mouse only: hidden from assistive technology and out of the tab order.
           <button
             key={`star-${String(star)}`}
             type="button"
+            aria-hidden="true"
             disabled={!interactive}
             onClick={() => {
               if (!interactive) return;
@@ -108,7 +111,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
               'oui:text-[var(--color-warning)]',
               interactive ? 'oui:cursor-pointer' : 'oui:cursor-default',
             )}
-            tabIndex={interactive ? 0 : -1}
+            tabIndex={-1}
           >
             <Star className={starSize[size]} fill={active ? 'currentColor' : 'none'} />
           </button>

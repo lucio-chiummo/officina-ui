@@ -167,7 +167,7 @@ export function MultiColumnCombobox({
           id={`${id}-grid`}
           role="grid"
           aria-label={label ?? 'Options'}
-          className="oui:absolute oui:top-full oui:end-0 oui:start-0 oui:z-30 oui:mt-1 oui:max-h-72 oui:overflow-auto oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-md)]"
+          className="oui:absolute oui:start-0 oui:end-0 oui:top-full oui:z-30 oui:mt-1 oui:max-h-72 oui:overflow-auto oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-md)]"
         >
           <table className="oui:w-full oui:border-collapse oui:text-sm">
             <thead className="oui:sticky oui:top-0 oui:bg-[var(--color-bg-subtle)]">
