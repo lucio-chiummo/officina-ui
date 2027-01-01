@@ -95,6 +95,7 @@ export const aiPromptText = {
   label: 'AI prompt',
   placeholder: 'Ask anything…',
   generating: 'Generating…',
+  done: 'The answer is ready.',
   hint: 'Cmd/Ctrl + Enter to send',
   send: 'Send prompt',
   stop: 'Stop generating',
@@ -130,6 +131,37 @@ export const carouselText = {
   previous: 'Previous slide',
   next: 'Next slide',
   goTo: (slide: number) => `Go to slide ${slide}`,
+  position: (slide: number, total: number) => `Slide ${slide} of ${total}`,
+};
+
+/** Names of charts, and of the columns in the tables they have for screen readers. */
+export const chartText = {
+  line: 'Line chart',
+  bar: 'Bar chart',
+  area: 'Area chart',
+  pie: 'Pie chart',
+  radar: 'Radar chart',
+  gauge: 'Gauge',
+  heatmap: 'Heatmap',
+  scatter: 'Scatter chart',
+  funnel: 'Funnel chart',
+  treemap: 'Treemap',
+  waterfall: 'Waterfall chart',
+  sankey: 'Sankey diagram',
+  candlestick: 'Candlestick chart',
+  category: 'Category',
+  name: 'Name',
+  value: 'Value',
+  size: 'Size',
+  from: 'From',
+  to: 'To',
+  date: 'Date',
+  open: 'Open',
+  close: 'Close',
+  low: 'Low',
+  high: 'High',
+  volume: 'Volume',
+  moreRows: (count: number) => `${count} more rows are not listed.`,
 };
 
 export const chatText = {
@@ -141,7 +173,10 @@ export const chatText = {
   send: 'Send message',
 };
 
-export const codeEditorText = { label: 'Code editor' };
+export const codeEditorText = {
+  label: 'Code editor',
+  leaveHint: 'Press Escape, then Tab, to leave the editor.',
+};
 
 export const colorPickerText = {
   current: (value: string) => `Color: ${value}`,
@@ -149,7 +184,12 @@ export const colorPickerText = {
   pick: (color: string) => `Select ${color}`,
 };
 
-export const comboboxText = { toggle: 'Toggle', clearSelection: 'Clear selection' };
+export const comboboxText = {
+  toggle: 'Toggle',
+  clearSelection: 'Clear selection',
+  /** In `AsyncSelect`, before it searches. */
+  minChars: (count: number) => `Type at least ${count} characters`,
+};
 
 export const commandPaletteText = {
   label: 'Command palette',
@@ -168,7 +208,11 @@ export const confirmDialogText = {
     createElement(Fragment, null, 'Type ', word, ' to confirm'),
 };
 
-export const countdownText = { done: 'Done' };
+export const countdownText = {
+  done: 'Done',
+  left: (days: number, hours: number, minutes: number, seconds: number) =>
+    `${days}d ${hours}h ${minutes}m ${seconds}s`,
+};
 
 export const dataTableText = {
   empty: 'No results',
@@ -191,6 +235,8 @@ export const editorText = {
   italic: 'Italic',
   bulletList: 'Bullet list',
   numberedList: 'Numbered list',
+  /** On the two list buttons, after a bullet or a number. */
+  list: 'List',
   quote: 'Quote',
   link: 'Link',
 };
@@ -203,6 +249,8 @@ export const fileUploadText = {
   drop: 'Drop files here...',
   uploaded: 'Uploaded',
   failed: 'Failed',
+  removeFile: (name: string) => `Remove ${name}`,
+  retryFile: (name: string) => `Retry ${name}`,
 };
 
 export const filtersText = {
@@ -269,7 +317,10 @@ export const filtersText = {
   yes: 'Yes',
 };
 
-export const ganttText = { empty: 'No tasks' };
+export const ganttText = {
+  empty: 'No tasks',
+  days: (count: number) => (count === 1 ? '1 day' : `${count} days`),
+};
 
 export const gaugeText = { label: 'Gauge' };
 
@@ -301,6 +352,13 @@ export const notificationCenterText = {
   markAllRead: 'Mark all read',
   seeAll: 'See all notifications',
   seeAllCount: (count: number) => `See all ${count} notifications`,
+  empty: 'All caught up!',
+  unread: (count: number) => `${count} unread`,
+  isUnread: 'Unread',
+  justNow: 'just now',
+  minutesAgo: (minutes: number) => `${minutes}m ago`,
+  hoursAgo: (hours: number) => `${hours}h ago`,
+  daysAgo: (days: number) => `${days}d ago`,
 };
 
 export const numberInputText = { increment: 'Increment', decrement: 'Decrement' };
@@ -324,6 +382,7 @@ export const savedViewsText = {
   pinned: 'Pinned filter views',
   save: 'Save',
   saveAs: 'Save as...',
+  saveAsPrompt: 'Save view as',
   update: 'Update view',
   share: 'Share view',
   pin: 'Pin view',
@@ -376,7 +435,13 @@ export const windowText = {
   restore: 'Restore window',
 };
 
-export const wizardText = { next: 'Next', back: 'Back', finish: 'Finish' };
+export const wizardText = {
+  next: 'Next',
+  back: 'Back',
+  finish: 'Finish',
+  wait: 'Please wait…',
+  step: (step: number, total: number, label: string) => `Step ${step} of ${total}: ${label}`,
+};
 
 /** All the English text, by group. */
 export const en = {
@@ -390,6 +455,7 @@ export const en = {
   breadcrumb: breadcrumbText,
   calendar: calendarText,
   carousel: carouselText,
+  chart: chartText,
   chat: chatText,
   codeEditor: codeEditorText,
   colorPicker: colorPickerText,

@@ -547,6 +547,57 @@ const SCENARIOS = {
     assert.notEqual((await focused(page)).role, 'treeitem', 'the tree is one tab stop');
   },
 
+  treelist: async (page) => {
+    const rows = preview(page).locator('tbody [role="row"]');
+    await rows.first().focus();
+    const text = () => page.evaluate(() => document.activeElement?.textContent ?? '');
+    await page.keyboard.press('ArrowRight');
+    assert.match(await text(), /^components/, 'ArrowRight moves into an open branch');
+    await page.keyboard.press('ArrowLeft');
+    assert.match(await text(), /^src/, 'ArrowLeft goes back to the parent');
+    await page.keyboard.press('Enter');
+    await eventually(async () => assert.equal(await rows.count(), 2, 'Enter closes the branch'));
+    await page.keyboard.press('End');
+    assert.match(await text(), /^package/, 'End moves to the last');
+    await page.keyboard.press('Tab');
+    assert.notEqual((await focused(page)).role, 'row', 'the table is one tab stop');
+  },
+
+  hovercard: async (page) => {
+    const trigger = preview(page).getByRole('button', { name: 'Hover card' });
+    // With Tab, because focus from a script does not count as the keyboard.
+    await trigger.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await eventually(async () =>
+      assert.equal(await page.getByRole('dialog').count(), 1, 'opens on focus'),
+    );
+    await page.keyboard.press('Tab');
+    await eventually(async () =>
+      assert.equal((await focused(page)).name, 'Open profile', 'Tab reaches the link inside'),
+    );
+    await page.keyboard.press('Escape');
+    await eventually(async () =>
+      assert.equal(await page.getByRole('dialog').count(), 0, 'Escape closes it'),
+    );
+    await eventually(async () =>
+      assert.equal((await focused(page)).name, 'Hover card', 'focus goes back to the trigger'),
+    );
+  },
+
+  spotlight: dialogScenario('Open search overlay'),
+
+  carousel: async (page) => {
+    await preview(page).getByRole('button', { name: 'Next slide' }).focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.match((await preview(page).getByRole('status').textContent()) ?? '', /^Slide 2 of/),
+    );
+    await eventually(async () =>
+      assert.ok((await preview(page).locator('[inert]').count()) > 0, 'hidden slides are inert'),
+    );
+  },
+
   toolbar: async (page) => {
     await preview(page).getByRole('button', { name: 'Bold' }).focus();
     await page.keyboard.press('ArrowRight');
@@ -674,6 +725,119 @@ const SCENARIOS = {
       assert.equal(await attr(input, 'aria-expanded'), 'false', 'so does leaving the field'),
     );
   },
+
+  scheduler: async (page) => {
+    const demo = preview(page);
+    await demo.getByRole('button', { name: 'Month' }).focus();
+    await page.keyboard.press('Enter');
+    const event = demo.getByRole('button', { name: /^Design review, / });
+    await event.focus();
+    await page.keyboard.press('Enter');
+    const form = page.getByRole('dialog', { name: 'Event' });
+    await form.waitFor();
+    await page.waitForTimeout(400);
+    await form.getByLabel('Title').focus();
+    await page.keyboard.press('ControlOrMeta+A');
+    await page.keyboard.type('Critique');
+    await page.keyboard.press('Enter');
+    await form.waitFor({ state: 'detached' });
+
+    const more = demo.getByRole('button', { name: /more$/ });
+    await more.focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.ok((await focused(page)).inDialog, 'focus moves to the hidden events'),
+    );
+    const popup = page.getByRole('dialog');
+    assert.equal(
+      await popup.getByRole('button', { name: /^Critique, / }).count(),
+      1,
+      'was renamed',
+    );
+    await page.keyboard.press('Escape');
+    await eventually(async () => assert.equal(await popup.count(), 0, 'Escape closes them'));
+    assert.match((await focused(page)).name, /more$/, 'focus returns to the button');
+
+    // Starting a drag must not get in the way of a click.
+    await page.keyboard.press('Enter');
+    await popup.getByRole('button', { name: /^Interview, / }).click();
+    await form.waitFor();
+  },
+
+  calendar: async (page) => {
+    const event = preview(page).getByRole('button', { name: /^Standup, / });
+    for (const key of ['Enter', 'Space']) {
+      await event.focus();
+      const asked = page.waitForEvent('dialog', { timeout: 5000 });
+      const [dialog] = await Promise.all([
+        asked.then(async (opened) => {
+          await opened.dismiss();
+          return opened;
+        }),
+        page.keyboard.press(key),
+      ]);
+      assert.equal(dialog.defaultValue(), 'Standup', `${key} selects the event`);
+    }
+  },
+
+  codeeditor: async (page) => {
+    const text = preview(page).getByRole('textbox');
+    await text.focus();
+    const before = await text.innerText();
+    await page.keyboard.press('Tab');
+    assert.notEqual(await text.innerText(), before, 'Tab indents');
+    const inEditor = () => text.evaluate((el) => el.contains(document.activeElement));
+    assert.ok(await inEditor(), 'and stays in the editor');
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Tab');
+    assert.ok(!(await inEditor()), 'Escape, then Tab, leaves it');
+  },
+
+  editor: async (page) => {
+    const bold = preview(page).getByRole('button', { name: 'Bold' });
+    const was = await attr(bold, 'aria-pressed');
+    await bold.focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.notEqual(await attr(bold, 'aria-pressed'), was, 'the button says that bold changed'),
+    );
+  },
+
+  facetedfilter: popupScenario(
+    /^Status/,
+    (page) => page.getByRole('dialog'),
+    async (page) => {
+      const option = page.getByRole('dialog').locator('button[aria-pressed]').first();
+      await option.focus();
+      await page.keyboard.press('Space');
+      await eventually(async () =>
+        assert.equal(await attr(option, 'aria-pressed'), 'true', 'Space turns the option on'),
+      );
+    },
+  ),
+
+  filterchips: async (page) => {
+    const remove = preview(page).getByRole('button', { name: /draft/i });
+    await remove.focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () => {
+      assert.equal(await remove.count(), 0, 'Enter removes the filter');
+      assert.match((await focused(page)).name, /live/i, 'focus moves to the filter that is left');
+    });
+  },
+
+  rangefilter: popupScenario(
+    /^Score/,
+    (page) => page.getByRole('dialog'),
+    async (page) => {
+      const thumb = page.getByRole('slider').first();
+      await thumb.focus();
+      await page.keyboard.press('ArrowRight');
+      await eventually(async () =>
+        assert.equal(await attr(thumb, 'aria-valuenow'), '1', 'the arrows change the range'),
+      );
+    },
+  ),
 };
 
 // The pages tell people which keys work, as these scenarios show.

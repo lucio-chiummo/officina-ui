@@ -56,6 +56,17 @@ describe('server', () => {
     expect(text).toContain('```tsx');
   });
 
+  it.each([
+    ['Modal', 'title'],
+    ['NumberInput', 'prefix'],
+    ['OfficinaProvider', 'nonce'],
+    ['BorderBeam', 'color'],
+    ['Checkbox', 'defaultChecked'],
+    ['Sheet', 'title'],
+  ])('lists props named like HTML attributes: %s %s', async (name, prop) => {
+    expect((await call('get_component', { name })).text).toContain(`| \`${prop}\` |`);
+  });
+
   it('shows the status of components', async () => {
     const search = await call('search_components', { query: 'button' });
     expect(search.text).toMatch(/^- \*\*Button\*\* \(`@officina\/ui\/button`, stable\)/);

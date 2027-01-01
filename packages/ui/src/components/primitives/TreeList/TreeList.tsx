@@ -1,8 +1,9 @@
 import { useMessages } from '@lib/i18n/context';
 import { treeListText } from '@lib/i18n/messages';
+import { useTree } from '@lib/useTree';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, type KeyboardEvent, type ReactNode } from 'react';
 
 export type TreeListRow = {
   id: string;
@@ -89,19 +90,26 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
 }: TreeListProps<R>) {
   const t = useMessages('treeList', treeListText);
   const emptyMessage = emptyMessageProp ?? t.empty;
-  const [expanded, setExpanded] = useState<Set<string>>(
-    () => new Set(defaultExpandAll ? collectIds(rows) : (defaultExpandedIds ?? [])),
+  const { expanded, toggle, treeProps, itemProps } = useTree(
+    rows,
+    defaultExpandAll ? collectIds(rows) : (defaultExpandedIds ?? []),
+    selectedId,
   );
 
   const flat = useMemo(() => flatten(rows, expanded), [rows, expanded]);
 
-  const toggle = (id: string) => {
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    const target = event.target as HTMLElement;
+    // Fields and buttons in the cells keep their own keys.
+    const row = flat.find(({ row: { id } }) => id === target.dataset['treeId']);
+    if (!row) return;
+    if (event.key !== 'Enter' && event.key !== ' ') {
+      treeProps.onKeyDown(event);
+      return;
+    }
+    event.preventDefault();
+    if (onRowClick) onRowClick(row.row);
+    else if (row.hasChildren) toggle(row.row.id);
   };
 
   const firstKey = columns[0]?.key;
@@ -113,8 +121,13 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
         className,
       )}
     >
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role -- treegrid is the correct ARIA role for an expandable hierarchical table (WAI-ARIA treegrid pattern) */}
-      <table role="treegrid" className="oui:w-full oui:border-collapse oui:text-sm">
+      <table
+        {...treeProps}
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role -- treegrid is the correct ARIA role for an expandable hierarchical table (WAI-ARIA treegrid pattern)
+        role="treegrid"
+        onKeyDown={onKeyDown}
+        className="oui:w-full oui:border-collapse oui:text-sm"
+      >
         <thead className="oui:bg-[var(--color-bg-subtle)]">
           <tr>
             {columns.map((column) => (
@@ -149,14 +162,14 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
               return (
                 <tr
                   key={row.id}
-                  aria-level={depth + 1}
+                  {...itemProps(row, depth)}
+                  role="row"
                   aria-setsize={setSize}
                   aria-posinset={posInSet}
-                  aria-expanded={hasChildren ? isOpen : undefined}
                   aria-selected={isSelected}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
                   className={cn(
-                    'oui:transition-colors oui:duration-[var(--motion-fast)]',
+                    'oui:-outline-offset-2 oui:outline-[var(--color-accent)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:focus-visible:outline-2',
                     onRowClick && 'oui:cursor-pointer oui:hover:bg-[var(--color-bg-subtle)]',
                     isSelected && 'oui:bg-[var(--color-accent)]/8',
                   )}
@@ -182,6 +195,8 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                             {hasChildren ? (
                               <button
                                 type="button"
+                                // The arrow keys open and close the row.
+                                tabIndex={-1}
                                 aria-label={isOpen ? t.collapse : t.expand}
                                 onClick={(event) => {
                                   event.stopPropagation();

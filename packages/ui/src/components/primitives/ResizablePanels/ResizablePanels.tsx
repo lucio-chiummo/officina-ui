@@ -2,11 +2,49 @@ import type { CSSProperties, ComponentProps, ReactNode } from 'react';
 
 import { cn } from '@lib/utils/cn';
 import { GripVertical } from 'lucide-react';
-import { Group, Panel as BasePanel, Separator as PanelResizeHandle } from 'react-resizable-panels';
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+import {
+  Group,
+  Panel as BasePanel,
+  Separator as PanelResizeHandle,
+  useGroupRef,
+  type Layout,
+} from 'react-resizable-panels';
+
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+const storageKey = (id: string, panels: number) => `officina.panels.${id}.${panels}`;
+
+/** The saved sizes, in percent and in the order of the panels. */
+function readSizes(id: string, panels: number): number[] | null {
+  try {
+    const sizes: unknown = JSON.parse(localStorage.getItem(storageKey(id, panels)) ?? 'null');
+    const usable =
+      Array.isArray(sizes) &&
+      sizes.length === panels &&
+      sizes.every((size) => typeof size === 'number' && size >= 0) &&
+      sizes.some((size) => size > 0);
+    return usable ? (sizes as number[]) : null;
+  } catch {
+    // Storage is missing or blocked, or holds something else.
+    return null;
+  }
+}
+
+function saveSizes(id: string, layout: Layout): void {
+  const sizes = Object.values(layout);
+  try {
+    localStorage.setItem(storageKey(id, sizes.length), JSON.stringify(sizes));
+  } catch {
+    // Storage is missing, blocked or full: the panels work without it.
+  }
+}
 
 export type ResizablePanelsProps = {
+  /** Axis the panels are laid out along. */
   direction: 'horizontal' | 'vertical';
   children: ReactNode;
+  /** Keeps the sizes the user chooses in `localStorage`, under this name. Use a different one for each layout. */
   autoSaveId?: string;
   className?: string;
 };
@@ -17,8 +55,44 @@ export function ResizablePanels({
   autoSaveId,
   className,
 }: ResizablePanelsProps) {
+  const groupRef = useGroupRef();
+  const restored = useRef(false);
+
+  // After mounting rather than through `defaultLayout`, so the first render matches the
+  // server's. By position, because the ids of panels without one change between visits.
+  const restore = useCallback(() => {
+    const ids = Object.keys(groupRef.current?.getLayout() ?? {});
+    // Hidden panels have no layout yet: wait for it.
+    if (!autoSaveId || ids.length === 0) return;
+    restored.current = true;
+    const sizes = readSizes(autoSaveId, ids.length);
+    if (sizes) {
+      groupRef.current?.setLayout(
+        Object.fromEntries(ids.map((id, index) => [id, sizes[index] ?? 0])),
+      );
+    }
+  }, [autoSaveId, groupRef]);
+
+  const mounted = useRef(false);
+  useIsomorphicLayoutEffect(() => {
+    mounted.current = true;
+    restored.current = false;
+    restore();
+    return () => {
+      mounted.current = false;
+    };
+  }, [restore]);
+
+  const onLayoutChanged = (layout: Layout) => {
+    if (!autoSaveId || !mounted.current) return;
+    if (restored.current) saveSizes(autoSaveId, layout);
+    else restore();
+  };
+
   return (
     <Group
+      groupRef={groupRef}
+      onLayoutChanged={onLayoutChanged}
       orientation={direction}
       className={cn('oui:size-full oui:min-h-0 oui:min-w-0 oui:overflow-hidden', className)}
       {...(autoSaveId ? { id: autoSaveId } : {})}

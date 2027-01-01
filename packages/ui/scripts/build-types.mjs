@@ -70,8 +70,13 @@ await Promise.all(
 const stub = (path, up) => `export * from '${up}types/${path.replace(/\.tsx?$/, '.js')}';\n`;
 await writeFile(join(root, 'dist/index.d.ts'), stub(isUi ? 'index.tsx' : 'index.ts', './'));
 await Promise.all(
-  Object.entries(entries).map(([name, path]) =>
-    writeFile(join(root, `dist/entries/${name}.d.ts`), stub(path, '../')),
-  ),
+  Object.entries(entries).map(([name, path]) => {
+    // An entry that nothing in tsconfig.build.json reaches gets no declarations.
+    if (!existsSync(join(types, path.replace(/\.tsx?$/, '.d.ts'))))
+      throw new Error(`No types for @officina/ui/${name}: include ${path} in tsconfig.build.json`);
+    // messages/de is one folder deeper.
+    const up = '../'.repeat(name.split('/').length);
+    return writeFile(join(root, `dist/entries/${name}.d.ts`), stub(path, up));
+  }),
 );
 console.log(`[types] ${files.length} files, ${Object.keys(entries).length + 1} entry points`);

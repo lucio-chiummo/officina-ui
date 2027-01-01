@@ -474,6 +474,13 @@ export function CalendarDemo() {
       startAccessor="start"
       endAccessor="end"
       selectable
+      onSelectEvent={(selected) => {
+        const title = window.prompt('Event title', String(selected.title));
+        if (title)
+          setEvents((prev) =>
+            prev.map((event) => (event.start === selected.start ? { ...event, title } : event)),
+          );
+      }}
       onSelectSlot={(slot) => {
         const title = window.prompt('Event title');
         if (title) setEvents((prev) => [...prev, { title, start: slot.start, end: slot.end }]);

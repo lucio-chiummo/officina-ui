@@ -4,7 +4,7 @@ import { type ReactNode } from 'react';
 export interface JSONViewerProps {
   /** The value to render as an interactive JSON tree. */
   value: unknown;
-  /** Expand all nodes on first render. */
+  /** Expand the top level on first render. Nested levels start closed. */
   defaultExpanded?: boolean;
   /** Extra classes for the viewer container. */
   className?: string;

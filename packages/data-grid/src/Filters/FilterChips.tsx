@@ -4,6 +4,11 @@ import { useMessages, commonText, filtersText } from '@officina/ui/internal';
 
 import type { FilterChip } from './useFilters';
 
+import { keepFocus } from './keep-focus';
+
+// Not "Clear all": a second Enter there would remove every filter.
+const REMOVE_BUTTONS = 'button:not([data-filter-clear], [disabled], [tabindex="-1"])';
+
 export type FilterChipsProps = {
   /** Active filter chips to display, each removable. */
   chips: FilterChip[];
@@ -25,12 +30,27 @@ export function FilterChips({
   return (
     <div className="oui:flex oui:flex-wrap oui:items-center oui:gap-2">
       {chips.map((chip) => (
-        <Chip key={chip.id} onRemove={chip.onRemove} removeLabel={t.removeFilter(chip.label)}>
+        <Chip
+          key={chip.id}
+          onRemove={() => {
+            keepFocus(REMOVE_BUTTONS);
+            chip.onRemove();
+          }}
+          removeLabel={t.removeFilter(chip.label)}
+        >
           {chip.label}
         </Chip>
       ))}
       {onClearAll ? (
-        <Button variant="ghost" size="xs" onClick={onClearAll}>
+        <Button
+          variant="ghost"
+          size="xs"
+          data-filter-clear=""
+          onClick={() => {
+            keepFocus();
+            onClearAll();
+          }}
+        >
           {clearAllLabel}
         </Button>
       ) : null}

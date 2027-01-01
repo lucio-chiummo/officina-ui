@@ -85,7 +85,7 @@ export function Accordion({
   }
 
   return (
-    <div className={rootClassName}>
+    <div data-accordion className={rootClassName}>
       {items.map((item, index) => (
         <Disclosure
           key={item.id}
@@ -93,7 +93,7 @@ export function Accordion({
             defaultOpenIds.includes(item.id) || (defaultOpenIds.length === 0 && index === 0)
           }
         >
-          {({ open, close }) => (
+          {({ open }) => (
             <div
               className={cn(
                 'oui:overflow-hidden oui:rounded-md oui:border oui:border-transparent oui:transition-[background-color,border-color,box-shadow] oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]',
@@ -104,13 +104,14 @@ export function Accordion({
             >
               <DisclosureButton
                 disabled={Boolean(item.disabled)}
-                onClick={() => {
-                  if (!open) {
-                    for (const button of document.querySelectorAll<HTMLButtonElement>(
-                      '[data-accordion-button="true"][aria-expanded="true"]',
-                    ))
-                      button.click();
-                  } else close();
+                onClick={(event) => {
+                  if (open) return;
+                  const root = event.currentTarget.closest('[data-accordion]');
+                  for (const button of root?.querySelectorAll<HTMLButtonElement>(
+                    '[data-accordion-button="true"][aria-expanded="true"]',
+                  ) ?? [])
+                    // Leave the accordions inside a panel alone.
+                    if (button.closest('[data-accordion]') === root) button.click();
                 }}
                 data-accordion-button="true"
                 className="oui:group oui:flex oui:w-full oui:items-center oui:justify-between oui:gap-3 oui:px-4 oui:py-3 oui:text-start oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)] oui:transition-colors oui:disabled:cursor-not-allowed oui:disabled:opacity-50"

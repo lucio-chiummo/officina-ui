@@ -3,7 +3,7 @@ import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Check, Copy } from 'lucide-react';
-import { type ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 
 import { IconButton } from '../Button';
 
@@ -46,12 +46,16 @@ export function CopyField({
   const t = useMessages('common', commonText);
   const copyLabel = copyLabelProp ?? t.copy;
   const copiedLabel = copiedLabelProp ?? t.copied;
+  const id = useId();
   const { copied, copy } = useCopyToClipboard(1500);
 
   return (
     <div className={cn('oui:flex oui:flex-col oui:gap-1', className)}>
       {label ? (
-        <span className="oui:text-xs oui:font-medium oui:text-[var(--color-fg-muted)]">
+        <span
+          id={`${id}-label`}
+          className="oui:text-xs oui:font-medium oui:text-[var(--color-fg-muted)]"
+        >
           {label}
         </span>
       ) : null}
@@ -74,6 +78,11 @@ export function CopyField({
         <IconButton
           size="sm"
           variant="ghost"
+          id={`${id}-copy`}
+          // "Copy API key": a page may have many of these.
+          aria-labelledby={
+            label && copyLabelProp === undefined ? `${id}-copy ${id}-label` : undefined
+          }
           aria-label={copied ? copiedLabel : copyLabel}
           tooltip={copied ? copiedLabel : copyLabel}
           onClick={() => void copy(value)}

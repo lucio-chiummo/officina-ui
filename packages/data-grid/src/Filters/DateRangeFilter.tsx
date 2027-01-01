@@ -1,5 +1,6 @@
 import type { DateRange } from 'react-day-picker';
 
+import { useOfficina } from '@officina/ui/internal';
 import { lazy, Suspense } from 'react';
 
 import { FilterPopover } from './FilterPopover';
@@ -21,7 +22,7 @@ export type DateRangeFilterProps = {
   inline?: boolean;
   /** Called when the filter is cleared; omit to hide the clear control. */
   onClear?: () => void;
-  /** Placeholder when no range is set. */
+  /** Text on the button while no range is set. Defaults to `label`. */
   placeholder?: string;
 };
 
@@ -33,10 +34,14 @@ export function DateRangeFilter({
   onClear,
   placeholder,
 }: DateRangeFilterProps) {
-  const dateFormatter = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short' });
+  const { locale, dateLocale } = useOfficina();
+  const dateFormatter = new Intl.DateTimeFormat(locale ?? dateLocale?.code, {
+    day: 'numeric',
+    month: 'short',
+  });
   const text = value.from
     ? `${dateFormatter.format(value.from)} - ${value.to ? dateFormatter.format(value.to) : ''}`
-    : label;
+    : (placeholder ?? label);
   const picker = (
     <Suspense
       fallback={
@@ -53,11 +58,7 @@ export function DateRangeFilter({
   if (inline) return picker;
 
   return (
-    <FilterPopover
-      label={text || placeholder || label}
-      activeCount={value.from ? 1 : 0}
-      {...(onClear ? { onClear } : {})}
-    >
+    <FilterPopover label={text} activeCount={value.from ? 1 : 0} {...(onClear ? { onClear } : {})}>
       {picker}
     </FilterPopover>
   );

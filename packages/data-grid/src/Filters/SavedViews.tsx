@@ -209,7 +209,7 @@ function ContextSavedViews({
     const name =
       typeof window === 'undefined'
         ? fallbackName
-        : (window.prompt('Save view as', fallbackName)?.trim() ?? '');
+        : (window.prompt(t.saveAsPrompt, fallbackName)?.trim() ?? '');
     if (!name) return;
     const nextView: SavedView = {
       id: createId(),

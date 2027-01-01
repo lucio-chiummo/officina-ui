@@ -3,6 +3,7 @@
 import {
   ActivityFeed,
   AvatarStack,
+  Button,
   Card,
   Carousel,
   Chat,
@@ -13,6 +14,7 @@ import {
   DescriptionList,
   DiffViewer,
   InfiniteScroll,
+  Input,
   JSONViewer,
   Kbd,
   KanbanBoard,
@@ -25,6 +27,7 @@ import {
   ListSubheader,
   Markdown,
   MetadataList,
+  Modal,
   OrgChart,
   PropertyList,
   Shortcut,
@@ -335,26 +338,100 @@ export function CollapsibleDemo() {
   );
 }
 
+type DemoEvent = ComponentProps<typeof Scheduler>['events'][number];
+
+/** The value of a `datetime-local` input, in local time. */
+function inputTime(date: Date | undefined) {
+  if (!date) return '';
+  const pad = (part: number) => String(part).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 export function SchedulerDemo() {
-  const base = new Date();
-  const [events, setEvents] = useState<ComponentProps<typeof Scheduler>['events']>([
-    {
-      id: 'evt-1',
-      title: 'Design review',
-      start: new Date(base.getFullYear(), base.getMonth(), base.getDate(), 10),
-      end: new Date(base.getFullYear(), base.getMonth(), base.getDate(), 11),
-    },
-  ]);
+  const at = (hour: number) => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour);
+  };
+  const [events, setEvents] = useState<DemoEvent[]>(() =>
+    ['Design review', 'Interview', 'Planning', 'Demo', 'Retrospective', 'Handover'].map(
+      (title, index) => ({
+        id: `evt-${index}`,
+        title,
+        start: at(9 + index),
+        end: at(10 + index),
+      }),
+    ),
+  );
+  const [draft, setDraft] = useState<DemoEvent | null>(null);
+
+  function save(form: FormData) {
+    if (!draft) return;
+    const start = new Date(String(form.get('start')));
+    const end = new Date(String(form.get('end')));
+    const saved = { ...draft, title: String(form.get('title')), start, end };
+    setEvents((prev) => [...prev.filter((event) => event.id !== draft.id), saved]);
+    setDraft(null);
+  }
+
   return (
-    <Scheduler
-      events={events}
-      onEventsChange={setEvents}
-      defaultView="week"
-      minHeight={420}
-      onSlotSelect={({ start, end }) =>
-        setEvents((prev) => [...prev, { id: `evt-${Date.now()}`, title: 'New event', start, end }])
-      }
-    />
+    <div className="grid w-full gap-3">
+      <Button
+        variant="secondary"
+        className="justify-self-start"
+        onClick={() =>
+          setDraft({ id: `evt-${Date.now()}`, title: 'New event', start: at(9), end: at(10) })
+        }
+      >
+        New event
+      </Button>
+      <Scheduler
+        events={events}
+        onEventsChange={setEvents}
+        defaultView="week"
+        minHeight={600}
+        onEventClick={setDraft}
+        onSlotSelect={({ start, end }) =>
+          setDraft({ id: `evt-${Date.now()}`, title: 'New event', start, end })
+        }
+      />
+      <Modal open={draft !== null} onClose={() => setDraft(null)} title="Event">
+        {draft && (
+          <form
+            className="grid gap-3"
+            onSubmit={(event) => {
+              event.preventDefault();
+              save(new FormData(event.currentTarget));
+            }}
+          >
+            <label className="grid gap-1 text-sm">
+              Title
+              <Input name="title" required defaultValue={String(draft.title)} />
+            </label>
+            <label className="grid gap-1 text-sm">
+              Starts
+              <Input
+                name="start"
+                type="datetime-local"
+                required
+                defaultValue={inputTime(draft.start)}
+              />
+            </label>
+            <label className="grid gap-1 text-sm">
+              Ends
+              <Input
+                name="end"
+                type="datetime-local"
+                required
+                defaultValue={inputTime(draft.end)}
+              />
+            </label>
+            <Button type="submit" className="justify-self-end">
+              Save
+            </Button>
+          </form>
+        )}
+      </Modal>
+    </div>
   );
 }
 

@@ -1,6 +1,13 @@
 import { cn } from '@lib/utils/cn';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Children, type ComponentPropsWithoutRef, type ReactElement } from 'react';
+import {
+  Children,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentPropsWithoutRef,
+  type ReactElement,
+} from 'react';
 
 const AVATAR_COLORS = [
   'oui:bg-indigo-700',
@@ -71,15 +78,26 @@ export function Avatar({
 }: AvatarProps) {
   const label = alt ?? name ?? initials ?? '';
   const fallback = initials ?? getInitials(name ?? label);
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const showImage = Boolean(src) && src !== failedSrc;
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    // A server-rendered image can fail before React listens: load it again to hear about it.
+    const image = imageRef.current;
+    if (image?.complete && image.naturalWidth === 0) image.src = image.getAttribute('src') ?? '';
+  }, []);
 
   return (
     <span
       {...props}
-      className={cn(avatarVariants({ size, shape }), !src && getColorClass(label), className)}
+      className={cn(avatarVariants({ size, shape }), !showImage && getColorClass(label), className)}
     >
-      {src ? (
+      {showImage ? (
         <img
+          ref={imageRef}
           src={src}
+          onError={() => setFailedSrc(src)}
           alt={label}
           width={40}
           height={40}

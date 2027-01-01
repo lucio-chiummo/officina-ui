@@ -274,7 +274,7 @@ export function ResizablePanelsDemo() {
   return (
     <div className="border-fd-border h-28 w-full overflow-hidden rounded-lg border">
       <ResizablePanels direction="horizontal">
-        <Panel defaultSize={40} className="grid h-full place-items-center">
+        <Panel defaultSize="40%" className="grid h-full place-items-center">
           <span className="text-sm font-medium">Left</span>
         </Panel>
         <PanelHandle />

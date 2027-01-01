@@ -20,11 +20,11 @@ the available `views`, supply `resources` for lane-based scheduling, or set
 </Demo>
 
 ```tsx
-import { Scheduler } from '@officina/scheduler';
+import { Scheduler, type SchedulerEvent } from '@officina/scheduler';
 import { useState } from 'react';
 
 function Calendar() {
-  const [events, setEvents] = useState([
+  const [events, setEvents] = useState<SchedulerEvent[]>([
     { id: 'evt-1', title: 'Design review', start: new Date(), end: new Date() },
   ]);
   return (
@@ -32,6 +32,7 @@ function Calendar() {
       events={events}
       onEventsChange={setEvents}
       defaultView="week"
+      onEventClick={(event) => openForm(event)}
       onSlotSelect={({ start, end }) =>
         setEvents((prev) => [...prev, { id: `evt-${Date.now()}`, title: 'New event', start, end }])
       }
@@ -56,6 +57,19 @@ import { de } from 'date-fns/locale/de';
   messages={{ today: 'Heute', week: 'Woche', month: 'Monat' }}
 />;
 ```
+
+## Keyboard
+
+| Key              | What it does                                                                           |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| `Tab`            | Goes through the toolbar and then the events.                                          |
+| `Enter`, `Space` | On an event, call `onEventClick`. On “+2 more”, open the hidden events of that day.    |
+| `Escape`         | Closes the hidden events and goes back to “+2 more”. So does `Tab` after the last one. |
+
+Dragging events and selecting empty slots work with a mouse or touch only. For
+everybody else, open a form with the event's title, start and end from
+`onEventClick`, and add a button that creates an event, as the demo above
+does. Without them, people who cannot drag can read the events but not move them.
 
 ## API
 

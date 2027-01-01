@@ -30,7 +30,7 @@ export type DropdownProps = {
   trigger: ReactNode;
   /** Grouped menu items, optionally with section headings. */
   sections: DropdownSection[];
-  /** Menu alignment relative to the trigger. Defaults to `'start'`. */
+  /** Menu alignment relative to the trigger. Defaults to `'end'`. */
   align?: 'start' | 'end';
   /** Extra classes for the menu panel. */
   className?: string;

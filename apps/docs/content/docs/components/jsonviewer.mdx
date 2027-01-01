@@ -20,7 +20,7 @@ responses, config, or debug payloads in admin tools and dev panels.
 ```tsx
 import { JSONViewer } from '@officina/ui';
 
-function ResponseInspector({ data }) {
+function ResponseInspector({ data }: { data: unknown }) {
   return <JSONViewer value={data} defaultExpanded />;
 }
 ```

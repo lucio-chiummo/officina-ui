@@ -147,6 +147,9 @@ export function HoverCardDemo() {
     <HoverCard trigger={<Button variant="secondary">Hover card</Button>}>
       <Avatar initials="AA" alt="Officina Admin" />
       <p className="mt-2 text-sm">Rich hover preview.</p>
+      <a className="text-sm underline" href="/docs">
+        Open profile
+      </a>
     </HoverCard>
   );
 }

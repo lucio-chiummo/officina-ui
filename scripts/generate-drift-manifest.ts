@@ -2,7 +2,8 @@ import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { glob } from 'glob';
-import { withCustomConfig } from 'react-docgen-typescript';
+
+import { createDocgenParser } from './docgen-parser';
 
 /**
  * Generates drift-manifest.json — a committed snapshot of every primitive
@@ -87,7 +88,7 @@ const isDomEventHandler = (name: string, type: string) =>
 
 // Mirrors the propFilter from generate-component-docs.ts so the drift manifest
 // captures the same prop surface as the API docs.
-const parser = withCustomConfig(join(root, 'packages/ui/tsconfig.json'), {
+const parser = createDocgenParser(join(root, 'packages/ui/tsconfig.json'), {
   shouldExtractLiteralValuesFromEnum: false,
   shouldRemoveUndefinedFromOptional: true,
   propFilter: (prop) => {

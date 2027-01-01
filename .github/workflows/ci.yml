@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  # Everything that needs no browser.
+  static:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,10 +27,35 @@ jobs:
       - run: pnpm build:ui
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm check:docs-examples
       - run: pnpm test
       - run: pnpm docs:props
       - name: Check agent data is up to date
         run: pnpm agent:check
+      - run: pnpm check:size
+      - name: Check drift manifest is up to date
+        run: pnpm drift:check
+      - name: Compare against admin-template manifest
+        continue-on-error: true
+        run: |
+          curl -sf "https://raw.githubusercontent.com/lucio-chiummo/admin-template/main/drift-manifest.json" \
+            -o /tmp/admin-template-drift-manifest.json \
+            && pnpm drift:compare /tmp/admin-template-drift-manifest.json \
+            || echo "⚠ Cross-repo drift detected — review the diff above and sync the other repo."
+
+  # Builds the packages again instead of waiting for them: that takes 20 seconds,
+  # and both jobs can start at once.
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:ui
       - run: pnpm build:docs
       - name: Scan every docs demo with axe-core
         run: pnpm check:a11y
@@ -50,16 +76,21 @@ jobs:
             a11y-report
             visual-report
           if-no-files-found: ignore
-      - run: pnpm check:size
-      - name: Check drift manifest is up to date
-        run: pnpm drift:check
-      - name: Compare against admin-template manifest
-        continue-on-error: true
+
+  # The check that pull requests wait for. It runs whatever happens to the jobs
+  # above, because a skipped check counts as passed.
+  build:
+    if: always()
+    needs: [static, browser]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Check that every job succeeded
+        env:
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          curl -sf "https://raw.githubusercontent.com/lucio-chiummo/admin-template/main/drift-manifest.json" \
-            -o /tmp/admin-template-drift-manifest.json \
-            && pnpm drift:compare /tmp/admin-template-drift-manifest.json \
-            || echo "⚠ Cross-repo drift detected — review the diff above and sync the other repo."
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
+          jq -e 'length == 2 and all(.result == "success")' <<< "$NEEDS"
 
   # Installs the packed library the way a user does. The docs site cannot stand
   # in for this: it resolves the library through the workspace.

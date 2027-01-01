@@ -1,16 +1,16 @@
 ---
 title: MultiSelect
-description: Multi-choice picker that renders selected options as removable chips, with select-all.
+description: Multi-choice picker that renders selected options as chips, with select-all.
 status: stable
 ---
 
 import { MultiSelectDemo } from '@/components/demos/inputs-demo';
 
 `MultiSelect` lets the user pick several values from an `options` list, showing
-the selections as removable chips in the trigger. It is controlled: `value` is
+the selections as chips in the trigger. It is controlled: `value` is
 an array and `onChange` returns the updated array. Options share the
 [`Combobox`](/docs/components/combobox) `ComboboxOption` shape (`value`,
-`label`, optional `description`/`icon`). Cap the visible chips with
+`label`), but show only the label. Cap the visible chips with
 `maxBadgeCount`, and enable a select-all/clear-all control with `showSelectAll`.
 
 ## Example

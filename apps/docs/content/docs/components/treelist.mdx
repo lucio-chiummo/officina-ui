@@ -44,6 +44,18 @@ function FileTree() {
 }
 ```
 
+## Keyboard
+
+| Key              | What it does                                             |
+| ---------------- | -------------------------------------------------------- |
+| `Tab`            | Moves to the table, and out of it.                       |
+| `↑`, `↓`         | Move between the rows that show.                         |
+| `→`              | Opens a branch. On an open one, moves to its first row.  |
+| `←`              | Closes a branch. Otherwise moves to the parent.          |
+| `Home`, `End`    | Move to the first or last row.                           |
+| A letter         | Moves to the next row that starts with it.               |
+| `Enter`, `Space` | Call `onRowClick`. Without it, open or close the branch. |
+
 ## API
 
 <PropsTable name="TreeList" />

@@ -65,7 +65,7 @@ For dark mode, set `data-theme="dark"` on `<html>`.
 
 ```
 packages/ui     # @officina/ui — the core library, and the CSS for every package
-packages/*      # charts, data-grid, editor, media and scheduler
+packages/*      # a2ui, ai, charts, data-grid, editor, media, scheduler and mcp
 apps/docs       # documentation site (Next.js + fumadocs)
 ```
 

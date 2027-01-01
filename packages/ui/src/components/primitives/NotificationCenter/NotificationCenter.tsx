@@ -16,7 +16,7 @@ import { commonText, notificationCenterText } from '@lib/i18n/messages';
 import { useEscape } from '@lib/useEscape';
 import { cn } from '@lib/utils/cn';
 import { Bell, Check } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 
 import { portalRoot } from '../_internal/floating';
 
@@ -51,13 +51,13 @@ export type NotificationCenterProps = {
   className?: string;
 };
 
-function relativeTime(ts: Date | string): string {
+function relativeTime(ts: Date | string, t: typeof notificationCenterText): string {
   const d = ts instanceof Date ? ts : new Date(ts);
   const diff = Math.floor((Date.now() - d.getTime()) / 1000);
-  if (diff < 60) return 'just now';
-  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-  return `${Math.floor(diff / 86400)}d ago`;
+  if (diff < 60) return t.justNow;
+  if (diff < 3600) return t.minutesAgo(Math.floor(diff / 60));
+  if (diff < 86400) return t.hoursAgo(Math.floor(diff / 3600));
+  return t.daysAgo(Math.floor(diff / 86400));
 }
 
 function sortByTimestamp(notifications: Notification[]): Notification[] {
@@ -85,6 +85,7 @@ export function NotificationCenter({
   const t = useMessages('notificationCenter', notificationCenterText);
   const common = useMessages('common', commonText);
   const label = labelProp ?? t.title;
+  const id = useId();
   const [open, setOpen] = useState(false);
   const unreadCount = notifications.filter((n) => n.unread).length;
   const sorted = sortByTimestamp(notifications);
@@ -105,12 +106,18 @@ export function NotificationCenter({
   const role = useRole(context);
   const { getReferenceProps, getFloatingProps } = useInteractions([click, dismiss, role]);
 
+  /** Some buttons go away when they are pressed, and focus would go with them. */
+  const act = (action: () => void) => {
+    refs.floating.current?.focus();
+    action();
+  };
+
   return (
     <div className={cn('oui:relative oui:inline-block', className)}>
       <button
         ref={refs.setReference}
         type="button"
-        aria-label={`${label}${unreadCount > 0 ? `, ${unreadCount} unread` : ''}`}
+        aria-label={`${label}${unreadCount > 0 ? `, ${t.unread(unreadCount)}` : ''}`}
         className="oui:relative oui:flex oui:size-9 oui:items-center oui:justify-center oui:rounded-[var(--radius-md)] oui:text-[var(--color-fg-muted)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         {...getReferenceProps()}
       >
@@ -128,13 +135,16 @@ export function NotificationCenter({
             <div
               ref={refs.setFloating}
               style={floatingStyles}
-              className="oui:z-50 oui:w-[min(20rem,calc(100vw-1rem))] oui:overflow-hidden oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)]"
-              {...getFloatingProps()}
+              className="oui:z-50 oui:w-[min(20rem,calc(100vw-1rem))] oui:overflow-hidden oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)] oui:outline-none"
+              {...getFloatingProps({ 'aria-labelledby': id })}
             >
               {/* Header */}
               <div className="oui:flex oui:items-center oui:justify-between oui:border-b oui:border-[var(--color-border)] oui:px-4 oui:py-3">
                 <div className="oui:flex oui:items-center oui:gap-2">
-                  <h2 className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">
+                  <h2
+                    id={id}
+                    className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]"
+                  >
                     {label}
                   </h2>
                   {unreadCount > 0 && (
@@ -147,7 +157,7 @@ export function NotificationCenter({
                   {onMarkAllRead && unreadCount > 0 && (
                     <button
                       type="button"
-                      onClick={onMarkAllRead}
+                      onClick={() => act(onMarkAllRead)}
                       className="oui:flex oui:items-center oui:gap-1 oui:text-xs oui:text-[var(--color-accent)] oui:hover:underline oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
                     >
                       <Check className="oui:size-3" />
@@ -157,7 +167,7 @@ export function NotificationCenter({
                   {onClear && notifications.length > 0 && (
                     <button
                       type="button"
-                      onClick={onClear}
+                      onClick={() => act(onClear)}
                       className="oui:text-xs oui:text-[var(--color-fg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
                     >
                       {common.clear}
@@ -173,9 +183,7 @@ export function NotificationCenter({
                     {emptyState ?? (
                       <>
                         <Bell className="oui:size-8 oui:text-[var(--color-fg-subtle)]" />
-                        <p className="oui:text-sm oui:text-[var(--color-fg-muted)]">
-                          All caught up!
-                        </p>
+                        <p className="oui:text-sm oui:text-[var(--color-fg-muted)]">{t.empty}</p>
                       </>
                     )}
                   </div>
@@ -193,7 +201,7 @@ export function NotificationCenter({
                             n.onClick?.();
                           }}
                           className={cn(
-                            'oui:flex oui:w-full oui:gap-3 oui:px-4 oui:py-3 oui:text-start oui:transition-colors oui:hover:bg-[var(--color-bg-muted)]',
+                            'oui:flex oui:w-full oui:gap-3 oui:px-4 oui:py-3 oui:text-start oui:-outline-offset-2 oui:outline-[var(--color-accent)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:outline-2',
                             n.unread && 'oui:bg-[var(--color-accent-muted)]/20',
                           )}
                         >
@@ -207,10 +215,11 @@ export function NotificationCenter({
                             <div className="oui:flex oui:items-start oui:justify-between oui:gap-2">
                               <p className="oui:text-sm oui:leading-snug oui:font-medium oui:text-[var(--color-fg-base)]">
                                 {n.title}
+                                {n.unread && <span className="oui:sr-only"> {t.isUnread}</span>}
                               </p>
                               {n.timestamp && (
                                 <span className="oui:shrink-0 oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
-                                  {relativeTime(n.timestamp)}
+                                  {relativeTime(n.timestamp, t)}
                                 </span>
                               )}
                             </div>
@@ -241,7 +250,7 @@ export function NotificationCenter({
                       onSeeAll?.();
                       setOpen(false);
                     }}
-                    className="oui:w-full oui:text-center oui:text-xs oui:font-medium oui:text-[var(--color-accent)] oui:hover:underline"
+                    className="oui:w-full oui:text-center oui:text-xs oui:font-medium oui:text-[var(--color-accent)] oui:-outline-offset-2 oui:outline-[var(--color-accent)] oui:hover:underline oui:focus-visible:outline-2"
                   >
                     {hasMore ? t.seeAllCount(notifications.length) : t.seeAll}
                   </button>

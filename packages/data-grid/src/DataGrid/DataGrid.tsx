@@ -44,7 +44,7 @@ export type DataGridProps<TData extends object> = {
   density?: 'comfortable' | 'compact';
   /** Controlled global search term. */
   globalFilter?: string;
-  /** Rows per page; enables pagination when set. */
+  /** Rows per page. Longer data gets page buttons. */
   pageSize?: number;
   /** Keep the header visible while scrolling. */
   stickyHeader?: boolean;

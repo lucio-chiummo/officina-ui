@@ -23,6 +23,7 @@
     "check:mcp-app": "node scripts/check-mcp-app.mjs",
     "check:size": "pnpm --filter @officina/ui check:size",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "check:docs-examples": "node scripts/check-docs-examples.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:keyboard": "node scripts/check-keyboard.mjs",
     "check:visual": "node scripts/check-visual.mjs",

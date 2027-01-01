@@ -4,6 +4,8 @@ import { cn } from '@lib/utils/cn';
 import { type ReactNode } from 'react';
 
 import { IconButton } from '../Button';
+import { buttonVariants } from '../Button/buttonVariants';
+import { Tooltip } from '../Tooltip';
 import { ActionMenu, type ActionMenuItem } from './ActionMenu';
 
 export type RowAction = {
@@ -20,7 +22,7 @@ export type RowActionsProps = {
   actions: RowAction[];
   /** Number of actions shown inline before collapsing the rest into a menu. */
   max?: number;
-  /** Size of the action buttons. Defaults to `'md'`. */
+  /** Size of the action buttons. Defaults to `'sm'`. */
   size?: 'sm' | 'md';
   /** Accessible label for the overflow menu trigger. */
   menuLabel?: string;
@@ -56,19 +58,43 @@ export function RowActions({
 
   return (
     <div className={cn('oui:flex oui:items-center oui:gap-0.5', className)}>
-      {inline.map((action) => (
-        <IconButton
-          key={action.label}
-          icon={action.icon}
-          size={size}
-          variant="ghost"
-          aria-label={action.label}
-          tooltip={action.label}
-          disabled={action.disabled}
-          {...(action.onClick ? { onClick: action.onClick } : {})}
-          className={action.danger ? 'oui:text-[var(--color-danger-fg)]' : undefined}
-        />
-      ))}
+      {inline.map((action) =>
+        action.href && !action.disabled ? (
+          <Tooltip key={action.label} content={action.label}>
+            <a
+              href={action.href}
+              aria-label={action.label}
+              onClick={action.onClick}
+              data-density-control="button"
+              data-density-size={size === 'sm' ? 'icon-sm' : 'icon'}
+              className={cn(
+                buttonVariants({ variant: 'ghost', size: size === 'sm' ? 'icon-sm' : 'icon' }),
+                'oui:shrink-0',
+                action.danger && 'oui:text-[var(--color-danger-fg)]',
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={size === 'sm' ? 'oui:[&>svg]:size-3.5' : 'oui:[&>svg]:size-4'}
+              >
+                {action.icon}
+              </span>
+            </a>
+          </Tooltip>
+        ) : (
+          <IconButton
+            key={action.label}
+            icon={action.icon}
+            size={size}
+            variant="ghost"
+            aria-label={action.label}
+            tooltip={action.label}
+            disabled={action.disabled}
+            {...(action.onClick ? { onClick: action.onClick } : {})}
+            className={action.danger ? 'oui:text-[var(--color-danger-fg)]' : undefined}
+          />
+        ),
+      )}
       {overflow.length > 0 ? (
         <ActionMenu items={overflowItems} label={menuLabel} size={size} />
       ) : null}

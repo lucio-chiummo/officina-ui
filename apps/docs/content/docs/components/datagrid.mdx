@@ -11,7 +11,7 @@ TanStack Table and takes `data` plus `columns`, but its focus is in-place
 editing: mark columns in `editableColumns` and users can double-click a cell to
 edit it, or press `Enter` or `F2` on it. `Enter` commits through `onCellChange`,
 whose row index refers to your `data`, and `Escape` cancels. It adds a sticky header (`stickyHeader`), sortable columns, and
-optional pagination. Choose `DataGrid` when users edit values directly in the
+pagination (`pageSize`, 50 rows by default). Choose `DataGrid` when users edit values directly in the
 table; choose `DataTable` for read-heavy lists with selection and export.
 
 ## Example

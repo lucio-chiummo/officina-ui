@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { useEffect, useRef, type ReactNode } from 'react';
 
@@ -23,10 +25,13 @@ export function InfiniteScroll({
   isLoading,
   onLoadMore,
   children,
-  loader = 'Loading...',
+  loader: loaderProp,
   end,
   className,
 }: InfiniteScrollProps) {
+  const t = useMessages('common', commonText);
+  // An explicit null shows nothing.
+  const loader = loaderProp === undefined ? t.loading : loaderProp;
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

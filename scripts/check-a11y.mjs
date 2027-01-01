@@ -6,6 +6,7 @@
  *
  * Run: pnpm build:ui && pnpm build:docs && node scripts/check-a11y.mjs
  *      [--url http://localhost:3000] [--only button,modal] [--out a11y-report]
+ *      [--workers 4]
  * Set CHROMIUM_PATH to use a specific browser instead of installed Chrome.
  */
 import { spawn } from 'node:child_process';
@@ -24,6 +25,7 @@ const { values } = parseArgs({
     only: { type: 'string' },
     out: { type: 'string', default: 'a11y-report' },
     port: { type: 'string', default: '3210' },
+    workers: { type: 'string', default: '4' },
   },
 });
 
@@ -114,41 +116,75 @@ const { url, stop } = await startDocs();
 const browser = await chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : { channel: 'chrome' },
 );
+/** Scans one component page in both themes. */
+async function check(page, slug) {
+  await page.goto(`${url}/docs/components/${slug}`, {
+    waitUntil: 'networkidle',
+    timeout: 60_000,
+  });
+  // Each preview has its own Light/Dark switch, which does nothing before React hydrates it.
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('.officina-ui.rounded-b-lg')].every((preview) =>
+      Object.keys(preview).some((key) => key.startsWith('__reactProps')),
+    ),
+  );
+  // Some components, such as Scrollbar, finish setting up when the browser is idle. Twice, for work
+  // that the first idle moment starts.
+  await page.evaluate(async () => {
+    for (let i = 0; i < 2; i++) await new Promise((resolve) => requestIdleCallback(resolve));
+  });
+  await page.addScriptTag({ content: axeSource });
+  const light = await scan(page);
+  for (const button of await page.getByRole('button', { name: 'Dark', exact: true }).all()) {
+    await button.click();
+  }
+  // Fails the page if a preview stays light: the second scan would repeat the first.
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('.officina-ui.rounded-b-lg')].every((preview) =>
+      preview.classList.contains('dark'),
+    ),
+  );
+  await page.waitForTimeout(300);
+  const dark = await scan(page);
+  return {
+    slug,
+    previews: light.previews,
+    light: light.violations,
+    dark: dark.violations,
+  };
+}
+
 const results = [];
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  for (const slug of pages) {
-    try {
-      await page.goto(`${url}/docs/components/${slug}`, {
-        waitUntil: 'networkidle',
-        timeout: 60_000,
-      });
-      await page.addScriptTag({ content: axeSource });
-      const light = await scan(page);
-      // Each preview has its own Light/Dark switch.
-      for (const button of await page.getByRole('button', { name: 'Dark', exact: true }).all()) {
-        await button.click();
+  const queue = pages.map((slug, index) => [slug, index]);
+  const worker = async () => {
+    // A context each, so that no page shares storage with one open at the same time.
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    for (let next = queue.shift(); next; next = queue.shift()) {
+      const [slug, index] = next;
+      try {
+        const result = await check(page, slug);
+        // By index: the report keeps the order of the pages, whichever is done first.
+        results[index] = result;
+        const count = (list) => list.reduce((n, v) => n + v.nodes.length, 0);
+        console.log(`${slug.padEnd(24)} light ${count(result.light)}  dark ${count(result.dark)}`);
+      } catch (error) {
+        results[index] = { slug, error: String(error.message).split('\n')[0] };
+        console.log(`${slug.padEnd(24)} ERROR ${results[index].error}`);
       }
-      await page.waitForTimeout(300);
-      const dark = await scan(page);
-      results.push({
-        slug,
-        previews: light.previews,
-        light: light.violations,
-        dark: dark.violations,
-      });
-      const count = (list) => list.reduce((n, v) => n + v.nodes.length, 0);
-      console.log(
-        `${slug.padEnd(24)} light ${count(light.violations)}  dark ${count(dark.violations)}`,
-      );
-    } catch (error) {
-      results.push({ slug, error: String(error.message).split('\n')[0] });
-      console.log(`${slug.padEnd(24)} ERROR ${String(error.message).split('\n')[0]}`);
     }
-  }
+  };
+  await Promise.all(Array.from({ length: Number(values.workers) }, worker));
 } finally {
   await browser.close();
   stop();
+}
+
+// Object.keys leaves out pages that no worker got to.
+if (pages.length === 0 || Object.keys(results).length !== pages.length) {
+  console.error(`Scanned ${Object.keys(results).length} of ${pages.length} pages.`);
+  process.exit(1);
 }
 
 // ── Report ────────────────────────────────────────────────────────────────────

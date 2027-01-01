@@ -1,12 +1,13 @@
 ---
 title: CircularProgress
-description: Circular determinate progress indicator with center label.
+description: Circular determinate progress indicator with the percentage in the center.
 status: beta
 ---
 
 import { CircularProgressDemo } from '@/components/demos/circularprogress-demo';
 
-`CircularProgress` shows determinate progress in a compact ring.
+`CircularProgress` shows determinate progress in a compact ring, with the
+percentage in the center. `label` is its name for screen readers.
 
 ## Example
 
@@ -17,7 +18,7 @@ import { CircularProgressDemo } from '@/components/demos/circularprogress-demo';
 ```tsx
 import { CircularProgress } from '@officina/ui';
 
-<CircularProgress value={75} label="75%" />;
+<CircularProgress value={75} label="Storage used" />;
 ```
 
 ## API

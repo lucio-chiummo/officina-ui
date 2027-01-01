@@ -28,18 +28,19 @@ release fixes for critical and high severity issues within 30 days.
 The components make no network requests of their own and collect no telemetry.
 They send nothing anywhere unless your code asks them to:
 
-| Component or hook                                 | What it does                                                           |
-| ------------------------------------------------- | ---------------------------------------------------------------------- |
-| `SavedViews`                                      | Stores saved filter views in `localStorage`, unless you pass `storage` |
-| `useLocalStorage`, `useSessionStorage`            | Store what you give them, under the key you give                       |
-| `ImageCropper`                                    | Fetches the `src` you pass, to crop it                                 |
-| Data grid server filters (TanStack Query adapter) | Calls the `endpoint` you configure                                     |
-| `Player`                                          | Loads the media URL you pass, such as a YouTube video                  |
-| `CopyButton`, `CopyField`                         | Write to the clipboard when the user clicks                            |
+| Component or hook                                                    | What it does                                                           |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `SavedViews`                                                         | Stores saved filter views in `localStorage`, unless you pass `storage` |
+| `useLocalStorage`, `useSessionStorage`                               | Store what you give them, under the key you give                       |
+| `ResizablePanels`                                                    | Stores the sizes in `localStorage`, if you pass `autoSaveId`           |
+| `ImageCropper`                                                       | Fetches the `src` you pass, to crop it                                 |
+| Data grid server filters (TanStack Query adapter)                    | Calls the `endpoint` you configure                                     |
+| `Player`                                                             | Loads the media URL you pass, such as a YouTube video                  |
+| `CopyButton`, `CopyField`, `CodeBlock`, `MetadataList`, `SavedViews` | Write to the clipboard when the user clicks                            |
 
 `@officina/mcp` runs on your machine, reads the installed `@officina/ui` and
-answers the agent over stdio. It opens no network connection and writes no
-files.
+answers the agent over stdio. The server opens no network connection
+and writes no files; `npx @officina/mcp skill` copies the skill into your project.
 
 The components work under a strict content security policy. `Editor` and
 `CodeEditor` insert `<style>` tags: pass your nonce to

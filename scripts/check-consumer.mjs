@@ -57,7 +57,15 @@ import { CodeEditor, Editor } from '@officina/editor';
 import { ImageCropper } from '@officina/media';
 import { Scheduler } from '@officina/scheduler';
 import { Card, CardContent, CardHeader, CardTitle, Input, Modal, NumberInput, Tooltip } from '@officina/ui';
+import { ar } from '@officina/ui/messages/ar';
+import { de } from '@officina/ui/messages/de';
+import { OfficinaProvider } from '@officina/ui/officina-provider';
+import { tokens, tokenValues } from '@officina/ui/tokens';
 import { useRef, useState } from 'react';
+
+// Fails the type check when these entries lose their types.
+export const translations: string[] = [ar.common.close, de.pagination.next];
+export const accent: string = tokens['color-accent'] + tokenValues.dark['color-accent'];
 
 export function Example() {
   const [open, setOpen] = useState(false);
@@ -82,6 +90,7 @@ export function Example() {
         <A2UIRenderer surfaces={applyA2UIMessage({}, { version: '1.0', createSurface: { surfaceId: 's', catalogId: A2UI_CATALOG_ID, components: [{ id: 'root', component: 'Text', text: 'From an agent' }] } })} onSurfacesChange={() => {}} onAction={() => {}} />
         <AIConversation messages={[{ id: '1', role: 'assistant', parts: [{ type: 'text', text: '**Hello** from the assistant' }] }]} onSend={() => {}} />
         <LineChart data={[{ month: 'Jan', sales: 1 }, { month: 'Feb', sales: 2 }]} xKey="month" series={[{ dataKey: 'sales' }]} />
+        <OfficinaProvider messages={de}><span title={accent}>{translations}</span></OfficinaProvider>
         <Scheduler events={[]} onEventsChange={() => {}} />
         <Modal open={open} onClose={() => setOpen(false)} title="Invite"><p id="modal-text">Hello</p></Modal>
       </CardContent>

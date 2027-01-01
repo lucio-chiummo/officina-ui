@@ -9,7 +9,8 @@ import { AccordionDemo } from '@/components/demos/navigation-demo';
 `Accordion` renders a vertical stack of collapsible panels from an `items` array,
 each with an `id`, `title`, and `content`. By default `allowMultiple` lets any
 number of panels stay open at once; set it to `false` for exclusive (one-at-a-time)
-behavior. Use `defaultOpenIds` to choose which panels start expanded, and mark
+behavior. Use `defaultOpenIds` to choose which panels start expanded; with
+`allowMultiple={false}` and no `defaultOpenIds`, the first one does. Mark
 individual items `disabled`. Built on Headless UI for keyboard and focus support.
 
 ## Example

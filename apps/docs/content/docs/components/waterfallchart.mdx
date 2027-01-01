@@ -20,9 +20,9 @@ bar. It renders client-side via ECharts, so give it a `height` (defaults to
 </Demo>
 
 ```tsx
-import { WaterfallChart } from '@officina/charts';
+import { WaterfallChart, type WaterfallChartProps } from '@officina/charts';
 
-const data = [
+const data: WaterfallChartProps['data'] = [
   { name: 'Start', value: 24000, type: 'total' },
   { name: 'Expansion', value: 4200 },
   { name: 'Churn', value: -1400 },
@@ -32,6 +32,11 @@ const data = [
 
 <WaterfallChart data={data} height={280} />;
 ```
+
+## Accessibility
+
+Screen readers get a name for the chart and its data as a hidden table of up to
+100 rows. The name is the type of chart: pass `aria-label` to say what it shows.
 
 ## API
 

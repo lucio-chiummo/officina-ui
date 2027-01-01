@@ -6,11 +6,11 @@ status: beta
 
 import { FacetedFilterDemo } from '@/components/demos/filters-demo';
 
-`FacetedFilter` is a multi-select filter — a labelled popover of toggleable
-option pills, each optionally showing a result `count`. Selecting several
+`FacetedFilter` is a multi-select filter — a labelled popover with a list
+of toggleable options, each optionally showing a result `count`. Selecting several
 options builds an array `value`, reported through `onChange`. Turn on
 `showSearch` to filter long option lists, or set `inline` to drop the popover
-shell and render the pills directly. Use it for categorical facets like status,
+shell and render the options directly as pills. Use it for categorical facets like status,
 tag, or owner.
 
 ## Example
@@ -39,6 +39,14 @@ function StatusFilter() {
   );
 }
 ```
+
+## Keyboard
+
+| Key              | What it does                                      |
+| ---------------- | ------------------------------------------------- |
+| `Enter`, `Space` | Open the filter. On an option, turn it on or off. |
+| `Tab`            | Goes through the search box and the options.      |
+| `Escape`         | Closes the filter and goes back to its button.    |
 
 ## API
 

@@ -7,7 +7,8 @@ status: beta
 import { ResizablePanelsDemo } from '@/components/demos/misc-demo';
 
 `Panel` is one region within a [`ResizablePanels`](/docs/components/resizablepanels)
-group. Size it with `defaultSize`, `minSize`, and `maxSize` (percentages), and
+group. Size it with `defaultSize`, `minSize`, and `maxSize` (a string is a percentage,
+a number is pixels), and
 control its own overflow with the `scroll` prop (`hidden` default, `auto`, `x`,
 or `y`). Separate adjacent panels with a
 [`PanelHandle`](/docs/components/panelhandle) so users can drag the boundary.
@@ -22,7 +23,7 @@ or `y`). Separate adjacent panels with a
 import { ResizablePanels, Panel, PanelHandle } from '@officina/ui';
 
 <ResizablePanels direction="horizontal">
-  <Panel defaultSize={40} minSize={20} scroll="y">
+  <Panel defaultSize="40%" minSize="20%" scroll="y">
     Navigation
   </Panel>
   <PanelHandle />

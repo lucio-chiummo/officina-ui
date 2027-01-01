@@ -21,7 +21,14 @@ append the data yourself. Use it for feeds, search results, or any paginated API
 ```tsx
 import { InfiniteScroll } from '@officina/ui';
 
-function Feed({ items, hasMore, isLoading, loadMore }) {
+type FeedProps = {
+  items: { id: string; title: string }[];
+  hasMore: boolean;
+  isLoading: boolean;
+  loadMore: () => void;
+};
+
+function Feed({ items, hasMore, isLoading, loadMore }: FeedProps) {
   return (
     <InfiniteScroll
       hasMore={hasMore}

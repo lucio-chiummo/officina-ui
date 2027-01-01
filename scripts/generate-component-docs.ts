@@ -9,7 +9,8 @@ import { glob } from 'glob';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { withCustomConfig } from 'react-docgen-typescript';
+
+import { createDocgenParser } from './docgen-parser';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -90,7 +91,7 @@ const isDomEventHandler = (name: string, type: string): boolean =>
 /** Every prop left out of some table, such as `id` or `onClick`. The agent data checks props against it. */
 const inheritedNames = new Set<string>();
 
-const parser = withCustomConfig(join(root, 'packages/ui/tsconfig.json'), {
+const parser = createDocgenParser(join(root, 'packages/ui/tsconfig.json'), {
   shouldExtractLiteralValuesFromEnum: true,
   shouldRemoveUndefinedFromOptional: true,
   // Keep the API table focused on what the component actually defines: drop
@@ -103,6 +104,10 @@ const parser = withCustomConfig(join(root, 'packages/ui/tsconfig.json'), {
     // Explicit, component-authored prop: keep even if its name collides with an
     // HTML global (e.g. InputGroup's own `prefix`).
     if (prop.parent && !fromNodeModules) return true;
+    // `parent` is only set for interfaces. In a type alias, a JSDoc comment tells
+    // such a prop from a forwarded `className`.
+    const ownDeclaration = prop.declarations?.some((d) => !d.fileName.includes('node_modules'));
+    if (ownDeclaration && prop.description) return true;
     // Parent-less or node_modules-inherited: strip DOM/ARIA globals and the
     // leaked React event-handler surface.
     const inherited =

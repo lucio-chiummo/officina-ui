@@ -5,6 +5,7 @@ import { errorStateText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 
 type ErrorStateProps = {
+  /** Heading. Defaults to "Something went wrong", in the language of `OfficinaProvider`. */
   title?: string;
   message?: string;
   retry?: ReactNode;

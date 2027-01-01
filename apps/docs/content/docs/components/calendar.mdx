@@ -61,6 +61,17 @@ import { de } from 'date-fns/locale/de';
 />;
 ```
 
+## Keyboard
+
+| Key              | What it does                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------- |
+| `Tab`            | Goes through the toolbar and then the events.                                                     |
+| `Enter`, `Space` | On an event, call `onSelectEvent`. On “+2 more”, open the day, or with `popup` its hidden events. |
+| `Escape`         | Closes the hidden events and goes back to “+2 more”. So does `Tab` after the last one.            |
+
+Empty slots can be selected with a mouse or touch only. Add a button that creates
+an event next to the calendar.
+
 ## API
 
 <PropsTable name="Calendar" />

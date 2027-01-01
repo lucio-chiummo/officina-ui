@@ -7,9 +7,10 @@ status: experimental
 import { KanbanBoardDemo } from '@/components/demos/data-display-demo';
 
 `KanbanBoard` renders cards in fixed-width columns and lets users drag cards
-within and across columns (powered by dnd-kit). State is controlled: you own the
-`columns` and `cards` arrays, and `onMoveCard(cardId, columnId)` fires when a drag
-ends so you can persist the new column. Each card references its list via
+from one column to another (powered by dnd-kit). State is controlled: you own the
+`columns` and `cards` arrays, and `onMoveCard(cardId, columnId)` fires when a card
+lands in another column so you can persist it. Cards cannot be reordered within a
+column. Each card references its list via
 `columnId`. Use it for task boards, pipelines, or any status-based workflow.
 
 ## Example

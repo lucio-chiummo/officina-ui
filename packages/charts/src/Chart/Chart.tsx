@@ -1,4 +1,4 @@
-import { cn, interopDefault } from '@officina/ui/internal';
+import { chartText, cn, interopDefault, useMessages } from '@officina/ui/internal';
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 
 import { echarts } from './echarts-init';
@@ -18,7 +18,13 @@ export interface ChartSeries {
   color?: string;
 }
 
-export interface CartesianChartProps {
+/** Shared by all charts. */
+export interface ChartNameProps {
+  /** What the chart shows, for screen readers, such as "Revenue by month". Defaults to its type. */
+  'aria-label'?: string;
+}
+
+export interface CartesianChartProps extends ChartNameProps {
   /** Row data; each object holds the x value and every series value. */
   data: Datum[];
   /** Key in each datum used for the x axis. */
@@ -32,7 +38,7 @@ export interface CartesianChartProps {
   className?: string;
 }
 
-export interface PieChartProps {
+export interface PieChartProps extends ChartNameProps {
   /** Slice data. */
   data: Datum[];
   /** Key in each datum used for the slice label. */
@@ -46,7 +52,7 @@ export interface PieChartProps {
   className?: string;
 }
 
-export interface RadarChartProps {
+export interface RadarChartProps extends ChartNameProps {
   /** Axis labels around the radar. */
   categories: string[];
   /** Series, each a value per category with an optional colour. */
@@ -56,7 +62,7 @@ export interface RadarChartProps {
   className?: string;
 }
 
-export interface GaugeChartProps {
+export interface GaugeChartProps extends ChartNameProps {
   /** Current value to display. */
   value: number;
   /** Lower bound of the scale. Defaults to 0. */
@@ -72,7 +78,7 @@ export interface GaugeChartProps {
   className?: string;
 }
 
-export interface HeatmapChartProps {
+export interface HeatmapChartProps extends ChartNameProps {
   /** Cells as [xIndex, yIndex, value] tuples. */
   data: [number, number, number][];
   /** Column labels along the x axis. */
@@ -84,7 +90,7 @@ export interface HeatmapChartProps {
   className?: string;
 }
 
-export interface ScatterChartProps {
+export interface ScatterChartProps extends ChartNameProps {
   /** Points, each with x/y and optional name and bubble size. */
   data: { x: number; y: number; name?: string; size?: number }[];
   /** Axis title for x. */
@@ -96,7 +102,7 @@ export interface ScatterChartProps {
   className?: string;
 }
 
-export interface FunnelChartProps {
+export interface FunnelChartProps extends ChartNameProps {
   /** Stages from widest to narrowest. */
   data: { name: string; value: number }[];
   /** Chart height in pixels. */
@@ -104,7 +110,7 @@ export interface FunnelChartProps {
   className?: string;
 }
 
-export interface TreemapChartProps {
+export interface TreemapChartProps extends ChartNameProps {
   /** Hierarchical nodes; size is proportional to `value`. */
   data: { name: string; value: number; children?: TreemapNode[] }[];
   /** Chart height in pixels. */
@@ -118,7 +124,7 @@ export interface TreemapNode {
   children?: TreemapNode[];
 }
 
-export interface WaterfallChartProps {
+export interface WaterfallChartProps extends ChartNameProps {
   /** Steps; `type` controls running-total vs delta rendering. */
   data: { name: string; value: number; type?: 'increase' | 'decrease' | 'total' }[];
   /** Chart height in pixels. */
@@ -126,26 +132,149 @@ export interface WaterfallChartProps {
   className?: string;
 }
 
+type ChartTable = {
+  /** Column headers. */
+  columns: ReactNode[];
+  /** The first cell of each row is its header. */
+  rows: ReactNode[][];
+};
+
+/** Longer tables help nobody, and every cell costs an element. */
+const MAX_ROWS = 100;
+
+/** The chart as a picture with a name, and its data in a table that only screen readers get. */
 function ChartFrame({
   height = 280,
   className,
-  children,
+  type,
+  name,
+  table,
+  option,
 }: {
   height?: number | undefined;
   className?: string | undefined;
-  children: ReactNode;
+  type:
+    | 'line'
+    | 'bar'
+    | 'area'
+    | 'pie'
+    | 'radar'
+    | 'gauge'
+    | 'heatmap'
+    | 'scatter'
+    | 'funnel'
+    | 'treemap'
+    | 'waterfall'
+    | 'sankey'
+    | 'candlestick';
+  name: string | undefined;
+  table: (t: typeof chartText) => ChartTable;
+  option: unknown;
 }) {
+  const t = useMessages('chart', chartText);
+  const label = name ?? t[type];
+  const { columns, rows } = table(t);
   return (
     <div
       className={cn(
-        'oui:w-full oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-4',
+        'oui:relative oui:w-full oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-4',
         className,
       )}
       style={{ height }}
     >
-      {children}
+      <div role="img" aria-label={label} className="oui:size-full">
+        <EChartsCanvas option={option} />
+      </div>
+      <div className="oui:sr-only">
+        <table>
+          <caption>{label}</caption>
+          <thead>
+            <tr>
+              {columns.map((column, i) => (
+                // eslint-disable-next-line react/no-array-index-key -- columns have no other id
+                <th key={i} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.slice(0, MAX_ROWS).map((cells, i) => (
+              // eslint-disable-next-line react/no-array-index-key -- rows have no other id
+              <tr key={i}>
+                {cells.map((cell, j) =>
+                  j === 0 ? (
+                    <th key="header" scope="row">
+                      {cell}
+                    </th>
+                  ) : (
+                    // eslint-disable-next-line react/no-array-index-key -- nor do cells
+                    <td key={j}>{cell}</td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {rows.length > MAX_ROWS ? <p>{t.moreRows(rows.length - MAX_ROWS)}</p> : null}
+      </div>
     </div>
   );
+}
+
+/** One row for each category, one column for each series. */
+const cartesianTable =
+  ({ data, xKey, series }: Pick<CartesianChartProps, 'data' | 'xKey' | 'series'>) =>
+  (t: typeof chartText): ChartTable => ({
+    columns: [t.category, ...series.map((s) => s.name ?? s.dataKey)],
+    rows: data.map((d) => [d[xKey], ...series.map((s) => d[s.dataKey])]),
+  });
+
+/** A grid, or a list of the cells when there are too many columns for one. */
+function heatmapTable(
+  { data, xLabels, yLabels }: Pick<HeatmapChartProps, 'data' | 'xLabels' | 'yLabels'>,
+  t: typeof chartText,
+): ChartTable {
+  if (xLabels.length > 30) {
+    return {
+      columns: [t.category, t.category, t.value],
+      rows: data.map(([x, y, value]) => [yLabels[y], xLabels[x], value]),
+    };
+  }
+  const values = new Map(data.map(([x, y, value]) => [`${x},${y}`, value]));
+  return {
+    columns: [t.category, ...xLabels],
+    rows: yLabels.map((label, y) => [label, ...xLabels.map((_, x) => values.get(`${x},${y}`))]),
+  };
+}
+
+function scatterTable(
+  { data, xLabel, yLabel }: Pick<ScatterChartProps, 'data' | 'xLabel' | 'yLabel'>,
+  t: typeof chartText,
+): ChartTable {
+  const hasName = data.some((d) => d.name !== undefined);
+  const hasSize = data.some((d) => d.size !== undefined);
+  return {
+    columns: [
+      ...(hasName ? [t.name] : []),
+      xLabel ?? 'X',
+      yLabel ?? 'Y',
+      ...(hasSize ? [t.size] : []),
+    ],
+    rows: data.map((d) => [...(hasName ? [d.name] : []), d.x, d.y, ...(hasSize ? [d.size] : [])]),
+  };
+}
+
+const nameValueTable =
+  (rows: ReactNode[][]) =>
+  (t: typeof chartText): ChartTable => ({ columns: [t.name, t.value], rows });
+
+/** Nested nodes as "Parent / Child". */
+function treemapRows(nodes: TreemapNode[], path = ''): ReactNode[][] {
+  return nodes.flatMap((node) => [
+    [path + node.name, node.value],
+    ...treemapRows(node.children ?? [], `${path}${node.name} / `),
+  ]);
 }
 
 const echartsStyle = { height: '100%', width: '100%' };
@@ -180,6 +309,7 @@ export function LineChart({
   height = 280,
   showLegend = true,
   className,
+  'aria-label': ariaLabel,
 }: CartesianChartProps) {
   const t = useChartTheme();
   const option = {
@@ -201,9 +331,14 @@ export function LineChart({
     })),
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="line"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={cartesianTable({ data, xKey, series })}
+    />
   );
 }
 
@@ -214,6 +349,7 @@ export function BarChart({
   height = 280,
   showLegend = true,
   className,
+  'aria-label': ariaLabel,
 }: CartesianChartProps) {
   const t = useChartTheme();
   const option = {
@@ -236,9 +372,14 @@ export function BarChart({
     })),
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="bar"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={cartesianTable({ data, xKey, series })}
+    />
   );
 }
 
@@ -249,6 +390,7 @@ export function AreaChart({
   height = 280,
   showLegend = true,
   className,
+  'aria-label': ariaLabel,
 }: CartesianChartProps) {
   const t = useChartTheme();
   const option = {
@@ -274,9 +416,14 @@ export function AreaChart({
     }),
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="area"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={cartesianTable({ data, xKey, series })}
+    />
   );
 }
 
@@ -287,6 +434,7 @@ export function StackedBarChart({
   height = 280,
   showLegend = true,
   className,
+  'aria-label': ariaLabel,
 }: CartesianChartProps) {
   const t = useChartTheme();
   const option = {
@@ -306,9 +454,14 @@ export function StackedBarChart({
     })),
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="bar"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={cartesianTable({ data, xKey, series })}
+    />
   );
 }
 
@@ -319,6 +472,7 @@ export function PieChart({
   height = 280,
   donut,
   className,
+  'aria-label': ariaLabel,
 }: PieChartProps) {
   const t = useChartTheme();
   const option = {
@@ -341,9 +495,14 @@ export function PieChart({
     ],
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="pie"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={nameValueTable(data.map((d) => [d[nameKey], d[valueKey]]))}
+    />
   );
 }
 
@@ -351,7 +510,13 @@ export function DonutChart(props: Omit<PieChartProps, 'donut'>) {
   return <PieChart {...props} donut />;
 }
 
-export function RadarChart({ categories, series, height = 280, className }: RadarChartProps) {
+export function RadarChart({
+  categories,
+  series,
+  height = 280,
+  className,
+  'aria-label': ariaLabel,
+}: RadarChartProps) {
   const t = useChartTheme();
   const option = {
     tooltip: sharedTooltip(t),
@@ -376,9 +541,17 @@ export function RadarChart({ categories, series, height = 280, className }: Rada
     ],
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="radar"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={(text) => ({
+        columns: [text.category, ...series.map((s) => s.name)],
+        rows: categories.map((category, i) => [category, ...series.map((s) => s.data[i])]),
+      })}
+    />
   );
 }
 
@@ -390,6 +563,7 @@ export function GaugeChart({
   color,
   height = 280,
   className,
+  'aria-label': ariaLabel,
 }: GaugeChartProps) {
   const t = useChartTheme();
   const gaugeColor = color ?? t.accent;
@@ -424,9 +598,14 @@ export function GaugeChart({
     ],
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="gauge"
+      name={ariaLabel ?? label}
+      height={height}
+      className={className}
+      option={option}
+      table={nameValueTable([[label ?? '', `${value} / ${max}`]])}
+    />
   );
 }
 
@@ -436,6 +615,7 @@ export function HeatmapChart({
   yLabels,
   height = 280,
   className,
+  'aria-label': ariaLabel,
 }: HeatmapChartProps) {
   const t = useChartTheme();
   const option = {
@@ -472,13 +652,25 @@ export function HeatmapChart({
     ],
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="heatmap"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={(text) => heatmapTable({ data, xLabels, yLabels }, text)}
+    />
   );
 }
 
-export function ScatterChart({ data, xLabel, yLabel, height = 280, className }: ScatterChartProps) {
+export function ScatterChart({
+  data,
+  xLabel,
+  yLabel,
+  height = 280,
+  className,
+  'aria-label': ariaLabel,
+}: ScatterChartProps) {
   const t = useChartTheme();
   const option = {
     tooltip: {
@@ -517,13 +709,23 @@ export function ScatterChart({ data, xLabel, yLabel, height = 280, className }: 
     ],
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="scatter"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={(text) => scatterTable({ data, xLabel, yLabel }, text)}
+    />
   );
 }
 
-export function FunnelChart({ data, height = 280, className }: FunnelChartProps) {
+export function FunnelChart({
+  data,
+  height = 280,
+  className,
+  'aria-label': ariaLabel,
+}: FunnelChartProps) {
   const t = useChartTheme();
   const option = {
     tooltip: { trigger: 'item', ...sharedTooltip(t) },
@@ -544,13 +746,23 @@ export function FunnelChart({ data, height = 280, className }: FunnelChartProps)
     ],
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="funnel"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={nameValueTable(data.map((d) => [d.name, d.value]))}
+    />
   );
 }
 
-export function TreemapChart({ data, height = 280, className }: TreemapChartProps) {
+export function TreemapChart({
+  data,
+  height = 280,
+  className,
+  'aria-label': ariaLabel,
+}: TreemapChartProps) {
   const t = useChartTheme();
   const option = {
     tooltip: { ...sharedTooltip(t) },
@@ -568,13 +780,23 @@ export function TreemapChart({ data, height = 280, className }: TreemapChartProp
     ],
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="treemap"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={nameValueTable(treemapRows(data))}
+    />
   );
 }
 
-export function WaterfallChart({ data, height = 280, className }: WaterfallChartProps) {
+export function WaterfallChart({
+  data,
+  height = 280,
+  className,
+  'aria-label': ariaLabel,
+}: WaterfallChartProps) {
   const t = useChartTheme();
 
   const bases: number[] = [];
@@ -633,13 +855,18 @@ export function WaterfallChart({ data, height = 280, className }: WaterfallChart
     ],
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="waterfall"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={nameValueTable(data.map((d) => [d.name, d.value]))}
+    />
   );
 }
 
-export interface SankeyChartProps {
+export interface SankeyChartProps extends ChartNameProps {
   /** Named nodes referenced by links. */
   nodes: { name: string }[];
   /** Flows between nodes, weighted by `value`. */
@@ -649,7 +876,13 @@ export interface SankeyChartProps {
   className?: string;
 }
 
-export function SankeyChart({ nodes, links, height = 320, className }: SankeyChartProps) {
+export function SankeyChart({
+  nodes,
+  links,
+  height = 320,
+  className,
+  'aria-label': ariaLabel,
+}: SankeyChartProps) {
   const t = useChartTheme();
   const option = {
     tooltip: { trigger: 'item', triggerOn: 'mousemove', ...sharedTooltip(t) },
@@ -670,9 +903,17 @@ export function SankeyChart({ nodes, links, height = 320, className }: SankeyCha
     ],
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="sankey"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={(text) => ({
+        columns: [text.from, text.to, text.value],
+        rows: links.map((link) => [link.source, link.target, link.value]),
+      })}
+    />
   );
 }
 
@@ -685,7 +926,7 @@ export interface CandlestickDatum {
   volume?: number;
 }
 
-export interface CandlestickChartProps {
+export interface CandlestickChartProps extends ChartNameProps {
   /** OHLC data points. */
   data: CandlestickDatum[];
   /** Chart height in pixels. */
@@ -703,6 +944,7 @@ export function CandlestickChart({
   showVolume = false,
   showZoom = true,
   className,
+  'aria-label': ariaLabel,
 }: CandlestickChartProps) {
   const t = useChartTheme();
   const dates = data.map((d) => d.date);
@@ -781,8 +1023,30 @@ export function CandlestickChart({
     ],
   };
   return (
-    <ChartFrame height={height} className={className}>
-      <EChartsCanvas option={option} />
-    </ChartFrame>
+    <ChartFrame
+      type="candlestick"
+      name={ariaLabel}
+      height={height}
+      className={className}
+      option={option}
+      table={(text) => ({
+        columns: [
+          text.date,
+          text.open,
+          text.close,
+          text.low,
+          text.high,
+          ...(hasVolume ? [text.volume] : []),
+        ],
+        rows: data.map((d) => [
+          d.date,
+          d.open,
+          d.close,
+          d.low,
+          d.high,
+          ...(hasVolume ? [d.volume] : []),
+        ]),
+      })}
+    />
   );
 }
