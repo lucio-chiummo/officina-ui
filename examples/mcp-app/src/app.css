@@ -1,0 +1,16 @@
+body {
+  background: var(--color-bg-base);
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
