@@ -117,6 +117,7 @@ export const ar: OfficinaMessages = {
     tomorrow: 'غدًا',
     noEventsInRange: 'لا توجد أحداث في هذه الفترة.',
     showMore: (count) => `+${count} أخرى`,
+    selectSlot: (when) => `اختيار ${when}`,
   },
   carousel: {
     previous: 'الشريحة السابقة',
@@ -138,6 +139,8 @@ export const ar: OfficinaMessages = {
     waterfall: 'مخطط شلالي',
     sankey: 'مخطط سانكي',
     candlestick: 'مخطط الشموع',
+    firstShown: 'أول تاريخ معروض',
+    lastShown: 'آخر تاريخ معروض',
     category: 'الفئة',
     name: 'الاسم',
     value: 'القيمة',

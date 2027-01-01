@@ -93,3 +93,19 @@ it('lists at most 100 rows', () => {
   expect(screen.getAllByRole('row')).toHaveLength(101);
   expect(screen.getByText('30 more rows are not listed.')).toBeInTheDocument();
 });
+
+it('has the zoom slider of a candlestick chart for the keyboard', () => {
+  const point = { open: 1, close: 2, low: 0, high: 3 };
+  const days = ['1 May', '2 May', '3 May'].map((date) => ({ date, ...point }));
+  const { rerender } = render(<charts.CandlestickChart data={days} />);
+  expect(screen.getByRole('slider', { name: 'First date shown' })).toHaveAttribute(
+    'aria-valuetext',
+    '1 May',
+  );
+  expect(screen.getByRole('slider', { name: 'Last date shown' })).toHaveAttribute(
+    'aria-valuetext',
+    '3 May',
+  );
+  rerender(<charts.CandlestickChart data={days} showZoom={false} />);
+  expect(screen.queryByRole('slider')).not.toBeInTheDocument();
+});

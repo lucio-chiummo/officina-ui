@@ -125,6 +125,8 @@ export const calendarText = {
   tomorrow: 'Tomorrow',
   noEventsInRange: 'There are no events in this range.',
   showMore: (count: number) => `+${count} more`,
+  /** `when` is a day, or a day and a time, with the name of the resource if there is one. */
+  selectSlot: (when: string) => `Select ${when}`,
 };
 
 export const carouselText = {
@@ -149,6 +151,8 @@ export const chartText = {
   waterfall: 'Waterfall chart',
   sankey: 'Sankey diagram',
   candlestick: 'Candlestick chart',
+  firstShown: 'First date shown',
+  lastShown: 'Last date shown',
   category: 'Category',
   name: 'Name',
   value: 'Value',

@@ -114,6 +114,7 @@ export const de: OfficinaMessages = {
     tomorrow: 'Morgen',
     noEventsInRange: 'In diesem Zeitraum gibt es keine Termine.',
     showMore: (count) => `+${count} weitere`,
+    selectSlot: (when) => `${when} auswählen`,
   },
   carousel: {
     previous: 'Vorherige Folie',
@@ -135,6 +136,8 @@ export const de: OfficinaMessages = {
     waterfall: 'Wasserfalldiagramm',
     sankey: 'Sankey-Diagramm',
     candlestick: 'Kerzendiagramm',
+    firstShown: 'Erstes gezeigtes Datum',
+    lastShown: 'Letztes gezeigtes Datum',
     category: 'Kategorie',
     name: 'Bezeichnung',
     value: 'Wert',

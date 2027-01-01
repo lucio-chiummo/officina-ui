@@ -1,6 +1,7 @@
 import type { Locale } from 'date-fns';
 
 import { cn, interopDefault, useMessages, useOfficina, calendarText } from '@officina/ui/internal';
+import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 import {
   Calendar as BigCalendar,
@@ -15,7 +16,14 @@ import withDragAndDropModule, {
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import 'react-big-calendar/lib/addons/dragAndDrop/styles.css';
 
-import { AgendaEventButton, CalendarFrame, onEventKeyDown, useEventWrapper } from '../keyboard';
+import {
+  AgendaEventButton,
+  CalendarFrame,
+  onEventKeyDown,
+  type Slot,
+  SlotWrapper,
+  useEventWrapper,
+} from '../keyboard';
 import { localizerFor } from '../localizer';
 
 const withDragAndDrop = interopDefault(withDragAndDropModule);
@@ -39,7 +47,10 @@ export type SchedulerProps = {
   onEventsChange: (events: SchedulerEvent[]) => void;
   /** Resource lanes (people, rooms, machines) — enables resource view columns. */
   resources?: SchedulerResource[];
-  /** Called when the user clicks or drags over empty slots, to create an event. Mouse and touch only. */
+  /**
+   * Called when the user clicks or drags over empty slots, or presses Enter on one, to create an
+   * event.
+   */
   onSlotSelect?: (slot: { start: Date; end: Date; resourceId?: string }) => void;
   /**
    * Called when an event is clicked, or Enter or Space is pressed on it. Open a form with its times
@@ -145,12 +156,45 @@ export function Scheduler({
   }, [resources]);
 
   const components = useMemo(
-    () => (isClickable ? { agenda: { event: AgendaEventButton } } : {}),
+    () => ({
+      timeSlotWrapper: SlotWrapper,
+      dateCellWrapper: SlotWrapper,
+      ...(isClickable ? { agenda: { event: AgendaEventButton } } : {}),
+    }),
     [isClickable],
   );
 
+  const slotLabel = ({ start, isDay, resourceId }: Slot) => {
+    const shownLocale = locale ?? dateLocale;
+    const when = format(
+      start,
+      isDay ? 'PPPP' : 'PPPPp',
+      shownLocale ? { locale: shownLocale } : undefined,
+    );
+    const resource = resources?.find(({ id }) => id === resourceId);
+    return t.selectSlot(resource ? `${when}, ${resource.title}` : when);
+  };
+
   return (
     <CalendarFrame
+      slotKeys={
+        onSlotSelect && !readOnly
+          ? {
+              label: slotLabel,
+              isFree: (slot) =>
+                !events.some(
+                  ({ start, end, resourceId }) =>
+                    start &&
+                    end &&
+                    start < slot.end &&
+                    end > slot.start &&
+                    (slot.resourceId === undefined || resourceId === slot.resourceId),
+                ),
+              onSelect: ({ start, end, resourceId }) =>
+                onSlotSelect({ start, end, ...(resourceId !== undefined && { resourceId }) }),
+            }
+          : undefined
+      }
       locale={locale ?? dateLocale}
       className={cn(
         'officina-calendar oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',

@@ -114,3 +114,84 @@ describe('the popup of hidden events', () => {
     expect(more).toHaveFocus();
   });
 });
+
+describe('empty slots', () => {
+  const slot = (name: RegExp) => screen.getByRole('button', { name });
+  const show = (props: Partial<React.ComponentProps<typeof Scheduler>> = {}) => {
+    const onSlotSelect = vi.fn();
+    const ui = (
+      <Scheduler
+        events={[]}
+        onEventsChange={vi.fn()}
+        onSlotSelect={onSlotSelect}
+        defaultDate={day}
+        {...props}
+      />
+    );
+    return { onSlotSelect, ...render(ui) };
+  };
+
+  it('are one tab stop, and the arrow keys move between them', async () => {
+    const { onSlotSelect } = show();
+    slot(/^Select .*9:00 AM$/).focus();
+    await userEvent.keyboard('{Home}{ArrowDown}{ArrowLeft>9}{/ArrowLeft}{ArrowRight}');
+    expect(screen.getAllByRole('button', { name: /^Select / })).toHaveLength(1);
+    expect(slot(/^Select Monday, June 8th, 2026.*12:30 AM$/)).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(onSlotSelect).toHaveBeenCalledExactlyOnceWith({
+      start: new Date(2026, 5, 8, 0, 30),
+      end: new Date(2026, 5, 8, 1),
+    });
+  });
+
+  it('are days in the month view, and keep the time for the other views', async () => {
+    const { onSlotSelect } = show({ defaultView: 'month' });
+    (await screen.findByRole('button', { name: /^Select / })).focus();
+    await userEvent.keyboard('{ArrowLeft>45}{/ArrowLeft}{ArrowDown}{ArrowRight} ');
+    // The first day shown is Sunday 31 May.
+    expect(onSlotSelect).toHaveBeenCalledExactlyOnceWith({
+      start: new Date(2026, 5, 8),
+      end: new Date(2026, 5, 9),
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Week' }));
+    expect(slot(/^Select Monday, June 8th, 2026.*9:00 AM$/)).toBeInTheDocument();
+  });
+
+  it('name their resource', async () => {
+    const { onSlotSelect } = show({
+      defaultView: 'day',
+      resources: [
+        { id: 'a', title: 'Room A' },
+        { id: 'b', title: 'Room B' },
+      ],
+    });
+    slot(/Room A$/).focus();
+    await userEvent.keyboard('{ArrowRight}{Enter}');
+    expect(slot(/Room B$/)).toHaveFocus();
+    expect(onSlotSelect.mock.calls[0]?.[0]).toMatchObject({ resourceId: 'b' });
+  });
+
+  it('start at a free one, and keep the focus when an event takes it', async () => {
+    // Opens on today, where the first slot is at 9:00 unless an event is there.
+    const today = (hour: number) => new Date(new Date().setHours(hour, 0, 0, 0));
+    const taken = { ...review, start: today(9), end: today(11) };
+    const props = { defaultDate: today(0), onEventsChange: vi.fn(), onSlotSelect: vi.fn() };
+    const { rerender } = render(<Scheduler events={[taken]} {...props} />);
+    const free = slot(/^Select .*8:30 AM$/);
+    free.focus();
+    await userEvent.keyboard('{Enter}');
+    rerender(
+      <Scheduler
+        events={[taken, { ...taken, id: 'e2', start: today(8), end: today(9) }]}
+        {...props}
+      />,
+    );
+    expect(free).toHaveFocus();
+    expect(free).toHaveAttribute('tabindex', '0');
+  });
+
+  it('are no tab stops when they cannot be chosen', () => {
+    show({ readOnly: true });
+    expect(screen.queryByRole('button', { name: /^Select / })).not.toBeInTheDocument();
+  });
+});

@@ -1332,6 +1332,13 @@
         "required": false,
         "defaultValue": null,
         "description": ""
+      },
+      {
+        "name": "slotKeys",
+        "type": "SlotKeys",
+        "required": false,
+        "defaultValue": null,
+        "description": "Lets people choose an empty slot with the keyboard."
       }
     ]
   },
@@ -7776,7 +7783,7 @@
         "type": "(slot: { start: Date; end: Date; resourceId?: string; }) => void",
         "required": false,
         "defaultValue": null,
-        "description": "Called when the user clicks or drags over empty slots, to create an event. Mouse and touch only."
+        "description": "Called when the user clicks or drags over empty slots, or presses Enter on one, to create an\nevent."
       },
       {
         "name": "readOnly",
@@ -8206,6 +8213,19 @@
         "required": false,
         "defaultValue": "1",
         "description": "Step increment. Defaults to 1."
+      }
+    ]
+  },
+  "SlotWrapper": {
+    "name": "SlotWrapper",
+    "description": "Marks an empty slot with its time, so that the keys below can find it.",
+    "props": [
+      {
+        "name": "value",
+        "type": "Date",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
       }
     ]
   },

@@ -218,7 +218,8 @@
       "locale"
     ],
     "CalendarFrame": [
-      "locale"
+      "locale",
+      "slotKeys"
     ],
     "CandlestickChart": [
       "aria-label",
@@ -1271,6 +1272,9 @@
       "name",
       "onValueChange",
       "step",
+      "value"
+    ],
+    "SlotWrapper": [
       "value"
     ],
     "SortableList": [
