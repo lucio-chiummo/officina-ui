@@ -87,6 +87,7 @@ it('HoverCard opens on focus, and its links can be reached', async () => {
   await userEvent.tab();
   await waitFor(() => expect(within(card).getByRole('link')).toHaveFocus());
   await userEvent.keyboard('{Escape}');
+  expect(screen.getByRole('button', { name: 'Ada' })).toHaveFocus();
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 

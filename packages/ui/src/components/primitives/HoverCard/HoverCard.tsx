@@ -39,7 +39,12 @@ export function HoverCard({ trigger, children, side = 'bottom' }: HoverCardProps
     whileElementsMounted: autoUpdate,
     middleware: [offset(6), flip(), shift({ padding: 8 })],
   });
-  useEscape(open, () => setOpen(false));
+  useEscape(open, () => {
+    const hasFocus = refs.floating.current?.contains(document.activeElement);
+    // With the reason, the focus that goes back does not open the card again.
+    context.onOpenChange(false, undefined, 'escape-key');
+    if (hasFocus) (refs.domReference.current as HTMLElement | null)?.focus();
+  });
   const { getReferenceProps, getFloatingProps } = useInteractions([
     // The pointer can cross the gap to the card.
     useHover(context, { delay: { open: 120, close: 60 }, handleClose: safePolygon() }),
