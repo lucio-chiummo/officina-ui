@@ -13,7 +13,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       data-density-control="input"
       {...props}
       className={cn(
-        'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)]',
+        'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)]',
         'oui:bg-[var(--color-bg-base)] oui:px-3 oui:text-sm oui:text-[var(--color-fg-base)]',
         'oui:placeholder:text-[var(--color-fg-subtle)]',
         'oui:transition-[border-color,box-shadow] oui:duration-[var(--duration-fast)]',

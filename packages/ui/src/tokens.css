@@ -9,6 +9,8 @@
   --color-border: #e4e4e7;
   --color-border-strong: #d4d4d8;
   --color-border-subtle: #ececf1;
+  /* Borders of form controls: at least 3:1 against the surfaces they sit on. */
+  --color-border-input: #8f8f96;
   --color-tooltip-bg: #111827;
   --color-tooltip-fg: #f9fafb;
   --color-accent-contrast: #ffffff;
@@ -52,8 +54,8 @@
   --color-danger-fg: #991b1b;
 
   /* ── Semantic: Info (Blue) ── */
-  --color-info: #3b82f6;
-  --color-info-hover: #2563eb;
+  --color-info: #2563eb;
+  --color-info-hover: #1d4ed8;
   --color-info-subtle: #eff6ff;
   --color-info-muted: #bfdbfe;
   --color-info-fg: #1e40af;
@@ -99,10 +101,11 @@
   --color-bg-muted: #27272a;
   --color-fg-base: #fafafa;
   --color-fg-muted: #a1a1aa;
-  --color-fg-subtle: #71717a;
+  --color-fg-subtle: #8e8e97;
   --color-border: #27272a;
   --color-border-strong: #3f3f46;
   --color-border-subtle: #303038;
+  --color-border-input: #66666e;
   --color-tooltip-bg: #09090b;
   --color-tooltip-fg: #f4f4f5;
   --color-accent-contrast: #0a0a0a;
@@ -118,8 +121,8 @@
   --color-danger-border: rgb(239 68 68 / 0.28);
 
   /* ── Brand ── */
-  --color-accent: #6366f1;
-  --color-accent-hover: #818cf8;
+  --color-accent: #818cf8;
+  --color-accent-hover: #a5b4fc;
   --color-accent-subtle: rgb(99 102 241 / 0.1);
   --color-accent-muted: rgb(99 102 241 / 0.2);
   --color-accent-fg: #c7d2fe;

@@ -44,7 +44,7 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
   return (
     <div
       className={cn(
-        'oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)]',
+        'oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)]',
         className,
       )}
     >

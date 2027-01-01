@@ -13,7 +13,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       data-density-control="textarea"
       {...props}
       className={cn(
-        'oui:block oui:min-h-[80px] oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)]',
+        'oui:block oui:min-h-[80px] oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)]',
         'oui:bg-[var(--color-bg-base)] oui:text-sm oui:text-[var(--color-fg-base)]',
         'oui:px-3 oui:py-2',
         'oui:placeholder:text-[var(--color-fg-subtle)]',

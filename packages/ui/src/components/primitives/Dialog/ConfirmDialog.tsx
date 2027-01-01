@@ -103,7 +103,7 @@ export function ConfirmDialog({
                     autoFocus
                     value={typed}
                     onChange={(e) => setTyped(e.target.value)}
-                    className="oui:mt-1 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:px-3 oui:py-2"
+                    className="oui:mt-1 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:px-3 oui:py-2"
                   />
                 </label>
               ) : null}
