@@ -37,3 +37,19 @@ describe('Scheduler', () => {
     expect(screen.getByRole('button', { name: /today/i })).toBeInTheDocument();
   });
 });
+
+it('formats dates in the locale it is given', async () => {
+  const { de } = await import('date-fns/locale/de');
+  render(
+    <Scheduler
+      events={[]}
+      onEventsChange={() => {}}
+      defaultDate={new Date(2026, 4, 10)}
+      defaultView="month"
+      locale={de}
+      messages={{ today: 'Heute' }}
+    />,
+  );
+  expect(screen.getByText('Mai 2026')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Heute' })).toBeInTheDocument();
+});
