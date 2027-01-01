@@ -39,11 +39,42 @@ const ENTRIES = {
   '@officina/ui/scheduler': '@officina/scheduler',
 };
 
-const NAMED = /\b(import|export)(\s+type)?\s*\{([^{}]*)\}\s*from\s*(['"])@officina\/ui\4(;?)/g;
+// The list may hold comments, and those may hold commas and braces.
+const NAMED =
+  /\b(import|export)(\s+type)?\s*\{((?:\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/[^\n]*(?=\n)|\/(?![/*])|[^{}/])*)\}\s*from\s*(['"])@officina\/ui\4(;?)/g;
 // Anything else that takes a module name: import(), require(), vi.mock(), `from`.
 const ENTRY = /(['"])(@officina\/ui\/[a-z-]+)\1/g;
 const WHOLE =
   /\b(?:import|export)\s+(?:type\s+)?\*[^'"]*from\s*['"]@officina\/ui['"]|\b(?:import|require|mock)\(\s*['"]@officina\/ui['"]/;
+
+/** Splits the list between the braces into names, each with the comments that belong to it. */
+function specifiersIn(list) {
+  const items = [{ comments: [], text: '' }];
+  for (const [token] of list.matchAll(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|,|[^,/]+|\//g)) {
+    const item = items.at(-1);
+    if (token === ',') {
+      items.push({ comments: [], text: '' });
+    } else if (token.startsWith('//') && items.length > 1 && /^[^\S\n]*$/.test(item.text)) {
+      // `Button, // like this`: about the name before the comma.
+      items.at(-2).comments.push(token.trim());
+    } else if (token.startsWith('//') || token.startsWith('/*')) {
+      item.comments.push(token.trim());
+    } else {
+      item.text += token;
+    }
+  }
+  const named = items
+    .map(({ comments, text }) => ({ comments, text: text.trim().replace(/\s+/g, ' ') }))
+    .filter((item, i, all) => {
+      if (item.text === '' && i > 0) all[i - 1].comments.push(...item.comments);
+      return item.text !== '';
+    });
+  return named.map(({ comments, text }) => ({
+    name: text.replace(/^type /, '').split(' as ')[0],
+    comments,
+    text,
+  }));
+}
 
 /** Returns the new source, the packages it needs, and whether a person must look at it. */
 export function transform(source) {
@@ -51,27 +82,20 @@ export function transform(source) {
   const code = source
     .replace(NAMED, (statement, keyword, type = '', list, quote, semicolon) => {
       const groups = new Map([['@officina/ui', []]]);
-      const specifiers = list
-        .split(',')
-        .map((item) => item.trim())
-        .filter(Boolean);
-      for (const specifier of specifiers) {
-        // Comments may sit before a name: keep them, but do not read them as part of it.
-        const name = specifier
-          .replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '')
-          .trim()
-          .replace(/^type\s+/, '')
-          .split(/\s+as\s+/)[0];
-        const pkg = packageOf.get(name) ?? '@officina/ui';
+      for (const specifier of specifiersIn(list)) {
+        const pkg = packageOf.get(specifier.name) ?? '@officina/ui';
         groups.set(pkg, [...(groups.get(pkg) ?? []), specifier]);
       }
       if (groups.size === 1) return statement;
       return [...groups]
-        .filter(([, names]) => names.length > 0)
-        .map(([pkg, names]) => {
+        .filter(([, specifiers]) => specifiers.length > 0)
+        .map(([pkg, specifiers]) => {
           if (pkg !== '@officina/ui') packages.add(pkg);
           // A line comment would swallow the rest of a one-line import.
-          const multiline = names.some((name) => name.includes('//'));
+          const multiline = specifiers.some((s) => s.comments.some((c) => c.startsWith('//')));
+          const names = specifiers.map((s) =>
+            [...s.comments, s.text].join(multiline ? '\n  ' : ' '),
+          );
           const body = multiline ? `\n  ${names.join(',\n  ')},\n` : ` ${names.join(', ')} `;
           return `${keyword}${type} {${body}} from ${quote}${pkg}${quote}${semicolon}`;
         })
@@ -126,7 +150,11 @@ function main(args) {
     console.log(file);
   }
   console.log(`${dry ? 'Would change' : 'Changed'} ${changed} files.`);
-  if (packages.size > 0) console.log(`Install: ${[...packages].sort().join(' ')}`);
+  if (packages.size > 0) {
+    // With an older @officina/ui, package managers would add a second copy without a warning.
+    const names = ['@officina/ui', ...[...packages].sort()];
+    console.log(`Install: ${names.map((name) => `${name}@latest`).join(' ')}`);
+  }
   if (review.length > 0) {
     console.log(`Check by hand, because these load all of @officina/ui:\n${review.join('\n')}`);
   }

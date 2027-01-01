@@ -28,7 +28,9 @@ and audit what you use:
 | `@officina/media`     | `Player`, `ImageLightbox`, `ImageCropper`                      |
 | `@officina/scheduler` | `Scheduler`, `Calendar`                                        |
 
-Install them at the same version as `@officina/ui`, and upgrade them together:
+Install them at the same version as `@officina/ui`, and upgrade them together. Package
+managers do not refuse a mix: they install `@officina/ui` twice, and components
+lose their styles and translations. `npm ls @officina/ui` must show one version.
 
 ```bash
 pnpm add @officina/data-grid @tanstack/react-table
@@ -36,16 +38,10 @@ pnpm add @officina/data-grid @tanstack/react-table
 
 Their styles are already part of `@officina/ui/styles.css`.
 
-### Upgrading from 0.3
+### Upgrading from 0.3 or earlier
 
-Until 0.3 these components were part of `@officina/ui`. This command rewrites the
-imports in a folder and lists the packages to install:
-
-```bash
-npx @officina/ui@latest src
-```
-
-Add `--dry` to see which files would change. Run your formatter afterwards.
+Until 0.3 these components were part of `@officina/ui`. Follow the steps in
+[Upgrading to 0.4](/docs/support#upgrading-to-04).
 
 ## 2. Import the stylesheets
 
