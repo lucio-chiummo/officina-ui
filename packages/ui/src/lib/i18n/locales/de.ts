@@ -247,7 +247,7 @@ export const de: OfficinaMessages = {
   },
   imagePreview: { remove: 'Bild entfernen' },
   map: { label: 'Karte' },
-  mentionInput: { empty: 'Keine Treffer' },
+  mentionInput: { empty: 'Keine Treffer', label: 'Vorschläge zum Erwähnen' },
   modal: { close: 'Dialog schließen' },
   multiSelect: { selectAll: 'Alle auswählen' },
   notificationCenter: {

@@ -199,6 +199,10 @@ describe('ContextMenu', () => {
 });
 
 it('SplitButton runs the picked action, and not a disabled one', async () => {
+  // jsdom lays nothing out, and Headless UI closes a menu whose button has no size.
+  const layout = vi
+    .spyOn(Element.prototype, 'getBoundingClientRect')
+    .mockReturnValue(new DOMRect(0, 0, 100, 100));
   const user = userEvent.setup();
   const onSave = vi.fn();
   const onSelect = vi.fn();
@@ -220,6 +224,7 @@ it('SplitButton runs the picked action, and not a disabled one', async () => {
   await user.click(screen.getByRole('menuitem', { name: 'Save as draft' }));
   expect(onSelect).toHaveBeenCalledOnce();
   expect(onSave).not.toHaveBeenCalled();
+  layout.mockRestore();
 });
 
 it('SwatchPicker is one tab stop, and the arrow keys pick', async () => {

@@ -12,7 +12,7 @@ is tight and exposes `role="toolbar"`. Pass `overflow` (a list of `Dropdown`
 sections) to fold lower-priority actions behind a trailing overflow menu. Use it
 for editor and view controls where related buttons should read as one bar.
 
-The left and right arrow keys move between its buttons. Name it with `aria-label`.
+Name it with `aria-label`.
 
 ## Example
 
@@ -38,6 +38,15 @@ import { Bold, Italic, AlignLeft, AlignCenter } from 'lucide-react';
   ]}
 />;
 ```
+
+## Keyboard
+
+| Key      | What it does                                                 |
+| -------- | ------------------------------------------------------------ |
+| `←`, `→` | Move between the buttons. In a field, they move in its text. |
+| `Tab`    | Moves through all controls.                                  |
+
+In right-to-left text, `←` and `→` swap.
 
 ## API
 

@@ -1,15 +1,20 @@
 import { useMessages } from '@lib/i18n/context';
 import { commonText, multiSelectText } from '@lib/i18n/messages';
+import { keepKey } from '@lib/keyboard';
+import { useActiveOption } from '@lib/useActiveOption';
 import { cn } from '@lib/utils/cn';
 import { Check, ChevronDown } from 'lucide-react';
 import { matchSorter } from 'match-sorter';
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
+  type FocusEvent,
   type FocusEventHandler,
+  type KeyboardEvent,
   type ReactElement,
   type Ref,
 } from 'react';
@@ -84,7 +89,6 @@ function MultiSelectInner<T = string>(
   const clearAllLabel = clearAllLabelProp ?? t.clearAll;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [activeIndex, setActiveIndex] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
   const filtered = useMemo(
     () => (query ? matchSorter(options, query, { keys: ['label'] }) : options),
@@ -92,6 +96,15 @@ function MultiSelectInner<T = string>(
   );
   const selected = options.filter((option) => value.some((item) => Object.is(item, option.value)));
   const visible = selected.slice(0, maxBadgeCount);
+  const active = useActiveOption(filtered, open, id);
+  const { setIndex: setActiveIndex } = active;
+  const close = useCallback(() => {
+    setOpen(false);
+    setActiveIndex(-1);
+    setQuery('');
+  }, [setActiveIndex]);
+  const focus = (element: 'button' | 'input') =>
+    rootRef.current?.querySelector<HTMLElement>(element)?.focus();
   const setValue = (option: ComboboxOption<T>) => {
     const exists = value.some((item) => Object.is(item, option.value));
     onChange(
@@ -100,48 +113,68 @@ function MultiSelectInner<T = string>(
   };
   useEffect(() => {
     const onPointerDown = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-        setActiveIndex(-1);
-      }
+      if (!rootRef.current?.contains(event.target as Node)) close();
     };
     document.addEventListener('mousedown', onPointerDown);
     return () => document.removeEventListener('mousedown', onPointerDown);
-  }, []);
+  }, [close]);
+  // The search field takes focus when the list opens, except on touch screens, where the
+  // keyboard would cover the list.
+  const focusSearch = useRef(true);
+  useEffect(() => {
+    if (open && focusSearch.current) rootRef.current?.querySelector('input')?.focus();
+    focusSearch.current = true;
+  }, [open]);
+
+  /** Of the button and the search field. */
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      setOpen(true);
+      active.move(event.key === 'ArrowDown' ? 1 : -1);
+    }
+    const option = filtered[active.index];
+    if (event.key === 'Enter' && active.isUsable && option) {
+      event.preventDefault();
+      setValue(option);
+    }
+    if (event.key === 'Escape' && open) {
+      keepKey(event);
+      focus('button');
+      close();
+    }
+  };
 
   return (
-    <div ref={rootRef} className={cn('oui:relative', className)}>
+    <div
+      ref={rootRef}
+      onBlur={(event) => {
+        if (event.currentTarget.contains(event.relatedTarget)) return;
+        close();
+        // Moving into the list is not leaving the field.
+        onBlur?.(event as unknown as FocusEvent<HTMLButtonElement>);
+      }}
+      className={cn('oui:relative', className)}
+    >
       <button
         ref={ref}
         id={id}
         name={name}
         type="button"
         disabled={disabled}
+        aria-haspopup="listbox"
         aria-expanded={open}
         aria-describedby={ariaDescribedBy}
-        onBlur={onBlur}
         onFocus={onFocus}
-        onClick={() => setOpen((next) => !next)}
-        onKeyDown={(event) => {
-          if (event.key === 'ArrowDown') {
-            event.preventDefault();
-            setOpen(true);
-            setActiveIndex((index) => Math.min(index + 1, filtered.length - 1));
-          }
-          if (event.key === 'ArrowUp') {
-            event.preventDefault();
-            setOpen(true);
-            setActiveIndex((index) => Math.max(index - 1, 0));
-          }
-          if (event.key === 'Enter' && open && filtered[activeIndex]) {
-            event.preventDefault();
-            setValue(filtered[activeIndex]);
-          }
-          if (event.key === 'Escape') {
-            setOpen(false);
-            setActiveIndex(-1);
-          }
+        // Safari gives buttons no focus on click, so it is set below.
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={(event) => {
+          focusSearch.current = (event.nativeEvent as PointerEvent).pointerType !== 'touch';
+          if (open || !focusSearch.current) focus('button');
+          if (open) close();
+          else setOpen(true);
         }}
+        onKeyDown={onKeyDown}
         className={cn(
           'oui:flex oui:min-h-9 oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:text-start',
           'oui:transition-[border-color,box-shadow,background-color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
@@ -171,17 +204,30 @@ function MultiSelectInner<T = string>(
         <ChevronDown className="oui:size-4 oui:text-[var(--color-fg-subtle)]" />
       </button>
       {open ? (
-        <div className="oui:absolute oui:z-[9997] oui:mt-1 oui:w-full oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]">
+        <div
+          role="presentation"
+          // Focus stays in the field when the list or its scroll bar is pressed.
+          onMouseDown={(event) => {
+            if (!(event.target instanceof HTMLInputElement)) event.preventDefault();
+          }}
+          className="oui:absolute oui:z-[9997] oui:mt-1 oui:w-full oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]"
+        >
           <input
             value={query}
+            role="combobox"
+            aria-expanded="true"
+            aria-autocomplete="list"
+            aria-label={placeholder ?? t.search}
+            aria-controls={active.controls}
+            aria-activedescendant={active.activeId}
             placeholder={placeholder}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActiveIndex(event.target.value ? 0 : -1);
+            }}
             onKeyDown={(event) => {
               if (event.key === 'Backspace' && !query && value.length) onChange(value.slice(0, -1));
-              if (event.key === 'Escape') {
-                setOpen(false);
-                setActiveIndex(-1);
-              }
+              onKeyDown(event);
             }}
             className="oui:m-2 oui:mb-1 oui:h-9 oui:w-[calc(100%-1rem)] oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-2 oui:focus:ring-[var(--color-accent)]/20"
           />
@@ -198,35 +244,45 @@ function MultiSelectInner<T = string>(
               {value.length === options.length ? clearAllLabel : selectAllLabel}
             </button>
           ) : null}
+          {filtered.length === 0 ? (
+            <div
+              role="status"
+              className="oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-subtle)]"
+            >
+              {emptyMessage}
+            </div>
+          ) : null}
           <div
+            id={active.listId}
             role="listbox"
+            hidden={filtered.length === 0}
+            aria-label={placeholder ?? t.options}
             aria-multiselectable="true"
             className="oui:max-h-60 oui:overflow-auto oui:px-1 oui:pb-1"
           >
-            {filtered.length === 0 ? (
-              <div className="oui:px-2 oui:py-2 oui:text-sm oui:text-[var(--color-fg-subtle)]">
-                {emptyMessage}
-              </div>
-            ) : null}
             {filtered.map((option, index) => {
-              const active = value.some((item) => Object.is(item, option.value));
+              const isSelected = value.some((item) => Object.is(item, option.value));
               return (
                 <button
                   key={String(option.value)}
                   type="button"
+                  id={active.optionId(index)}
                   role="option"
-                  aria-selected={active}
+                  tabIndex={-1}
+                  aria-selected={isSelected}
                   disabled={option.disabled}
                   onClick={() => setValue(option)}
                   className={cn(
                     'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-2 oui:text-start oui:text-sm oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-45',
-                    active && 'oui:bg-[var(--color-accent)]/10',
-                    index === activeIndex && 'oui:bg-[var(--color-bg-muted)]',
+                    isSelected && 'oui:bg-[var(--color-accent)]/10',
+                    index === active.index && 'oui:bg-[var(--color-bg-muted)]',
                   )}
                   onMouseEnter={() => setActiveIndex(index)}
                 >
                   <span className="oui:flex-1 oui:truncate">{option.label}</span>
-                  {active ? <Check className="oui:size-4 oui:text-[var(--color-accent)]" /> : null}
+                  {isSelected ? (
+                    <Check className="oui:size-4 oui:text-[var(--color-accent)]" />
+                  ) : null}
                 </button>
               );
             })}

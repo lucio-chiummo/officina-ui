@@ -1,9 +1,12 @@
 import { useMessages } from '@lib/i18n/context';
 import { comboboxText, commonText } from '@lib/i18n/messages';
+import { keepKey } from '@lib/keyboard';
+import { useActiveOption } from '@lib/useActiveOption';
 import { cn } from '@lib/utils/cn';
 import { Check, ChevronDown, Loader2, X } from 'lucide-react';
 import { matchSorter } from 'match-sorter';
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -97,7 +100,6 @@ export function Combobox<T = string>({
   const emptyMessage = emptyMessageProp ?? t.noResults;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [activeIndex, setActiveIndex] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
   const selected = options.find((option) => isSameValue(value, option.value));
   const filtered = useMemo(
@@ -105,23 +107,30 @@ export function Combobox<T = string>({
     [options, query],
   );
   const inputValue = open ? query : (selected?.label ?? '');
-  const listboxId = id ? `${id}-listbox` : undefined;
-  const optionId = (index: number) => (id ? `${id}-option-${String(index)}` : undefined);
+  const active = useActiveOption(filtered, open, id);
+  const { setIndex: setActiveIndex } = active;
+  const close = useCallback(() => {
+    setOpen(false);
+    setActiveIndex(-1);
+    setQuery('');
+  }, [setActiveIndex]);
 
   useEffect(() => {
     const onPointerDown = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-        setActiveIndex(-1);
-        setQuery('');
-      }
+      if (!rootRef.current?.contains(event.target as Node)) close();
     };
     document.addEventListener('mousedown', onPointerDown);
     return () => document.removeEventListener('mousedown', onPointerDown);
-  }, []);
+  }, [close]);
 
   return (
-    <div ref={rootRef} className={cn('oui:relative', className)}>
+    <div
+      ref={rootRef}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+      className={cn('oui:relative', className)}
+    >
       <div className="oui:relative">
         <input
           ref={inputRef}
@@ -137,43 +146,44 @@ export function Combobox<T = string>({
           placeholder={placeholder}
           role="combobox"
           aria-expanded={open}
-          aria-controls={listboxId}
           aria-autocomplete="list"
-          aria-activedescendant={open && activeIndex >= 0 ? optionId(activeIndex) : undefined}
+          aria-controls={active.controls}
+          aria-activedescendant={active.activeId}
           onBlur={onBlur}
           onFocus={(event) => {
             if (!disabled) setOpen(true);
             onFocus?.(event);
           }}
+          // A click opens it again after an option was picked, when focus is there already.
+          onClick={() => setOpen(true)}
           onChange={(event) => {
             if (disabled) return;
             setQuery(event.target.value);
             onInputChange?.(event.target.value);
             setOpen(true);
+            setActiveIndex(-1);
           }}
           onKeyDown={(event) => {
             if (disabled) return;
             if (event.key === 'ArrowDown') {
               event.preventDefault();
               setOpen(true);
-              setActiveIndex((index) => Math.min(index + 1, filtered.length - 1));
+              active.move(1);
             }
             if (event.key === 'ArrowUp') {
               event.preventDefault();
               setOpen(true);
-              setActiveIndex((index) => Math.max(index - 1, 0));
+              active.move(-1);
             }
-            if (event.key === 'Enter' && open && activeIndex >= 0 && filtered[activeIndex]) {
+            const option = filtered[active.index];
+            if (event.key === 'Enter' && active.isUsable && option) {
               event.preventDefault();
-              onChange(filtered[activeIndex].value);
-              setOpen(false);
-              setQuery('');
-              setActiveIndex(-1);
+              onChange(option.value);
+              close();
             }
-            if (event.key === 'Escape') {
-              setOpen(false);
-              setQuery('');
-              setActiveIndex(-1);
+            if (event.key === 'Escape' && open) {
+              keepKey(event);
+              close();
             }
           }}
           className={cn(
@@ -191,6 +201,7 @@ export function Combobox<T = string>({
             <button
               type="button"
               aria-label={t.clear}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={() => {
                 onChange(null);
                 setQuery('');
@@ -203,10 +214,16 @@ export function Combobox<T = string>({
           <button
             type="button"
             aria-label={combobox.toggle}
+            // The field opens the list too, so this is for the mouse only.
+            tabIndex={-1}
             disabled={disabled}
+            onMouseDown={(event) => event.preventDefault()}
             onClick={() => {
-              setOpen((next) => !next);
-              setActiveIndex(-1);
+              if (open) close();
+              else {
+                setOpen(true);
+                rootRef.current?.querySelector('input')?.focus();
+              }
             }}
             className="oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
@@ -216,57 +233,61 @@ export function Combobox<T = string>({
       </div>
       {open ? (
         <div
-          id={listboxId}
-          role="listbox"
+          role="presentation"
+          // Focus stays in the field when the list or its scroll bar is pressed.
+          onMouseDown={(event) => event.preventDefault()}
           className="oui:absolute oui:z-[9997] oui:mt-1 oui:max-h-64 oui:w-full oui:overflow-auto oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]"
         >
           {filtered.length === 0 ? (
-            <div className="oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-subtle)]">
+            <div
+              role="status"
+              className="oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-subtle)]"
+            >
               {emptyMessage}
             </div>
           ) : (
-            filtered.map((option, index) => (
-              <button
-                key={String(option.value)}
-                id={optionId(index)}
-                type="button"
-                role="option"
-                disabled={option.disabled}
-                aria-selected={isSameValue(value, option.value)}
-                className={cn(
-                  'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-2 oui:text-start oui:text-sm oui:disabled:opacity-45',
-                  isSameValue(value, option.value) && 'oui:bg-[var(--color-accent)]/10',
-                  index === activeIndex
-                    ? 'oui:bg-[var(--color-bg-muted)]'
-                    : 'oui:hover:bg-[var(--color-bg-muted)]',
-                )}
-                onMouseDown={(event) => event.preventDefault()}
-                onMouseEnter={() => setActiveIndex(index)}
-                onClick={() => {
-                  onChange(option.value);
-                  setQuery('');
-                  setOpen(false);
-                  setActiveIndex(-1);
-                }}
-              >
-                {option.icon}
-                <span className="oui:min-w-0 oui:flex-1">
-                  {renderOption ? (
-                    renderOption(option)
-                  ) : (
-                    <span className="oui:block oui:truncate">{option.label}</span>
+            <div id={active.listId} role="listbox" aria-label={ariaLabel ?? t.options}>
+              {filtered.map((option, index) => (
+                <button
+                  key={String(option.value)}
+                  id={active.optionId(index)}
+                  type="button"
+                  role="option"
+                  tabIndex={-1}
+                  disabled={option.disabled}
+                  aria-selected={isSameValue(value, option.value)}
+                  className={cn(
+                    'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-2 oui:text-start oui:text-sm oui:disabled:opacity-45',
+                    isSameValue(value, option.value) && 'oui:bg-[var(--color-accent)]/10',
+                    index === active.index
+                      ? 'oui:bg-[var(--color-bg-muted)]'
+                      : 'oui:hover:bg-[var(--color-bg-muted)]',
                   )}
-                  {option.description ? (
-                    <span className="oui:block oui:truncate oui:text-xs oui:text-[var(--color-fg-subtle)]">
-                      {option.description}
-                    </span>
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onClick={() => {
+                    onChange(option.value);
+                    close();
+                  }}
+                >
+                  {option.icon}
+                  <span className="oui:min-w-0 oui:flex-1">
+                    {renderOption ? (
+                      renderOption(option)
+                    ) : (
+                      <span className="oui:block oui:truncate">{option.label}</span>
+                    )}
+                    {option.description ? (
+                      <span className="oui:block oui:truncate oui:text-xs oui:text-[var(--color-fg-subtle)]">
+                        {option.description}
+                      </span>
+                    ) : null}
+                  </span>
+                  {isSameValue(value, option.value) ? (
+                    <Check className="oui:size-4 oui:text-[var(--color-accent)]" />
                   ) : null}
-                </span>
-                {isSameValue(value, option.value) ? (
-                  <Check className="oui:size-4 oui:text-[var(--color-accent)]" />
-                ) : null}
-              </button>
-            ))
+                </button>
+              ))}
+            </div>
           )}
         </div>
       ) : null}

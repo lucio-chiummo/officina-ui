@@ -284,7 +284,7 @@ export const imagePreviewText = { remove: 'Remove image' };
 
 export const mapText = { label: 'Map' };
 
-export const mentionInputText = { empty: 'No matches' };
+export const mentionInputText = { empty: 'No matches', label: 'Mentions' };
 
 export const modalText = { close: 'Close modal' };
 

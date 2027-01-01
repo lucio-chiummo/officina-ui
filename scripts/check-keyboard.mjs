@@ -8,6 +8,7 @@
  */
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -255,7 +256,12 @@ const SCENARIOS = {
     await eventually(async () => assert.ok((await options.count()) > 1, 'Enter opens the list'));
     const count = () => page.getByRole('option', { selected: true }).count();
     const before = await count();
+    assert.equal((await focused(page)).role, 'combobox', 'focus moves to the search field');
     await page.keyboard.press('ArrowDown');
+    const active = await page.evaluate(
+      () => document.activeElement?.getAttribute('aria-activedescendant') ?? '',
+    );
+    assert.ok(await page.locator(`[id="${active}"]`).isVisible(), 'it points at an option');
     await page.keyboard.press('Enter');
     await eventually(async () =>
       assert.equal(Math.abs((await count()) - before), 1, 'Enter changes one option'),
@@ -629,8 +635,20 @@ const SCENARIOS = {
     await eventually(async () =>
       assert.equal(await attr(input, 'aria-expanded'), 'false', 'Escape closes the list'),
     );
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await eventually(async () =>
+      assert.equal(await attr(input, 'aria-expanded'), 'false', 'so does leaving the field'),
+    );
   },
 };
+
+// The pages tell people which keys work, as these scenarios show.
+for (const slug of Object.keys(SCENARIOS)) {
+  const page = new URL(`../apps/docs/content/docs/components/${slug}.mdx`, import.meta.url);
+  assert.match(readFileSync(page, 'utf8'), /^## Keyboard$/m, `${slug}.mdx has a Keyboard section`);
+}
 
 const selected = Object.entries(SCENARIOS).filter(
   ([slug]) => !values.only || values.only.split(',').includes(slug),

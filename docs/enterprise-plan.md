@@ -182,8 +182,8 @@ and use only real props, with and without the MCP server and skills.
 **Status** on 1 January 2027, not yet released: 2.1, 2.2, 2.3, 2.5, 2.6 and 2.7 are done. For 2.3,
 every demo is scanned with axe-core in Chrome, light and dark, and the issues it found are fixed;
 42 components have keyboard tests in Chrome, and every stable one is compared with its
-picture in light, dark and right-to-left.
-2.4 and 2.8 need people.
+picture in light, dark and right-to-left. For 2.4, the pages of those 42 components list
+their keys; testing with screen readers needs people, and so does 2.8.
 
 | #   | Work                                                                                                                                           | Size |
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---- |

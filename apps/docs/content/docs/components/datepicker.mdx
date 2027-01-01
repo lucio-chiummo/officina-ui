@@ -40,6 +40,19 @@ import { de } from 'date-fns/locale/de';
 <DatePicker value={date} onChange={setDate} locale={de} />;
 ```
 
+## Keyboard
+
+| Key                    | What it does                                           |
+| ---------------------- | ------------------------------------------------------ |
+| `Enter`, `Space`       | On the button, open the calendar. In it, pick the day. |
+| `←`, `→`               | Move by a day.                                         |
+| `↑`, `↓`               | Move by a week.                                        |
+| `Home`, `End`          | Move to the start or end of the week.                  |
+| `Page Up`, `Page Down` | Move by a month. With `Shift`, by a year.              |
+| `Escape`               | Closes the calendar. Focus goes back to the button.    |
+
+In right-to-left text, `←` and `→` swap.
+
 ## API
 
 <PropsTable name="DatePicker" />

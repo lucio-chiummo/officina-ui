@@ -251,7 +251,7 @@ export const ar: OfficinaMessages = {
   },
   imagePreview: { remove: 'إزالة الصورة' },
   map: { label: 'خريطة' },
-  mentionInput: { empty: 'لا توجد نتائج مطابقة' },
+  mentionInput: { empty: 'لا توجد نتائج مطابقة', label: 'اقتراحات للإشارة إليها' },
   modal: { close: 'إغلاق النافذة' },
   multiSelect: { selectAll: 'تحديد الكل' },
   notificationCenter: {
