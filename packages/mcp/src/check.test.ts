@@ -130,6 +130,16 @@ describe('checkUsage', () => {
     ).toEqual([expect.stringMatching(/does not accept "nope"/)]);
   });
 
+  it('warns about experimental components only', () => {
+    expect(
+      messages(`
+        import { Confetti } from '@officina/ui/confetti';
+        import { Button } from '@officina/ui/button';
+        import { LineChart } from '@officina/charts';
+      `),
+    ).toEqual([expect.stringMatching(/^warning: Confetti is experimental/)]);
+  });
+
   it('reports code that does not parse', () => {
     expect(messages(`export const A = () => <Button`)[0]).toMatch(
       /^error: The code does not parse/,

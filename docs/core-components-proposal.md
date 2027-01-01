@@ -1,7 +1,7 @@
-# Proposal: the enterprise core (plan item 2.1)
+# The enterprise core (plan item 2.1)
 
-Written 1 January 2027. **Needs your decision**: approve, or change the lists.
-Nothing changes in the code until then.
+Proposed and approved on 1 January 2027. The label of each component is the `status`
+line in its docs page; to change one, edit that line and run `pnpm agent:generate`.
 
 The plan guarantees about 60 components at enterprise level and labels the rest.
 The label decides what Phases 2 and 3 test: keyboard and visual tests in a real
@@ -46,15 +46,15 @@ Works and is tested, but without the guarantee: it may change in a minor version
 and it is not in the conformance report. Charts, the data grid and filters,
 editors, media and the remaining inputs are here.
 
-## How the labels would show
+## How the labels show
 
-- A `status` field in each docs page's front matter, shown as a badge next to the
+- A `status` field in each docs page's front matter, shown as a badge under the
   title, and a filter on the components index.
 - The same status in the agent data, so `@officina/mcp` ranks stable components
   first and warns when code uses an experimental one.
 - The support page says what each label promises.
 
-## Questions for you
+## Open questions
 
 1. Is 60 the right size, and are these the right 60? The most likely additions
    are `Chart` (with a data-table fallback) and `DataGrid`.

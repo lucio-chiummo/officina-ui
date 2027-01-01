@@ -6,7 +6,7 @@ export const dynamic = 'force-static';
 /** Index of every docs page for language models. See https://llmstxt.org. */
 export function GET() {
   const link = (page: ReturnType<typeof source.getPages>[number]) =>
-    `- [${page.data.title}](${SITE_URL}${page.url}.md): ${page.data.description ?? ''}`;
+    `- [${page.data.title}](${SITE_URL}${page.url}.md)${page.data.status ? ` (${page.data.status})` : ''}: ${page.data.description ?? ''}`;
   const pages = source.getPages();
   const isComponent = (page: (typeof pages)[number]) => page.slugs[0] === 'components';
 
@@ -23,6 +23,8 @@ export function GET() {
       ...pages.filter((page) => !isComponent(page)).map(link),
       '',
       '## Components',
+      '',
+      'Prefer stable components. Beta ones may change in a minor version; experimental ones may also be removed.',
       '',
       ...pages.filter(isComponent).map(link),
       '',

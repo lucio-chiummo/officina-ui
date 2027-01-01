@@ -179,10 +179,10 @@ and use only real props, with and without the MCP server and skills.
 
 ### Phase 2: accessibility, languages and theming
 
-**Status** on 1 January 2027, all in open pull requests: 2.2, 2.5, 2.6 and 2.7 are done. For 2.3,
+**Status** on 1 January 2027, not yet released: 2.1, 2.2, 2.5, 2.6 and 2.7 are done. For 2.3,
 every demo is scanned with axe-core in Chrome, light and dark, and the issues it found are fixed;
-keyboard and visual tests are still to do, and wait for 2.1. 2.1 is your decision. 2.4 and 2.8
-need people.
+ten core components have keyboard tests; the other stable ones, and visual tests, are still to do.
+2.4 and 2.8 need people.
 
 | #   | Work                                                                                                                                           | Size |
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
@@ -200,7 +200,7 @@ demo app runs fully in German and Arabic.
 
 ### Phase 3: trust and version 1.0
 
-**Status** on 1 January 2027, in open pull requests: 3.1 and 3.5 are written (Support, and Security
+**Status** on 1 January 2027, not yet released: 3.1 and 3.5 are written (Support, and Security
 and data, in the docs). For 3.2 and 3.3, releases attach a bill of materials, actions are pinned,
 and CodeQL runs; staged publishing and branch protection are repository settings, left to you.
 

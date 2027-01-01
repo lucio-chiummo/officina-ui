@@ -50,6 +50,16 @@ describe('server', () => {
     expect(text).toContain('```tsx');
   });
 
+  it('shows the status of components', async () => {
+    const search = await call('search_components', { query: 'button' });
+    expect(search.text).toMatch(/^- \*\*Button\*\* \(`@officina\/ui\/button`, stable\)/);
+    expect((await call('get_component', { name: 'Button' })).text).toContain('Status: stable.');
+    expect((await call('get_component', { name: 'LineChart' })).text).toContain('Status: beta.');
+    expect((await call('get_component', { name: 'Confetti' })).text).toContain(
+      'Status: experimental.',
+    );
+  });
+
   it('suggests a name for unknown components', async () => {
     const result = await call('get_component', { name: 'Buton' });
     expect(result.isError).toBe(true);

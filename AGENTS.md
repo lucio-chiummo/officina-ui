@@ -60,6 +60,9 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
 - Document every prop with a JSDoc comment. The API tables, the Markdown docs
   and the agent data (`packages/ui/agent/data.json`, served by `@officina/mcp`)
   are generated from them.
+- Every component page has a `status` in its front matter: `stable`, `beta` or
+  `experimental`. New components start as beta. The support page says what each
+  label promises.
 - Code examples in the docs must pass `check_usage`: the `@officina/mcp` tests
   run it on every one.
 - No English written into a component. Put the text in

@@ -1,7 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 
-import type { Component, LoadedData } from './data.js';
+import type { Component, LoadedData, Status } from './data.js';
 
 import { checkUsage } from './check.js';
 import { closest, searchComponents } from './search.js';
@@ -9,6 +9,13 @@ import { closest, searchComponents } from './search.js';
 const READ_ONLY = { readOnlyHint: true, openWorldHint: false, idempotentHint: true } as const;
 
 const text = (value: string) => ({ content: [{ type: 'text' as const, text: value }] });
+
+const STATUS_NOTE: Record<Status, string> = {
+  stable: 'Status: stable.',
+  beta: 'Status: beta. It is tested, but may change in a minor version.',
+  experimental:
+    'Status: experimental. It may change or be removed in a minor version: prefer a stable component where one fits.',
+};
 
 const cell = (value: string) => value.replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
 
@@ -20,6 +27,7 @@ export function describeComponent(loaded: LoadedData, component: Component): str
     '',
     component.description,
     '',
+    ...(component.status ? [STATUS_NOTE[component.status], ''] : []),
     '```tsx',
     `import { ${component.name} } from '${component.import}';`,
     '```',
@@ -100,7 +108,7 @@ export function createServer(loaded: LoadedData, serverVersion: string): McpServ
     {
       title: 'Search components',
       description:
-        'Find Officina UI components by what they do, such as "date range", "file upload" or "toast". Returns names, import paths and descriptions, best match first.',
+        'Find Officina UI components by what they do, such as "date range", "file upload" or "toast". Returns names, import paths, status (stable, beta or experimental) and descriptions, best match first. Prefer stable components.',
       inputSchema: {
         query: z.string().min(1).describe('What the component should do, or part of its name.'),
         limit: z
@@ -120,7 +128,10 @@ export function createServer(loaded: LoadedData, serverVersion: string): McpServ
       }
       return text(
         results
-          .map((r) => `- **${r.name}** (\`${r.import}\`): ${r.description || 'No description.'}`)
+          .map(
+            (r) =>
+              `- **${r.name}** (\`${r.import}\`${r.status ? `, ${r.status}` : ''}): ${r.description || 'No description.'}`,
+          )
           .join('\n'),
       );
     },
@@ -195,7 +206,7 @@ export function createServer(loaded: LoadedData, serverVersion: string): McpServ
     {
       title: 'Check Officina usage',
       description:
-        "Check JSX or TSX code that uses Officina UI: imports from modules that do not exist or do not export a name, props a component does not have, missing required props, and values outside a prop's allowed set. Run it on code you wrote before showing it. It does not type-check.",
+        "Check JSX or TSX code that uses Officina UI: imports from modules that do not exist or do not export a name, props a component does not have, missing required props, values outside a prop's allowed set, and experimental components. Run it on code you wrote before showing it. It does not type-check.",
       inputSchema: {
         code: z.string().min(1).describe('The source of one file.'),
       },

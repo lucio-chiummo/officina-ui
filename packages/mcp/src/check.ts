@@ -115,6 +115,13 @@ function checkImport(data: AgentData, node: ImportDeclaration, issues: Issue[]):
     const name = s.imported.type === 'Identifier' ? s.imported.name : s.imported.value;
     if (exported.has(name)) {
       const component = data.components[name];
+      if (component?.status === 'experimental') {
+        issues.push({
+          severity: 'warning',
+          message: `${name} is experimental: it may change or be removed in a minor version. Keep it only if no stable component fits.`,
+          ...at(s.loc),
+        });
+      }
       if (specifier === '@officina/ui' && component && component.import !== specifier) {
         issues.push({
           severity: 'suggestion',

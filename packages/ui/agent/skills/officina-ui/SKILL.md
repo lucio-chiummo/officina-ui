@@ -19,7 +19,7 @@ If the `officina` MCP server is connected, use it:
 4. `check_usage` on every file you write, and fix what it reports.
 
 Without the server, read `node_modules/@officina/ui/agent/data.json`. It has, per
-component, the module to import it from (`import`), every prop with its type, and
+component, the module to import it from (`import`), its `status`, every prop with its type, and
 the docs page with examples (`pages`). Search it rather than loading it whole.
 The docs are also at https://officina-ui-docs.vercel.app/llms.txt, but they
 describe the latest version, not necessarily the installed one.
@@ -54,6 +54,9 @@ describe the latest version, not necessarily the installed one.
   class on `<html>`; components follow it by themselves.
 - **Never use `oui:` classes** in app code. They are internal and change between
   releases. Pass your own `className` instead; it wins over Officina's styles.
+- **Prefer stable components.** Each has a status: `stable`, `beta` (may change in a
+  minor version) or `experimental` (may also be removed). Use an experimental one
+  only when the user asks for it or nothing else fits.
 - **Use only props that exist.** Variants and sizes take fixed strings, such as
   `variant="primary"` on `Button`: read the allowed values, do not invent them.
 - **Keep it accessible.** Give icon-only buttons and inputs without a visible
