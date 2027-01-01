@@ -25,6 +25,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm docs:props
+      - name: Check agent data is up to date
+        run: pnpm agent:check
       - run: pnpm build:docs
       - run: pnpm check:size
       - name: Check drift manifest is up to date

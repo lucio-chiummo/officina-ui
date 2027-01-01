@@ -20,8 +20,9 @@ export default tseslint.config(
       // Next.js docs app follows its own conventions; not linted here, same
       // as admin-template excludes its docs apps from this config.
       'apps/docs/**',
-      // Build-time scripts, outside any package's tsconfig.
+      // Build-time scripts and evals, outside any package's tsconfig.
       '**/scripts/**',
+      'evals/**',
       'packages/ui/codemods/**',
       'packages/ui/config/**',
     ],

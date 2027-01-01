@@ -9,6 +9,7 @@
     "./dist/tokens.css"
   ],
   "files": [
+    "agent",
     "codemods",
     "dist",
     "tokens"
@@ -26,6 +27,8 @@
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
     "./tokens/*.json": "./tokens/*.json",
+    "./package.json": "./package.json",
+    "./agent/*": "./agent/*",
     "./*": {
       "types": "./dist/entries/*.d.ts",
       "import": "./dist/entries/*.js"
