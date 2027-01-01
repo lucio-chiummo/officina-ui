@@ -187,7 +187,7 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                                   event.stopPropagation();
                                   toggle(row.id);
                                 }}
-                                className="oui:rounded oui:p-0.5 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
+                                className="oui:rounded oui:p-0.5 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
                               >
                                 {isOpen ? (
                                   <ChevronDown className="oui:size-3.5" />

@@ -70,11 +70,11 @@ export function Drawer({ open, onClose, title, description, children, width = 'm
           <TransitionChild
             as={Fragment}
             enter="oui:transform oui:transition oui:ease-out oui:duration-300"
-            enterFrom="oui:translate-x-full"
-            enterTo="oui:translate-x-0"
+            enterFrom="oui:translate-x-full oui:rtl:-translate-x-full"
+            enterTo="oui:translate-x-0 oui:rtl:translate-x-0"
             leave="oui:transform oui:transition oui:ease-in oui:duration-200"
-            leaveFrom="oui:translate-x-0"
-            leaveTo="oui:translate-x-full"
+            leaveFrom="oui:translate-x-0 oui:rtl:translate-x-0"
+            leaveTo="oui:translate-x-full oui:rtl:-translate-x-full"
           >
             <DialogPanel
               className={cn(

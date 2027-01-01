@@ -82,7 +82,7 @@ export function ActionSheet({
                 }}
                 className={cn(
                   'oui:flex oui:w-full oui:items-center oui:gap-3 oui:rounded-lg oui:px-4 oui:py-3 oui:text-start oui:text-sm oui:font-medium oui:transition-colors oui:duration-[var(--motion-fast)]',
-                  'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none',
+                  'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
                   'oui:disabled:cursor-not-allowed oui:disabled:opacity-40',
                   action.tone === 'danger'
                     ? 'oui:text-[var(--color-danger)] oui:hover:bg-[var(--color-danger)]/8'
@@ -98,7 +98,7 @@ export function ActionSheet({
             <button
               type="button"
               onClick={onClose}
-              className="oui:w-full oui:rounded-lg oui:px-4 oui:py-3 oui:text-sm oui:font-semibold oui:text-[var(--color-fg-muted)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:bg-[var(--color-bg-subtle)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
+              className="oui:w-full oui:rounded-lg oui:px-4 oui:py-3 oui:text-sm oui:font-semibold oui:text-[var(--color-fg-muted)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:bg-[var(--color-bg-subtle)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
             >
               {cancelLabel}
             </button>

@@ -93,7 +93,15 @@ export const colorPickerText = {
 
 export const comboboxText = { toggle: 'Toggle', clearSelection: 'Clear selection' };
 
-export const commandPaletteText = { label: 'Command palette', placeholder: 'Search commands' };
+export const commandPaletteText = {
+  label: 'Command palette',
+  placeholder: 'Search commands',
+  empty: 'No matching commands',
+  /** Headings of the sections an action can be in. */
+  actions: 'Actions',
+  navigation: 'Navigation',
+  recent: 'Recent',
+};
 
 export const confirmDialogText = {
   confirm: 'Confirm',

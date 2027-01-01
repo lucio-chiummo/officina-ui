@@ -1,4 +1,5 @@
 import type { Locale } from 'date-fns';
+import type { DateRange } from 'react-day-picker';
 
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { datePickerText } from '@lib/i18n/messages';
@@ -6,10 +7,10 @@ import { cn } from '@lib/utils/cn';
 import { format } from 'date-fns';
 import { Calendar } from 'lucide-react';
 import { useState } from 'react';
-import { DayPicker, type DateRange } from 'react-day-picker';
 
 import { Button } from '../Button';
 import { Popover } from '../Popover';
+import { DayPicker } from './DayPicker';
 import { dayPickerClassNames } from './dayPickerStyles';
 
 export type { DateRange } from 'react-day-picker';
@@ -111,7 +112,10 @@ export function DateRangePicker({
       trigger={
         <Button
           variant="secondary"
-          className={cn('oui:w-full oui:justify-start oui:font-normal', className)}
+          className={cn(
+            'oui:w-full oui:justify-start oui:border-[var(--color-border-input)] oui:font-normal',
+            className,
+          )}
         >
           <Calendar className="oui:size-4" />
           <span className="oui:truncate">
@@ -119,7 +123,7 @@ export function DateRangePicker({
           </span>
         </Button>
       }
-      className="oui:w-[min(720px,96vw)] oui:p-0"
+      className="oui:max-w-[96vw] oui:p-0"
     >
       {content}
     </Popover>

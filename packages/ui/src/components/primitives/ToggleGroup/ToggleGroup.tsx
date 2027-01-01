@@ -1,5 +1,6 @@
 import type { KeyboardEvent, ReactNode } from 'react';
 
+import { directionOf } from '@lib/useDirection';
 import { cn } from '@lib/utils/cn';
 
 export type ToggleOption<T extends string = string> = {
@@ -55,7 +56,7 @@ export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T
   /** As in a native radio group, the arrow keys move and select. */
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (props.type !== 'single') return;
-    const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+    const rtl = directionOf(event.currentTarget) === 'rtl';
     const step = {
       ArrowDown: 1,
       ArrowUp: -1,

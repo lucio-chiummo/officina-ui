@@ -1,5 +1,6 @@
 import { useMessages } from '@lib/i18n/context';
 import { ratingText } from '@lib/i18n/messages';
+import { directionOf } from '@lib/useDirection';
 import { cn } from '@lib/utils/cn';
 import { Star } from 'lucide-react';
 import { forwardRef, type FocusEventHandler } from 'react';
@@ -76,8 +77,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       onKeyDown={(event) => {
         if (!interactive || !onChange) return;
         // In right-to-left text the stars fill from the right, so the arrows swap.
-        const dir = event.currentTarget.closest('[dir]')?.getAttribute('dir');
-        const rtl = dir ? dir === 'rtl' : getComputedStyle(event.currentTarget).direction === 'rtl';
+        const rtl = directionOf(event.currentTarget) === 'rtl';
         const up = rtl ? 'ArrowLeft' : 'ArrowRight';
         const down = rtl ? 'ArrowRight' : 'ArrowLeft';
         if (event.key === up || event.key === 'ArrowUp') onChange(Math.min(max, value + precision));

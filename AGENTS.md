@@ -17,6 +17,7 @@ pnpm check:consumer vite8   # also: vite6, vite7, react18, next
 pnpm check:size             # after build:ui; fails when a component outgrows its budget
 pnpm check:a11y             # after build:ui and build:docs; axe-core on every demo, light and dark
 pnpm check:keyboard         # after build:ui and build:docs; keyboard scenarios for core components
+pnpm check:visual           # after build:ui and build:docs; pictures of stable components, --update after an intended change
 ```
 
 `check:consumer` packs the packages, installs them in a new app outside the

@@ -91,7 +91,7 @@ export function AIPrompt({
               onClick={() => {
                 setValue(suggestion);
               }}
-              className="oui:inline-flex oui:items-center oui:gap-1 oui:rounded-full oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)] oui:px-2.5 oui:py-1 oui:text-xs oui:text-[var(--color-fg-muted)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:border-[var(--color-accent)]/40 oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none oui:disabled:opacity-50"
+              className="oui:inline-flex oui:items-center oui:gap-1 oui:rounded-full oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)] oui:px-2.5 oui:py-1 oui:text-xs oui:text-[var(--color-fg-muted)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:border-[var(--color-accent)]/40 oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-50"
             >
               <Sparkles className="oui:size-3 oui:text-[var(--color-accent)]" aria-hidden="true" />
               {suggestion}
@@ -122,7 +122,7 @@ export function AIPrompt({
               type="button"
               onClick={onStop}
               aria-label={t.stop}
-              className="oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-md oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:bg-[var(--color-danger)]/10 oui:hover:text-[var(--color-danger)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
+              className="oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-md oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:bg-[var(--color-danger)]/10 oui:hover:text-[var(--color-danger)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
             >
               {onStop ? (
                 <Square className="oui:size-3.5" />
@@ -135,7 +135,7 @@ export function AIPrompt({
               type="submit"
               disabled={!value.trim() || disabled}
               aria-label={t.send}
-              className="oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-md oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none oui:disabled:opacity-40"
+              className="oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-md oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
             >
               <Send className="oui:size-3.5" />
             </button>

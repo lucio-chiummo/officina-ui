@@ -1,7 +1,6 @@
 import type { DateRange } from 'react-day-picker';
 
-import { dayPickerClassNames } from '@officina/ui/internal';
-import { DayPicker } from 'react-day-picker';
+import { DayPicker, dayPickerClassNames } from '@officina/ui/internal';
 
 export type DateRangeFilterCalendarProps = {
   value: DateRange;

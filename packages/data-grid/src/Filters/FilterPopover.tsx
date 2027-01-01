@@ -48,7 +48,7 @@ export function FilterPopover({
           {activeCount > 0 ? <Badge tone="info">{activeCount}</Badge> : null}
         </Button>
       }
-      className="oui:w-[min(28rem,94vw)]"
+      className="oui:w-[min(28rem,94vw)] oui:max-w-[94vw]"
     >
       {({ close }) => (
         <div className="oui:space-y-3">

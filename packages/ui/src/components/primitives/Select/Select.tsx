@@ -19,7 +19,12 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         'oui:transition-[border-color,box-shadow] oui:duration-[var(--duration-fast)]',
         'oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15 oui:focus:outline-none',
         'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
-        'oui:bg-[length:16px] oui:bg-[right_8px_center] oui:bg-no-repeat',
+        // The arrow: two diagonal strokes, in the theme's color, at the end of the field.
+        'oui:[background-image:linear-gradient(to_top_right,transparent_calc(50%_-_0.8px),var(--color-fg-muted)_calc(50%_-_0.8px),var(--color-fg-muted)_calc(50%_+_0.8px),transparent_calc(50%_+_0.8px)),linear-gradient(to_top_left,transparent_calc(50%_-_0.8px),var(--color-fg-muted)_calc(50%_-_0.8px),var(--color-fg-muted)_calc(50%_+_0.8px),transparent_calc(50%_+_0.8px))]',
+        'oui:[background-size:5px_5px] oui:[background-repeat:no-repeat]',
+        'oui:[background-position:calc(100%_-_16px)_center,calc(100%_-_11px)_center]',
+        'oui:rtl:[background-position:11px_center,16px_center]',
+        'oui:[&[multiple]]:[background-image:none]',
         className,
       )}
     />

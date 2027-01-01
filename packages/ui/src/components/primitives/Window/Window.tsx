@@ -172,7 +172,7 @@ export function Window({
                 onPointerDown={(e) => {
                   e.stopPropagation();
                 }}
-                className="oui:rounded oui:p-1 oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
+                className="oui:rounded oui:p-1 oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
               >
                 {maximized ? (
                   <Minimize2 className="oui:size-3.5" />
@@ -188,7 +188,7 @@ export function Window({
               onPointerDown={(e) => {
                 e.stopPropagation();
               }}
-              className="oui:rounded oui:p-1 oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-danger)]/10 oui:hover:text-[var(--color-danger)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
+              className="oui:rounded oui:p-1 oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-danger)]/10 oui:hover:text-[var(--color-danger)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
             >
               <X className="oui:size-3.5" />
             </button>

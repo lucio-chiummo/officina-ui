@@ -2533,6 +2533,11 @@
       }
     ]
   },
+  "DayPicker": {
+    "name": "DayPicker",
+    "description": "React DayPicker, told the text direction: its arrows and arrow keys depend on it.",
+    "props": []
+  },
   "DescriptionList": {
     "name": "DescriptionList",
     "description": "",
