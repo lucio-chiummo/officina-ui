@@ -63,5 +63,7 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
   run it on every one.
 - Wrap default imports from CommonJS packages in `interopDefault`: some bundlers
   return the whole module.
+- GitHub Actions are pinned to commit hashes, with the version in a comment.
+  Dependabot updates them; do not add an action by tag.
 - A change to a package that users will notice needs a changeset
   (`pnpm changeset`) and a test.
