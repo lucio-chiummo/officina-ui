@@ -205,7 +205,10 @@ const SCENARIOS = {
     await page.keyboard.press('Enter');
     await eventually(async () => assert.ok(await focusedDay(page), 'focus starts on a day'));
     const inCalendar = () =>
-      page.evaluate(() => Boolean(document.activeElement?.closest('.rdp-root')));
+      page.evaluate(() => {
+        const dialog = document.activeElement?.closest('[role="dialog"]');
+        return Boolean(dialog && !dialog.hasAttribute('data-officina-modal'));
+      });
     await page.keyboard.press('Shift+Tab');
     assert.ok(await inCalendar(), 'Shift+Tab stays in the calendar');
     await page.keyboard.press('Tab');

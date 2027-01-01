@@ -4611,7 +4611,7 @@
         "type": "boolean",
         "required": false,
         "defaultValue": null,
-        "description": ""
+        "description": "Marks the current item, also for screen readers (`aria-current`)."
       }
     ]
   },
@@ -8343,14 +8343,14 @@
         "type": "boolean",
         "required": false,
         "defaultValue": null,
-        "description": "Use 12-hour format with an AM/PM toggle."
+        "description": "Show a 12-hour clock with AM and PM. The value stays 0 to 23."
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
         "defaultValue": null,
-        "description": "Visible field label."
+        "description": "Names the field for screen readers, and heads the popup."
       },
       {
         "name": "showSeconds",
