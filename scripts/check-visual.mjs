@@ -263,7 +263,12 @@ mkdirSync(values.update ? BASELINE : REPORT, { recursive: true });
 async function check(comparer, name, picture) {
   seen.add(`${name}.png`);
   const file = join(BASELINE, `${name}.png`);
-  const baseline = existsSync(file) ? readFileSync(file) : null;
+  let baseline = null;
+  try {
+    baseline = readFileSync(file);
+  } catch {
+    // A new picture.
+  }
   const result = baseline ? await compare(comparer, baseline, picture) : { reason: 'new' };
   if (!result.reason && result.different <= MAX_DIFFERENT) return;
   // Pictures that are still right stay as they are, so an update only touches what changed.
