@@ -1,4 +1,4 @@
-import { cn } from '@officina/ui/internal';
+import { cn, useMessages, commonText } from '@officina/ui/internal';
 import {
   createColumnHelper,
   flexRender,
@@ -102,6 +102,7 @@ function DataGridBase<TData extends object>({
   stickyHeader = false,
   className,
 }: DataGridBaseProps<TData>) {
+  const t = useMessages('common', commonText);
   const [sorting, setSorting] = useState<SortingState>([]);
   const [editing, setEditing] = useState<EditingCell>(null);
 
@@ -150,7 +151,7 @@ function DataGridBase<TData extends object>({
                 <th
                   key={header.id}
                   className={cn(
-                    'oui:text-left oui:text-xs oui:font-semibold oui:tracking-wider oui:whitespace-nowrap oui:text-[var(--color-fg-muted)] oui:uppercase',
+                    'oui:text-start oui:text-xs oui:font-semibold oui:tracking-wider oui:whitespace-nowrap oui:text-[var(--color-fg-muted)] oui:uppercase',
                     tdClass,
                     header.column.getCanSort() && 'oui:cursor-pointer oui:select-none',
                   )}
@@ -224,7 +225,7 @@ function DataGridBase<TData extends object>({
               disabled={!table.getCanPreviousPage()}
               className="oui:rounded oui:px-2 oui:py-1 oui:hover:bg-[var(--color-bg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
             >
-              Prev
+              {t.previous}
             </button>
             <button
               type="button"
@@ -232,7 +233,7 @@ function DataGridBase<TData extends object>({
               disabled={!table.getCanNextPage()}
               className="oui:rounded oui:px-2 oui:py-1 oui:hover:bg-[var(--color-bg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
             >
-              Next
+              {t.next}
             </button>
           </div>
         </div>

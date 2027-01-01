@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Search, X } from 'lucide-react';
 import { forwardRef, useEffect, type InputHTMLAttributes } from 'react';
@@ -27,20 +29,22 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
     onDebouncedChange,
     debounceMs = 200,
     showClear = true,
-    clearLabel = 'Clear',
+    clearLabel: clearLabelProp,
     className,
     invalid,
     ...props
   },
   ref,
 ) {
+  const t = useMessages('common', commonText);
+  const clearLabel = clearLabelProp ?? t.clear;
   const debounced = useDebouncedCallback((next: string) => onDebouncedChange?.(next), debounceMs);
   useEffect(() => {
     debounced(value);
   }, [debounced, value]);
   return (
     <div className={cn('oui:relative', className)}>
-      <Search className="oui:pointer-events-none oui:absolute oui:top-1/2 oui:left-3 oui:size-4 oui:-translate-y-1/2 oui:text-[var(--color-fg-subtle)]" />
+      <Search className="oui:pointer-events-none oui:absolute oui:start-3 oui:top-1/2 oui:size-4 oui:-translate-y-1/2 oui:text-[var(--color-fg-subtle)]" />
       <input
         ref={ref}
         data-density-control="input"
@@ -48,7 +52,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={invalid ? true : undefined}
         className={cn(
-          'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:pr-9 oui:pl-9 oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:border-[var(--color-accent)] oui:focus:ring-2 oui:focus:ring-[var(--color-accent)]/20',
+          'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:ps-9 oui:pe-9 oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:border-[var(--color-accent)] oui:focus:ring-2 oui:focus:ring-[var(--color-accent)]/20',
           invalid &&
             'oui:border-[var(--color-danger)] oui:focus:border-[var(--color-danger)] oui:focus:ring-[var(--color-danger)]/20',
         )}
@@ -59,7 +63,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
           type="button"
           aria-label={clearLabel}
           onClick={() => onChange('')}
-          className="oui:absolute oui:top-1/2 oui:right-2 oui:-translate-y-1/2 oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
+          className="oui:absolute oui:end-2 oui:top-1/2 oui:-translate-y-1/2 oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
         >
           <X className="oui:size-4" />
         </button>

@@ -11,6 +11,8 @@ import {
   useInteractions,
   useRole,
 } from '@floating-ui/react';
+import { useMessages } from '@lib/i18n/context';
+import { commonText, notificationCenterText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Bell, Check } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -74,9 +76,12 @@ export function NotificationCenter({
   onSeeAll,
   maxVisible = 8,
   emptyState,
-  label = 'Notifications',
+  label: labelProp,
   className,
 }: NotificationCenterProps) {
+  const t = useMessages('notificationCenter', notificationCenterText);
+  const common = useMessages('common', commonText);
+  const label = labelProp ?? t.title;
   const [open, setOpen] = useState(false);
   const unreadCount = notifications.filter((n) => n.unread).length;
   const sorted = sortByTimestamp(notifications);
@@ -107,7 +112,7 @@ export function NotificationCenter({
       >
         <Bell className="oui:size-5" />
         {unreadCount > 0 && (
-          <span className="oui:absolute oui:top-1 oui:right-1 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-accent)] oui:text-[10px] oui:leading-none oui:font-bold oui:text-[var(--color-accent-contrast)]">
+          <span className="oui:absolute oui:end-1 oui:top-1 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-accent)] oui:text-[10px] oui:leading-none oui:font-bold oui:text-[var(--color-accent-contrast)]">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -142,7 +147,7 @@ export function NotificationCenter({
                       className="oui:flex oui:items-center oui:gap-1 oui:text-xs oui:text-[var(--color-accent)] oui:hover:underline oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
                     >
                       <Check className="oui:size-3" />
-                      Mark all read
+                      {t.markAllRead}
                     </button>
                   )}
                   {onClear && notifications.length > 0 && (
@@ -151,7 +156,7 @@ export function NotificationCenter({
                       onClick={onClear}
                       className="oui:text-xs oui:text-[var(--color-fg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
                     >
-                      Clear
+                      {common.clear}
                     </button>
                   )}
                 </div>
@@ -184,14 +189,14 @@ export function NotificationCenter({
                             n.onClick?.();
                           }}
                           className={cn(
-                            'oui:flex oui:w-full oui:gap-3 oui:px-4 oui:py-3 oui:text-left oui:transition-colors oui:hover:bg-[var(--color-bg-muted)]',
+                            'oui:flex oui:w-full oui:gap-3 oui:px-4 oui:py-3 oui:text-start oui:transition-colors oui:hover:bg-[var(--color-bg-muted)]',
                             n.unread && 'oui:bg-[var(--color-accent-muted)]/20',
                           )}
                         >
                           <div className="oui:relative oui:mt-0.5 oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]">
                             {n.icon ?? <Bell className="oui:size-4" />}
                             {n.unread && (
-                              <span className="oui:absolute oui:-top-0.5 oui:-right-0.5 oui:size-2 oui:rounded-full oui:bg-[var(--color-accent)] oui:ring-2 oui:ring-[var(--color-bg-base)]" />
+                              <span className="oui:absolute oui:-end-0.5 oui:-top-0.5 oui:size-2 oui:rounded-full oui:bg-[var(--color-accent)] oui:ring-2 oui:ring-[var(--color-bg-base)]" />
                             )}
                           </div>
                           <div className="oui:min-w-0 oui:flex-1">
@@ -234,9 +239,7 @@ export function NotificationCenter({
                     }}
                     className="oui:w-full oui:text-center oui:text-xs oui:font-medium oui:text-[var(--color-accent)] oui:hover:underline"
                   >
-                    {hasMore
-                      ? `See all ${notifications.length} notifications`
-                      : 'See all notifications'}
+                    {hasMore ? t.seeAllCount(notifications.length) : t.seeAll}
                   </button>
                 </div>
               )}

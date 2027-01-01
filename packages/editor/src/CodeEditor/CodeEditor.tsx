@@ -5,8 +5,11 @@ import { json } from '@codemirror/lang-json';
 import { markdown } from '@codemirror/lang-markdown';
 import { python } from '@codemirror/lang-python';
 import { oneDark } from '@codemirror/theme-one-dark';
-import { cn } from '@officina/ui/internal';
-import ReactCodeMirror, { type Extension } from '@uiw/react-codemirror';
+import { cn, useMessages, useOfficina, codeEditorText } from '@officina/ui/internal';
+import ReactCodeMirror, { EditorView, type Extension } from '@uiw/react-codemirror';
+import { useMemo } from 'react';
+
+import { tokenTheme } from './tokenTheme';
 
 export type CodeEditorLanguage =
   | 'javascript'
@@ -61,16 +64,22 @@ export function CodeEditor({
   placeholder,
   className,
 }: CodeEditorProps) {
-  const langExtension = LANG_MAP[language]();
+  const t = useMessages('codeEditor', codeEditorText);
+  const { nonce } = useOfficina();
+  const langExtension = useMemo(() => LANG_MAP[language](), [language]);
+  // CodeMirror inserts <style> tags: a strict content security policy needs their nonce.
+  const extensions = useMemo(
+    () => [
+      langExtension,
+      // The editable area is the textbox assistive technology lands on: name it.
+      EditorView.contentAttributes.of({ 'aria-label': t.label }),
+      ...(nonce ? [EditorView.cspNonce.of(nonce)] : []),
+    ],
+    [langExtension, nonce, t.label],
+  );
 
-  const resolvedTheme =
-    theme === 'auto'
-      ? typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? oneDark
-        : 'light'
-      : theme === 'dark'
-        ? oneDark
-        : 'light';
+  // auto follows the Officina theme of the page or container, through the tokens.
+  const resolvedTheme = theme === 'auto' ? tokenTheme : theme === 'dark' ? oneDark : 'light';
 
   return (
     <div
@@ -84,12 +93,12 @@ export function CodeEditor({
         height={height}
         {...(minHeight !== undefined ? { minHeight } : {})}
         theme={resolvedTheme}
-        extensions={[langExtension]}
+        extensions={extensions}
         readOnly={readOnly}
         {...(placeholder !== undefined ? { placeholder } : {})}
         basicSetup={{ lineNumbers, foldGutter: true, autocompletion: true }}
         {...(onChange !== undefined ? { onChange } : {})}
-        aria-label="Code editor"
+        aria-label={t.label}
       />
     </div>
   );

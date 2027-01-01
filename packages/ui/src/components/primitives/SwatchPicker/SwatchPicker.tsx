@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText, swatchPickerText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Check } from 'lucide-react';
 
@@ -35,8 +37,11 @@ export function SwatchPicker({
   size = 'md',
   allowCustom = false,
   className,
-  'aria-label': ariaLabel = 'Color',
+  'aria-label': ariaLabelProp,
 }: SwatchPickerProps) {
+  const t = useMessages('swatchPicker', swatchPickerText);
+  const common = useMessages('common', commonText);
+  const ariaLabel = ariaLabelProp ?? t.label;
   const dot = size === 'sm' ? 'oui:size-6' : 'oui:size-8';
   const normalized = value.toLowerCase();
 
@@ -81,12 +86,12 @@ export function SwatchPicker({
             'oui:relative oui:inline-flex oui:cursor-pointer oui:items-center oui:justify-center oui:overflow-hidden oui:rounded-full oui:border oui:border-[var(--color-border-strong)]',
             'oui:bg-[conic-gradient(from_0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)]',
           )}
-          title="Custom color"
+          title={common.customColor}
         >
           <input
             type="color"
             value={value}
-            aria-label="Custom color"
+            aria-label={common.customColor}
             onChange={(event) => onChange(event.target.value)}
             className="oui:absolute oui:inset-0 oui:cursor-pointer oui:opacity-0"
           />

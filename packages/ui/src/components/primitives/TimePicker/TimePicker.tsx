@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { timePickerText } from '@lib/i18n/messages';
 import { Clock } from 'lucide-react';
 
 import { Button } from '../Button';
@@ -30,9 +32,11 @@ export function TimePicker({
   onChange,
   showSeconds,
   hour12,
-  label = 'Time',
+  label: labelProp,
   disabled,
 }: TimePickerProps) {
+  const t = useMessages('timePicker', timePickerText);
+  const label = labelProp ?? t.label;
   const display = `${pad(value.hours)}:${pad(value.minutes)}${showSeconds ? `:${pad(value.seconds ?? 0)}` : ''}`;
   return (
     <Popover
@@ -62,7 +66,7 @@ export function TimePicker({
             onChange={(hours) => onChange({ ...value, hours: hours ?? 0 })}
             min={0}
             max={hour12 ? 12 : 23}
-            ariaLabel="Hours"
+            ariaLabel={t.hours}
             showSteppers={false}
             {...(disabled !== undefined ? { disabled } : {})}
           />
@@ -71,7 +75,7 @@ export function TimePicker({
             onChange={(minutes) => onChange({ ...value, minutes: minutes ?? 0 })}
             min={0}
             max={59}
-            ariaLabel="Minutes"
+            ariaLabel={t.minutes}
             showSteppers={false}
             {...(disabled !== undefined ? { disabled } : {})}
           />
@@ -81,7 +85,7 @@ export function TimePicker({
               onChange={(seconds) => onChange({ ...value, seconds: seconds ?? 0 })}
               min={0}
               max={59}
-              ariaLabel="Seconds"
+              ariaLabel={t.seconds}
               showSteppers={false}
               {...(disabled !== undefined ? { disabled } : {})}
             />

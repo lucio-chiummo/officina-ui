@@ -3,8 +3,13 @@
  * Why: PLAN.md §3.3 / §9.3. Used for create/edit user, etc.
  */
 import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from '@headlessui/react';
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
+import { X } from 'lucide-react';
 import { Fragment, useCallback, useEffect, useRef, type ReactNode } from 'react';
+
+import { Button } from '../Button';
 
 export type DrawerProps = {
   /** Whether the drawer is open (controlled). */
@@ -24,6 +29,7 @@ export type DrawerProps = {
 const WIDTH = { sm: 'oui:sm:max-w-sm', md: 'oui:sm:max-w-md', lg: 'oui:sm:max-w-lg' } as const;
 
 export function Drawer({ open, onClose, title, description, children, width = 'md' }: DrawerProps) {
+  const t = useMessages('common', commonText);
   const closingRef = useRef(false);
   const ignoreInitialCloseRef = useRef(false);
   const requestClose = useCallback(
@@ -77,15 +83,26 @@ export function Drawer({ open, onClose, title, description, children, width = 'm
                 WIDTH[width],
               )}
             >
-              <header className="oui:border-b oui:border-[var(--color-border)] oui:px-6 oui:py-4">
-                <DialogTitle className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
-                  {title}
-                </DialogTitle>
-                {description ? (
-                  <p className="oui:mt-1 oui:text-sm oui:text-[var(--color-fg-muted)]">
-                    {description}
-                  </p>
-                ) : null}
+              <header className="oui:flex oui:items-start oui:justify-between oui:gap-4 oui:border-b oui:border-[var(--color-border)] oui:px-6 oui:py-4">
+                <div className="oui:min-w-0">
+                  <DialogTitle className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
+                    {title}
+                  </DialogTitle>
+                  {description ? (
+                    <p className="oui:mt-1 oui:text-sm oui:text-[var(--color-fg-muted)]">
+                      {description}
+                    </p>
+                  ) : null}
+                </div>
+                {/* A visible way out, and something for the focus trap to hold on to. */}
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label={t.close}
+                  onClick={() => requestClose()}
+                >
+                  <X className="oui:size-4" aria-hidden="true" />
+                </Button>
               </header>
               <div
                 className="oui:flex-1 oui:overflow-y-auto oui:px-4 oui:py-4 oui:sm:px-6"

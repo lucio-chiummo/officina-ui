@@ -7,7 +7,7 @@ export const dayPickerClassNames: Partial<ClassNames> = {
   month_caption: 'oui:flex oui:h-8 oui:items-center oui:justify-center',
   caption_label:
     'oui:text-base oui:font-semibold oui:tracking-tight oui:text-[var(--color-fg-base)]',
-  nav: 'oui:absolute oui:right-0 oui:top-0 oui:flex oui:items-center oui:gap-1',
+  nav: 'oui:absolute oui:end-0 oui:top-0 oui:flex oui:items-center oui:gap-1',
   button_previous:
     'oui:inline-flex oui:size-8 oui:items-center oui:justify-center oui:rounded-md oui:border oui:border-transparent oui:text-[var(--color-accent)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/30',
   button_next:

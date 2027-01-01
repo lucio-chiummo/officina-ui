@@ -1,8 +1,12 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 
 type LoadingStateProps = { label?: string; className?: string };
 
-export function LoadingState({ label = 'Loading…', className }: LoadingStateProps) {
+export function LoadingState({ label: labelProp, className }: LoadingStateProps) {
+  const t = useMessages('common', commonText);
+  const label = labelProp ?? t.loading;
   return (
     <div
       role="status"
@@ -21,10 +25,11 @@ export function LoadingState({ label = 'Loading…', className }: LoadingStatePr
 type SkeletonRowProps = { rows?: number; className?: string };
 
 export function SkeletonRow({ rows = 3, className }: SkeletonRowProps) {
+  const t = useMessages('common', commonText);
   return (
     <div
       role="status"
-      aria-label="Loading"
+      aria-label={t.loading}
       className={cn('oui:flex oui:flex-col oui:gap-2', className)}
       aria-live="polite"
     >

@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { speedDialText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Plus } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -20,12 +22,9 @@ export type SpeedDialProps = {
   icon?: ReactNode;
 };
 
-export function SpeedDial({
-  actions,
-  ariaLabel = 'Open actions',
-  className,
-  icon,
-}: SpeedDialProps) {
+export function SpeedDial({ actions, ariaLabel: ariaLabelProp, className, icon }: SpeedDialProps) {
+  const t = useMessages('speedDial', speedDialText);
+  const ariaLabel = ariaLabelProp ?? t.open;
   const [open, setOpen] = useState(false);
 
   return (

@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { comboboxText, commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, X } from 'lucide-react';
 import { matchSorter } from 'match-sorter';
@@ -47,12 +49,16 @@ export function MultiColumnCombobox({
   onChange,
   displayKey,
   label,
-  placeholder = 'Search…',
-  emptyMessage = 'No results',
+  placeholder: placeholderProp,
+  emptyMessage: emptyMessageProp,
   disabled = false,
   clearable = true,
   className,
 }: MultiColumnComboboxProps) {
+  const t = useMessages('common', commonText);
+  const combobox = useMessages('combobox', comboboxText);
+  const placeholder = placeholderProp ?? t.searchPlaceholder;
+  const emptyMessage = emptyMessageProp ?? t.noResults;
   const id = useId();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -133,13 +139,13 @@ export function MultiColumnCombobox({
               setQuery('');
             }
           }}
-          className="oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:pr-14 oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20 oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
+          className="oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:pe-14 oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20 oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
         />
-        <div className="oui:absolute oui:inset-y-0 oui:right-2 oui:flex oui:items-center oui:gap-0.5">
+        <div className="oui:absolute oui:inset-y-0 oui:end-2 oui:flex oui:items-center oui:gap-0.5">
           {clearable && selected && !disabled ? (
             <button
               type="button"
-              aria-label="Clear selection"
+              aria-label={combobox.clearSelection}
               onClick={() => {
                 onChange(null);
                 setQuery('');
@@ -161,7 +167,7 @@ export function MultiColumnCombobox({
           id={`${id}-grid`}
           role="grid"
           aria-label={label ?? 'Options'}
-          className="oui:absolute oui:top-full oui:right-0 oui:left-0 oui:z-30 oui:mt-1 oui:max-h-72 oui:overflow-auto oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-md)]"
+          className="oui:absolute oui:start-0 oui:end-0 oui:top-full oui:z-30 oui:mt-1 oui:max-h-72 oui:overflow-auto oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-md)]"
         >
           <table className="oui:w-full oui:border-collapse oui:text-sm">
             <thead className="oui:sticky oui:top-0 oui:bg-[var(--color-bg-subtle)]">
@@ -171,7 +177,7 @@ export function MultiColumnCombobox({
                     key={column.key}
                     scope="col"
                     style={column.width ? { width: column.width } : undefined}
-                    className="oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-1.5 oui:text-left oui:text-[11px] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-muted)] oui:uppercase"
+                    className="oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-1.5 oui:text-start oui:text-[11px] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-muted)] oui:uppercase"
                   >
                     {column.header}
                   </th>

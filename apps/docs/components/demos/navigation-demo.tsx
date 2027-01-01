@@ -20,6 +20,7 @@ import {
   Stepper,
   TreeView,
   Wizard,
+  useCommandStore,
 } from '@officina/ui';
 import { Bell, Home, Mail, Plus, Settings } from 'lucide-react';
 import { useState } from 'react';
@@ -207,13 +208,8 @@ export function OnboardingTourDemo() {
 export function CommandPaletteDemo() {
   return (
     <div className="space-y-2">
-      <Button
-        onClick={() =>
-          window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))
-        }
-      >
-        Press Cmd/Ctrl K
-      </Button>
+      {/* Cmd/Ctrl+K also opens the docs' own search here, so the button opens the palette directly. */}
+      <Button onClick={() => useCommandStore.getState().setOpen(true)}>Open command palette</Button>
       <CommandPalette />
     </div>
   );
@@ -231,6 +227,9 @@ export function ScrollSpyDemo() {
       <ScrollSpy items={items} containerId="scrollspy-demo-viewport" />
       <div
         id="scrollspy-demo-viewport"
+        tabIndex={0}
+        role="region"
+        aria-label="Sections"
         className="border-fd-border text-fd-muted-foreground h-40 space-y-16 overflow-y-auto rounded-md border p-3 text-sm"
       >
         <p id="scrollspy-atoms">Primitive Basics — buttons, inputs, badges.</p>

@@ -1,6 +1,6 @@
 import { Badge } from '@officina/ui/badge';
 import { Button } from '@officina/ui/button';
-import { cn } from '@officina/ui/internal';
+import { cn, useMessages, filtersText } from '@officina/ui/internal';
 import { Popover } from '@officina/ui/popover';
 import { Filter, Plus, SlidersHorizontal } from 'lucide-react';
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -28,9 +28,11 @@ export type FilterBarProps = {
 export function FilterBar({
   className,
   savedViews,
-  addLabel = 'Add filter',
+  addLabel: addLabelProp,
   clearLabel,
 }: FilterBarProps) {
+  const t = useMessages('filters', filtersText);
+  const addLabel = addLabelProp ?? t.addFilter;
   const filters = useFiltersContext();
   const addButtonId = useId();
   const addButtonRef = useRef<HTMLButtonElement>(null);
@@ -88,10 +90,10 @@ export function FilterBar({
               </span>
               <div>
                 <p className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">
-                  Filters
+                  {t.filters}
                 </p>
                 <p className="oui:text-xs oui:text-[var(--color-fg-subtle)]">
-                  {filters.mode === 'server' ? 'Server query mode' : 'Client row mode'}
+                  {filters.mode === 'server' ? t.serverMode : t.clientMode}
                 </p>
               </div>
             </div>
@@ -101,11 +103,11 @@ export function FilterBar({
               onClick={() => setAdvanced((next) => !next)}
             >
               <SlidersHorizontal className="oui:size-3.5" />
-              Advanced
+              {t.advanced}
             </Button>
           </div>
 
-          <div className="oui:flex oui:flex-wrap oui:gap-1.5" aria-label="Add filter field">
+          <div className="oui:flex oui:flex-wrap oui:gap-1.5" aria-label={t.addFilterField}>
             {filters.fields.length > 0 ? (
               filters.fields.map((field) => (
                 <Button
@@ -118,7 +120,7 @@ export function FilterBar({
                 </Button>
               ))
             ) : (
-              <p className="oui:text-sm oui:text-[var(--color-fg-subtle)]">No filter fields</p>
+              <p className="oui:text-sm oui:text-[var(--color-fg-subtle)]">{t.noFields}</p>
             )}
           </div>
 
@@ -147,7 +149,7 @@ export function FilterBar({
             </div>
           ) : (
             <p className="oui:rounded-md oui:border oui:border-dashed oui:border-[var(--color-border)] oui:px-3 oui:py-4 oui:text-sm oui:text-[var(--color-fg-subtle)]">
-              Choose a field to start
+              {t.chooseField}
             </p>
           )}
         </div>

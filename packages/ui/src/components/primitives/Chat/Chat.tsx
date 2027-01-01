@@ -1,3 +1,5 @@
+import { useMessages, useOfficina } from '@lib/i18n/context';
+import { chatText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Send } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -46,21 +48,24 @@ function Avatar({ children, name }: { children?: ReactNode; name?: string | unde
   );
 }
 
-function formatTime(ts: Date | string): string {
+function formatTime(ts: Date | string, locale: string | undefined): string {
   const d = ts instanceof Date ? ts : new Date(ts);
-  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleTimeString(locale ?? [], { hour: '2-digit', minute: '2-digit' });
 }
 
 export function Chat({
   messages,
   onSend,
   loading = false,
-  placeholder = 'Type a message…',
+  placeholder: placeholderProp,
   disabled = false,
   emptyState,
   typingIndicator = false,
   className,
 }: ChatProps) {
+  const t = useMessages('chat', chatText);
+  const { locale } = useOfficina();
+  const placeholder = placeholderProp ?? t.placeholder;
   const [draft, setDraft] = useState('');
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -89,9 +94,7 @@ export function Chat({
       <div className="oui:flex oui:flex-1 oui:flex-col oui:gap-4 oui:overflow-y-auto oui:p-4">
         {messages.length === 0
           ? (emptyState ?? (
-              <p className="oui:m-auto oui:text-sm oui:text-[var(--color-fg-subtle)]">
-                No messages yet.
-              </p>
+              <p className="oui:m-auto oui:text-sm oui:text-[var(--color-fg-subtle)]">{t.empty}</p>
             ))
           : messages.map((msg) => {
               const isUser = msg.sender === 'user';
@@ -119,8 +122,8 @@ export function Chat({
                       className={cn(
                         'oui:rounded-[var(--radius-lg)] oui:px-3 oui:py-2 oui:text-sm oui:leading-relaxed',
                         isUser
-                          ? 'oui:rounded-br-sm oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)]'
-                          : 'oui:rounded-bl-sm oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)]',
+                          ? 'oui:rounded-ee-sm oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)]'
+                          : 'oui:rounded-es-sm oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)]',
                         msg.status === 'error' && 'oui:opacity-60',
                       )}
                     >
@@ -128,7 +131,7 @@ export function Chat({
                     </div>
                     {msg.timestamp && (
                       <span className="oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
-                        {formatTime(msg.timestamp)}
+                        {formatTime(msg.timestamp, locale)}
                         {msg.status === 'error' && ' · Failed'}
                       </span>
                     )}
@@ -140,7 +143,7 @@ export function Chat({
         {typingIndicator && (
           <div className="oui:flex oui:items-end oui:gap-2">
             <Avatar />
-            <div className="oui:flex oui:items-center oui:gap-1 oui:rounded-[var(--radius-lg)] oui:rounded-bl-sm oui:bg-[var(--color-bg-muted)] oui:px-3 oui:py-2.5">
+            <div className="oui:flex oui:items-center oui:gap-1 oui:rounded-[var(--radius-lg)] oui:rounded-es-sm oui:bg-[var(--color-bg-muted)] oui:px-3 oui:py-2.5">
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}
@@ -173,13 +176,13 @@ export function Chat({
             }
           }}
           className="oui:max-h-32 oui:flex-1 oui:resize-none oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-3 oui:py-2 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-2 oui:focus:ring-[var(--color-accent)]/20 oui:disabled:opacity-50"
-          aria-label="Message input"
+          aria-label={t.input}
         />
         <button
           type="submit"
           disabled={!draft.trim() || disabled || loading}
           className="oui:flex oui:size-9 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-[var(--radius-md)] oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)] oui:transition-opacity oui:hover:opacity-90 oui:disabled:opacity-40"
-          aria-label="Send message"
+          aria-label={t.send}
         >
           <Send className="oui:size-4" />
         </button>

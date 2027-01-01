@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { useMessages } from '@lib/i18n/context';
+import { breadcrumbText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { ChevronRight } from 'lucide-react';
 
@@ -15,12 +17,13 @@ export type BreadcrumbProps = {
 
 export function Breadcrumb({
   items,
-  separator = <ChevronRight className="oui:size-3" />,
+  separator = <ChevronRight className="oui:size-3 oui:rtl:-scale-x-100" />,
   className,
 }: BreadcrumbProps) {
+  const t = useMessages('breadcrumb', breadcrumbText);
   if (!items.length) return null;
   return (
-    <nav aria-label="Breadcrumb" className={className}>
+    <nav aria-label={t.label} className={className}>
       <ol className="oui:flex oui:flex-wrap oui:items-center oui:gap-1 oui:text-xs oui:text-[var(--color-fg-subtle)]">
         {items.map((item, index) => (
           <li

@@ -1,4 +1,6 @@
 import { Dialog as HeadlessDialog, DialogPanel, DialogTitle } from '@headlessui/react';
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { type ReactNode } from 'react';
 
@@ -36,9 +38,11 @@ export function ActionSheet({
   title,
   description,
   actions,
-  cancelLabel = 'Cancel',
+  cancelLabel: cancelLabelProp,
   className,
 }: ActionSheetProps) {
+  const t = useMessages('common', commonText);
+  const cancelLabel = cancelLabelProp ?? t.cancel;
   return (
     <HeadlessDialog open={open} onClose={onClose} className="oui:relative oui:z-50">
       <div
@@ -77,7 +81,7 @@ export function ActionSheet({
                   onClose();
                 }}
                 className={cn(
-                  'oui:flex oui:w-full oui:items-center oui:gap-3 oui:rounded-lg oui:px-4 oui:py-3 oui:text-left oui:text-sm oui:font-medium oui:transition-colors oui:duration-[var(--motion-fast)]',
+                  'oui:flex oui:w-full oui:items-center oui:gap-3 oui:rounded-lg oui:px-4 oui:py-3 oui:text-start oui:text-sm oui:font-medium oui:transition-colors oui:duration-[var(--motion-fast)]',
                   'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none',
                   'oui:disabled:cursor-not-allowed oui:disabled:opacity-40',
                   action.tone === 'danger'

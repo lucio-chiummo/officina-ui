@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText, imagePreviewText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { AlertCircle, RotateCw, X } from 'lucide-react';
 
@@ -41,6 +43,8 @@ export function ImagePreview({
   size = 96,
   className,
 }: ImagePreviewProps) {
+  const t = useMessages('imagePreview', imagePreviewText);
+  const common = useMessages('common', commonText);
   const dimension = typeof size === 'number' ? `${size}px` : size;
 
   return (
@@ -81,7 +85,7 @@ export function ImagePreview({
               className="oui:inline-flex oui:items-center oui:gap-1 oui:text-[10px] oui:font-semibold oui:hover:underline oui:focus-visible:outline-none"
             >
               <RotateCw className="oui:size-3" />
-              Retry
+              {common.retry}
             </button>
           ) : null}
         </div>
@@ -90,9 +94,9 @@ export function ImagePreview({
       {onRemove ? (
         <button
           type="button"
-          aria-label={name ? `Remove ${name}` : 'Remove image'}
+          aria-label={name ? common.removeItem(name) : t.remove}
           onClick={onRemove}
-          className="oui:absolute oui:top-1 oui:right-1 oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-base)]/90 oui:text-[var(--color-fg-muted)] oui:opacity-0 oui:shadow-[var(--shadow-sm)] oui:transition-opacity oui:group-hover:opacity-100 oui:hover:text-[var(--color-fg-base)] oui:focus-visible:opacity-100 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+          className="oui:absolute oui:end-1 oui:top-1 oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-base)]/90 oui:text-[var(--color-fg-muted)] oui:opacity-0 oui:shadow-[var(--shadow-sm)] oui:transition-opacity oui:group-hover:opacity-100 oui:hover:text-[var(--color-fg-base)] oui:focus-visible:opacity-100 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         >
           <X className="oui:size-3.5" />
         </button>

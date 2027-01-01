@@ -65,7 +65,7 @@ export function ContextMenu({ children, items, className }: ContextMenuProps) {
                 setPoint(null);
               }}
               className={cn(
-                'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-1.5 oui:text-left oui:text-sm oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-45',
+                'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-1.5 oui:text-start oui:text-sm oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-45',
                 item.danger && 'oui:text-[var(--color-danger-fg)]',
               )}
             >

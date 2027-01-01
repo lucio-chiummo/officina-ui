@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { windowText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Maximize2, Minimize2, X } from 'lucide-react';
 import {
@@ -59,6 +61,7 @@ export function Window({
   onFocus,
   className,
 }: WindowProps) {
+  const t = useMessages('window', windowText);
   const [position, setPosition] = useState(initialPosition);
   const [size, setSize] = useState(initialSize);
   const [maximized, setMaximized] = useState(false);
@@ -137,7 +140,7 @@ export function Window({
       <div
         role="dialog"
         aria-modal="false"
-        aria-label={typeof title === 'string' ? title : 'Window'}
+        aria-label={typeof title === 'string' ? title : t.label}
         className={cn(
           'oui:fixed oui:flex oui:flex-col oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)]',
           className,
@@ -162,7 +165,7 @@ export function Window({
             {maximizable ? (
               <button
                 type="button"
-                aria-label={maximized ? 'Restore window' : 'Maximize window'}
+                aria-label={maximized ? t.restore : t.maximize}
                 onClick={() => {
                   setMaximized((m) => !m);
                 }}
@@ -180,7 +183,7 @@ export function Window({
             ) : null}
             <button
               type="button"
-              aria-label="Close window"
+              aria-label={t.close}
               onClick={onClose}
               onPointerDown={(e) => {
                 e.stopPropagation();
@@ -196,7 +199,7 @@ export function Window({
           <div
             aria-hidden="true"
             onPointerDown={startDrag('resize')}
-            className="oui:absolute oui:right-0 oui:bottom-0 oui:h-4 oui:w-4 oui:cursor-nwse-resize"
+            className="oui:absolute oui:end-0 oui:bottom-0 oui:h-4 oui:w-4 oui:cursor-nwse-resize"
             style={{
               background:
                 'linear-gradient(135deg, transparent 50%, var(--color-border-strong) 50%)',

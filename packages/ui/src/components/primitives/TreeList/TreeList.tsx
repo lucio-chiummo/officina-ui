@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { treeListText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
@@ -82,9 +84,11 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
   defaultExpandAll = false,
   onRowClick,
   selectedId,
-  emptyMessage = 'No data',
+  emptyMessage: emptyMessageProp,
   className,
 }: TreeListProps<R>) {
+  const t = useMessages('treeList', treeListText);
+  const emptyMessage = emptyMessageProp ?? t.empty;
   const [expanded, setExpanded] = useState<Set<string>>(
     () => new Set(defaultExpandAll ? collectIds(rows) : (defaultExpandedIds ?? [])),
   );
@@ -120,7 +124,7 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                 style={column.width ? { width: column.width } : undefined}
                 className={cn(
                   'oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-2 oui:text-[11px] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-muted)] oui:uppercase',
-                  column.align === 'right' ? 'oui:text-right' : 'oui:text-left',
+                  column.align === 'right' ? 'oui:text-end' : 'oui:text-start',
                 )}
               >
                 {column.header}
@@ -167,7 +171,7 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                         key={column.key}
                         className={cn(
                           'oui:px-3 oui:py-2 oui:text-[var(--color-fg-base)]',
-                          column.align === 'right' && 'oui:text-right oui:tabular-nums',
+                          column.align === 'right' && 'oui:text-end oui:tabular-nums',
                         )}
                       >
                         {isTreeCell ? (
@@ -178,7 +182,7 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                             {hasChildren ? (
                               <button
                                 type="button"
-                                aria-label={isOpen ? 'Collapse row' : 'Expand row'}
+                                aria-label={isOpen ? t.collapse : t.expand}
                                 onClick={(event) => {
                                   event.stopPropagation();
                                   toggle(row.id);
@@ -188,7 +192,7 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                                 {isOpen ? (
                                   <ChevronDown className="oui:size-3.5" />
                                 ) : (
-                                  <ChevronRight className="oui:size-3.5" />
+                                  <ChevronRight className="oui:size-3.5 oui:rtl:-scale-x-100" />
                                 )}
                               </button>
                             ) : (

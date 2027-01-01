@@ -4,14 +4,17 @@
  * Every class and theme variable carries the `oui` prefix, so it cannot clash
  * with an app's own Tailwind or Bootstrap. The layer names match Tailwind's:
  * component styles outrank any preflight, and sit below `utilities` so that a
- * class an app passes through `className` always wins.
+ * class an app passes through `className` always wins. Compact density
+ * (density.css) sits between the two.
  */
-@layer theme, base, components.officina-base, components.officina, utilities;
+@layer theme, base, components.officina-base, components.officina, components.officina-density, utilities;
 
 @import './tokens.css';
 @import 'overlayscrollbars/styles/overlayscrollbars.css';
 @import 'tailwindcss/theme.css' layer(theme) prefix(oui);
 @import './reset.css' layer(base);
+@import './density.css';
+@import '../../scheduler/src/big-calendar-theme.css';
 @import 'tailwindcss/utilities.css' layer(components.officina) source(none);
 
 /* rounded-md and the rest follow the design tokens, so changing one still works. */

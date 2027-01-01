@@ -101,7 +101,7 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
                           {item.icon}
                         </span>
                       )}
-                      <span className="oui:flex-1 oui:text-left">{item.label}</span>
+                      <span className="oui:flex-1 oui:text-start">{item.label}</span>
                       {item.shortcut && (
                         <span className="oui:font-mono oui:text-[10px] oui:opacity-60">
                           {item.shortcut}

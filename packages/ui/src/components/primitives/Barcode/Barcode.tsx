@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { barcodeText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 
 export interface BarcodeProps {
@@ -9,6 +11,7 @@ export interface BarcodeProps {
 }
 
 export function Barcode({ value, height = 72, className }: BarcodeProps) {
+  const t = useMessages('barcode', barcodeText);
   const bits = Array.from(value).flatMap((char) =>
     char.charCodeAt(0).toString(2).padStart(8, '0').split(''),
   );
@@ -19,13 +22,14 @@ export function Barcode({ value, height = 72, className }: BarcodeProps) {
   return (
     <div
       className={cn(
-        'oui:inline-flex oui:flex-col oui:items-center oui:gap-2 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
+        // Always black on white, in every theme: scanners need dark bars on a light quiet zone.
+        'oui:inline-flex oui:flex-col oui:items-center oui:gap-2 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-white oui:p-3',
         className,
       )}
     >
       <svg
         role="img"
-        aria-label={`Barcode ${value}`}
+        aria-label={t.label(value)}
         height={height}
         width={Math.max(bits.length * 2, 120)}
       >

@@ -8,8 +8,8 @@ const typographyVariants = cva('oui:min-w-0 oui:text-[var(--color-fg-base)]', {
       center: 'oui:text-center',
       end: 'oui:text-end',
       justify: 'oui:text-justify',
-      left: 'oui:text-left',
-      right: 'oui:text-right',
+      left: 'oui:text-start',
+      right: 'oui:text-end',
       start: 'oui:text-start',
     },
     gutterBottom: {

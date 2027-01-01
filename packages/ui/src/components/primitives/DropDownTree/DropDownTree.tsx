@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, ChevronRight, Check } from 'lucide-react';
 import { useId, useMemo, useState, type ReactNode } from 'react';
@@ -53,6 +55,7 @@ function Branch({
   select: (id: string) => void;
   leafOnly: boolean;
 }) {
+  const t = useMessages('common', commonText);
   const hasChildren = (node.children?.length ?? 0) > 0;
   const isOpen = expanded.has(node.id);
   const selectable = !leafOnly || !hasChildren;
@@ -67,7 +70,7 @@ function Branch({
         {hasChildren ? (
           <button
             type="button"
-            aria-label={isOpen ? 'Collapse' : 'Expand'}
+            aria-label={isOpen ? t.collapse : t.expand}
             onClick={() => {
               toggle(node.id);
             }}
@@ -89,7 +92,7 @@ function Branch({
             if (selectable) select(node.id);
           }}
           className={cn(
-            'oui:flex oui:grow oui:items-center oui:justify-between oui:gap-2 oui:rounded-md oui:px-2 oui:py-1.5 oui:text-left oui:text-sm oui:transition-colors oui:duration-[var(--motion-fast)]',
+            'oui:flex oui:grow oui:items-center oui:justify-between oui:gap-2 oui:rounded-md oui:px-2 oui:py-1.5 oui:text-start oui:text-sm oui:transition-colors oui:duration-[var(--motion-fast)]',
             'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none',
             selectable
               ? 'oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-subtle)]'
@@ -131,11 +134,13 @@ export function DropDownTree({
   value,
   onChange,
   label,
-  placeholder = 'Select…',
+  placeholder: placeholderProp,
   leafOnly = false,
   defaultExpandedIds = [],
   className,
 }: DropDownTreeProps) {
+  const common = useMessages('common', commonText);
+  const placeholder = placeholderProp ?? common.select;
   const id = useId();
   const [expanded, setExpanded] = useState<Set<string>>(new Set(defaultExpandedIds));
   const [open, setOpen] = useState(false);
@@ -164,7 +169,7 @@ export function DropDownTree({
           <button
             id={id}
             type="button"
-            className="oui:flex oui:h-9 oui:w-full oui:items-center oui:justify-between oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-left oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20"
+            className="oui:flex oui:h-9 oui:w-full oui:items-center oui:justify-between oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-start oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20"
           >
             <span className={display ? '' : 'oui:text-[var(--color-fg-subtle)]'}>
               {display ?? placeholder}

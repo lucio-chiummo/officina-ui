@@ -1,4 +1,5 @@
 import { Button } from '@officina/ui/button';
+import { useMessages, filtersText } from '@officina/ui/internal';
 import { Select } from '@officina/ui/select';
 import { nanoid } from 'nanoid';
 
@@ -57,6 +58,7 @@ function GroupNode<TRow>({
   maxDepth: number;
   root: boolean;
 }) {
+  const t = useMessages('filters', filtersText);
   const filters = useFiltersContext<TRow>();
   const canNest = depth + 1 < maxDepth;
 
@@ -105,30 +107,30 @@ function GroupNode<TRow>({
               combinator: event.target.value as FilterCombinator,
             }))
           }
-          aria-label={root ? 'Root filter combinator' : 'Group filter combinator'}
+          aria-label={root ? t.rootCombinator : t.groupCombinator}
           className="oui:h-8 oui:w-24 oui:text-xs"
         >
-          <option value="AND">AND</option>
-          <option value="OR">OR</option>
+          <option value="AND">{t.andOperator}</option>
+          <option value="OR">{t.orOperator}</option>
         </Select>
         <Button variant="secondary" size="xs" onClick={addCondition} disabled={fields.length === 0}>
-          Add rule
+          {t.addRule}
         </Button>
         {canNest ? (
           <Button variant="ghost" size="xs" onClick={addGroup} disabled={fields.length === 0}>
-            Add group
+            {t.addGroup}
           </Button>
         ) : null}
         {!root ? (
           <Button variant="ghost" size="xs" onClick={() => filters.removeCondition(group.id)}>
-            Remove group
+            {t.removeGroup}
           </Button>
         ) : null}
       </div>
 
       {group.conditions.length === 0 ? (
         <p className="oui:rounded-md oui:border oui:border-dashed oui:border-[var(--color-border)] oui:px-3 oui:py-4 oui:text-sm oui:text-[var(--color-fg-subtle)]">
-          No rules in this group
+          {t.noRules}
         </p>
       ) : (
         <div className="oui:space-y-2">

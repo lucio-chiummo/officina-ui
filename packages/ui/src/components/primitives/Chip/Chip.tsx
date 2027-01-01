@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { X } from 'lucide-react';
 import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
@@ -61,12 +63,14 @@ export const Chip = forwardRef<HTMLSpanElement | HTMLButtonElement, ChipProps>(f
     size = 'md',
     variant = 'soft',
     interactive,
-    removeLabel = 'Remove',
+    removeLabel: removeLabelProp,
     className,
     ...props
   },
   ref,
 ) {
+  const t = useMessages('common', commonText);
+  const removeLabel = removeLabelProp ?? t.remove;
   const classes = cn(
     'oui:inline-flex oui:max-w-full oui:items-center oui:gap-1.5 oui:rounded-[var(--radius-full)] oui:border oui:border-transparent oui:font-medium',
     size === 'sm' ? 'oui:h-6 oui:px-2 oui:text-xs' : 'oui:h-7 oui:px-2.5 oui:text-sm',
@@ -89,7 +93,7 @@ export const Chip = forwardRef<HTMLSpanElement | HTMLButtonElement, ChipProps>(f
           type="button"
           aria-label={removeLabel}
           onClick={onRemove}
-          className="oui:-mr-1 oui:inline-flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+          className="oui:-me-1 oui:inline-flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         >
           <X className="oui:size-3" />
         </button>

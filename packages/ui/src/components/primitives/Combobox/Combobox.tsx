@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { comboboxText, commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Check, ChevronDown, Loader2, X } from 'lucide-react';
 import { matchSorter } from 'match-sorter';
@@ -52,6 +54,8 @@ export type ComboboxProps<T = string> = {
   invalid?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Accessible name, when no `<label>` points at the input through `id`. */
+  'aria-label'?: string;
   onBlur?: FocusEventHandler<HTMLInputElement>;
   onFocus?: FocusEventHandler<HTMLInputElement>;
   /** Extra classes for the combobox container. */
@@ -67,7 +71,7 @@ export function Combobox<T = string>({
   value,
   onChange,
   placeholder,
-  emptyMessage = 'No results',
+  emptyMessage: emptyMessageProp,
   loading,
   onInputChange,
   renderOption,
@@ -79,6 +83,7 @@ export function Combobox<T = string>({
   required,
   invalid,
   'aria-describedby': ariaDescribedBy,
+  'aria-label': ariaLabel,
   onBlur,
   onFocus,
   className,
@@ -87,6 +92,9 @@ export function Combobox<T = string>({
   /** Ref forwarded to the underlying text input. */
   inputRef?: Ref<HTMLInputElement>;
 }) {
+  const t = useMessages('common', commonText);
+  const combobox = useMessages('combobox', comboboxText);
+  const emptyMessage = emptyMessageProp ?? t.noResults;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -125,6 +133,7 @@ export function Combobox<T = string>({
           aria-required={required ? true : undefined}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={ariaDescribedBy}
+          aria-label={ariaLabel}
           placeholder={placeholder}
           role="combobox"
           aria-expanded={open}
@@ -168,38 +177,38 @@ export function Combobox<T = string>({
             }
           }}
           className={cn(
-            'oui:block oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:pr-16 oui:text-[var(--color-fg-base)]',
+            'oui:block oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:pe-16 oui:text-[var(--color-fg-base)]',
             'oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15 oui:focus:outline-none',
             'oui:aria-[invalid=true]:border-[var(--color-danger)] oui:aria-[invalid=true]:focus:ring-[var(--color-danger)]/15',
             size === 'sm' ? 'oui:h-8 oui:px-2 oui:text-xs' : 'oui:h-9 oui:px-3 oui:text-sm',
           )}
         />
-        <div className="oui:absolute oui:inset-y-0 oui:right-1 oui:flex oui:items-center oui:gap-1">
+        <div className="oui:absolute oui:inset-y-0 oui:end-1 oui:flex oui:items-center oui:gap-1">
           {loading ? (
             <Loader2 className="oui:size-4 oui:animate-spin oui:text-[var(--color-fg-subtle)]" />
           ) : null}
           {clearable && value !== null ? (
             <button
               type="button"
-              aria-label="Clear"
+              aria-label={t.clear}
               onClick={() => {
                 onChange(null);
                 setQuery('');
               }}
-              className="oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
+              className="oui:rounded oui:p-1.5 oui:text-[var(--color-fg-subtle)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
             >
               <X className="oui:size-3.5" />
             </button>
           ) : null}
           <button
             type="button"
-            aria-label="Toggle"
+            aria-label={combobox.toggle}
             disabled={disabled}
             onClick={() => {
               setOpen((next) => !next);
               setActiveIndex(-1);
             }}
-            className="oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)]"
+            className="oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
             <ChevronDown className="oui:size-4" />
           </button>
@@ -225,7 +234,7 @@ export function Combobox<T = string>({
                 disabled={option.disabled}
                 aria-selected={isSameValue(value, option.value)}
                 className={cn(
-                  'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-2 oui:text-left oui:text-sm oui:disabled:opacity-45',
+                  'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-2 oui:text-start oui:text-sm oui:disabled:opacity-45',
                   isSameValue(value, option.value) && 'oui:bg-[var(--color-accent)]/10',
                   index === activeIndex
                     ? 'oui:bg-[var(--color-bg-muted)]'

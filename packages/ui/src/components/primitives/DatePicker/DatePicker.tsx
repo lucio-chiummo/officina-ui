@@ -1,4 +1,9 @@
+import type { Locale } from 'date-fns';
+
+import { useMessages, useOfficina } from '@lib/i18n/context';
+import { datePickerText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
+import { format } from 'date-fns';
 import { forwardRef, useId, type FocusEventHandler } from 'react';
 import 'react-day-picker/style.css';
 import { DayPicker, type DateRange } from 'react-day-picker';
@@ -7,6 +12,8 @@ import { Popover } from '../Popover';
 import { dayPickerClassNames } from './dayPickerStyles';
 
 type SharedProps = {
+  /** date-fns locale for the shown date and the calendar. Defaults to US English. */
+  locale?: Locale;
   /** Field label shown above the input. */
   label?: string;
   /** Extra classes for the field wrapper. */
@@ -48,20 +55,24 @@ type RangeProps = SharedProps & {
 
 export type DatePickerProps = SingleProps | RangeProps;
 
-function format(date?: Date): string {
-  return date ? date.toISOString().slice(0, 10) : '';
+/** The local date, such as "Jan 1, 2026". Not toISOString: that is the UTC date, a day off near midnight. */
+function show(date: Date | undefined, locale: Locale | undefined): string {
+  return date ? format(date, 'PP', locale ? { locale } : undefined) : '';
 }
 
 export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
   function DatePicker(props, ref) {
+    const t = useMessages('datePicker', datePickerText);
+    const { dateLocale } = useOfficina();
+    const locale = props.locale ?? dateLocale;
     const generatedId = useId();
     const id = props.id ?? generatedId;
     const display =
       props.mode === 'range'
         ? props.value?.from
-          ? `${format(props.value.from)} → ${format(props.value.to) || '…'}`
+          ? `${show(props.value.from, locale)} → ${show(props.value.to, locale) || '…'}`
           : ''
-        : format(props.value);
+        : show(props.value, locale);
 
     return (
       <div className={cn('oui:flex oui:flex-col oui:gap-1.5', props.className)}>
@@ -85,12 +96,12 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               onBlur={props.onBlur}
               onFocus={props.onFocus}
               className={cn(
-                'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-left oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20',
+                'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-start oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20',
                 props.invalid && 'oui:border-[var(--color-danger)]',
                 'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
               )}
             >
-              {display || (props.placeholder ?? 'Select a date')}
+              {display || (props.placeholder ?? t.placeholder)}
             </button>
           }
           className="oui:w-[min(360px,94vw)] oui:p-3"
@@ -102,6 +113,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               onSelect={props.onChange}
               numberOfMonths={2}
               classNames={dayPickerClassNames}
+              {...(locale ? { locale } : {})}
             />
           ) : (
             <DayPicker
@@ -109,6 +121,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               selected={props.value}
               onSelect={props.onChange}
               classNames={dayPickerClassNames}
+              {...(locale ? { locale } : {})}
             />
           )}
         </Popover>

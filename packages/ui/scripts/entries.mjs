@@ -16,6 +16,10 @@ const kebab = (name) =>
  */
 export const entries = {
   hooks: 'hooks/index.ts',
+  tokens: 'tokens.ts',
+  // Translations of the built-in text, for OfficinaProvider.
+  'messages/de': 'lib/i18n/locales/de.ts',
+  'messages/ar': 'lib/i18n/locales/ar.ts',
   ...Object.fromEntries(
     readdirSync(primitives)
       .filter((name) => existsSync(`${primitives}/${name}/index.ts`))

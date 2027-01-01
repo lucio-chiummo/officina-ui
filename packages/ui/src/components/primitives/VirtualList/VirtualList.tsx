@@ -32,6 +32,9 @@ export function VirtualList<T>({
   return (
     <div
       ref={parentRef}
+      // Focusable, so keyboard users can scroll it with the arrow keys (WCAG 2.1.1).
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrollable region needs it
+      tabIndex={0}
       className={cn(
         'oui:overflow-auto oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]',
         className,

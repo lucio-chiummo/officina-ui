@@ -3,7 +3,12 @@
  * Mostly used for short forms / confirmations that need more space than ConfirmDialog.
  */
 import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from '@headlessui/react';
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
+import { X } from 'lucide-react';
 import { Fragment, type ReactNode } from 'react';
+
+import { Button } from '../Button';
 
 export type SheetProps = {
   open: boolean;
@@ -13,6 +18,7 @@ export type SheetProps = {
 };
 
 export function Sheet({ open, onClose, title, children }: SheetProps) {
+  const t = useMessages('common', commonText);
   return (
     <Transition show={open} as={Fragment}>
       <Dialog onClose={onClose} className="oui:relative oui:z-50">
@@ -41,9 +47,15 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
               className="oui:w-full oui:max-w-md oui:rounded-t-xl oui:bg-[var(--color-bg-base)] oui:p-4 oui:pb-[max(1.5rem,env(safe-area-inset-bottom))] oui:shadow-xl oui:sm:rounded-xl oui:sm:p-6"
               style={{ maxHeight: 'calc(100dvh - 4rem)' }}
             >
-              <DialogTitle className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
-                {title}
-              </DialogTitle>
+              <div className="oui:flex oui:items-start oui:justify-between oui:gap-4">
+                <DialogTitle className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
+                  {title}
+                </DialogTitle>
+                {/* A visible way out, and something for the focus trap to hold on to. */}
+                <Button size="icon-sm" variant="ghost" aria-label={t.close} onClick={onClose}>
+                  <X className="oui:size-4" aria-hidden="true" />
+                </Button>
+              </div>
               <div className="oui:mt-4 oui:overflow-y-auto">{children}</div>
             </DialogPanel>
           </TransitionChild>

@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { ratingText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Star } from 'lucide-react';
 import { forwardRef, type FocusEventHandler } from 'react';
@@ -40,7 +42,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     onChange,
     max = 5,
     precision = 1,
-    label = 'Rating',
+    label: labelProp,
     readOnly,
     size = 'md',
     className,
@@ -52,6 +54,8 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   },
   ref,
 ) {
+  const t = useMessages('rating', ratingText);
+  const label = labelProp ?? t.label;
   const interactive = !readOnly && Boolean(onChange);
 
   return (
@@ -71,8 +75,14 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       onFocus={onFocus}
       onKeyDown={(event) => {
         if (!interactive || !onChange) return;
-        if (event.key === 'ArrowRight') onChange(Math.min(max, value + precision));
-        if (event.key === 'ArrowLeft') onChange(Math.max(0, value - precision));
+        // In right-to-left text the stars fill from the right, so the arrows swap.
+        const dir = event.currentTarget.closest('[dir]')?.getAttribute('dir');
+        const rtl = dir ? dir === 'rtl' : getComputedStyle(event.currentTarget).direction === 'rtl';
+        const up = rtl ? 'ArrowLeft' : 'ArrowRight';
+        const down = rtl ? 'ArrowRight' : 'ArrowLeft';
+        if (event.key === up || event.key === 'ArrowUp') onChange(Math.min(max, value + precision));
+        if (event.key === down || event.key === 'ArrowDown')
+          onChange(Math.max(0, value - precision));
         if (event.key === 'Home' || event.key === 'Backspace' || event.key === 'Delete')
           onChange(0);
         if (event.key === 'End') onChange(max);
@@ -86,9 +96,12 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       {Array.from({ length: max }, (_, index) => index + 1).map((star) => {
         const active = value >= star;
         return (
+          // The slider takes the keyboard and announces the value, so the stars are for
+          // the mouse only: hidden from assistive technology and out of the tab order.
           <button
             key={`star-${String(star)}`}
             type="button"
+            aria-hidden="true"
             disabled={!interactive}
             onClick={() => {
               if (!interactive) return;
@@ -98,7 +111,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
               'oui:text-[var(--color-warning)]',
               interactive ? 'oui:cursor-pointer' : 'oui:cursor-default',
             )}
-            tabIndex={interactive ? 0 : -1}
+            tabIndex={-1}
           >
             <Star className={starSize[size]} fill={active ? 'currentColor' : 'none'} />
           </button>

@@ -1,6 +1,38 @@
-import { Highlight, themes } from 'prism-react-renderer';
+import { Highlight, type PrismTheme } from 'prism-react-renderer';
 
 import { CopyButton } from '../CopyButton';
+
+/**
+ * Colours from the design tokens, so the code follows the light, dark and
+ * more-contrast themes, and every colour is a pair check:contrast verifies.
+ */
+const tokenTheme: PrismTheme = {
+  plain: { color: 'var(--color-fg-base)', backgroundColor: 'var(--color-bg-base)' },
+  styles: [
+    {
+      types: ['comment', 'prolog', 'doctype', 'cdata'],
+      style: { color: 'var(--color-fg-subtle)', fontStyle: 'italic' },
+    },
+    {
+      types: ['keyword', 'operator', 'important', 'atrule'],
+      style: { color: 'var(--color-accent-fg)' },
+    },
+    {
+      types: ['string', 'char', 'attr-value', 'regex', 'inserted'],
+      style: { color: 'var(--color-success-fg)' },
+    },
+    {
+      types: ['number', 'boolean', 'constant', 'symbol'],
+      style: { color: 'var(--color-warning-fg)' },
+    },
+    { types: ['function', 'attr-name', 'selector'], style: { color: 'var(--color-info-fg)' } },
+    {
+      types: ['tag', 'class-name', 'builtin', 'deleted'],
+      style: { color: 'var(--color-danger-fg)' },
+    },
+    { types: ['punctuation', 'property', 'variable'], style: { color: 'var(--color-fg-muted)' } },
+  ],
+};
 
 export type CodeBlockProps = {
   /** Source code to render. */
@@ -29,17 +61,17 @@ export function CodeBlock({
           <CopyButton value={code} />
         </div>
       ) : null}
-      <Highlight theme={themes.github} code={code.trim()} language={language}>
+      <Highlight theme={tokenTheme} code={code.trim()} language={language}>
         {({ className, style, tokens, getLineProps, getTokenProps }) => (
           <pre
-            className={`${className} oui:overflow-auto oui:bg-[var(--color-bg-muted)] oui:p-4 oui:text-xs`}
+            className={`${className} oui:overflow-auto oui:p-4 oui:text-xs`}
             style={{ ...style, maxHeight }}
           >
             {tokens.map((line, i) => (
               // eslint-disable-next-line react/no-array-index-key -- Prism returns positional token arrays.
               <div key={i} {...getLineProps({ line })}>
                 {showLineNumbers ? (
-                  <span className="oui:mr-4 oui:text-[var(--color-fg-subtle)] oui:select-none">
+                  <span className="oui:me-4 oui:text-[var(--color-fg-subtle)] oui:select-none">
                     {i + 1}
                   </span>
                 ) : null}

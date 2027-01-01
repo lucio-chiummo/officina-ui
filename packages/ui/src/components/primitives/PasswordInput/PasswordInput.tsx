@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { passwordInputText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Eye, EyeOff } from 'lucide-react';
 import { forwardRef, useMemo, useState, type InputHTMLAttributes } from 'react';
@@ -28,8 +30,8 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
   function PasswordInput(
     {
       showStrength,
-      revealLabel = 'Show password',
-      hideLabel = 'Hide password',
+      revealLabel: revealLabelProp,
+      hideLabel: hideLabelProp,
       value,
       className,
       invalid,
@@ -37,6 +39,9 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     },
     ref,
   ) {
+    const t = useMessages('passwordInput', passwordInputText);
+    const revealLabel = revealLabelProp ?? t.show;
+    const hideLabel = hideLabelProp ?? t.hide;
     const [visible, setVisible] = useState(false);
     const score = useMemo(() => scorePassword(String(value ?? '')), [value]);
     return (
@@ -48,7 +53,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             value={value}
             aria-invalid={invalid ? true : undefined}
             className={cn(
-              'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:pr-10 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15',
+              'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:pe-10 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15',
               invalid &&
                 'oui:border-[var(--color-danger)] oui:focus:border-[var(--color-danger)] oui:focus:ring-[var(--color-danger)]/15',
             )}
@@ -58,7 +63,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             type="button"
             aria-label={visible ? hideLabel : revealLabel}
             onClick={() => setVisible((next) => !next)}
-            className="oui:absolute oui:top-1/2 oui:right-2 oui:-translate-y-1/2 oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
+            className="oui:absolute oui:end-2 oui:top-1/2 oui:-translate-y-1/2 oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
           >
             {visible ? <EyeOff className="oui:size-4" /> : <Eye className="oui:size-4" />}
           </button>

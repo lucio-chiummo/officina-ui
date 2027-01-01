@@ -153,3 +153,4 @@ export * from './ActionSheet';
 export * from './AIPrompt';
 export * from './DropDownTree';
 export * from './TreeList';
+export * from './OfficinaProvider';

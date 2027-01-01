@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText, spotlightText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { SearchInput } from '@primitives/SearchInput';
 import { useEffect, useRef } from 'react';
@@ -23,8 +25,11 @@ export function Spotlight({
   value,
   onChange,
   children,
-  placeholder = 'Search',
+  placeholder: placeholderProp,
 }: SpotlightProps) {
+  const t = useMessages('spotlight', spotlightText);
+  const common = useMessages('common', commonText);
+  const placeholder = placeholderProp ?? common.search;
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -45,7 +50,7 @@ export function Spotlight({
       aria-modal="true"
     >
       <button
-        aria-label="Close search"
+        aria-label={t.close}
         className="oui:absolute oui:inset-0 oui:cursor-default"
         onClick={() => onOpenChange(false)}
       />

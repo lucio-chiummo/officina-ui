@@ -1,6 +1,9 @@
+import { useMessages } from '@lib/i18n/context';
+import { modalText } from '@lib/i18n/messages';
+import { useDialogFocus } from '@lib/useDialogFocus';
 import { cn } from '@lib/utils/cn';
 import { X } from 'lucide-react';
-import { useEffect, useId, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 
 import { Backdrop } from '../Backdrop';
 import { Button } from '../Button';
@@ -21,8 +24,11 @@ export type ModalProps = {
 };
 
 export function Modal({ children, className, description, onClose, open, title }: ModalProps) {
+  const t = useMessages('modal', modalText);
   const titleId = useId();
   const descriptionId = useId();
+  const [dialog, setDialog] = useState<HTMLDivElement | null>(null);
+  useDialogFocus(dialog, open);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -44,6 +50,8 @@ export function Modal({ children, className, description, onClose, open, title }
           aria-labelledby={title ? titleId : undefined}
           aria-modal="true"
           role="dialog"
+          ref={setDialog}
+          tabIndex={-1}
           className={cn(
             'oui:max-h-[calc(100dvh-2rem)] oui:w-full oui:max-w-lg oui:overflow-hidden oui:rounded-xl oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-xl)]',
             className,
@@ -69,7 +77,7 @@ export function Modal({ children, className, description, onClose, open, title }
                   </p>
                 ) : null}
               </div>
-              <Button size="icon-sm" variant="ghost" aria-label="Close modal" onClick={onClose}>
+              <Button size="icon-sm" variant="ghost" aria-label={t.close} onClick={onClose}>
                 <X className="oui:size-4" aria-hidden="true" />
               </Button>
             </header>

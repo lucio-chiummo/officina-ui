@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { useMessages } from '@lib/i18n/context';
+import { errorStateText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 
 type ErrorStateProps = {
@@ -9,12 +11,9 @@ type ErrorStateProps = {
   className?: string;
 };
 
-export function ErrorState({
-  title = 'Something went wrong',
-  message,
-  retry,
-  className,
-}: ErrorStateProps) {
+export function ErrorState({ title: titleProp, message, retry, className }: ErrorStateProps) {
+  const t = useMessages('errorState', errorStateText);
+  const title = titleProp ?? t.title;
   return (
     <div
       role="alert"
@@ -25,7 +24,7 @@ export function ErrorState({
     >
       <h3 className="oui:text-sm oui:font-semibold oui:text-[var(--color-danger-fg)]">{title}</h3>
       {message ? (
-        <p className="oui:max-w-md oui:text-sm oui:text-[var(--color-danger)]">{message}</p>
+        <p className="oui:max-w-md oui:text-sm oui:text-[var(--color-danger-fg)]">{message}</p>
       ) : null}
       {retry}
     </div>

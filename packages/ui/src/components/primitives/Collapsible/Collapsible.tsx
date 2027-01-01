@@ -16,7 +16,7 @@ export function Collapsible({ title, children, defaultOpen }: CollapsibleProps) 
   return (
     <Disclosure {...(defaultOpen !== undefined ? { defaultOpen } : {})}>
       <div className="oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)]">
-        <DisclosureButton className="oui:group oui:flex oui:w-full oui:items-center oui:justify-between oui:px-3 oui:py-2 oui:text-left oui:text-sm oui:font-medium">
+        <DisclosureButton className="oui:group oui:flex oui:w-full oui:items-center oui:justify-between oui:px-3 oui:py-2 oui:text-start oui:text-sm oui:font-medium">
           {title}
           <ChevronDown className="oui:size-4 oui:transition-transform oui:group-data-[open]:rotate-180" />
         </DisclosureButton>

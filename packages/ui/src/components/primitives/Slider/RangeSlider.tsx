@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { sliderText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import * as RadixSlider from '@radix-ui/react-slider';
 import { forwardRef, useId, type FocusEventHandler } from 'react';
@@ -54,6 +56,7 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
   },
   ref,
 ) {
+  const t = useMessages('slider', sliderText);
   const generatedId = useId();
   const sliderId = id ?? generatedId;
   const fmt = formatValue ?? ((n: number) => String(n));
@@ -89,7 +92,7 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
         </RadixSlider.Track>
         <RadixSlider.Thumb
           id={sliderId}
-          aria-label={label ? `${label} minimum` : 'Range minimum'}
+          aria-label={label ? t.minimumOf(label) : t.minimum}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={ariaDescribedBy}
           onBlur={onBlur}
@@ -100,7 +103,7 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
           )}
         />
         <RadixSlider.Thumb
-          aria-label={label ? `${label} maximum` : 'Range maximum'}
+          aria-label={label ? t.maximumOf(label) : t.maximum}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={ariaDescribedBy}
           onBlur={onBlur}

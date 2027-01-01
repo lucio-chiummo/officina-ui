@@ -30,12 +30,12 @@ function renderValue(value: unknown, name?: string, defaultExpanded = true): Rea
     ? value.map((item, index) => [String(index), item] as const)
     : Object.entries(value as Record<string, unknown>);
   return (
-    <details open={defaultExpanded} className="oui:pl-3">
+    <details open={defaultExpanded} className="oui:ps-3">
       <summary className="oui:cursor-pointer oui:text-[var(--color-fg-muted)] oui:select-none">
         <Key name={name} />
         {Array.isArray(value) ? `Array(${entries.length})` : `Object(${entries.length})`}
       </summary>
-      <div className="oui:border-l oui:border-[var(--color-border)] oui:pl-3">
+      <div className="oui:border-s oui:border-[var(--color-border)] oui:ps-3">
         {entries.map(([key, item]) => (
           <div key={key}>{renderValue(item, key, false)}</div>
         ))}
@@ -46,7 +46,7 @@ function renderValue(value: unknown, name?: string, defaultExpanded = true): Rea
 
 function Key({ name }: { name?: string | undefined }) {
   return name ? (
-    <span className="oui:mr-2 oui:text-[var(--color-fg-base)]">{JSON.stringify(name)}:</span>
+    <span className="oui:me-2 oui:text-[var(--color-fg-base)]">{JSON.stringify(name)}:</span>
   ) : null;
 }
 

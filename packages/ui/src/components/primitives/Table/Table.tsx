@@ -75,7 +75,7 @@ export const TableHead = forwardRef<HTMLTableCellElement, ComponentPropsWithoutR
         ref={ref}
         {...props}
         className={cn(
-          'oui:h-10 oui:px-3 oui:text-left oui:align-middle oui:text-xs oui:font-semibold oui:tracking-normal oui:text-[var(--color-fg-muted)] oui:uppercase',
+          'oui:h-10 oui:px-3 oui:text-start oui:align-middle oui:text-xs oui:font-semibold oui:tracking-normal oui:text-[var(--color-fg-muted)] oui:uppercase',
           className,
         )}
       />

@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { mapText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { MapPin } from 'lucide-react';
 
@@ -18,6 +20,7 @@ export interface MapProps {
 }
 
 export function Map({ markers = [], height = 320, className }: MapProps) {
+  const t = useMessages('map', mapText);
   return (
     <div
       className={cn(
@@ -26,7 +29,7 @@ export function Map({ markers = [], height = 320, className }: MapProps) {
       )}
       style={{ height }}
       role="img"
-      aria-label="Map"
+      aria-label={t.label}
     >
       {markers.map((marker) => (
         <span

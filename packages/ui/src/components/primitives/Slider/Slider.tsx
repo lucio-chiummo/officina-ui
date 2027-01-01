@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { sliderText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import * as RadixSlider from '@radix-ui/react-slider';
 import { forwardRef, useId, type FocusEventHandler } from 'react';
@@ -55,6 +57,7 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
   },
   ref,
 ) {
+  const t = useMessages('slider', sliderText);
   const generatedId = useId();
   const sliderId = id ?? generatedId;
   const fmt = formatValue ?? ((n: number) => String(n));
@@ -92,7 +95,7 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
             // eslint-disable-next-line react/no-array-index-key -- thumb count is fixed by parent state
             key={i}
             id={i === 0 ? sliderId : undefined}
-            aria-label={label ? `${label} thumb ${String(i + 1)}` : 'Slider thumb'}
+            aria-label={label ? t.thumbOf(label, i + 1) : t.thumb}
             aria-invalid={invalid ? true : undefined}
             aria-describedby={ariaDescribedBy}
             onBlur={onBlur}

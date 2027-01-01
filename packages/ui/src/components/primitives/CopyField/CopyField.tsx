@@ -1,4 +1,6 @@
 import { useCopyToClipboard } from '@hooks/useCopyToClipboard';
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Check, Copy } from 'lucide-react';
 import { type ReactNode } from 'react';
@@ -37,10 +39,13 @@ export function CopyField({
   truncate = true,
   monospace = true,
   size = 'md',
-  copyLabel = 'Copy',
-  copiedLabel = 'Copied',
+  copyLabel: copyLabelProp,
+  copiedLabel: copiedLabelProp,
   className,
 }: CopyFieldProps) {
+  const t = useMessages('common', commonText);
+  const copyLabel = copyLabelProp ?? t.copy;
+  const copiedLabel = copiedLabelProp ?? t.copied;
   const { copied, copy } = useCopyToClipboard(1500);
 
   return (
@@ -52,8 +57,8 @@ export function CopyField({
       ) : null}
       <div
         className={cn(
-          'oui:flex oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:pl-3',
-          size === 'sm' ? 'oui:h-8 oui:pr-1' : 'oui:h-9 oui:pr-1',
+          'oui:flex oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:ps-3',
+          size === 'sm' ? 'oui:h-8 oui:pe-1' : 'oui:h-9 oui:pe-1',
         )}
       >
         <span

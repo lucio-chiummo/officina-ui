@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { bottomNavigationText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { type ReactNode } from 'react';
 
@@ -18,9 +20,10 @@ export type BottomNavigationProps = {
 };
 
 export function BottomNavigation({ className, items, onChange, value }: BottomNavigationProps) {
+  const t = useMessages('bottomNavigation', bottomNavigationText);
   return (
     <nav
-      aria-label="Bottom navigation"
+      aria-label={t.label}
       className={cn(
         'oui:grid oui:min-w-0 oui:grid-flow-col oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xs)]',
         className,

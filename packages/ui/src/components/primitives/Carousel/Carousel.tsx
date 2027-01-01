@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { carouselText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
@@ -22,6 +24,7 @@ export function Carousel({
   showDots = true,
   showArrows = true,
 }: CarouselProps) {
+  const t = useMessages('carousel', carouselText);
   const [emblaRef, emblaApi]: UseEmblaCarouselType = useEmblaCarousel({ loop: true, ...options });
   const [selected, setSelected] = useState(0);
 
@@ -53,17 +56,17 @@ export function Carousel({
         <>
           <button
             type="button"
-            aria-label="Previous slide"
+            aria-label={t.previous}
             onClick={() => emblaApi?.scrollPrev()}
-            className="oui:absolute oui:top-1/2 oui:left-2 oui:-translate-y-1/2 oui:rounded-full oui:bg-[var(--color-bg-base)]/80 oui:p-2 oui:text-[var(--color-fg-muted)] oui:shadow oui:hover:bg-[var(--color-bg-base)]/80 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+            className="oui:absolute oui:start-2 oui:top-1/2 oui:-translate-y-1/2 oui:rounded-full oui:bg-[var(--color-bg-base)]/80 oui:p-2 oui:text-[var(--color-fg-muted)] oui:shadow oui:hover:bg-[var(--color-bg-base)]/80 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
             ‹
           </button>
           <button
             type="button"
-            aria-label="Next slide"
+            aria-label={t.next}
             onClick={() => emblaApi?.scrollNext()}
-            className="oui:absolute oui:top-1/2 oui:right-2 oui:-translate-y-1/2 oui:rounded-full oui:bg-[var(--color-bg-base)]/80 oui:p-2 oui:text-[var(--color-fg-muted)] oui:shadow oui:hover:bg-[var(--color-bg-base)]/80 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+            className="oui:absolute oui:end-2 oui:top-1/2 oui:-translate-y-1/2 oui:rounded-full oui:bg-[var(--color-bg-base)]/80 oui:p-2 oui:text-[var(--color-fg-muted)] oui:shadow oui:hover:bg-[var(--color-bg-base)]/80 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
             ›
           </button>
@@ -71,21 +74,28 @@ export function Carousel({
       ) : null}
 
       {showDots ? (
-        <div className="oui:mt-3 oui:flex oui:justify-center oui:gap-1">
+        <div className="oui:mt-2 oui:flex oui:justify-center">
           {children.map((_, i) => (
             <button
               // eslint-disable-next-line react/no-array-index-key -- dot index matches slide index
               key={i}
               type="button"
-              aria-label={`Go to slide ${String(i + 1)}`}
+              aria-label={t.goTo(i + 1)}
+              aria-current={i === selected ? 'true' : undefined}
               onClick={() => emblaApi?.scrollTo(i)}
-              className={cn(
-                'oui:size-2 oui:rounded-full oui:transition-colors',
-                i === selected
-                  ? 'oui:bg-[var(--color-accent)]'
-                  : 'oui:bg-[var(--color-border-strong)]',
-              )}
-            />
+              // A 24px target around the 8px dot (WCAG 2.5.8).
+              className="oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded-full oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'oui:size-2 oui:rounded-full oui:transition-colors',
+                  i === selected
+                    ? 'oui:bg-[var(--color-accent)]'
+                    : 'oui:bg-[var(--color-border-strong)]',
+                )}
+              />
+            </button>
           ))}
         </div>
       ) : null}

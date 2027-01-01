@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { useRef, useState, type PointerEvent } from 'react';
 
 import { Button } from '../Button';
@@ -9,7 +11,9 @@ export type SignaturePadProps = {
   clearLabel?: string;
 };
 
-export function SignaturePad({ onChange, clearLabel = 'Clear' }: SignaturePadProps) {
+export function SignaturePad({ onChange, clearLabel: clearLabelProp }: SignaturePadProps) {
+  const t = useMessages('common', commonText);
+  const clearLabel = clearLabelProp ?? t.clear;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [drawing, setDrawing] = useState(false);
   const draw = (event: PointerEvent<HTMLCanvasElement>) => {

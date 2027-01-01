@@ -15,6 +15,8 @@ pnpm drift:generate         # after changing a component's props; commit the res
 pnpm docs:props && pnpm agent:generate   # after changing props or docs pages; commit the result
 pnpm check:consumer vite8   # also: vite6, vite7, react18, next
 pnpm check:size             # after build:ui; fails when a component outgrows its budget
+pnpm check:a11y             # after build:ui and build:docs; axe-core on every demo, light and dark
+pnpm check:keyboard         # after build:ui and build:docs; keyboard scenarios for core components
 ```
 
 `check:consumer` packs the packages, installs them in a new app outside the
@@ -38,11 +40,18 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
   folder also becomes an entry point: `JSONViewer` → `@officina/ui/json-viewer`.
 - Colors, radii and motion come from the variables in `src/tokens.css`. Do not
   hardcode them. Form controls take their border from `--color-border-input`.
-  After changing a colour, run `pnpm check:contrast`: text needs 4.5:1 and
-  control borders 3:1, in both themes.
+- `src/tokens.css` and `src/tokens.ts` are generated: edit
+  `packages/ui/tokens/*.tokens.json` and run
+  `pnpm --filter @officina/ui build:tokens`. Then run `pnpm check:contrast`:
+  text needs 4.5:1 and control borders 3:1 in the light and dark themes, and
+  7:1 and 4.5:1 with more contrast.
 - Tailwind classes in `packages/ui` start with `oui:`, before any variant:
   `oui:hover:bg-[…]`. An unprefixed class gets no styles. The docs site uses its
   own, unprefixed Tailwind.
+- Use direction-aware utilities (`ms-2`, `ps-3`, `start-0`, `border-s`,
+  `rounded-e`, `text-start`), not left/right ones, so components work in
+  right-to-left text. A test fails on physical ones. Mirror arrows and chevrons
+  that point forward or back with `oui:rtl:-scale-x-100`.
 - Classes must appear as complete strings in the source. `dist/styles.css` only
   contains classes Tailwind can find there.
 - React 18.3 and 19 are both supported. Use `forwardRef`, and read another
@@ -53,7 +62,14 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
   are generated from them.
 - Code examples in the docs must pass `check_usage`: the `@officina/mcp` tests
   run it on every one.
+- No English written into a component. Put the text in
+  `src/lib/i18n/messages.ts` and read it with
+  `useMessages('<group>', <group>Text)`, from `@lib/i18n/context` in the core or
+  `@officina/ui/internal` in the other packages. Text with a value in it is a
+  function. A test fails on hard-coded text.
 - Wrap default imports from CommonJS packages in `interopDefault`: some bundlers
   return the whole module.
+- GitHub Actions are pinned to commit hashes, with the version in a comment.
+  Dependabot updates them; do not add an action by tag.
 - A change to a package that users will notice needs a changeset
   (`pnpm changeset`) and a test.

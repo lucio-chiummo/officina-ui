@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { mentionInputText } from '@lib/i18n/messages';
 import { useMemo, useState } from 'react';
 
 import { Chip } from '../Chip';
@@ -13,9 +15,24 @@ export type MentionInputProps = {
   options: MentionOption[];
   /** Placeholder text when empty. */
   placeholder?: string;
+  /** Element id, for a `<label htmlFor>`. */
+  id?: string;
+  /** Accessible name, when no `<label>` points at the field. */
+  'aria-label'?: string;
+  /** Id of an element that describes the field, such as help text. */
+  'aria-describedby'?: string;
 };
 
-export function MentionInput({ value, onChange, options, placeholder }: MentionInputProps) {
+export function MentionInput({
+  value,
+  onChange,
+  options,
+  placeholder,
+  id,
+  'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
+}: MentionInputProps) {
+  const t = useMessages('mentionInput', mentionInputText);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const matches = useMemo(
@@ -35,6 +52,9 @@ export function MentionInput({ value, onChange, options, placeholder }: MentionI
   return (
     <div className="oui:relative">
       <textarea
+        id={id}
+        aria-label={ariaLabel}
+        aria-describedby={ariaDescribedBy}
         value={value}
         placeholder={placeholder}
         onChange={(event) => {
@@ -64,10 +84,10 @@ export function MentionInput({ value, onChange, options, placeholder }: MentionI
         className="oui:min-h-24 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15"
       />
       {active ? (
-        <div className="oui:absolute oui:top-full oui:left-0 oui:z-[9997] oui:mt-1 oui:w-56 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]">
+        <div className="oui:absolute oui:start-0 oui:top-full oui:z-[9997] oui:mt-1 oui:w-56 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-emphasized)]">
           {matches.length === 0 ? (
             <p className="oui:px-2 oui:py-2 oui:text-xs oui:text-[var(--color-fg-subtle)]">
-              No matches
+              {t.empty}
             </p>
           ) : null}
           {matches.map((option, index) => (
@@ -75,7 +95,7 @@ export function MentionInput({ value, onChange, options, placeholder }: MentionI
               key={option.id}
               type="button"
               onClick={() => commitMention(index)}
-              className={`oui:block oui:w-full oui:rounded-md oui:px-2 oui:py-1.5 oui:text-left oui:text-sm oui:hover:bg-[var(--color-bg-muted)] ${index === activeIndex ? 'oui:bg-[var(--color-bg-muted)]' : ''}`}
+              className={`oui:block oui:w-full oui:rounded-md oui:px-2 oui:py-1.5 oui:text-start oui:text-sm oui:hover:bg-[var(--color-bg-muted)] ${index === activeIndex ? 'oui:bg-[var(--color-bg-muted)]' : ''}`}
             >
               <Chip size="sm">@{option.label}</Chip>
             </button>

@@ -42,7 +42,7 @@ export const ListItemButton = forwardRef<HTMLButtonElement, ListItemButtonProps>
         type={type}
         {...props}
         className={cn(
-          'oui:flex oui:w-full oui:min-w-0 oui:items-center oui:gap-3 oui:rounded-md oui:px-2.5 oui:py-2 oui:text-left oui:text-sm oui:font-medium oui:transition-colors oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
+          'oui:flex oui:w-full oui:min-w-0 oui:items-center oui:gap-3 oui:rounded-md oui:px-2.5 oui:py-2 oui:text-start oui:text-sm oui:font-medium oui:transition-colors oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
           selected
             ? 'oui:bg-[var(--color-accent-muted)] oui:text-[var(--color-accent-fg)]'
             : 'oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)]',
@@ -94,8 +94,10 @@ export function ListItemContent({
 
 export function ListDivider({ className, ...props }: ComponentPropsWithoutRef<'li'>) {
   return (
+    // A separator role would stop it being a list item, which a list may only hold:
+    // the line is decorative, so it stays out of the accessibility tree instead.
     <li
-      role="separator"
+      aria-hidden="true"
       {...props}
       className={cn('oui:my-1 oui:h-px oui:bg-[var(--color-border)]', className)}
     />

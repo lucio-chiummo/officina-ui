@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { X } from 'lucide-react';
 import { forwardRef, useState, type FocusEventHandler } from 'react';
@@ -28,6 +30,8 @@ export type TagInputProps = {
   invalid?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Accessible name, when no `<label>` points at the input through `id`. */
+  'aria-label'?: string;
   onBlur?: FocusEventHandler<HTMLInputElement>;
   onFocus?: FocusEventHandler<HTMLInputElement>;
 };
@@ -48,11 +52,13 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
     required,
     invalid,
     'aria-describedby': ariaDescribedBy,
+    'aria-label': ariaLabel,
     onBlur,
     onFocus,
   },
   ref,
 ) {
+  const t = useMessages('common', commonText);
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | null>(null);
   const add = (raw: string) => {
@@ -82,7 +88,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
             <span className="oui:truncate">{tag}</span>
             <button
               type="button"
-              aria-label={`Remove ${tag}`}
+              aria-label={t.removeItem(tag)}
               disabled={disabled}
               onClick={() => onChange(value.filter((item) => item !== tag))}
               className="oui:inline-flex oui:size-5 oui:items-center oui:justify-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:hover:text-[var(--color-fg-base)] oui:disabled:cursor-not-allowed"
@@ -101,6 +107,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
           aria-required={required ? true : undefined}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={ariaDescribedBy}
+          aria-label={ariaLabel}
           placeholder={value.length ? undefined : placeholder}
           onChange={(event) => {
             const next = event.target.value;
