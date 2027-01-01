@@ -134,6 +134,36 @@ export const carouselText = {
   position: (slide: number, total: number) => `Slide ${slide} of ${total}`,
 };
 
+/** Names of charts, and of the columns in the tables they have for screen readers. */
+export const chartText = {
+  line: 'Line chart',
+  bar: 'Bar chart',
+  area: 'Area chart',
+  pie: 'Pie chart',
+  radar: 'Radar chart',
+  gauge: 'Gauge',
+  heatmap: 'Heatmap',
+  scatter: 'Scatter chart',
+  funnel: 'Funnel chart',
+  treemap: 'Treemap',
+  waterfall: 'Waterfall chart',
+  sankey: 'Sankey diagram',
+  candlestick: 'Candlestick chart',
+  category: 'Category',
+  name: 'Name',
+  value: 'Value',
+  size: 'Size',
+  from: 'From',
+  to: 'To',
+  date: 'Date',
+  open: 'Open',
+  close: 'Close',
+  low: 'Low',
+  high: 'High',
+  volume: 'Volume',
+  moreRows: (count: number) => `${count} more rows are not listed.`,
+};
+
 export const chatText = {
   empty: 'No messages yet.',
   failed: 'Not sent',
@@ -143,7 +173,10 @@ export const chatText = {
   send: 'Send message',
 };
 
-export const codeEditorText = { label: 'Code editor' };
+export const codeEditorText = {
+  label: 'Code editor',
+  leaveHint: 'Press Escape, then Tab, to leave the editor.',
+};
 
 export const colorPickerText = {
   current: (value: string) => `Color: ${value}`,
@@ -422,6 +455,7 @@ export const en = {
   breadcrumb: breadcrumbText,
   calendar: calendarText,
   carousel: carouselText,
+  chart: chartText,
   chat: chatText,
   codeEditor: codeEditorText,
   colorPicker: colorPickerText,

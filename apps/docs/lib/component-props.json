@@ -230,6 +230,11 @@
       }
     ]
   },
+  "AgendaEventButton": {
+    "name": "AgendaEventButton",
+    "description": "An event in the agenda view, whose table cell takes the click.",
+    "props": []
+  },
   "AIConversation": {
     "name": "AIConversation",
     "description": "A conversation with an AI assistant: streamed answers, progress, tool calls, approvals, sources\nand ratings. Works with any model or protocol: you keep the messages, and it shows them.",
@@ -640,6 +645,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Key in each datum used for the x axis."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
       },
       {
         "name": "className",
@@ -1060,6 +1072,13 @@
         "description": "Key in each datum used for the x axis."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -1303,6 +1322,19 @@
       }
     ]
   },
+  "CalendarFrame": {
+    "name": "CalendarFrame",
+    "description": "The frame around a calendar.",
+    "props": [
+      {
+        "name": "locale",
+        "type": "Locale",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ]
+  },
   "CandlestickChart": {
     "name": "CandlestickChart",
     "description": "",
@@ -1313,6 +1345,13 @@
         "required": true,
         "defaultValue": null,
         "description": "OHLC data points."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
       },
       {
         "name": "className",
@@ -3087,6 +3126,13 @@
         "description": "Key in each datum used for the slice value."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -4172,6 +4218,13 @@
         "description": "Stages from widest to narrowest."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -4295,6 +4348,13 @@
         "description": "Current value to display."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -4416,6 +4476,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Row labels along the y axis."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
       },
       {
         "name": "className",
@@ -4888,6 +4955,40 @@
     "props": [],
     "inheritsElement": "kbd"
   },
+  "KeyboardEventWrapper": {
+    "name": "KeyboardEventWrapper",
+    "description": "Makes events buttons in every view (only the day and week views do), and adds their date.",
+    "props": [
+      {
+        "name": "event",
+        "type": "{ start?: Date; end?: Date; title?: ReactNode; allDay?: boolean; }",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "accessors",
+        "type": "unknown",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "draggable",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Only in the popup of hidden events."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "`time` in the day and week grid, or else `date`."
+      }
+    ]
+  },
   "LineChart": {
     "name": "LineChart",
     "description": "",
@@ -4912,6 +5013,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Key in each datum used for the x axis."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
       },
       {
         "name": "className",
@@ -6060,6 +6168,11 @@
       }
     ]
   },
+  "onEventKeyDown": {
+    "name": "onEventKeyDown",
+    "description": "Enter and Space click the event.",
+    "props": []
+  },
   "OrgChart": {
     "name": "OrgChart",
     "description": "",
@@ -6409,6 +6522,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Key in each datum used for the slice value."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
       },
       {
         "name": "className",
@@ -6880,6 +7000,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Series, each a value per category with an optional colour."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
       },
       {
         "name": "className",
@@ -7410,6 +7537,13 @@
         "description": "Named nodes referenced by links."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -7527,6 +7661,13 @@
         "description": "Points, each with x/y and optional name and bubble size."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -7621,14 +7762,14 @@
         "type": "(event: SchedulerEvent) => void",
         "required": false,
         "defaultValue": null,
-        "description": "Called when an existing event is clicked."
+        "description": "Called when an event is clicked, or Enter or Space is pressed on it. Open a form with its times\nhere: it is the only way to move an event without dragging."
       },
       {
         "name": "onSlotSelect",
         "type": "(slot: { start: Date; end: Date; resourceId?: string; }) => void",
         "required": false,
         "defaultValue": null,
-        "description": "Called when user selects an empty slot — create-event hook."
+        "description": "Called when the user clicks or drags over empty slots, to create an event. Mouse and touch only."
       },
       {
         "name": "readOnly",
@@ -8391,6 +8532,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Key in each datum used for the x axis."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
       },
       {
         "name": "className",
@@ -9472,6 +9620,13 @@
         "description": "Hierarchical nodes; size is proportional to `value`."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -9609,6 +9764,19 @@
     "description": "",
     "props": []
   },
+  "useEventWrapper": {
+    "name": "useEventWrapper",
+    "description": "KeyboardEventWrapper around another wrapper. It stays the same component as long as that one does:\na new one would replace the event's element, and a click that started on the old one is lost.",
+    "props": [
+      {
+        "name": "eventWrapper",
+        "type": "ComponentType<Props>",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ]
+  },
   "useFormControl": {
     "name": "useFormControl",
     "description": "Returns the ARIA wiring a control should spread onto itself so the\nsurrounding {@link FormControl} can connect label, helper text, and error.\nReturns an empty object when used outside a `FormControl`.",
@@ -9665,6 +9833,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Steps; `type` controls running-total vs delta rendering."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
       },
       {
         "name": "className",

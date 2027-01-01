@@ -1,6 +1,7 @@
 import type { Locale } from 'date-fns';
 
 import { cn, useMessages, useOfficina, calendarText } from '@officina/ui/internal';
+import { useMemo } from 'react';
 import {
   Calendar as BigCalendar,
   type CalendarProps as BigCalendarProps,
@@ -8,6 +9,7 @@ import {
 } from 'react-big-calendar';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 
+import { AgendaEventButton, CalendarFrame, onEventKeyDown, useEventWrapper } from '../keyboard';
 import { localizerFor } from '../localizer';
 
 export type CalendarEvent = Event & { id?: string };
@@ -17,12 +19,33 @@ export type CalendarProps = Omit<BigCalendarProps<CalendarEvent>, 'localizer' | 
   locale?: Locale;
 };
 
-export function Calendar({ className, style, locale, messages, ...props }: CalendarProps) {
+export function Calendar({
+  className,
+  style,
+  locale,
+  messages,
+  components,
+  onKeyPressEvent,
+  ...props
+}: CalendarProps) {
   const t = useMessages('calendar', calendarText);
   const { dateLocale } = useOfficina();
   const { localizer, culture } = localizerFor(locale ?? dateLocale);
+  const isClickable = props.onSelectEvent !== undefined;
+  const eventWrapper = useEventWrapper(components);
+  const allComponents = useMemo(
+    () => ({
+      ...components,
+      eventWrapper,
+      ...(isClickable && !components?.event
+        ? { agenda: { event: AgendaEventButton, ...components?.agenda } }
+        : {}),
+    }),
+    [components, eventWrapper, isClickable],
+  );
   return (
-    <div
+    <CalendarFrame
+      locale={locale ?? dateLocale}
       className={cn(
         'officina-calendar oui:min-h-[520px] oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
         className,
@@ -35,7 +58,12 @@ export function Calendar({ className, style, locale, messages, ...props }: Calen
         messages={{ ...t, ...messages }}
         style={{ minHeight: 500 }}
         {...props}
+        components={allComponents}
+        onKeyPressEvent={(event, e) => {
+          onKeyPressEvent?.(event, e);
+          onEventKeyDown(event, e);
+        }}
       />
-    </div>
+    </CalendarFrame>
   );
 }

@@ -24,6 +24,11 @@ import { GaugeChart } from '@officina/charts';
 <GaugeChart value={72} label="Quota" max={100} height={280} />;
 ```
 
+## Accessibility
+
+Screen readers get a name for the chart and its data as a hidden table of up to
+100 rows. The name is the type of chart: pass `aria-label` to say what it shows.
+
 ## API
 
 <PropsTable name="GaugeChart" />

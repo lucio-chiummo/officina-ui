@@ -157,7 +157,14 @@ export function FilterBar({
 
       <FilterChips
         chips={chips}
-        {...(filters.activeCount > 0 ? { onClearAll: filters.clear } : {})}
+        {...(filters.activeCount > 0
+          ? {
+              onClearAll: () => {
+                filters.clear();
+                focusAddButton();
+              },
+            }
+          : {})}
         {...(clearLabel ? { clearAllLabel: clearLabel } : {})}
       />
 

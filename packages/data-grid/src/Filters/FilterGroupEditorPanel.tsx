@@ -13,6 +13,7 @@ import {
 } from '../filters-core';
 import { defaultValueForOperator, FilterBuilder } from './FilterBuilder';
 import { useFiltersContext } from './FiltersContext';
+import { keepFocus } from './keep-focus';
 
 export type FilterGroupEditorProps<TRow = unknown> = {
   fields?: FilterFieldDef<TRow>[];
@@ -122,7 +123,14 @@ function GroupNode<TRow>({
           </Button>
         ) : null}
         {!root ? (
-          <Button variant="ghost" size="xs" onClick={() => filters.removeCondition(group.id)}>
+          <Button
+            variant="ghost"
+            size="xs"
+            onClick={() => {
+              keepFocus();
+              filters.removeCondition(group.id);
+            }}
+          >
             {t.removeGroup}
           </Button>
         ) : null}

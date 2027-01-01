@@ -1,5 +1,6 @@
+import { useMessages, filtersText } from '@officina/ui/internal';
 import { NumberInput } from '@officina/ui/number-input';
-import { Slider } from '@officina/ui/slider';
+import { RangeSlider } from '@officina/ui/slider';
 
 import { FilterPopover } from './FilterPopover';
 
@@ -29,17 +30,13 @@ export function RangeFilter({
   step = 1,
   inline = false,
 }: RangeFilterProps) {
+  const t = useMessages('filters', filtersText);
   const content = (
-    <div className="oui:space-y-3">
-      <Slider
-        value={value}
-        onValueChange={(next) => onChange([next[0] ?? min, next[1] ?? max])}
-        min={min}
-        max={max}
-        step={step}
-      />
+    <div role="group" aria-label={label} className="oui:space-y-3">
+      <RangeSlider value={value} onValueChange={onChange} min={min} max={max} step={step} />
       <div className="oui:grid oui:grid-cols-2 oui:gap-2">
         <NumberInput
+          ariaLabel={t.rangeFrom(label)}
           value={value[0]}
           onChange={(next) => onChange([next ?? min, value[1]])}
           min={min}
@@ -47,6 +44,7 @@ export function RangeFilter({
           step={step}
         />
         <NumberInput
+          ariaLabel={t.rangeTo(label)}
           value={value[1]}
           onChange={(next) => onChange([value[0], next ?? max])}
           min={min}

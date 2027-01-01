@@ -1,4 +1,5 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { CodeEditor, Editor } from './index';
@@ -27,4 +28,28 @@ it('shows the placeholder while the Editor is empty', async () => {
 it('renders CodeEditor with its code', () => {
   const { container } = render(<CodeEditor value="const answer = 42;" />);
   expect(container.querySelector('.cm-content')).toHaveTextContent('const answer = 42;');
+});
+
+it('tells screen readers which formats are on where the cursor is', async () => {
+  render(<Editor value="<p><strong>Hello</strong></p>" onChange={vi.fn()} />);
+  const bold = await screen.findByRole('button', { name: 'Bold' });
+  const italic = screen.getByRole('button', { name: 'Italic' });
+  expect(bold).toHaveAttribute('aria-pressed', 'true');
+  expect(italic).toHaveAttribute('aria-pressed', 'false');
+  // Nothing is typed or changed here: only the format for what comes next.
+  act(() => italic.click());
+  expect(italic).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('says how to leave CodeEditor, because Tab indents', async () => {
+  const { container, rerender } = render(<CodeEditor value="const answer = 42;" />);
+  const textbox = container.querySelector<HTMLElement>('.cm-content');
+  expect(textbox).toHaveAccessibleDescription('Press Escape, then Tab, to leave the editor.');
+  const hint = screen.getByText(/^Press Escape/);
+  expect(hint).toHaveClass('oui:sr-only');
+  await userEvent.tab();
+  expect(textbox).toHaveFocus();
+  expect(hint).not.toHaveClass('oui:sr-only');
+  rerender(<CodeEditor value="const answer = 42;" readOnly />);
+  expect(screen.queryByText(/^Press Escape/)).not.toBeInTheDocument();
 });

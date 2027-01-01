@@ -2,13 +2,20 @@ import type { Locale } from 'date-fns';
 
 import { cn, interopDefault, useMessages, useOfficina, calendarText } from '@officina/ui/internal';
 import { useCallback, useMemo, useState } from 'react';
-import { Calendar as BigCalendar, type Messages, type View, type Event } from 'react-big-calendar';
+import {
+  Calendar as BigCalendar,
+  type CalendarProps as BigCalendarProps,
+  type Event,
+  type Messages,
+  type View,
+} from 'react-big-calendar';
 import withDragAndDropModule, {
   type withDragAndDropProps,
 } from 'react-big-calendar/lib/addons/dragAndDrop';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import 'react-big-calendar/lib/addons/dragAndDrop/styles.css';
 
+import { AgendaEventButton, CalendarFrame, onEventKeyDown, useEventWrapper } from '../keyboard';
 import { localizerFor } from '../localizer';
 
 const withDragAndDrop = interopDefault(withDragAndDropModule);
@@ -32,9 +39,12 @@ export type SchedulerProps = {
   onEventsChange: (events: SchedulerEvent[]) => void;
   /** Resource lanes (people, rooms, machines) — enables resource view columns. */
   resources?: SchedulerResource[];
-  /** Called when user selects an empty slot — create-event hook. */
+  /** Called when the user clicks or drags over empty slots, to create an event. Mouse and touch only. */
   onSlotSelect?: (slot: { start: Date; end: Date; resourceId?: string }) => void;
-  /** Called when an existing event is clicked. */
+  /**
+   * Called when an event is clicked, or Enter or Space is pressed on it. Open a form with its times
+   * here: it is the only way to move an event without dragging.
+   */
   onEventClick?: (event: SchedulerEvent) => void;
   /** Calendar view shown on first render. */
   defaultView?: View;
@@ -54,9 +64,19 @@ export type SchedulerProps = {
   messages?: Messages;
 };
 
-const DnDCalendar = withDragAndDrop<SchedulerEvent, SchedulerResource>(
-  BigCalendar as Parameters<typeof withDragAndDrop<SchedulerEvent, SchedulerResource>>[0],
-);
+/**
+ * Adds the keyboard to the event wrapper of the drag-and-drop addon. Passing our wrapper to the addon
+ * does not work: it combines the two into a new component on every render.
+ */
+function KeyboardCalendar({
+  components,
+  ...props
+}: BigCalendarProps<SchedulerEvent, SchedulerResource>) {
+  const eventWrapper = useEventWrapper(components);
+  return <BigCalendar {...props} components={{ ...components, eventWrapper }} />;
+}
+
+const DnDCalendar = withDragAndDrop<SchedulerEvent, SchedulerResource>(KeyboardCalendar);
 
 /**
  * Full event scheduler: day/week/month/agenda views, drag to move, drag edges
@@ -114,6 +134,7 @@ export function Scheduler({
     };
   }, []);
 
+  const isClickable = onEventClick !== undefined;
   const resourceProps = useMemo(() => {
     if (!resources || resources.length === 0) return {};
     return {
@@ -123,8 +144,14 @@ export function Scheduler({
     };
   }, [resources]);
 
+  const components = useMemo(
+    () => (isClickable ? { agenda: { event: AgendaEventButton } } : {}),
+    [isClickable],
+  );
+
   return (
-    <div
+    <CalendarFrame
+      locale={locale ?? dateLocale}
       className={cn(
         'officina-calendar oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3',
         className,
@@ -158,11 +185,13 @@ export function Scheduler({
             : undefined
         }
         onSelectEvent={onEventClick}
+        onKeyPressEvent={onEventKeyDown}
+        components={components}
         eventPropGetter={eventPropGetter}
         popup
         style={{ minHeight: minHeight - 24 }}
         {...resourceProps}
       />
-    </div>
+    </CalendarFrame>
   );
 }

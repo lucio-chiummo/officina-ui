@@ -7,7 +7,7 @@ import { python } from '@codemirror/lang-python';
 import { oneDark } from '@codemirror/theme-one-dark';
 import { cn, useMessages, useOfficina, codeEditorText } from '@officina/ui/internal';
 import ReactCodeMirror, { EditorView, type Extension } from '@uiw/react-codemirror';
-import { useMemo } from 'react';
+import { useId, useMemo, useState } from 'react';
 
 import { tokenTheme } from './tokenTheme';
 
@@ -66,16 +66,21 @@ export function CodeEditor({
 }: CodeEditorProps) {
   const t = useMessages('codeEditor', codeEditorText);
   const { nonce } = useOfficina();
+  const hintId = useId();
+  const [showHint, setShowHint] = useState(false);
   const langExtension = useMemo(() => LANG_MAP[language](), [language]);
   // CodeMirror inserts <style> tags: a strict content security policy needs their nonce.
   const extensions = useMemo(
     () => [
       langExtension,
       // The editable area is the textbox assistive technology lands on: name it.
-      EditorView.contentAttributes.of({ 'aria-label': t.label }),
+      EditorView.contentAttributes.of({
+        'aria-label': t.label,
+        ...(readOnly ? {} : { 'aria-describedby': hintId }),
+      }),
       ...(nonce ? [EditorView.cspNonce.of(nonce)] : []),
     ],
-    [langExtension, nonce, t.label],
+    [hintId, langExtension, nonce, readOnly, t.label],
   );
 
   // auto follows the Officina theme of the page or container, through the tokens.
@@ -83,8 +88,14 @@ export function CodeEditor({
 
   return (
     <div
+      role="presentation"
+      // For people who came here with Tab: it indents, so they need another way out.
+      onKeyUp={(event) => {
+        if (event.key === 'Tab') setShowHint(true);
+      }}
+      onBlur={() => setShowHint(false)}
       className={cn(
-        'oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)] oui:text-sm',
+        'oui:relative oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)] oui:text-sm',
         className,
       )}
     >
@@ -100,6 +111,18 @@ export function CodeEditor({
         {...(onChange !== undefined ? { onChange } : {})}
         aria-label={t.label}
       />
+      {readOnly ? null : (
+        <p
+          id={hintId}
+          className={
+            showHint
+              ? 'oui:pointer-events-none oui:absolute oui:end-2 oui:bottom-2 oui:z-10 oui:rounded-[var(--radius-sm)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:py-1 oui:text-xs oui:text-[var(--color-fg-base)]'
+              : 'oui:sr-only'
+          }
+        >
+          {t.leaveHint}
+        </p>
+      )}
     </div>
   );
 }

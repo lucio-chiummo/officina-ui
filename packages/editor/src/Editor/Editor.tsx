@@ -5,7 +5,7 @@ import { cn, useMessages, useOfficina, editorText } from '@officina/ui/internal'
  * Why: PLAN-MINIMAL §1.6.
  */
 import { Placeholder } from '@tiptap/extensions';
-import { EditorContent, useEditor } from '@tiptap/react';
+import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { useEffect, useRef } from 'react';
 
@@ -57,6 +57,20 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
     editor?.view.dispatch(editor.state.tr);
   }, [editor, placeholder]);
 
+  // The editor does not render again when only the cursor moves.
+  const active = useEditorState({
+    editor,
+    selector: ({ editor: ed }) =>
+      ed && {
+        bold: ed.isActive('bold'),
+        italic: ed.isActive('italic'),
+        heading: ed.isActive('heading', { level: 2 }),
+        bulletList: ed.isActive('bulletList'),
+        orderedList: ed.isActive('orderedList'),
+        blockquote: ed.isActive('blockquote'),
+      },
+  });
+
   if (!editor) return null;
 
   return (
@@ -70,7 +84,8 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
         <Button
           type="button"
           size="sm"
-          variant={editor.isActive('bold') ? 'primary' : 'ghost'}
+          variant={active?.bold ? 'primary' : 'ghost'}
+          aria-pressed={active?.bold ?? false}
           onClick={() => editor.chain().focus().toggleBold().run()}
           aria-label={t.bold}
         >
@@ -79,7 +94,8 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
         <Button
           type="button"
           size="sm"
-          variant={editor.isActive('italic') ? 'primary' : 'ghost'}
+          variant={active?.italic ? 'primary' : 'ghost'}
+          aria-pressed={active?.italic ?? false}
           onClick={() => editor.chain().focus().toggleItalic().run()}
           aria-label={t.italic}
         >
@@ -88,7 +104,8 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
         <Button
           type="button"
           size="sm"
-          variant={editor.isActive('heading', { level: 2 }) ? 'primary' : 'ghost'}
+          variant={active?.heading ? 'primary' : 'ghost'}
+          aria-pressed={active?.heading ?? false}
           onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
         >
           H2
@@ -96,7 +113,8 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
         <Button
           type="button"
           size="sm"
-          variant={editor.isActive('bulletList') ? 'primary' : 'ghost'}
+          variant={active?.bulletList ? 'primary' : 'ghost'}
+          aria-pressed={active?.bulletList ?? false}
           onClick={() => editor.chain().focus().toggleBulletList().run()}
           aria-label={t.bulletList}
         >
@@ -105,7 +123,8 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
         <Button
           type="button"
           size="sm"
-          variant={editor.isActive('orderedList') ? 'primary' : 'ghost'}
+          variant={active?.orderedList ? 'primary' : 'ghost'}
+          aria-pressed={active?.orderedList ?? false}
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
           aria-label={t.numberedList}
         >
@@ -114,7 +133,8 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
         <Button
           type="button"
           size="sm"
-          variant={editor.isActive('blockquote') ? 'primary' : 'ghost'}
+          variant={active?.blockquote ? 'primary' : 'ghost'}
+          aria-pressed={active?.blockquote ?? false}
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
         >
           {t.quote}

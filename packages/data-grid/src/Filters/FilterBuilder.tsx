@@ -23,6 +23,7 @@ import {
 } from '../filters-core';
 import { DateRangeFilter } from './DateRangeFilter';
 import { FacetedFilter } from './FacetedFilter';
+import { keepFocus } from './keep-focus';
 
 export type FilterBuilderProps<TRow = unknown> = {
   /** The single filter condition being edited. */
@@ -373,7 +374,11 @@ export function FilterBuilder<TRow = unknown>({
         variant="ghost"
         size="icon-sm"
         aria-label={t.removeFilter(field.label)}
-        onClick={() => onRemove(condition.id)}
+        data-filter-remove=""
+        onClick={() => {
+          keepFocus('[data-filter-remove]');
+          onRemove(condition.id);
+        }}
         className="oui:self-start"
       >
         <X className="oui:size-4" />

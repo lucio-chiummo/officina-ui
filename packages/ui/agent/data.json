@@ -721,6 +721,13 @@
      "description": "Key in each datum used for the x axis."
     },
     {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -1179,6 +1186,13 @@
      "description": "Key in each datum used for the x axis."
     },
     {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -1483,6 +1497,13 @@
      "required": true,
      "defaultValue": null,
      "description": "OHLC data points."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
     },
     {
      "name": "className",
@@ -3441,6 +3462,13 @@
      "description": "Key in each datum used for the slice value."
     },
     {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -4611,6 +4639,13 @@
      "description": "Stages from widest to narrowest."
     },
     {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -4746,6 +4781,13 @@
      "description": "Current value to display."
     },
     {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -4878,6 +4920,13 @@
      "required": true,
      "defaultValue": null,
      "description": "Row labels along the y axis."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
     },
     {
      "name": "className",
@@ -5426,6 +5475,13 @@
      "required": true,
      "defaultValue": null,
      "description": "Key in each datum used for the x axis."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
     },
     {
      "name": "className",
@@ -7423,6 +7479,13 @@
      "description": "Key in each datum used for the slice value."
     },
     {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -7951,6 +8014,13 @@
      "required": true,
      "defaultValue": null,
      "description": "Series, each a value per category with an optional colour."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
     },
     {
      "name": "className",
@@ -8533,6 +8603,13 @@
      "description": "Named nodes referenced by links."
     },
     {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -8683,6 +8760,13 @@
      "description": "Points, each with x/y and optional name and bubble size."
     },
     {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -8780,14 +8864,14 @@
      "type": "(event: SchedulerEvent) => void",
      "required": false,
      "defaultValue": null,
-     "description": "Called when an existing event is clicked."
+     "description": "Called when an event is clicked, or Enter or Space is pressed on it. Open a form with its times\nhere: it is the only way to move an event without dragging."
     },
     {
      "name": "onSlotSelect",
      "type": "(slot: { start: Date; end: Date; resourceId?: string; }) => void",
      "required": false,
      "defaultValue": null,
-     "description": "Called when user selects an empty slot — create-event hook."
+     "description": "Called when the user clicks or drags over empty slots, to create an event. Mouse and touch only."
     },
     {
      "name": "readOnly",
@@ -9651,6 +9735,13 @@
      "required": true,
      "defaultValue": null,
      "description": "Key in each datum used for the x axis."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
     },
     {
      "name": "className",
@@ -10854,6 +10945,13 @@
      "description": "Hierarchical nodes; size is proportional to `value`."
     },
     {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -11062,6 +11160,13 @@
      "required": true,
      "defaultValue": null,
      "description": "Steps; `type` controls running-total vs delta rendering."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What the chart shows, for screen readers, such as \"Revenue by month\". Defaults to its type."
     },
     {
      "name": "className",
@@ -13169,6 +13274,7 @@
     "CandlestickChartProps",
     "CandlestickDatum",
     "CartesianChartProps",
+    "ChartNameProps",
     "ChartSeries",
     "FunnelChartProps",
     "GaugeChartProps",
@@ -14300,7 +14406,7 @@
    "title": "AreaChart",
    "description": "Filled line chart for emphasising the magnitude of numeric series over an ordered axis.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/areachart",
-   "markdown": "`AreaChart` is a line chart with the region below each line filled, emphasising\nvolume and cumulative magnitude over an ordered x axis. Reach for it when the\nsize of a trend matters as much as its direction. Pass `data` as row objects,\nset `xKey` to the x-axis field, and list each series in `series` (mapping a\n`dataKey` to a `name`). It renders client-side via ECharts, so give it a\n`height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { AreaChart } from '@officina/charts';\n\nconst data = [\n  { month: 'Jan', revenue: 4200, costs: 2200 },\n  { month: 'Feb', revenue: 5300, costs: 2600 },\n  { month: 'Mar', revenue: 6100, costs: 2800 },\n];\n\n<AreaChart\n  data={data}\n  xKey=\"month\"\n  series={[\n    { dataKey: 'revenue', name: 'Revenue' },\n    { dataKey: 'costs', name: 'Costs' },\n  ]}\n  height={280}\n/>;\n```"
+   "markdown": "`AreaChart` is a line chart with the region below each line filled, emphasising\nvolume and cumulative magnitude over an ordered x axis. Reach for it when the\nsize of a trend matters as much as its direction. Pass `data` as row objects,\nset `xKey` to the x-axis field, and list each series in `series` (mapping a\n`dataKey` to a `name`). It renders client-side via ECharts, so give it a\n`height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { AreaChart } from '@officina/charts';\n\nconst data = [\n  { month: 'Jan', revenue: 4200, costs: 2200 },\n  { month: 'Feb', revenue: 5300, costs: 2600 },\n  { month: 'Mar', revenue: 6100, costs: 2800 },\n];\n\n<AreaChart\n  data={data}\n  xKey=\"month\"\n  series={[\n    { dataKey: 'revenue', name: 'Revenue' },\n    { dataKey: 'costs', name: 'Costs' },\n  ]}\n  height={280}\n/>;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/aspectratio": {
    "title": "AspectRatio",
@@ -14354,7 +14460,7 @@
    "title": "BarChart",
    "description": "Grouped bar chart for comparing numeric series across discrete categories.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/barchart",
-   "markdown": "`BarChart` compares numeric values across discrete categories, drawing one bar\nper series side by side within each category — good for answering \"how do these\ngroups stack up?\" Pass `data` as row objects, set `xKey` to the category field,\nand declare each measure in `series` (mapping a `dataKey` to a `name`). It\nrenders client-side via ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { BarChart } from '@officina/charts';\n\nconst data = [\n  { month: 'Jan', revenue: 4200, users: 240 },\n  { month: 'Feb', revenue: 5300, users: 310 },\n  { month: 'Mar', revenue: 6100, users: 390 },\n];\n\n<BarChart\n  data={data}\n  xKey=\"month\"\n  series={[\n    { dataKey: 'revenue', name: 'Revenue' },\n    { dataKey: 'users', name: 'Users' },\n  ]}\n  height={280}\n/>;\n```"
+   "markdown": "`BarChart` compares numeric values across discrete categories, drawing one bar\nper series side by side within each category — good for answering \"how do these\ngroups stack up?\" Pass `data` as row objects, set `xKey` to the category field,\nand declare each measure in `series` (mapping a `dataKey` to a `name`). It\nrenders client-side via ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { BarChart } from '@officina/charts';\n\nconst data = [\n  { month: 'Jan', revenue: 4200, users: 240 },\n  { month: 'Feb', revenue: 5300, users: 310 },\n  { month: 'Mar', revenue: 6100, users: 390 },\n];\n\n<BarChart\n  data={data}\n  xKey=\"month\"\n  series={[\n    { dataKey: 'revenue', name: 'Revenue' },\n    { dataKey: 'users', name: 'Users' },\n  ]}\n  height={280}\n/>;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/barcode": {
    "title": "Barcode",
@@ -14414,13 +14520,13 @@
    "title": "Calendar",
    "description": "Full month/week/day event calendar built on react-big-calendar, for scheduling UIs.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/calendar",
-   "markdown": "`Calendar` renders events on a month, week, day, or agenda grid. It wraps\n`react-big-calendar`, so most of its props (views, accessors, selection\nhandlers) pass straight through. Reach for it when you need a full scheduling\nsurface rather than a single date picker — bookings, shift planning, content\ncalendars.\n\nPass `events` as plain objects, plus `startAccessor`/`endAccessor` telling the\ncalendar which fields hold the start and end `Date`. Enable `selectable` to let\nusers drag across empty slots and create new events via `onSelectSlot`.\n\n## Example\n\n```tsx\nimport { Calendar } from '@officina/scheduler';\nimport { useState } from 'react';\n\nfunction TeamCalendar() {\n  const [events, setEvents] = useState([\n    { title: 'Standup', start: new Date(2026, 5, 16, 9), end: new Date(2026, 5, 16, 10) },\n  ]);\n  return (\n    <Calendar\n      events={events}\n      startAccessor=\"start\"\n      endAccessor=\"end\"\n      selectable\n      onSelectSlot={(slot) => {\n        const title = window.prompt('Event title');\n        if (title) setEvents((prev) => [...prev, { title, start: slot.start, end: slot.end }]);\n      }}\n    />\n  );\n}\n```\n\n## Other languages\n\nPass a [date-fns locale](https://date-fns.org/docs/I18n) for dates, weekdays and\nthe first day of the week, and `messages` for the toolbar labels:\n\n```tsx\nimport { Calendar } from '@officina/scheduler';\nimport { de } from 'date-fns/locale/de';\n\n<Calendar\n  events={events}\n  locale={de}\n  messages={{ today: 'Heute', previous: 'Zurück', next: 'Weiter' }}\n/>;\n```"
+   "markdown": "`Calendar` renders events on a month, week, day, or agenda grid. It wraps\n`react-big-calendar`, so most of its props (views, accessors, selection\nhandlers) pass straight through. Reach for it when you need a full scheduling\nsurface rather than a single date picker — bookings, shift planning, content\ncalendars.\n\nPass `events` as plain objects, plus `startAccessor`/`endAccessor` telling the\ncalendar which fields hold the start and end `Date`. Enable `selectable` to let\nusers drag across empty slots and create new events via `onSelectSlot`.\n\n## Example\n\n```tsx\nimport { Calendar } from '@officina/scheduler';\nimport { useState } from 'react';\n\nfunction TeamCalendar() {\n  const [events, setEvents] = useState([\n    { title: 'Standup', start: new Date(2026, 5, 16, 9), end: new Date(2026, 5, 16, 10) },\n  ]);\n  return (\n    <Calendar\n      events={events}\n      startAccessor=\"start\"\n      endAccessor=\"end\"\n      selectable\n      onSelectSlot={(slot) => {\n        const title = window.prompt('Event title');\n        if (title) setEvents((prev) => [...prev, { title, start: slot.start, end: slot.end }]);\n      }}\n    />\n  );\n}\n```\n\n## Other languages\n\nPass a [date-fns locale](https://date-fns.org/docs/I18n) for dates, weekdays and\nthe first day of the week, and `messages` for the toolbar labels:\n\n```tsx\nimport { Calendar } from '@officina/scheduler';\nimport { de } from 'date-fns/locale/de';\n\n<Calendar\n  events={events}\n  locale={de}\n  messages={{ today: 'Heute', previous: 'Zurück', next: 'Weiter' }}\n/>;\n```\n\n## Keyboard\n\n| Key              | What it does                                                                                      |\n| ---------------- | ------------------------------------------------------------------------------------------------- |\n| `Tab`            | Goes through the toolbar and then the events.                                                     |\n| `Enter`, `Space` | On an event, call `onSelectEvent`. On “+2 more”, open the day, or with `popup` its hidden events. |\n| `Escape`         | Closes the hidden events and goes back to “+2 more”. So does `Tab` after the last one.            |\n\nEmpty slots can be selected with a mouse or touch only. Add a button that creates\nan event next to the calendar."
   },
   "components/candlestickchart": {
    "title": "CandlestickChart",
    "description": "Candlestick (OHLC) chart for price action over time, with optional volume and zoom.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/candlestickchart",
-   "markdown": "`CandlestickChart` plots open/high/low/close price action over time, the\nstandard view for financial series. Pass `data` as `CandlestickDatum` rows with\n`date`, `open`, `close`, `low`, `high`, and optional `volume`. Enable\n`showVolume` to add a volume sub-chart and `showZoom` (on by default) for the\npan/zoom slider. It renders client-side via ECharts, so give it a `height`\n(defaults to `360`).\n\n## Example\n\n```tsx\nimport { CandlestickChart } from '@officina/charts';\n\nconst data = [\n  { date: 'Jun 2', open: 102, close: 108, low: 100, high: 110, volume: 32000 },\n  { date: 'Jun 3', open: 108, close: 104, low: 103, high: 112, volume: 28500 },\n  { date: 'Jun 4', open: 104, close: 114, low: 104, high: 116, volume: 41000 },\n];\n\n<CandlestickChart data={data} showVolume height={320} />;\n```"
+   "markdown": "`CandlestickChart` plots open/high/low/close price action over time, the\nstandard view for financial series. Pass `data` as `CandlestickDatum` rows with\n`date`, `open`, `close`, `low`, `high`, and optional `volume`. Enable\n`showVolume` to add a volume sub-chart and `showZoom` (on by default) for the\npan/zoom slider. It renders client-side via ECharts, so give it a `height`\n(defaults to `360`).\n\n## Example\n\n```tsx\nimport { CandlestickChart } from '@officina/charts';\n\nconst data = [\n  { date: 'Jun 2', open: 102, close: 108, low: 100, high: 110, volume: 32000 },\n  { date: 'Jun 3', open: 108, close: 104, low: 103, high: 112, volume: 28500 },\n  { date: 'Jun 4', open: 104, close: 114, low: 104, high: 116, volume: 41000 },\n];\n\n<CandlestickChart data={data} showVolume height={320} />;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/card": {
    "title": "Card",
@@ -14480,7 +14586,7 @@
    "title": "CodeEditor",
    "description": "Syntax-highlighted code editor (CodeMirror) with language modes, themes, and line numbers.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/codeeditor",
-   "markdown": "`CodeEditor` is a CodeMirror-based editor with syntax highlighting. It is\ncontrolled by `value`/`onChange`. Set `language` (`'javascript'`,\n`'typescript'`, `'python'`, `'css'`, `'html'`, `'json'`, or `'markdown'`) for\nthe right highlighting, and `theme` (`'light'`, `'dark'`, or `'auto'` to follow\nthe app theme). Control the viewport with `height`/`minHeight`, toggle\n`lineNumbers`, and set `readOnly` for display-only snippets.\n\n## Example\n\n```tsx\nimport { CodeEditor } from '@officina/editor';\nimport { useState } from 'react';\n\nfunction SnippetEditor() {\n  const [value, setValue] = useState('const greet = (name) => `Hi, ${name}`;\\n');\n  return (\n    <CodeEditor\n      value={value}\n      onChange={setValue}\n      language=\"typescript\"\n      theme=\"auto\"\n      height=\"180px\"\n    />\n  );\n}\n```"
+   "markdown": "`CodeEditor` is a CodeMirror-based editor with syntax highlighting. It is\ncontrolled by `value`/`onChange`. Set `language` (`'javascript'`,\n`'typescript'`, `'python'`, `'css'`, `'html'`, `'json'`, or `'markdown'`) for\nthe right highlighting, and `theme` (`'light'`, `'dark'`, or `'auto'` to follow\nthe app theme). Control the viewport with `height`/`minHeight`, toggle\n`lineNumbers`, and set `readOnly` for display-only snippets.\n\n## Example\n\n```tsx\nimport { CodeEditor } from '@officina/editor';\nimport { useState } from 'react';\n\nfunction SnippetEditor() {\n  const [value, setValue] = useState('const greet = (name) => `Hi, ${name}`;\\n');\n  return (\n    <CodeEditor\n      value={value}\n      onChange={setValue}\n      language=\"typescript\"\n      theme=\"auto\"\n      height=\"180px\"\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key                    | What it does                  |\n| ---------------------- | ----------------------------- |\n| `Tab`, `Shift` + `Tab` | Indent and unindent the line. |\n| `Escape`, then `Tab`   | Leaves the editor.            |\n\nScreen readers announce how to leave. The hint also appears in the corner of the editor after `Tab` is pressed."
   },
   "components/collapsible": {
    "title": "Collapsible",
@@ -14618,7 +14724,7 @@
    "title": "DonutChart",
    "description": "Donut chart showing category shares of a whole with a hollow centre for a summary metric.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/donutchart",
-   "markdown": "`DonutChart` is a `PieChart` with a hollow centre — the same proportional\nbreakdown of a whole, with room in the middle for a total or key metric. Pass\n`data` as an array of objects, then point `nameKey` at the label field and\n`valueKey` at the numeric field. It renders client-side via ECharts, so give it\na `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { DonutChart } from '@officina/charts';\n\nconst data = [\n  { segment: 'Enterprise', value: 42 },\n  { segment: 'Growth', value: 31 },\n  { segment: 'Starter', value: 18 },\n];\n\n<DonutChart data={data} nameKey=\"segment\" valueKey=\"value\" height={280} />;\n```"
+   "markdown": "`DonutChart` is a `PieChart` with a hollow centre — the same proportional\nbreakdown of a whole, with room in the middle for a total or key metric. Pass\n`data` as an array of objects, then point `nameKey` at the label field and\n`valueKey` at the numeric field. It renders client-side via ECharts, so give it\na `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { DonutChart } from '@officina/charts';\n\nconst data = [\n  { segment: 'Enterprise', value: 42 },\n  { segment: 'Growth', value: 31 },\n  { segment: 'Starter', value: 18 },\n];\n\n<DonutChart data={data} nameKey=\"segment\" valueKey=\"value\" height={280} />;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/drawer": {
    "title": "Drawer",
@@ -14642,7 +14748,7 @@
    "title": "Editor",
    "description": "Rich-text editor (TipTap) with bold, italic, lists, and headings, controlled as HTML.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/editor",
-   "markdown": "`Editor` is a rich-text editor built on TipTap, with a toolbar for bold,\nitalic, lists, and headings. It is controlled by an HTML string: pass `value`\nand `onChange` receives the updated HTML on every edit. Use it for comments,\ndescriptions, or any content that needs light formatting; add a `placeholder`\nfor the empty state.\n\n## Example\n\n```tsx\nimport { Editor } from '@officina/editor';\nimport { useState } from 'react';\n\nfunction DescriptionEditor() {\n  const [value, setValue] = useState('<p>Write something…</p>');\n  return <Editor value={value} onChange={setValue} placeholder=\"Write a description…\" />;\n}\n```"
+   "markdown": "`Editor` is a rich-text editor built on TipTap, with a toolbar for bold,\nitalic, lists, and headings. It is controlled by an HTML string: pass `value`\nand `onChange` receives the updated HTML on every edit. Use it for comments,\ndescriptions, or any content that needs light formatting; add a `placeholder`\nfor the empty state.\n\n## Example\n\n```tsx\nimport { Editor } from '@officina/editor';\nimport { useState } from 'react';\n\nfunction DescriptionEditor() {\n  const [value, setValue] = useState('<p>Write something…</p>');\n  return <Editor value={value} onChange={setValue} placeholder=\"Write a description…\" />;\n}\n```\n\n## Keyboard\n\n| Key                     | What it does                                        |\n| ----------------------- | --------------------------------------------------- |\n| `Tab`                   | Goes through the toolbar buttons and into the text. |\n| `Enter`, `Space`        | On a toolbar button, turn its format on or off.     |\n| `Ctrl` / `⌘` + `B`, `I` | Bold and italic.                                    |\n\nToolbar buttons tell screen readers whether their format is on at the cursor."
   },
   "components/emptystate": {
    "title": "EmptyState",
@@ -14666,7 +14772,7 @@
    "title": "FacetedFilter",
    "description": "Multi-select filter of toggleable options with optional counts and an inline search box.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/facetedfilter",
-   "markdown": "`FacetedFilter` is a multi-select filter — a labelled popover with a list\nof toggleable options, each optionally showing a result `count`. Selecting several\noptions builds an array `value`, reported through `onChange`. Turn on\n`showSearch` to filter long option lists, or set `inline` to drop the popover\nshell and render the options directly as pills. Use it for categorical facets like status,\ntag, or owner.\n\n## Example\n\n```tsx\nimport { FacetedFilter } from '@officina/data-grid';\nimport { useState } from 'react';\n\nfunction StatusFilter() {\n  const [value, setValue] = useState<string[]>([]);\n  return (\n    <FacetedFilter\n      label=\"Status\"\n      value={value}\n      onChange={setValue}\n      showSearch\n      options={[\n        { value: 'open', label: 'Open', count: 12 },\n        { value: 'closed', label: 'Closed', count: 5 },\n      ]}\n    />\n  );\n}\n```"
+   "markdown": "`FacetedFilter` is a multi-select filter — a labelled popover with a list\nof toggleable options, each optionally showing a result `count`. Selecting several\noptions builds an array `value`, reported through `onChange`. Turn on\n`showSearch` to filter long option lists, or set `inline` to drop the popover\nshell and render the options directly as pills. Use it for categorical facets like status,\ntag, or owner.\n\n## Example\n\n```tsx\nimport { FacetedFilter } from '@officina/data-grid';\nimport { useState } from 'react';\n\nfunction StatusFilter() {\n  const [value, setValue] = useState<string[]>([]);\n  return (\n    <FacetedFilter\n      label=\"Status\"\n      value={value}\n      onChange={setValue}\n      showSearch\n      options={[\n        { value: 'open', label: 'Open', count: 12 },\n        { value: 'closed', label: 'Closed', count: 5 },\n      ]}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key              | What it does                                      |\n| ---------------- | ------------------------------------------------- |\n| `Enter`, `Space` | Open the filter. On an option, turn it on or off. |\n| `Tab`            | Goes through the search box and the options.      |\n| `Escape`         | Closes the filter and goes back to its button.    |"
   },
   "components/field": {
    "title": "Field",
@@ -14708,7 +14814,7 @@
    "title": "FilterChips",
    "description": "Renders active filters as removable chips with an optional clear-all button.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/filterchips",
-   "markdown": "`FilterChips` displays the currently applied filters as a row of removable\nchips, each calling its own `onRemove` when dismissed, plus an optional\n\"Clear all\" button when you pass `onClearAll`. It renders nothing when there are\nno active chips. Feed it the `chips` array from a `useFilters` store (this is\nwhat `FilterBar` shows above the add-filter control).\n\n## Example\n\n```tsx\nimport { FilterChips, useFilters } from '@officina/data-grid';\n\nfunction ActiveFilters() {\n  const filters = useFilters({ mode: 'client', fields });\n  return <FilterChips chips={filters.chips} onClearAll={filters.clear} />;\n}\n```"
+   "markdown": "`FilterChips` displays the currently applied filters as a row of removable\nchips, each calling its own `onRemove` when dismissed, plus an optional\n\"Clear all\" button when you pass `onClearAll`. It renders nothing when there are\nno active chips. Feed it the `chips` array from a `useFilters` store (this is\nwhat `FilterBar` shows above the add-filter control).\n\n## Example\n\n```tsx\nimport { FilterChips, useFilters } from '@officina/data-grid';\n\nfunction ActiveFilters() {\n  const filters = useFilters({ mode: 'client', fields });\n  return <FilterChips chips={filters.chips} onClearAll={filters.clear} />;\n}\n```\n\n## Keyboard\n\n| Key              | What it does                                                    |\n| ---------------- | --------------------------------------------------------------- |\n| `Tab`            | Goes through the remove buttons and “Clear all”.                |\n| `Enter`, `Space` | Remove the filter. Focus moves to the nearest one that is left. |"
   },
   "components/filtergroupeditor": {
    "title": "FilterGroupEditor",
@@ -14744,7 +14850,7 @@
    "title": "FunnelChart",
    "description": "Funnel chart showing drop-off through ordered stages, from widest to narrowest.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/funnelchart",
-   "markdown": "`FunnelChart` visualises how a population narrows as it moves through ordered\nstages — perfect for conversion flows like visitors to trials to paid. Pass\n`data` as an array of `{ name, value }` stages ordered widest to narrowest; each\nband's width reflects its value relative to the top. It renders client-side via\nECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { FunnelChart } from '@officina/charts';\n\nconst data = [\n  { name: 'Visitors', value: 48000 },\n  { name: 'Trials', value: 12000 },\n  { name: 'Activated', value: 7800 },\n  { name: 'Paid', value: 2900 },\n];\n\n<FunnelChart data={data} height={280} />;\n```"
+   "markdown": "`FunnelChart` visualises how a population narrows as it moves through ordered\nstages — perfect for conversion flows like visitors to trials to paid. Pass\n`data` as an array of `{ name, value }` stages ordered widest to narrowest; each\nband's width reflects its value relative to the top. It renders client-side via\nECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { FunnelChart } from '@officina/charts';\n\nconst data = [\n  { name: 'Visitors', value: 48000 },\n  { name: 'Trials', value: 12000 },\n  { name: 'Activated', value: 7800 },\n  { name: 'Paid', value: 2900 },\n];\n\n<FunnelChart data={data} height={280} />;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/ganttchart": {
    "title": "GanttChart",
@@ -14762,7 +14868,7 @@
    "title": "GaugeChart",
    "description": "Gauge chart showing a single value as an arc against a min/max range, like a dial.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/gaugechart",
-   "markdown": "`GaugeChart` renders a single value as a dial arc against a range — use it for\none headline number measured against a target, such as quota attainment or\nutilization. Pass the `value`, optionally set `min`/`max` (default `0`–`100`)\nand a `label`. It renders client-side via ECharts, so give it a `height`\n(defaults to `280`). For a lighter SVG dial or progress bar, see `Gauge`.\n\n## Example\n\n```tsx\nimport { GaugeChart } from '@officina/charts';\n\n<GaugeChart value={72} label=\"Quota\" max={100} height={280} />;\n```"
+   "markdown": "`GaugeChart` renders a single value as a dial arc against a range — use it for\none headline number measured against a target, such as quota attainment or\nutilization. Pass the `value`, optionally set `min`/`max` (default `0`–`100`)\nand a `label`. It renders client-side via ECharts, so give it a `height`\n(defaults to `280`). For a lighter SVG dial or progress bar, see `Gauge`.\n\n## Example\n\n```tsx\nimport { GaugeChart } from '@officina/charts';\n\n<GaugeChart value={72} label=\"Quota\" max={100} height={280} />;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/gradienttext": {
    "title": "GradientText",
@@ -14780,7 +14886,7 @@
    "title": "HeatmapChart",
    "description": "Heatmap charting a value across two categorical axes via colour intensity in a grid.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/heatmapchart",
-   "markdown": "`HeatmapChart` lays a value out on a grid and encodes its magnitude as colour\nintensity, surfacing patterns across two categorical axes — like activity by day\nand hour. Pass `data` as `[xIndex, yIndex, value]` tuples whose indexes line up\nwith the `xLabels` (columns) and `yLabels` (rows) arrays. It renders client-side\nvia ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { HeatmapChart } from '@officina/charts';\n\n// [xIndex, yIndex, value]\nconst data: [number, number, number][] = [\n  [0, 0, 5],\n  [1, 0, 7],\n  [0, 1, 2],\n  [1, 1, 9],\n];\n\n<HeatmapChart data={data} xLabels={['Mon', 'Tue']} yLabels={['AM', 'PM']} height={280} />;\n```"
+   "markdown": "`HeatmapChart` lays a value out on a grid and encodes its magnitude as colour\nintensity, surfacing patterns across two categorical axes — like activity by day\nand hour. Pass `data` as `[xIndex, yIndex, value]` tuples whose indexes line up\nwith the `xLabels` (columns) and `yLabels` (rows) arrays. It renders client-side\nvia ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { HeatmapChart } from '@officina/charts';\n\n// [xIndex, yIndex, value]\nconst data: [number, number, number][] = [\n  [0, 0, 5],\n  [1, 0, 7],\n  [0, 1, 2],\n  [1, 1, 9],\n];\n\n<HeatmapChart data={data} xLabels={['Mon', 'Tue']} yLabels={['AM', 'PM']} height={280} />;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/hovercard": {
    "title": "HoverCard",
@@ -14870,7 +14976,7 @@
    "title": "LineChart",
    "description": "Line chart for plotting one or more numeric series over an ordered x axis like time.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/linechart",
-   "markdown": "`LineChart` plots one or more numeric series against a shared, ordered x axis —\nideal for trends over time, such as revenue or active users per month. Pass\n`data` as an array of row objects, name the x-axis field with `xKey`, and list\neach line in `series` (each maps a `dataKey` to a `name` and optional `color`).\nIt renders client-side via ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { LineChart } from '@officina/charts';\n\nconst data = [\n  { month: 'Jan', revenue: 4200, costs: 2200 },\n  { month: 'Feb', revenue: 5300, costs: 2600 },\n  { month: 'Mar', revenue: 6100, costs: 2800 },\n];\n\n<LineChart\n  data={data}\n  xKey=\"month\"\n  series={[\n    { dataKey: 'revenue', name: 'Revenue' },\n    { dataKey: 'costs', name: 'Costs' },\n  ]}\n  height={280}\n/>;\n```"
+   "markdown": "`LineChart` plots one or more numeric series against a shared, ordered x axis —\nideal for trends over time, such as revenue or active users per month. Pass\n`data` as an array of row objects, name the x-axis field with `xKey`, and list\neach line in `series` (each maps a `dataKey` to a `name` and optional `color`).\nIt renders client-side via ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { LineChart } from '@officina/charts';\n\nconst data = [\n  { month: 'Jan', revenue: 4200, costs: 2200 },\n  { month: 'Feb', revenue: 5300, costs: 2600 },\n  { month: 'Mar', revenue: 6100, costs: 2800 },\n];\n\n<LineChart\n  data={data}\n  xKey=\"month\"\n  series={[\n    { dataKey: 'revenue', name: 'Revenue' },\n    { dataKey: 'costs', name: 'Costs' },\n  ]}\n  height={280}\n/>;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/list": {
    "title": "List",
@@ -15068,7 +15174,7 @@
    "title": "PieChart",
    "description": "Pie chart showing how a few categories divide a single whole as proportional slices.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/piechart",
-   "markdown": "`PieChart` shows how a single total breaks down into proportional slices — best\nfor a handful of categories whose share of the whole is the story, like revenue\nby plan tier. Pass `data` as an array of objects, then point `nameKey` at the\nlabel field and `valueKey` at the numeric field. It renders client-side via\nECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { PieChart } from '@officina/charts';\n\nconst data = [\n  { segment: 'Enterprise', value: 42 },\n  { segment: 'Growth', value: 31 },\n  { segment: 'Starter', value: 18 },\n];\n\n<PieChart data={data} nameKey=\"segment\" valueKey=\"value\" height={280} />;\n```"
+   "markdown": "`PieChart` shows how a single total breaks down into proportional slices — best\nfor a handful of categories whose share of the whole is the story, like revenue\nby plan tier. Pass `data` as an array of objects, then point `nameKey` at the\nlabel field and `valueKey` at the numeric field. It renders client-side via\nECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { PieChart } from '@officina/charts';\n\nconst data = [\n  { segment: 'Enterprise', value: 42 },\n  { segment: 'Growth', value: 31 },\n  { segment: 'Starter', value: 18 },\n];\n\n<PieChart data={data} nameKey=\"segment\" valueKey=\"value\" height={280} />;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/pininput": {
    "title": "PinInput",
@@ -15128,7 +15234,7 @@
    "title": "RadarChart",
    "description": "Radar chart comparing several entities across shared metric axes radiating from a centre.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/radarchart",
-   "markdown": "`RadarChart` plots each entity as a polygon over shared axes that radiate from a\ncentre, making it easy to compare multi-metric profiles at a glance — like\nscoring channels across reach, activation, and retention. Pass the axis names in\n`categories` and one entry per polygon in `series`, where each `data` array\nlines up positionally with `categories`. It renders client-side via ECharts, so\ngive it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { RadarChart } from '@officina/charts';\n\n<RadarChart\n  categories={['Reach', 'Activation', 'Revenue', 'Retention']}\n  series={[\n    { name: 'Organic', data: [90, 78, 62, 84] },\n    { name: 'Paid', data: [74, 65, 80, 58] },\n  ]}\n  height={280}\n/>;\n```"
+   "markdown": "`RadarChart` plots each entity as a polygon over shared axes that radiate from a\ncentre, making it easy to compare multi-metric profiles at a glance — like\nscoring channels across reach, activation, and retention. Pass the axis names in\n`categories` and one entry per polygon in `series`, where each `data` array\nlines up positionally with `categories`. It renders client-side via ECharts, so\ngive it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { RadarChart } from '@officina/charts';\n\n<RadarChart\n  categories={['Reach', 'Activation', 'Revenue', 'Retention']}\n  series={[\n    { name: 'Organic', data: [90, 78, 62, 84] },\n    { name: 'Paid', data: [74, 65, 80, 58] },\n  ]}\n  height={280}\n/>;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/radiocardgroup": {
    "title": "RadioCardGroup",
@@ -15146,7 +15252,7 @@
    "title": "RangeFilter",
    "description": "Numeric min–max filter with a dual-handle slider and paired number inputs, inside a popover.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/rangefilter",
-   "markdown": "`RangeFilter` filters a numeric column by a `[min, max]` span. It pairs a\ndual-handle slider with two number inputs (kept in sync) inside a popover,\nbounded by the `min`/`max` you provide and stepped by `step`. It is controlled\nvia the `value` tuple and `onChange`, and shows an active badge whenever the\nrange is narrower than the full bounds. Use it for price, age, or score\nfilters.\n\n## Example\n\n```tsx\nimport { RangeFilter } from '@officina/data-grid';\nimport { useState } from 'react';\n\nfunction PriceFilter() {\n  const [range, setRange] = useState<[number, number]>([0, 1000]);\n  return (\n    <RangeFilter label=\"Price\" value={range} onChange={setRange} min={0} max={1000} step={10} />\n  );\n}\n```"
+   "markdown": "`RangeFilter` filters a numeric column by a `[min, max]` span. It pairs a\ndual-handle slider with two number inputs (kept in sync) inside a popover,\nbounded by the `min`/`max` you provide and stepped by `step`. It is controlled\nvia the `value` tuple and `onChange`, and shows an active badge whenever the\nrange is narrower than the full bounds. Use it for price, age, or score\nfilters.\n\n## Example\n\n```tsx\nimport { RangeFilter } from '@officina/data-grid';\nimport { useState } from 'react';\n\nfunction PriceFilter() {\n  const [range, setRange] = useState<[number, number]>([0, 1000]);\n  return (\n    <RangeFilter label=\"Price\" value={range} onChange={setRange} min={0} max={1000} step={10} />\n  );\n}\n```\n\n## Keyboard\n\n| Key                | What it does                                                 |\n| ------------------ | ------------------------------------------------------------ |\n| `Enter`, `Space`   | Open the filter.                                             |\n| `←`, `→`, `↑`, `↓` | On a slider thumb, change that end of the range by one step. |\n| `Home`, `End`      | Go to the lowest or highest value.                           |\n| `Escape`           | Closes the filter and goes back to its button.               |"
   },
   "components/rangeslider": {
    "title": "RangeSlider",
@@ -15182,7 +15288,7 @@
    "title": "SankeyChart",
    "description": "Sankey diagram showing weighted flows between nodes, with link width set by volume.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/sankeychart",
-   "markdown": "`SankeyChart` draws flows between nodes as ribbons whose thickness encodes\nvolume, making it easy to trace where quantities move and split — like users\nflowing from visits to signups to paid. Pass named `nodes` and `links`, where\neach link's `source`/`target` reference a node `name` and `value` sets the\nribbon width. It renders client-side via ECharts, so give it a `height`\n(defaults to `320`).\n\n## Example\n\n```tsx\nimport { SankeyChart } from '@officina/charts';\n\n<SankeyChart\n  nodes={[{ name: 'Visits' }, { name: 'Signups' }, { name: 'Paid' }]}\n  links={[\n    { source: 'Visits', target: 'Signups', value: 4200 },\n    { source: 'Signups', target: 'Paid', value: 1400 },\n  ]}\n  height={320}\n/>;\n```"
+   "markdown": "`SankeyChart` draws flows between nodes as ribbons whose thickness encodes\nvolume, making it easy to trace where quantities move and split — like users\nflowing from visits to signups to paid. Pass named `nodes` and `links`, where\neach link's `source`/`target` reference a node `name` and `value` sets the\nribbon width. It renders client-side via ECharts, so give it a `height`\n(defaults to `320`).\n\n## Example\n\n```tsx\nimport { SankeyChart } from '@officina/charts';\n\n<SankeyChart\n  nodes={[{ name: 'Visits' }, { name: 'Signups' }, { name: 'Paid' }]}\n  links={[\n    { source: 'Visits', target: 'Signups', value: 4200 },\n    { source: 'Signups', target: 'Paid', value: 1400 },\n  ]}\n  height={320}\n/>;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/savedviews": {
    "title": "SavedViews",
@@ -15194,13 +15300,13 @@
    "title": "ScatterChart",
    "description": "Scatter/bubble chart plotting points by x and y to reveal correlation, with optional size.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/scatterchart",
-   "markdown": "`ScatterChart` plots each record as a point positioned by its `x` and `y`\nvalues, revealing correlation, clusters, and outliers between two measures. Give\neach point an optional `name` and a `size` to turn it into a bubble chart\nencoding a third dimension. Set `xLabel`/`yLabel` for the axis titles. It\nrenders client-side via ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { ScatterChart } from '@officina/charts';\n\nconst data = [\n  { name: 'Starter', x: 12, y: 260, size: 10 },\n  { name: 'Growth', x: 35, y: 980, size: 18 },\n  { name: 'Enterprise', x: 72, y: 4200, size: 26 },\n];\n\n<ScatterChart data={data} xLabel=\"Sessions\" yLabel=\"Revenue\" height={280} />;\n```"
+   "markdown": "`ScatterChart` plots each record as a point positioned by its `x` and `y`\nvalues, revealing correlation, clusters, and outliers between two measures. Give\neach point an optional `name` and a `size` to turn it into a bubble chart\nencoding a third dimension. Set `xLabel`/`yLabel` for the axis titles. It\nrenders client-side via ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { ScatterChart } from '@officina/charts';\n\nconst data = [\n  { name: 'Starter', x: 12, y: 260, size: 10 },\n  { name: 'Growth', x: 35, y: 980, size: 18 },\n  { name: 'Enterprise', x: 72, y: 4200, size: 26 },\n];\n\n<ScatterChart data={data} xLabel=\"Sessions\" yLabel=\"Revenue\" height={280} />;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/scheduler": {
    "title": "Scheduler",
    "description": "'Full event scheduler: day/week/month/agenda views, drag to move, drag edges'",
    "url": "https://officina-ui-docs.vercel.app/docs/components/scheduler",
-   "markdown": "`Scheduler` is a full calendar with day, week, month, and agenda views. Users can\ndrag events to move them and drag their edges to resize, while clicking an empty\nslot fires `onSlotSelect` for quick creation. State is controlled: pass `events`\nand an `onEventsChange` handler that persists edits. Set `defaultView`, restrict\nthe available `views`, supply `resources` for lane-based scheduling, or set\n`readOnly` to disable editing.\n\n## Example\n\n```tsx\nimport { Scheduler, type SchedulerEvent } from '@officina/scheduler';\nimport { useState } from 'react';\n\nfunction Calendar() {\n  const [events, setEvents] = useState<SchedulerEvent[]>([\n    { id: 'evt-1', title: 'Design review', start: new Date(), end: new Date() },\n  ]);\n  return (\n    <Scheduler\n      events={events}\n      onEventsChange={setEvents}\n      defaultView=\"week\"\n      onSlotSelect={({ start, end }) =>\n        setEvents((prev) => [...prev, { id: `evt-${Date.now()}`, title: 'New event', start, end }])\n      }\n    />\n  );\n}\n```\n\n## Other languages\n\nPass a [date-fns locale](https://date-fns.org/docs/I18n) for dates, weekdays and\nthe first day of the week, and `messages` for the toolbar and view labels:\n\n```tsx\nimport { Scheduler } from '@officina/scheduler';\nimport { de } from 'date-fns/locale/de';\n\n<Scheduler\n  events={events}\n  onEventsChange={setEvents}\n  locale={de}\n  messages={{ today: 'Heute', week: 'Woche', month: 'Monat' }}\n/>;\n```"
+   "markdown": "`Scheduler` is a full calendar with day, week, month, and agenda views. Users can\ndrag events to move them and drag their edges to resize, while clicking an empty\nslot fires `onSlotSelect` for quick creation. State is controlled: pass `events`\nand an `onEventsChange` handler that persists edits. Set `defaultView`, restrict\nthe available `views`, supply `resources` for lane-based scheduling, or set\n`readOnly` to disable editing.\n\n## Example\n\n```tsx\nimport { Scheduler, type SchedulerEvent } from '@officina/scheduler';\nimport { useState } from 'react';\n\nfunction Calendar() {\n  const [events, setEvents] = useState<SchedulerEvent[]>([\n    { id: 'evt-1', title: 'Design review', start: new Date(), end: new Date() },\n  ]);\n  return (\n    <Scheduler\n      events={events}\n      onEventsChange={setEvents}\n      defaultView=\"week\"\n      onEventClick={(event) => openForm(event)}\n      onSlotSelect={({ start, end }) =>\n        setEvents((prev) => [...prev, { id: `evt-${Date.now()}`, title: 'New event', start, end }])\n      }\n    />\n  );\n}\n```\n\n## Other languages\n\nPass a [date-fns locale](https://date-fns.org/docs/I18n) for dates, weekdays and\nthe first day of the week, and `messages` for the toolbar and view labels:\n\n```tsx\nimport { Scheduler } from '@officina/scheduler';\nimport { de } from 'date-fns/locale/de';\n\n<Scheduler\n  events={events}\n  onEventsChange={setEvents}\n  locale={de}\n  messages={{ today: 'Heute', week: 'Woche', month: 'Monat' }}\n/>;\n```\n\n## Keyboard\n\n| Key              | What it does                                                                           |\n| ---------------- | -------------------------------------------------------------------------------------- |\n| `Tab`            | Goes through the toolbar and then the events.                                          |\n| `Enter`, `Space` | On an event, call `onEventClick`. On “+2 more”, open the hidden events of that day.    |\n| `Escape`         | Closes the hidden events and goes back to “+2 more”. So does `Tab` after the last one. |\n\nDragging events and selecting empty slots work with a mouse or touch only. For\neverybody else, open a form with the event's title, start and end from\n`onEventClick`, and add a button that creates an event, as the demo above\ndoes. Without them, people who cannot drag can read the events but not move them."
   },
   "components/scrollbar": {
    "title": "Scrollbar",
@@ -15326,7 +15432,7 @@
    "title": "StackedBarChart",
    "description": "Stacked bar chart showing how parts add up to a total across categories.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/stackedbarchart",
-   "markdown": "`StackedBarChart` stacks each series on top of the previous one within a\ncategory, so the full bar shows the total while the segments show how each part\ncontributes. Use it for part-to-whole breakdowns across categories, like\nrevenue by source per month. Pass `data` as row objects, set `xKey` to the\ncategory field, and list the stacked measures in `series`. It renders\nclient-side via ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { StackedBarChart } from '@officina/charts';\n\nconst data = [\n  { month: 'Jan', revenue: 4200, costs: 2200 },\n  { month: 'Feb', revenue: 5300, costs: 2600 },\n  { month: 'Mar', revenue: 6100, costs: 2800 },\n];\n\n<StackedBarChart\n  data={data}\n  xKey=\"month\"\n  series={[\n    { dataKey: 'revenue', name: 'Revenue' },\n    { dataKey: 'costs', name: 'Costs' },\n  ]}\n  height={280}\n/>;\n```"
+   "markdown": "`StackedBarChart` stacks each series on top of the previous one within a\ncategory, so the full bar shows the total while the segments show how each part\ncontributes. Use it for part-to-whole breakdowns across categories, like\nrevenue by source per month. Pass `data` as row objects, set `xKey` to the\ncategory field, and list the stacked measures in `series`. It renders\nclient-side via ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { StackedBarChart } from '@officina/charts';\n\nconst data = [\n  { month: 'Jan', revenue: 4200, costs: 2200 },\n  { month: 'Feb', revenue: 5300, costs: 2600 },\n  { month: 'Mar', revenue: 6100, costs: 2800 },\n];\n\n<StackedBarChart\n  data={data}\n  xKey=\"month\"\n  series={[\n    { dataKey: 'revenue', name: 'Revenue' },\n    { dataKey: 'costs', name: 'Costs' },\n  ]}\n  height={280}\n/>;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/statcard": {
    "title": "StatCard",
@@ -15476,7 +15582,7 @@
    "title": "TreemapChart",
    "description": "Treemap sizing nested rectangles by value to compare parts of a hierarchy.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/treemapchart",
-   "markdown": "`TreemapChart` tiles a rectangle into nested boxes whose area is proportional to\neach node's `value`, making it easy to compare the relative weight of items in a\nhierarchy — like storage by folder or revenue by segment. Pass `data` as\n`{ name, value }` nodes, each with optional `children` for deeper levels. It\nrenders client-side via ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { TreemapChart } from '@officina/charts';\n\nconst data = [\n  { name: 'Enterprise', value: 42 },\n  { name: 'Growth', value: 31 },\n  { name: 'Starter', value: 18 },\n  { name: 'Trial', value: 9 },\n];\n\n<TreemapChart data={data} height={280} />;\n```"
+   "markdown": "`TreemapChart` tiles a rectangle into nested boxes whose area is proportional to\neach node's `value`, making it easy to compare the relative weight of items in a\nhierarchy — like storage by folder or revenue by segment. Pass `data` as\n`{ name, value }` nodes, each with optional `children` for deeper levels. It\nrenders client-side via ECharts, so give it a `height` (defaults to `280`).\n\n## Example\n\n```tsx\nimport { TreemapChart } from '@officina/charts';\n\nconst data = [\n  { name: 'Enterprise', value: 42 },\n  { name: 'Growth', value: 31 },\n  { name: 'Starter', value: 18 },\n  { name: 'Trial', value: 9 },\n];\n\n<TreemapChart data={data} height={280} />;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/treeview": {
    "title": "TreeView",
@@ -15500,7 +15606,7 @@
    "title": "WaterfallChart",
    "description": "Waterfall chart showing how sequential increases and decreases bridge a start to an end total.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/waterfallchart",
-   "markdown": "`WaterfallChart` shows how a starting value reaches an ending value through a\nsequence of positive and negative steps — ideal for bridging figures like\nopening to closing revenue. Pass `data` as `{ name, value }` steps; use a\nnegative `value` for a decrease and set `type: 'total'` to anchor a running-total\nbar. It renders client-side via ECharts, so give it a `height` (defaults to\n`280`).\n\n## Example\n\n```tsx\nimport { WaterfallChart, type WaterfallChartProps } from '@officina/charts';\n\nconst data: WaterfallChartProps['data'] = [\n  { name: 'Start', value: 24000, type: 'total' },\n  { name: 'Expansion', value: 4200 },\n  { name: 'Churn', value: -1400 },\n  { name: 'New', value: 3300 },\n  { name: 'End', value: 30100, type: 'total' },\n];\n\n<WaterfallChart data={data} height={280} />;\n```"
+   "markdown": "`WaterfallChart` shows how a starting value reaches an ending value through a\nsequence of positive and negative steps — ideal for bridging figures like\nopening to closing revenue. Pass `data` as `{ name, value }` steps; use a\nnegative `value` for a decrease and set `type: 'total'` to anchor a running-total\nbar. It renders client-side via ECharts, so give it a `height` (defaults to\n`280`).\n\n## Example\n\n```tsx\nimport { WaterfallChart, type WaterfallChartProps } from '@officina/charts';\n\nconst data: WaterfallChartProps['data'] = [\n  { name: 'Start', value: 24000, type: 'total' },\n  { name: 'Expansion', value: 4200 },\n  { name: 'Churn', value: -1400 },\n  { name: 'New', value: 3300 },\n  { name: 'End', value: 30100, type: 'total' },\n];\n\n<WaterfallChart data={data} height={280} />;\n```\n\n## Accessibility\n\nScreen readers get a name for the chart and its data as a hidden table of up to\n100 rows. The name is the type of chart: pass `aria-label` to say what it shows."
   },
   "components/window": {
    "title": "Window",

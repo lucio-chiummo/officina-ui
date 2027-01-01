@@ -101,6 +101,7 @@
       "onDeny"
     ],
     "AreaChart": [
+      "aria-label",
       "className",
       "data",
       "height",
@@ -166,6 +167,7 @@
       "tone"
     ],
     "BarChart": [
+      "aria-label",
       "className",
       "data",
       "height",
@@ -215,7 +217,11 @@
     "Calendar": [
       "locale"
     ],
+    "CalendarFrame": [
+      "locale"
+    ],
     "CandlestickChart": [
+      "aria-label",
       "className",
       "data",
       "height",
@@ -477,6 +483,7 @@
       "oldValue"
     ],
     "DonutChart": [
+      "aria-label",
       "className",
       "data",
       "height",
@@ -652,6 +659,7 @@
       "required"
     ],
     "FunnelChart": [
+      "aria-label",
       "className",
       "data",
       "height"
@@ -672,6 +680,7 @@
       "variant"
     ],
     "GaugeChart": [
+      "aria-label",
       "className",
       "color",
       "height",
@@ -691,6 +700,7 @@
       "minChildWidth"
     ],
     "HeatmapChart": [
+      "aria-label",
       "className",
       "data",
       "height",
@@ -771,7 +781,13 @@
       "columns",
       "onMoveCard"
     ],
+    "KeyboardEventWrapper": [
+      "accessors",
+      "event",
+      "type"
+    ],
     "LineChart": [
+      "aria-label",
       "className",
       "data",
       "height",
@@ -999,6 +1015,7 @@
       "invalid"
     ],
     "PieChart": [
+      "aria-label",
       "className",
       "data",
       "donut",
@@ -1078,6 +1095,7 @@
       "value"
     ],
     "RadarChart": [
+      "aria-label",
       "categories",
       "className",
       "height",
@@ -1149,6 +1167,7 @@
       "size"
     ],
     "SankeyChart": [
+      "aria-label",
       "className",
       "height",
       "links",
@@ -1168,6 +1187,7 @@
       "value"
     ],
     "ScatterChart": [
+      "aria-label",
       "className",
       "data",
       "height",
@@ -1307,6 +1327,7 @@
       "wrap"
     ],
     "StackedBarChart": [
+      "aria-label",
       "className",
       "data",
       "height",
@@ -1466,6 +1487,7 @@
       "selectedId"
     ],
     "TreemapChart": [
+      "aria-label",
       "className",
       "data",
       "height"
@@ -1487,6 +1509,9 @@
       "variant",
       "weight"
     ],
+    "useEventWrapper": [
+      "eventWrapper"
+    ],
     "VirtualList": [
       "className",
       "estimateSize",
@@ -1495,6 +1520,7 @@
       "renderItem"
     ],
     "WaterfallChart": [
+      "aria-label",
       "className",
       "data",
       "height"
