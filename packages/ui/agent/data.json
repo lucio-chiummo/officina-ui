@@ -1024,7 +1024,7 @@
      "name": "separator",
      "type": "ReactNode",
      "required": false,
-     "defaultValue": "<ChevronRight className=\"oui:size-3 oui:rtl:-scale-x-100\" />",
+     "defaultValue": "<ChevronRight className=\"oui:size-3\" />",
      "description": "Custom separator between items. Defaults to a chevron."
     }
    ],
@@ -10423,6 +10423,15 @@
    ],
    "types": []
   },
+  "@officina/ui/tokens": {
+   "values": [
+    "tokenValues",
+    "tokens"
+   ],
+   "types": [
+    "TokenName"
+   ]
+  },
   "@officina/ui/ai-prompt": {
    "values": [
     "AIPrompt"
@@ -12434,66 +12443,6 @@
    "dark": "#0a0a0a"
   },
   {
-   "name": "--color-success-contrast",
-   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
-   "light": "#ffffff",
-   "dark": "#0a0a0a"
-  },
-  {
-   "name": "--color-warning-contrast",
-   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
-   "light": "#0a0a0a",
-   "dark": "#0a0a0a"
-  },
-  {
-   "name": "--color-danger-contrast",
-   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
-   "light": "#ffffff",
-   "dark": "#0a0a0a"
-  },
-  {
-   "name": "--color-info-contrast",
-   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
-   "light": "#ffffff",
-   "dark": "#0a0a0a"
-  },
-  {
-   "name": "--color-success-bg",
-   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
-   "light": "#f0fdf4",
-   "dark": "rgb(16 185 129 / 0.1)"
-  },
-  {
-   "name": "--color-success-border",
-   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
-   "light": "#bbf7d0",
-   "dark": "rgb(16 185 129 / 0.28)"
-  },
-  {
-   "name": "--color-warning-bg",
-   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
-   "light": "#fffbeb",
-   "dark": "rgb(245 158 11 / 0.1)"
-  },
-  {
-   "name": "--color-warning-border",
-   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
-   "light": "#fde68a",
-   "dark": "rgb(245 158 11 / 0.28)"
-  },
-  {
-   "name": "--color-danger-bg",
-   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
-   "light": "#fef2f2",
-   "dark": "rgb(239 68 68 / 0.1)"
-  },
-  {
-   "name": "--color-danger-border",
-   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
-   "light": "#fecaca",
-   "dark": "rgb(239 68 68 / 0.28)"
-  },
-  {
    "name": "--color-accent",
    "group": "Brand (Indigo)",
    "light": "#4f46e5",
@@ -12522,6 +12471,24 @@
    "group": "Brand (Indigo)",
    "light": "#3730a3",
    "dark": "#c7d2fe"
+  },
+  {
+   "name": "--color-success-contrast",
+   "group": "Neutrals (Zinc)",
+   "light": "#ffffff",
+   "dark": "#0a0a0a"
+  },
+  {
+   "name": "--color-success-bg",
+   "group": "Neutrals (Zinc)",
+   "light": "#f0fdf4",
+   "dark": "rgb(16 185 129 / 0.1)"
+  },
+  {
+   "name": "--color-success-border",
+   "group": "Neutrals (Zinc)",
+   "light": "#bbf7d0",
+   "dark": "rgb(16 185 129 / 0.28)"
   },
   {
    "name": "--color-success",
@@ -12554,6 +12521,24 @@
    "dark": "#34d399"
   },
   {
+   "name": "--color-warning-contrast",
+   "group": "Neutrals (Zinc)",
+   "light": "#0a0a0a",
+   "dark": "#0a0a0a"
+  },
+  {
+   "name": "--color-warning-bg",
+   "group": "Neutrals (Zinc)",
+   "light": "#fffbeb",
+   "dark": "rgb(245 158 11 / 0.1)"
+  },
+  {
+   "name": "--color-warning-border",
+   "group": "Neutrals (Zinc)",
+   "light": "#fde68a",
+   "dark": "rgb(245 158 11 / 0.28)"
+  },
+  {
    "name": "--color-warning",
    "group": "Semantic: Warning (Amber)",
    "light": "#f59e0b",
@@ -12584,6 +12569,24 @@
    "dark": "#fbbf24"
   },
   {
+   "name": "--color-danger-contrast",
+   "group": "Neutrals (Zinc)",
+   "light": "#ffffff",
+   "dark": "#0a0a0a"
+  },
+  {
+   "name": "--color-danger-bg",
+   "group": "Neutrals (Zinc)",
+   "light": "#fef2f2",
+   "dark": "rgb(239 68 68 / 0.1)"
+  },
+  {
+   "name": "--color-danger-border",
+   "group": "Neutrals (Zinc)",
+   "light": "#fecaca",
+   "dark": "rgb(239 68 68 / 0.28)"
+  },
+  {
    "name": "--color-danger",
    "group": "Semantic: Danger (Red)",
    "light": "#b02f35",
@@ -12612,6 +12615,12 @@
    "group": "Semantic: Danger (Red)",
    "light": "#991b1b",
    "dark": "#f87171"
+  },
+  {
+   "name": "--color-info-contrast",
+   "group": "Neutrals (Zinc)",
+   "light": "#ffffff",
+   "dark": "#0a0a0a"
   },
   {
    "name": "--color-info",
@@ -12681,8 +12690,8 @@
   {
    "name": "--shadow-xs",
    "group": "Shadows",
-   "light": "0 1px 0 rgb(0 0 0 / 0.04)",
-   "dark": "0 1px 0 rgb(0 0 0 / 0.2)"
+   "light": "0 1px 0 0 rgb(0 0 0 / 0.04)",
+   "dark": "0 1px 0 0 rgb(0 0 0 / 0.2)"
   },
   {
    "name": "--shadow-sm",
@@ -12798,7 +12807,7 @@
    "title": "Theming",
    "description": "Officina UI is driven by CSS custom properties — override a few tokens to rebrand the entire system.",
    "url": "https://officina-ui-docs.vercel.app/docs/theming",
-   "markdown": "Every Officina component reads its colors, radii, and motion from CSS custom\nproperties defined in `tokens.css`, so theming is a matter of overriding\nvariables. The exceptions are the default swatches in `ColorPicker` and the\ncolors in `Confetti`.\n\n## Override tokens\n\nSet the variables you want to change on `:root` (or any scope) after importing\nthe defaults:\n\n```css\n:root {\n  --color-accent: #6d28d9;\n  --color-accent-hover: #7c3aed;\n  --radius-lg: 0.75rem;\n}\n```\n\n## Common token groups\n\n| Group  | Examples                                                                 |\n| ------ | ------------------------------------------------------------------------ |\n| Color  | `--color-bg-base`, `--color-fg-base`, `--color-accent`, `--color-danger` |\n| Border | `--color-border`, `--color-border-strong`, `--color-border-input`        |\n| Radius | `--radius-sm`, `--radius-md`, `--radius-lg`                              |\n| Motion | `--motion-fast`, `--ease-standard`                                       |\n\n## Dark mode\n\n`tokens.css` includes a light and a dark set of values. Light is the default.\nTurn on dark with either of these on the `<html>` element:\n\n```html\n<html data-theme=\"dark\"></html>\n<html class=\"dark\"></html>\n```\n\nOfficina does not read the operating system's preference by itself. To follow\nit, set the attribute from your app:\n\n```ts\nconst dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\ndocument.documentElement.dataset.theme = dark ? 'dark' : 'light';\n```\n\n## Right-to-left languages\n\nComponents follow the reading direction. Set `dir=\"rtl\"` on the `<html>` element,\nor on any container, for languages such as Arabic and Hebrew:\n\n```html\n<html dir=\"rtl\" lang=\"ar\"></html>\n```\n\nSpacing, borders, rounded corners, text alignment and positions flip, and\nchevrons and arrows point the other way. In your own styles, use the same\ndirection-aware properties: `margin-inline-start` instead of `margin-left`, or\n`ms-2` instead of `ml-2` in Tailwind."
+   "markdown": "Every Officina component reads its colors, radii, and motion from CSS custom\nproperties defined in `tokens.css`, so theming is a matter of overriding\nvariables. The exceptions are the default swatches in `ColorPicker` and the\ncolors in `Confetti`.\n\n## Override tokens\n\nSet the variables you want to change on `:root` (or any scope) after importing\nthe defaults:\n\n```css\n:root {\n  --color-accent: #6d28d9;\n  --color-accent-hover: #7c3aed;\n  --radius-lg: 0.75rem;\n}\n```\n\n## Common token groups\n\n| Group  | Examples                                                                 |\n| ------ | ------------------------------------------------------------------------ |\n| Color  | `--color-bg-base`, `--color-fg-base`, `--color-accent`, `--color-danger` |\n| Border | `--color-border`, `--color-border-strong`, `--color-border-input`        |\n| Radius | `--radius-sm`, `--radius-md`, `--radius-lg`                              |\n| Motion | `--motion-fast`, `--ease-standard`                                       |\n\n## Dark mode\n\n`tokens.css` includes a light and a dark set of values. Light is the default.\nTurn on dark with either of these on the `<html>` element:\n\n```html\n<html data-theme=\"dark\"></html>\n<html class=\"dark\"></html>\n```\n\nOfficina does not read the operating system's preference by itself. To follow\nit, set the attribute from your app:\n\n```ts\nconst dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\ndocument.documentElement.dataset.theme = dark ? 'dark' : 'light';\n```\n\n## More contrast\n\nFor people who need stronger contrast, set `data-contrast=\"more\"` on `<html>`.\nText then meets WCAG AAA (7:1) and borders get darker, in the light and the dark\ntheme. To follow the operating system's setting:\n\n```ts\nconst more = window.matchMedia('(prefers-contrast: more)').matches;\ndocument.documentElement.dataset.contrast = more ? 'more' : 'normal';\n```\n\n## Compact density\n\nFor dense screens, such as back offices, set `data-density=\"compact\"` on `<html>`\nor a container. Buttons, inputs and textareas become one size smaller.\n\n## Design tokens for other tools\n\nThe tokens ship as [Design Tokens Format](https://www.designtokens.org/) 2025.10\nfiles, which Figma variables, Tokens Studio and Style Dictionary can import:\n\n| File                                                 | Contents                                |\n| ---------------------------------------------------- | --------------------------------------- |\n| `@officina/ui/tokens/officina.tokens.json`           | Every token, light theme                |\n| `@officina/ui/tokens/dark.tokens.json`               | What the dark theme changes             |\n| `@officina/ui/tokens/high-contrast.tokens.json`      | What more contrast changes, light theme |\n| `@officina/ui/tokens/high-contrast-dark.tokens.json` | What more contrast changes, dark theme  |\n\nIn TypeScript, `@officina/ui/tokens` gives each token as a CSS variable\nreference, and its value in each theme for places that cannot read CSS\nvariables, such as a canvas:\n\n```ts\nimport { tokens, tokenValues } from '@officina/ui/tokens';\n\nelement.style.color = tokens['color-accent']; // 'var(--color-accent)'\ncontext.fillStyle = tokenValues.dark['color-accent'];\n```"
   },
   "components/accordion": {
    "title": "Accordion",
