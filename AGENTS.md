@@ -12,6 +12,7 @@ pnpm lint
 pnpm test
 pnpm format:check
 pnpm drift:generate         # after changing a component's props; commit the result
+pnpm docs:props && pnpm agent:generate   # after changing props or docs pages; commit the result
 pnpm check:consumer vite8   # also: vite6, vite7, react18, next
 pnpm check:size             # after build:ui; fails when a component outgrows its budget
 ```
@@ -45,8 +46,11 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
 - React 18.3 and 19 are both supported. Use `forwardRef`, and read another
   element's ref with `getElementRef`, not from its props.
 - No inline `<style>` tags: strict content security policies block them.
-- Document every prop with a JSDoc comment. The API tables and the Markdown docs
-  for agents are generated from them.
+- Document every prop with a JSDoc comment. The API tables, the Markdown docs
+  and the agent data (`packages/ui/agent/data.json`, served by `@officina/mcp`)
+  are generated from them.
+- Code examples in the docs must pass `check_usage`: the `@officina/mcp` tests
+  run it on every one.
 - Wrap default imports from CommonJS packages in `interopDefault`: some bundlers
   return the whole module.
 - A change to a package that users will notice needs a changeset

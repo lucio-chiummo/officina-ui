@@ -147,7 +147,15 @@ without Tailwind in the app. The full CSS was 79 KB, or 12 KB gzipped. It does n
 
 ### Phase 1: restructure the package
 
-**Status:** 1.1 to 1.6 are done; 1.2 and 1.3 are not yet released. 1.7 is next.
+**Status: done** on 31 December 2026, not yet released (1.2, 1.3 and 1.7 wait for 0.4). The
+exit test passes:
+
+- `Button` adds 7.9 KB gzipped, against a limit of 25 KB.
+- The core package has no install scripts, and React 18 and 19 pass the consumer checks.
+- Agents, measured with `evals/agents` on 30 fixed prompts with Sonnet: 9 of 30 screens compiled
+  without help, 28 of 30 with `@officina/mcp` and the skill. With them, all 30 used only real
+  props.
+
 The editors still insert `<style>` tags, which 2.5 has to solve with a nonce.
 
 | #   | Work                                                                                                                                                                                                  | Size |
