@@ -9,3 +9,4 @@ apps/docs/.source
 .env.local
 .turbo
 coverage
+sbom
