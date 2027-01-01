@@ -317,6 +317,7 @@ export const ar: OfficinaMessages = {
   numberInput: { increment: 'زيادة', decrement: 'إنقاص' },
   pagination: { label: 'ترقيم الصفحات', previous: 'الصفحة السابقة', next: 'الصفحة التالية' },
   passwordInput: { show: 'إظهار كلمة المرور', hide: 'إخفاء كلمة المرور' },
+  phoneInput: { country: 'البلد' },
   pinInput: { label: 'رمز الأمان' },
   progress: { label: 'التقدم' },
   progressBar: { loading: 'جارٍ تحميل الصفحة' },

@@ -315,6 +315,7 @@ export const de: OfficinaMessages = {
   numberInput: { increment: 'Erhöhen', decrement: 'Verringern' },
   pagination: { label: 'Seitennavigation', previous: 'Vorherige Seite', next: 'Nächste Seite' },
   passwordInput: { show: 'Passwort anzeigen', hide: 'Passwort verbergen' },
+  phoneInput: { country: 'Land' },
   pinInput: { label: 'Sicherheitscode' },
   progress: { label: 'Fortschritt' },
   progressBar: { loading: 'Seite wird geladen' },
