@@ -1,34 +1,11 @@
-import { useCallback, useState } from 'react';
+import { createStorageHook } from './storage';
 
+const useStorage = createStorageHook(() => window.localStorage);
+
+/**
+ * State that stays after the page is closed. Components and tabs with the same key share it.
+ * The server, and the first render after it, use `defaultValue`.
+ */
 export function useLocalStorage<T>(key: string, defaultValue: T) {
-  const [value, setValueState] = useState<T>(() => {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw !== null ? (JSON.parse(raw) as T) : defaultValue;
-    } catch {
-      return defaultValue;
-    }
-  });
-
-  const setValue = useCallback(
-    (next: T | ((prev: T) => T)) => {
-      setValueState((prev) => {
-        const resolved = typeof next === 'function' ? (next as (p: T) => T)(prev) : next;
-        try {
-          localStorage.setItem(key, JSON.stringify(resolved));
-        } catch {
-          return resolved;
-        }
-        return resolved;
-      });
-    },
-    [key],
-  );
-
-  const remove = useCallback(() => {
-    localStorage.removeItem(key);
-    setValueState(defaultValue);
-  }, [key, defaultValue]);
-
-  return [value, setValue, remove] as const;
+  return useStorage(key, defaultValue);
 }

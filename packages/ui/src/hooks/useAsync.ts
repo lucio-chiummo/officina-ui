@@ -20,6 +20,7 @@ export function useAsync<T>(asyncFn: () => Promise<T>, immediate = false) {
   const fnRef = useRef(asyncFn);
   fnRef.current = asyncFn;
   const mounted = useRef(true);
+  const lastRun = useRef(0);
 
   useEffect(() => {
     mounted.current = true;
@@ -29,12 +30,15 @@ export function useAsync<T>(asyncFn: () => Promise<T>, immediate = false) {
   }, []);
 
   const execute = useCallback(async () => {
+    // An earlier call that answers late must not replace the result of a later one.
+    const run = (lastRun.current += 1);
+    const isCurrent = () => mounted.current && run === lastRun.current;
     setState({ status: 'loading', data: null, error: null, loading: true });
     try {
       const data = await fnRef.current();
-      if (mounted.current) setState({ status: 'success', data, error: null, loading: false });
+      if (isCurrent()) setState({ status: 'success', data, error: null, loading: false });
     } catch (err) {
-      if (mounted.current)
+      if (isCurrent())
         setState({
           status: 'error',
           data: null,

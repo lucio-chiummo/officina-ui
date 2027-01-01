@@ -1,14 +1,23 @@
 import { useCallback, useEffect, useRef } from 'react';
 
 interface UseInfiniteScrollOptions {
+  /** Called when the end of the list comes into view. */
   onLoadMore: () => void;
+  /** Whether there is more to load. */
   hasMore: boolean;
+  /**
+   * Whether a page is loading. Pass it so that `onLoadMore` waits for the page, and runs again
+   * when the page was too short to push the end of the list out of view.
+   */
+  loading?: boolean;
+  /** How much of the last element must be visible, from 0 to 1. */
   threshold?: number;
 }
 
 export function useInfiniteScroll<T extends HTMLElement = HTMLElement>({
   onLoadMore,
   hasMore,
+  loading = false,
   threshold = 0,
 }: UseInfiniteScrollOptions) {
   const observer = useRef<IntersectionObserver | null>(null);
@@ -17,7 +26,7 @@ export function useInfiniteScroll<T extends HTMLElement = HTMLElement>({
   const onLoadMoreRef = useRef(onLoadMore);
   onLoadMoreRef.current = onLoadMore;
   const hasMoreRef = useRef(hasMore);
-  hasMoreRef.current = hasMore;
+  hasMoreRef.current = hasMore && !loading;
 
   const attach = useCallback(() => {
     observer.current?.disconnect();
@@ -48,7 +57,7 @@ export function useInfiniteScroll<T extends HTMLElement = HTMLElement>({
   useEffect(() => {
     attach();
     return () => observer.current?.disconnect();
-  }, [attach, hasMore]);
+  }, [attach, hasMore, loading]);
 
   return sentinelRef;
 }

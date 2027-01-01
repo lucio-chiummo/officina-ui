@@ -2167,7 +2167,7 @@
      "type": "(hex: string) => void",
      "required": true,
      "defaultValue": null,
-     "description": "Called with the new hex value when the color changes."
+     "description": "Called with the new `#rrggbb` value. Not called while a typed value is incomplete."
     },
     {
      "name": "value",
@@ -2209,7 +2209,7 @@
      "type": "boolean",
      "required": false,
      "defaultValue": null,
-     "description": "Marks the field invalid for validation styling and `aria-invalid`."
+     "description": "Shows the field as invalid. Describe the error with `aria-describedby`."
     },
     {
      "name": "label",
@@ -4031,7 +4031,7 @@
      "type": "(files: File[]) => void",
      "required": true,
      "defaultValue": null,
-     "description": ""
+     "description": "Called with the accepted files. Not called when every file was rejected."
     },
     {
      "name": "accept",
@@ -4045,7 +4045,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": ""
+     "description": "Text shown while files are dragged over the zone."
     },
     {
      "name": "aria-describedby",
@@ -4059,7 +4059,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": ""
+     "description": "Name of the zone for screen readers."
     },
     {
      "name": "disabled",
@@ -4080,7 +4080,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": ""
+     "description": "Line under the label, for example the accepted types and sizes."
     },
     {
      "name": "id",
@@ -4094,14 +4094,14 @@
      "type": "boolean",
      "required": false,
      "defaultValue": null,
-     "description": "Marks the field invalid for validation styling and `aria-invalid`."
+     "description": "Shows the field as invalid. Describe the error with `aria-describedby`."
     },
     {
      "name": "label",
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": ""
+     "description": "Text that asks for files."
     },
     {
      "name": "maxFiles",
@@ -6860,7 +6860,7 @@
      "type": "number",
      "required": false,
      "defaultValue": "8",
-     "description": "Maximum number of items shown before scrolling."
+     "description": "Number of items shown before \"see all\" is pressed."
     },
     {
      "name": "onClear",
@@ -6888,7 +6888,7 @@
      "type": "() => void",
      "required": false,
      "defaultValue": null,
-     "description": "Called when the \"see all\" footer link is pressed."
+     "description": "Called when the \"see all\" footer link is pressed. Without it, the link shows the rest here."
     }
    ],
    "otherProps": [
