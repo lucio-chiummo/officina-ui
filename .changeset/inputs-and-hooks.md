@@ -12,6 +12,7 @@ remaining items when there is no `onSeeAll`: before, it closed the panel.
 
 `useLocalStorage` and `useSessionStorage` share a value between components with the same key,
 follow a changed key, and cause no hydration warnings; `useLocalStorage` also follows other tabs.
+On pages rendered on the server, the first render uses the default and the stored value follows.
 `useScrollLock` frees the page when several locks end in any order. `useAsync` ignores late answers
 of earlier calls. `useCountdown` calls `onComplete` once in strict mode. `useHotkeys` matches signs
 such as "?" and the names "space", "esc" and "plus", and ignores keys typed in an editor.
