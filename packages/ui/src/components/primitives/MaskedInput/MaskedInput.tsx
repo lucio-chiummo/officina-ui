@@ -119,7 +119,7 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
           'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
           invalid
             ? 'oui:border-[var(--color-danger)] oui:focus-visible:border-[var(--color-danger)] oui:focus-visible:ring-[var(--color-danger)]/20'
-            : 'oui:border-[var(--color-border-strong)]',
+            : 'oui:border-[var(--color-border-input)]',
         )}
       />
     </div>

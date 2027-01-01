@@ -55,7 +55,7 @@ export const TextareaAutosize = forwardRef<HTMLTextAreaElement, TextareaAutosize
         }}
         {...props}
         className={cn(
-          'oui:w-full oui:resize-none oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:shadow-[var(--shadow-xs)] oui:transition-[border-color,box-shadow] oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-2 oui:focus:ring-[var(--color-accent)]/20 oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
+          'oui:w-full oui:resize-none oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:shadow-[var(--shadow-xs)] oui:transition-[border-color,box-shadow] oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-2 oui:focus:ring-[var(--color-accent)]/20 oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
           className,
         )}
         style={{ maxHeight: `${String(maxRows * 1.5)}rem`, ...style }}

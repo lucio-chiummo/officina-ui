@@ -54,7 +54,7 @@ export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T
       role={props.type === 'single' ? 'radiogroup' : 'group'}
       aria-label={props.ariaLabel}
       className={cn(
-        'oui:inline-flex oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)]',
+        'oui:inline-flex oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)]',
         props.className,
       )}
     >

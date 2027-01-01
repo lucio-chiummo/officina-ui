@@ -58,7 +58,7 @@ export function FileUpload({
           'oui:flex oui:cursor-pointer oui:flex-col oui:items-center oui:justify-center oui:gap-2 oui:rounded-lg oui:border-2 oui:border-dashed oui:p-8 oui:text-center oui:transition-colors',
           isDragActive
             ? 'oui:border-[var(--color-accent)] oui:bg-[var(--color-accent-subtle)]'
-            : 'oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:hover:border-[var(--color-border-strong)]',
+            : 'oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:hover:border-[var(--color-fg-subtle)]',
           invalid && 'oui:border-[var(--color-danger)]',
           className,
         )}

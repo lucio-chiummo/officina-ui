@@ -71,7 +71,7 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
           onBlur={onBlur}
           onFocus={onFocus}
           className={cn(
-            'oui:inline-flex oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
+            'oui:inline-flex oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
             invalid && 'oui:border-[var(--color-danger)]',
             'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
           )}

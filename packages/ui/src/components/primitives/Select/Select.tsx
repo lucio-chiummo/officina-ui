@@ -13,7 +13,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       data-density-control="input"
       {...props}
       className={cn(
-        'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-strong)]',
+        'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)]',
         'oui:bg-[var(--color-bg-base)] oui:text-sm oui:text-[var(--color-fg-base)]',
         'oui:appearance-none oui:ps-3 oui:pe-8',
         'oui:transition-[border-color,box-shadow] oui:duration-[var(--duration-fast)]',

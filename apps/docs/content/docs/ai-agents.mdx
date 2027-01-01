@@ -1,0 +1,54 @@
+---
+title: AI agents
+description: Give coding agents the exact components, props and tokens of the Officina version you installed, and let them check their code.
+---
+
+Coding agents guess props when they do not know a library. Officina gives them
+three ways to stop guessing.
+
+## MCP server
+
+`@officina/mcp` is a read-only server that runs on your machine. It reads the
+data inside the `@officina/ui` your project has installed, so agents see the props
+of that version, not the latest. It never writes files or opens a network
+connection.
+
+```bash
+# Claude Code, from your project folder
+claude mcp add officina -- npx -y @officina/mcp
+```
+
+For other agents, add a server with the command `npx` and the arguments
+`-y @officina/mcp`.
+
+| Tool                | What it does                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------ |
+| `search_components` | Finds components by what they do, such as "date range" or "file upload"              |
+| `get_component`     | Import path, every prop with type and default, and the docs page with examples       |
+| `list_tokens`       | The CSS variables for colours, radii, shadows and motion, with light and dark values |
+| `check_usage`       | Checks a file: modules and names it imports, unknown or missing props, wrong values  |
+| `get_guide`         | Installation, theming and the other guides                                           |
+
+`check_usage` does not replace your compiler. It catches what agents most often get
+wrong, with a fix for each: a component imported from a module that does not have
+it, a prop that does not exist, a missing required prop, or `variant="primry"`.
+
+## Agent skill
+
+`@officina/ui` ships a skill with the rules agents should follow: which module to
+import from, which packages hold the larger components, and how to use tokens.
+Copy it into your project:
+
+```bash
+npx @officina/mcp skill                       # to .claude/skills/officina-ui
+npx @officina/mcp skill --dir .agents/skills  # elsewhere
+```
+
+Without the MCP server, the skill points agents to
+`node_modules/@officina/ui/agent/data.json`, which holds the same data.
+
+## Docs for language models
+
+Every docs page is available as Markdown: add `.md` to its URL. The index is at
+[`/llms.txt`](/llms.txt), and all pages in one file at
+[`/llms-full.txt`](/llms-full.txt). These describe the latest version.

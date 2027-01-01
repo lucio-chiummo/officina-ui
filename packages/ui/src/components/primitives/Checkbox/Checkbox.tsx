@@ -69,7 +69,7 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
       {...checkboxProps}
       className={cn(
         'oui:group oui:relative oui:flex oui:size-4 oui:shrink-0 oui:items-center oui:justify-center oui:rounded',
-        'oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)]',
+        'oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)]',
         'oui:transition-colors oui:duration-[var(--duration-fast)]',
         'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-offset-2',
         'oui:data-[checked]:border-[var(--color-accent)] oui:data-[checked]:bg-[var(--color-accent)]',

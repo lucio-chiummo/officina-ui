@@ -87,6 +87,9 @@ const isDomGlobal = (name: string): boolean =>
 const isDomEventHandler = (name: string, type: string): boolean =>
   /^on[A-Z]/.test(name) && /EventHandler</.test(type);
 
+/** Every prop left out of some table, such as `id` or `onClick`. The agent data checks props against it. */
+const inheritedNames = new Set<string>();
+
 const parser = withCustomConfig(join(root, 'packages/ui/tsconfig.json'), {
   shouldExtractLiteralValuesFromEnum: true,
   shouldRemoveUndefinedFromOptional: true,
@@ -102,9 +105,14 @@ const parser = withCustomConfig(join(root, 'packages/ui/tsconfig.json'), {
     if (prop.parent && !fromNodeModules) return true;
     // Parent-less or node_modules-inherited: strip DOM/ARIA globals and the
     // leaked React event-handler surface.
-    if (isDomGlobal(prop.name)) return false;
-    if (isDomEventHandler(prop.name, prop.type?.name ?? '')) return false;
-    if (fromNodeModules) return false;
+    const inherited =
+      isDomGlobal(prop.name) ||
+      isDomEventHandler(prop.name, prop.type?.name ?? '') ||
+      fromNodeModules;
+    if (inherited) {
+      inheritedNames.add(prop.name);
+      return false;
+    }
     // Parent-less, non-global, non-handler → keep (cva variant/size spreads).
     return true;
   },
@@ -118,6 +126,14 @@ function extractDefault(raw: unknown): string | null {
     if (value !== undefined && value !== null) return JSON.stringify(value);
   }
   return null;
+}
+
+/** Literal unions come back as `enum` with their members in `value`: spell them out. */
+function typeName(type: { name: string; value?: unknown }): string {
+  if (type.name === 'enum' && Array.isArray(type.value) && type.value.length > 0) {
+    return (type.value as { value: string }[]).map((member) => member.value).join(' | ');
+  }
+  return type.name;
 }
 
 type PropDoc = {
@@ -170,7 +186,9 @@ function detectInheritedElement(file: string, name: string): string | undefined 
 
 const files = glob
   .sync('packages/{ui/src/components/primitives,!(ui)/src}/**/*.tsx', { cwd: root, absolute: true })
-  .filter((f) => !f.includes('.test.') && !f.includes('.stories.') && !f.includes('__tests__'));
+  .filter((f) => !f.includes('.test.') && !f.includes('.stories.') && !f.includes('__tests__'))
+  // First parse wins below, so the order must not depend on the file system.
+  .sort();
 
 const docs: Record<string, ComponentDoc> = {};
 
@@ -187,7 +205,7 @@ for (const file of files) {
     const props = Object.values(doc.props)
       .map((p) => ({
         name: p.name,
-        type: p.type.name,
+        type: typeName(p.type),
         required: p.required,
         defaultValue: extractDefault(p.defaultValue),
         description: p.description,
@@ -213,5 +231,8 @@ const payload = `${JSON.stringify(sorted, null, 2)}\n`;
 const target = join(root, 'apps/docs/lib/component-props.json');
 mkdirSync(dirname(target), { recursive: true });
 writeFileSync(target, payload);
+
+const inheritedTarget = join(root, 'apps/docs/lib/inherited-props.json');
+writeFileSync(inheritedTarget, `${JSON.stringify([...inheritedNames].sort(), null, 2)}\n`);
 
 console.log(`Extracted prop docs for ${Object.keys(sorted).length} components.`);
