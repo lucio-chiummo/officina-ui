@@ -23,6 +23,7 @@
     "check:size": "pnpm --filter @officina/ui check:size",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
+    "check:keyboard": "node scripts/check-keyboard.mjs",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

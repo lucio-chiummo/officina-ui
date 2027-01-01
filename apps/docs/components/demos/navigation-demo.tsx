@@ -20,6 +20,7 @@ import {
   Stepper,
   TreeView,
   Wizard,
+  useCommandStore,
 } from '@officina/ui';
 import { Bell, Home, Mail, Plus, Settings } from 'lucide-react';
 import { useState } from 'react';
@@ -207,13 +208,8 @@ export function OnboardingTourDemo() {
 export function CommandPaletteDemo() {
   return (
     <div className="space-y-2">
-      <Button
-        onClick={() =>
-          window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))
-        }
-      >
-        Press Cmd/Ctrl K
-      </Button>
+      {/* Cmd/Ctrl+K also opens the docs' own search here, so the button opens the palette directly. */}
+      <Button onClick={() => useCommandStore.getState().setOpen(true)}>Open command palette</Button>
       <CommandPalette />
     </div>
   );

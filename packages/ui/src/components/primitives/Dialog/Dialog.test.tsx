@@ -59,7 +59,11 @@ describe('Dialog primitives', () => {
 
     await user.click(screen.getByRole('button', { name: /open drawer/i }));
     await screen.findByRole('dialog', { name: /account drawer/i });
+    const close = await screen.findByRole('button', { name: 'Close' });
     const firstAction = await screen.findByRole('button', { name: /first action/i });
+    // The header's close button comes first, then the content.
+    await user.tab();
+    expect(close).toHaveFocus();
     await user.tab();
     expect(firstAction).toHaveFocus();
     expect(screen.getByRole('dialog', { name: /account drawer/i })).toBeInTheDocument();
