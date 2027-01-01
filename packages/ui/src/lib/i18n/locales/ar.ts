@@ -345,7 +345,38 @@ export const ar: OfficinaMessages = {
     maximumOf: (label) => `${label}، الحد الأقصى`,
   },
   sparkline: { label: 'الاتجاه' },
-  sortableList: { handle: 'اسحب لإعادة الترتيب' },
+  sortableList: {
+    handle: 'اسحب لإعادة الترتيب',
+    instructions:
+      'لنقل عنصر، اضغط على المسافة أو Enter، ثم مفاتيح الأسهم. اضغط على المسافة أو Enter مرة أخرى لإفلاته، أو Escape للإلغاء.',
+    pickedUp: (position, total) => `تم التقاط العنصر ${position} من ${total}.`,
+    movedTo: (position, total) => `تم النقل إلى الموضع ${position} من ${total}.`,
+    droppedAt: (position, total) => `تم الإفلات في الموضع ${position} من ${total}.`,
+    cancelled: 'تم الإلغاء. عاد العنصر إلى مكانه.',
+  },
+  signaturePad: {
+    label: 'التوقيع',
+    labelOf: (name) => `التوقيع: ${name}`,
+    type: 'أو اكتب اسمك',
+  },
+  onboardingTour: {
+    next: 'التالي',
+    previous: 'السابق',
+    done: 'تم',
+    close: 'إغلاق',
+    progress: (step, total) => `${step} من ${total}`,
+  },
+  kanbanBoard: {
+    handle: 'نقل',
+    instructions:
+      'لنقل بطاقة إلى عمود آخر، اضغط على المسافة أو Enter، ثم السهمين الأيمن والأيسر. اضغط على المسافة أو Enter مرة أخرى لإفلاتها، أو Escape للإلغاء.',
+    pickedUp: (column) => `تم الالتقاط من ${column}.`,
+    movedTo: (column) => `فوق ${column}.`,
+    droppedIn: (column) => `تم الإفلات في ${column}.`,
+    cancelled: 'تم الإلغاء. عادت البطاقة إلى مكانها.',
+    column: (position, total) => `العمود ${position} من ${total}`,
+  },
+  resizablePanels: { handle: 'تغيير حجم اللوحات' },
   speedDial: { open: 'فتح الإجراءات' },
   spotlight: { close: 'إغلاق البحث' },
   swatchPicker: { label: 'اللون' },
@@ -364,6 +395,8 @@ export const ar: OfficinaMessages = {
   },
   treeList: { empty: 'لا توجد بيانات', expand: 'توسيع الصف', collapse: 'طي الصف' },
   window: {
+    move: 'تحريك النافذة بمفاتيح الأسهم',
+    resize: 'تغيير حجم النافذة بمفاتيح الأسهم',
     label: 'نافذة',
     close: 'إغلاق النافذة',
     maximize: 'تكبير النافذة',

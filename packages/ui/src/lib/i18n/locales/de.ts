@@ -343,7 +343,38 @@ export const de: OfficinaMessages = {
     maximumOf: (label) => `${label}, Obergrenze`,
   },
   sparkline: { label: 'Verlauf' },
-  sortableList: { handle: 'Zum Umsortieren ziehen' },
+  sortableList: {
+    handle: 'Zum Umsortieren ziehen',
+    instructions:
+      'Zum Verschieben Leertaste oder Enter drücken, dann die Pfeiltasten. Mit Leertaste oder Enter ablegen, mit Escape abbrechen.',
+    pickedUp: (position, total) => `Element ${position} von ${total} aufgenommen.`,
+    movedTo: (position, total) => `An Position ${position} von ${total} verschoben.`,
+    droppedAt: (position, total) => `An Position ${position} von ${total} abgelegt.`,
+    cancelled: 'Abgebrochen. Das Element ist wieder an seinem Platz.',
+  },
+  signaturePad: {
+    label: 'Unterschrift',
+    labelOf: (name) => `Unterschrift: ${name}`,
+    type: 'Oder Namen eintippen',
+  },
+  onboardingTour: {
+    next: 'Weiter',
+    previous: 'Zurück',
+    done: 'Fertig',
+    close: 'Schließen',
+    progress: (step, total) => `${step} von ${total}`,
+  },
+  kanbanBoard: {
+    handle: 'Verschieben',
+    instructions:
+      'Um eine Karte in eine andere Spalte zu verschieben, Leertaste oder Enter drücken, dann die Pfeiltasten links und rechts. Mit Leertaste oder Enter ablegen, mit Escape abbrechen.',
+    pickedUp: (column) => `Aus ${column} aufgenommen.`,
+    movedTo: (column) => `Über ${column}.`,
+    droppedIn: (column) => `In ${column} abgelegt.`,
+    cancelled: 'Abgebrochen. Die Karte ist wieder an ihrem Platz.',
+    column: (position, total) => `Spalte ${position} von ${total}`,
+  },
+  resizablePanels: { handle: 'Bereiche in der Größe ändern' },
   speedDial: { open: 'Aktionen öffnen' },
   spotlight: { close: 'Suche schließen' },
   swatchPicker: { label: 'Farbe' },
@@ -362,6 +393,8 @@ export const de: OfficinaMessages = {
   },
   treeList: { empty: 'Keine Daten', expand: 'Zeile aufklappen', collapse: 'Zeile zuklappen' },
   window: {
+    move: 'Fenster mit den Pfeiltasten verschieben',
+    resize: 'Fenstergröße mit den Pfeiltasten ändern',
     label: 'Fenster',
     close: 'Fenster schließen',
     maximize: 'Fenster maximieren',

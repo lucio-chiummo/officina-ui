@@ -7056,21 +7056,21 @@
      "type": "DriveStep[]",
      "required": true,
      "defaultValue": null,
-     "description": "Ordered tour steps, each targeting an element with content."
+     "description": "Ordered tour steps, each targeting an element with content. Read when the tour starts."
     },
     {
      "name": "onClose",
      "type": "() => void",
      "required": false,
      "defaultValue": null,
-     "description": "Called when the tour is closed or completed."
+     "description": "Called when the user closes or completes the tour."
     },
     {
      "name": "options",
      "type": "Config",
      "required": false,
      "defaultValue": null,
-     "description": "Driver.js config overrides (animation, labels, behavior)."
+     "description": "Driver.js config overrides (animation, labels, behavior). Read when the tour starts."
     },
     {
      "name": "run",
@@ -9190,6 +9190,13 @@
      "required": true,
      "defaultValue": null,
      "description": "Called with a PNG data URL whenever the signature changes."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Accessible name of the drawing area."
     },
     {
      "name": "clearLabel",
@@ -14964,7 +14971,7 @@
    "title": "KanbanBoard",
    "description": "Drag-and-drop board with fixed-width columns for moving cards between lists.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/kanbanboard",
-   "markdown": "`KanbanBoard` renders cards in fixed-width columns and lets users drag cards\nfrom one column to another (powered by dnd-kit). State is controlled: you own the\n`columns` and `cards` arrays, and `onMoveCard(cardId, columnId)` fires when a card\nlands in another column so you can persist it. Cards cannot be reordered within a\ncolumn. Each card references its list via\n`columnId`. Use it for task boards, pipelines, or any status-based workflow.\n\n## Example\n\n```tsx\nimport { KanbanBoard } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Board() {\n  const [cards, setCards] = useState([\n    { id: 'task-1', columnId: 'todo', content: 'Draft spec' },\n    { id: 'task-2', columnId: 'done', content: 'Ship release' },\n  ]);\n  return (\n    <KanbanBoard\n      columns={[\n        { id: 'todo', title: 'Todo' },\n        { id: 'done', title: 'Done' },\n      ]}\n      cards={cards}\n      onMoveCard={(cardId, columnId) =>\n        setCards((prev) => prev.map((c) => (c.id === cardId ? { ...c, columnId } : c)))\n      }\n    />\n  );\n}\n```"
+   "markdown": "`KanbanBoard` renders cards in fixed-width columns and lets users drag cards\nfrom one column to another (powered by dnd-kit). State is controlled: you own the\n`columns` and `cards` arrays, and `onMoveCard(cardId, columnId)` fires when a card\nlands in another column so you can persist it. Cards cannot be reordered within a\ncolumn. Each card references its list via\n`columnId`. Use it for task boards, pipelines, or any status-based workflow.\n\n## Example\n\n```tsx\nimport { KanbanBoard } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Board() {\n  const [cards, setCards] = useState([\n    { id: 'task-1', columnId: 'todo', content: 'Draft spec' },\n    { id: 'task-2', columnId: 'done', content: 'Ship release' },\n  ]);\n  return (\n    <KanbanBoard\n      columns={[\n        { id: 'todo', title: 'Todo' },\n        { id: 'done', title: 'Done' },\n      ]}\n      cards={cards}\n      onMoveCard={(cardId, columnId) =>\n        setCards((prev) => prev.map((c) => (c.id === cardId ? { ...c, columnId } : c)))\n      }\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key              | What it does                                                 |\n| ---------------- | ------------------------------------------------------------ |\n| `Tab`            | Moves between the handles of the cards, and what is in them. |\n| `Enter`, `Space` | On a handle, pick up the card, or drop it.                   |\n| `←`, `→`         | Move the card to the column next to it.                      |\n| `Escape`         | Puts the card back.                                          |"
   },
   "components/kbd": {
    "title": "Kbd",
@@ -15120,7 +15127,7 @@
    "title": "OnboardingTour",
    "description": "Step-by-step spotlight walkthrough that highlights real DOM elements, via driver.js.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/onboardingtour",
-   "markdown": "`OnboardingTour` drives a guided tour over your actual UI: each step targets\na CSS selector and highlights that element with a popover and dimmed\nbackdrop, built on `driver.js`. It renders no visible markup of its own —\nmount it anywhere and control it with `run`. Use it for first-run product\ntours or feature announcements that need to point at specific buttons or\npanels rather than show a generic modal.\n\nToggle `run` to `true` to start the tour; flipping it back to `false` tears it\ndown. `onClose` fires when the user finishes or dismisses it.\n\n## Example\n\n```tsx\nimport { OnboardingTour } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction ProductTour() {\n  const [run, setRun] = useState(false);\n  return (\n    <>\n      <button onClick={() => setRun(true)}>Show me around</button>\n      <OnboardingTour\n        run={run}\n        onClose={() => setRun(false)}\n        steps={[\n          {\n            element: '#sidebar',\n            popover: { title: 'Navigation', description: 'Switch workspaces here.' },\n          },\n          {\n            element: '#invite-button',\n            popover: { title: 'Invite teammates', description: 'Add people to your team.' },\n          },\n        ]}\n      />\n    </>\n  );\n}\n```"
+   "markdown": "`OnboardingTour` drives a guided tour over your actual UI: each step targets\na CSS selector and highlights that element with a popover and dimmed\nbackdrop, built on `driver.js`. It renders no visible markup of its own —\nmount it anywhere and control it with `run`. Use it for first-run product\ntours or feature announcements that need to point at specific buttons or\npanels rather than show a generic modal.\n\nToggle `run` to `true` to start the tour; flipping it back to `false` tears it\ndown. `onClose` fires when the user finishes or dismisses it.\n\n## Example\n\n```tsx\nimport { OnboardingTour } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction ProductTour() {\n  const [run, setRun] = useState(false);\n  return (\n    <>\n      <button onClick={() => setRun(true)}>Show me around</button>\n      <OnboardingTour\n        run={run}\n        onClose={() => setRun(false)}\n        steps={[\n          {\n            element: '#sidebar',\n            popover: { title: 'Navigation', description: 'Switch workspaces here.' },\n          },\n          {\n            element: '#invite-button',\n            popover: { title: 'Invite teammates', description: 'Add people to your team.' },\n          },\n        ]}\n      />\n    </>\n  );\n}\n```\n\n## Keyboard\n\n| Key      | What it does                                                       |\n| -------- | ------------------------------------------------------------------ |\n| `Tab`    | Moves between the buttons of the step and the highlighted element. |\n| `→`, `←` | Next and previous step.                                            |\n| `Escape` | Ends the tour. Focus goes back to where it was.                    |"
   },
   "components/orgchart": {
    "title": "OrgChart",
@@ -15270,7 +15277,7 @@
    "title": "ResizablePanels",
    "description": "Drag-to-resize split layout in a horizontal or vertical direction.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/resizablepanels",
-   "markdown": "`ResizablePanels` is the container for a split layout the user can resize by\ndragging. Set `direction` to `'horizontal'` or `'vertical'`, then nest\n[`Panel`](https://officina-ui-docs.vercel.app/docs/components/panel) regions separated by a\n[`PanelHandle`](https://officina-ui-docs.vercel.app/docs/components/panelhandle). Pass an `autoSaveId` to persist\nthe user's chosen sizes across reloads. Use it for editor split views, sidebars,\nand dashboards. Built on `react-resizable-panels`.\n\n## Example\n\n```tsx\nimport { ResizablePanels, Panel, PanelHandle } from '@officina/ui';\n\n<ResizablePanels direction=\"horizontal\" autoSaveId=\"editor\">\n  <Panel defaultSize=\"30%\">Sidebar</Panel>\n  <PanelHandle />\n  <Panel>Editor</Panel>\n</ResizablePanels>;\n```"
+   "markdown": "`ResizablePanels` is the container for a split layout the user can resize by\ndragging. Set `direction` to `'horizontal'` or `'vertical'`, then nest\n[`Panel`](https://officina-ui-docs.vercel.app/docs/components/panel) regions separated by a\n[`PanelHandle`](https://officina-ui-docs.vercel.app/docs/components/panelhandle). Pass an `autoSaveId` to persist\nthe user's chosen sizes across reloads. Use it for editor split views, sidebars,\nand dashboards. Built on `react-resizable-panels`.\n\n## Example\n\n```tsx\nimport { ResizablePanels, Panel, PanelHandle } from '@officina/ui';\n\n<ResizablePanels direction=\"horizontal\" autoSaveId=\"editor\">\n  <Panel defaultSize=\"30%\">Sidebar</Panel>\n  <PanelHandle />\n  <Panel>Editor</Panel>\n</ResizablePanels>;\n```\n\n## Keyboard\n\n| Key        | What it does         |\n| ---------- | -------------------- |\n| `Tab`      | Moves to the handle. |\n| Arrow keys | Resize the panels.   |"
   },
   "components/ripple": {
    "title": "Ripple",
@@ -15360,7 +15367,7 @@
    "title": "SignaturePad",
    "description": "Canvas where users draw a signature, emitted as a PNG data URL on every stroke.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/signaturepad",
-   "markdown": "`SignaturePad` is a pointer-driven canvas for capturing a hand-drawn signature\nor sketch. As the user draws, `onChange` fires with the current canvas content\nas a PNG data URL, which you can store or submit. A clear button resets the\ncanvas; relabel it with `clearLabel`.\n\n## Example\n\n```tsx\nimport { SignaturePad } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction ConsentSignature() {\n  const [signature, setSignature] = useState('');\n  return <SignaturePad onChange={setSignature} clearLabel=\"Reset\" />;\n}\n```"
+   "markdown": "`SignaturePad` is a pointer-driven canvas for capturing a hand-drawn signature\nor sketch. As the user draws, `onChange` fires with the current canvas content\nas a PNG data URL, which you can store or submit. A clear button resets the\ncanvas; relabel it with `clearLabel`.\n\n## Example\n\n```tsx\nimport { SignaturePad } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction ConsentSignature() {\n  const [signature, setSignature] = useState('');\n  return <SignaturePad onChange={setSignature} clearLabel=\"Reset\" />;\n}\n```\n\n## Keyboard\n\n| Key   | What it does                                                   |\n| ----- | -------------------------------------------------------------- |\n| `Tab` | Moves to the field for a typed name, then to the clear button. |\n\nDrawing needs a mouse, a finger or a pen. People who cannot draw type their name, which\nbecomes the picture."
   },
   "components/skeleton": {
    "title": "Skeleton",
@@ -15384,7 +15391,7 @@
    "title": "SortableList",
    "description": "Vertically reorderable list where each item has a drag handle.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/sortablelist",
-   "markdown": "`SortableList` renders a list whose items can be reordered by dragging a grip\nhandle (powered by dnd-kit). State is controlled: pass `items` (each needs a\nstable `id`) and an `onChange` callback that receives the reordered array when a\ndrag ends. Supply your own item UI via `renderItem`. Use it for ranked lists,\nreorderable form fields, or priority queues.\n\n## Example\n\n```tsx\nimport { SortableList } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Priorities() {\n  const [items, setItems] = useState([\n    { id: 'a', label: 'Inbox' },\n    { id: 'b', label: 'Review' },\n    { id: 'c', label: 'Ship' },\n  ]);\n  return <SortableList items={items} onChange={setItems} renderItem={(item) => item.label} />;\n}\n```"
+   "markdown": "`SortableList` renders a list whose items can be reordered by dragging a grip\nhandle (powered by dnd-kit). State is controlled: pass `items` (each needs a\nstable `id`) and an `onChange` callback that receives the reordered array when a\ndrag ends. Supply your own item UI via `renderItem`. Use it for ranked lists,\nreorderable form fields, or priority queues.\n\n## Example\n\n```tsx\nimport { SortableList } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Priorities() {\n  const [items, setItems] = useState([\n    { id: 'a', label: 'Inbox' },\n    { id: 'b', label: 'Review' },\n    { id: 'c', label: 'Ship' },\n  ]);\n  return <SortableList items={items} onChange={setItems} renderItem={(item) => item.label} />;\n}\n```\n\n## Keyboard\n\n| Key              | What it does                               |\n| ---------------- | ------------------------------------------ |\n| `Enter`, `Space` | On a handle, pick up the item, or drop it. |\n| `↑`, `↓`         | Move the item.                             |\n| `Escape`         | Puts the item back.                        |"
   },
   "components/sparkline": {
    "title": "Sparkline",
@@ -15396,7 +15403,7 @@
    "title": "SpeedDial",
    "description": "A floating trigger that expands to reveal a stack of quick actions.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/speeddial",
-   "markdown": "`SpeedDial` is a round trigger that fans out a short list of `actions` when\nopened, each with an optional `icon` and its own `onClick`. Selecting an action\nruns it and closes the dial. Use it to surface two to four related shortcuts\nfrom a single floating affordance; set `ariaLabel` to name the trigger and\noptionally override its `icon`.\n\n## Example\n\n```tsx\nimport { SpeedDial } from '@officina/ui';\nimport { FileText, Image, Link } from 'lucide-react';\n\n<SpeedDial\n  ariaLabel=\"Add content\"\n  actions={[\n    { label: 'Document', icon: <FileText />, onClick: addDoc },\n    { label: 'Image', icon: <Image />, onClick: addImage },\n    { label: 'Link', icon: <Link />, onClick: addLink },\n  ]}\n/>;\n```"
+   "markdown": "`SpeedDial` is a round trigger that fans out a short list of `actions` when\nopened, each with an optional `icon` and its own `onClick`. Selecting an action\nruns it and closes the dial. Use it to surface two to four related shortcuts\nfrom a single floating affordance; set `ariaLabel` to name the trigger and\noptionally override its `icon`.\n\n## Example\n\n```tsx\nimport { SpeedDial } from '@officina/ui';\nimport { FileText, Image, Link } from 'lucide-react';\n\n<SpeedDial\n  ariaLabel=\"Add content\"\n  actions={[\n    { label: 'Document', icon: <FileText />, onClick: addDoc },\n    { label: 'Image', icon: <Image />, onClick: addImage },\n    { label: 'Link', icon: <Link />, onClick: addLink },\n  ]}\n/>;\n```\n\n## Keyboard\n\n| Key              | What it does                                               |\n| ---------------- | ---------------------------------------------------------- |\n| `Enter`, `Space` | On the button, show the actions and move to the first one. |\n| `↑`, `↓`         | Move between the actions.                                  |\n| `Home`, `End`    | Move to the first or last action.                          |\n| A letter         | Moves to the next action that starts with it.              |\n| `Escape`         | Hides the actions. Focus goes back to the button.          |"
   },
   "components/spinner": {
    "title": "Spinner",
@@ -15612,7 +15619,7 @@
    "title": "Window",
    "description": "Draggable, resizable, non-modal floating window for multi-pane workspaces.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/window",
-   "markdown": "`Window` is a portaled, non-modal floating panel you can drag by its title bar\nand resize from the corner — for tool palettes, pop-out panels, and multi-window\ndashboards. The page behind stays interactive (`aria-modal=\"false\"`).\nDouble-click the title bar or use the maximize control to toggle fullscreen, and\npress `Escape` to close. Controlled via `open`/`onClose`; tune `initialPosition`,\n`initialSize`, `resizable`, and `maximizable`.\n\n## Example\n\n```tsx\nimport { Window } from '@officina/ui';\n\n<Window\n  open={open}\n  onClose={() => setOpen(false)}\n  title=\"Inspector\"\n  initialSize={{ width: 480, height: 360 }}\n>\n  {/* panel content */}\n</Window>;\n```"
+   "markdown": "`Window` is a portaled, non-modal floating panel you can drag by its title bar\nand resize from the corner — for tool palettes, pop-out panels, and multi-window\ndashboards. The page behind stays interactive (`aria-modal=\"false\"`).\nDouble-click the title bar or use the maximize control to toggle fullscreen, and\npress `Escape` to close. Controlled via `open`/`onClose`; tune `initialPosition`,\n`initialSize`, `resizable`, and `maximizable`.\n\n## Example\n\n```tsx\nimport { Window } from '@officina/ui';\n\n<Window\n  open={open}\n  onClose={() => setOpen(false)}\n  title=\"Inspector\"\n  initialSize={{ width: 480, height: 360 }}\n>\n  {/* panel content */}\n</Window>;\n```\n\n## Keyboard\n\n| Key        | What it does                                                                                |\n| ---------- | ------------------------------------------------------------------------------------------- |\n| `Tab`      | Moves through the window, and out of it: the page behind it can still be used.              |\n| Arrow keys | On the move button or the corner, move or resize the window. With `Shift`, in larger steps. |\n| `Escape`   | Closes the window. Focus goes back to where it was.                                         |"
   },
   "components/wizard": {
    "title": "Wizard",

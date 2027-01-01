@@ -1,5 +1,7 @@
 import type { CSSProperties, ComponentProps, ReactNode } from 'react';
 
+import { useMessages } from '@lib/i18n/context';
+import { resizablePanelsText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { GripVertical } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
@@ -103,8 +105,10 @@ export function ResizablePanels({
 }
 
 export function PanelHandle(props: ComponentProps<typeof PanelResizeHandle>) {
+  const t = useMessages('resizablePanels', resizablePanelsText);
   return (
     <PanelResizeHandle
+      aria-label={props['aria-labelledby'] ? undefined : t.handle}
       {...props}
       className={cn(
         'oui:group oui:relative oui:flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-sm oui:bg-[var(--color-bg-muted)] oui:select-none',
