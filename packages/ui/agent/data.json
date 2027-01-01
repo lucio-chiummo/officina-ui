@@ -2388,17 +2388,18 @@
      "type": "ReactNode",
      "required": true,
      "defaultValue": null,
-     "description": "Target region that opens the menu on right-click."
+     "description": "Target region that opens the menu on right-click. Put something that can have focus in it,\nsuch as a button or a link, so that the menu key and Shift+F10 open it too."
     },
     {
      "name": "items",
      "type": "ContextMenuItem[]",
      "required": true,
      "defaultValue": null,
-     "description": "Menu entries, including separators and nested items."
+     "description": "Menu entries."
     }
    ],
    "otherProps": [
+    "aria-label",
     "className"
    ]
   },
@@ -10006,6 +10007,9 @@
      "defaultValue": null,
      "description": "Actions collapsed into an overflow menu."
     }
+   ],
+   "otherProps": [
+    "aria-label"
    ]
   },
   "ToolCall": {
@@ -10260,6 +10264,7 @@
     }
    ],
    "otherProps": [
+    "aria-label",
     "className"
    ]
   },
@@ -13868,7 +13873,7 @@
    "title": "ContextMenu",
    "description": "Right-click menu that opens at the cursor over a target region.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/contextmenu",
-   "markdown": "`ContextMenu` wraps a region and opens a `role=\"menu\"` at the cursor on\nright-click. Pass `items` as a flat list of entries — each with a `label` and\noptional `icon`, `disabled`, `danger`, and `onClick`. The menu stays within the\nviewport and closes on `Escape` or an outside click. Use it for per-row or\nper-element actions where a right-click is the natural gesture.\n\n## Example\n\n```tsx\nimport { ContextMenu } from '@officina/ui';\n\n<ContextMenu\n  items={[\n    { label: 'Rename', onClick: () => rename(id) },\n    { label: 'Delete', danger: true, onClick: () => remove(id) },\n  ]}\n>\n  <div className=\"rounded border p-4\">Right-click this card</div>\n</ContextMenu>;\n```"
+   "markdown": "`ContextMenu` wraps a region and opens a `role=\"menu\"` at the cursor on\nright-click. Pass `items` as a flat list of entries — each with a `label` and\noptional `icon`, `disabled`, `danger`, and `onClick`. The menu stays within the\nviewport and closes on `Escape` or an outside click. Use it for per-row or\nper-element actions where a right-click is the natural gesture.\n\nThe menu key and Shift+F10 open it from whatever has focus in the region, so put a\nbutton or a link in it. Touch screens and some keyboards have neither: offer the same\nactions somewhere else too, for example in a [Dropdown](https://officina-ui-docs.vercel.app/docs/components/dropdown).\n\n## Example\n\n```tsx\nimport { ContextMenu } from '@officina/ui';\n\n<ContextMenu\n  items={[\n    { label: 'Rename', onClick: () => rename(id) },\n    { label: 'Delete', danger: true, onClick: () => remove(id) },\n  ]}\n>\n  <button type=\"button\" className=\"rounded border p-4\">\n    Right-click this card\n  </button>\n</ContextMenu>;\n```"
   },
   "components/copybutton": {
    "title": "CopyButton",
@@ -14780,7 +14785,7 @@
    "title": "Toolbar",
    "description": "A horizontal action bar that renders divided control groups with an optional overflow menu.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/toolbar",
-   "markdown": "`Toolbar` arranges controls into `groups` — each inner array is a cluster, and a\nvertical separator is drawn between clusters. It scrolls horizontally when space\nis tight and exposes `role=\"toolbar\"`. Pass `overflow` (a list of `Dropdown`\nsections) to fold lower-priority actions behind a trailing overflow menu. Use it\nfor editor and view controls where related buttons should read as one bar.\n\n## Example\n\n```tsx\nimport { Toolbar, IconButton } from '@officina/ui';\nimport { Bold, Italic, AlignLeft, AlignCenter } from 'lucide-react';\n\n<Toolbar\n  groups={[\n    [\n      <IconButton key=\"b\" icon={<Bold />} aria-label=\"Bold\" variant=\"ghost\" />,\n      <IconButton key=\"i\" icon={<Italic />} aria-label=\"Italic\" variant=\"ghost\" />,\n    ],\n    [\n      <IconButton key=\"l\" icon={<AlignLeft />} aria-label=\"Align left\" variant=\"ghost\" />,\n      <IconButton key=\"c\" icon={<AlignCenter />} aria-label=\"Align center\" variant=\"ghost\" />,\n    ],\n  ]}\n/>;\n```"
+   "markdown": "`Toolbar` arranges controls into `groups` — each inner array is a cluster, and a\nvertical separator is drawn between clusters. It scrolls horizontally when space\nis tight and exposes `role=\"toolbar\"`. Pass `overflow` (a list of `Dropdown`\nsections) to fold lower-priority actions behind a trailing overflow menu. Use it\nfor editor and view controls where related buttons should read as one bar.\n\nThe left and right arrow keys move between its buttons. Name it with `aria-label`.\n\n## Example\n\n```tsx\nimport { Toolbar, IconButton } from '@officina/ui';\nimport { Bold, Italic, AlignLeft, AlignCenter } from 'lucide-react';\n\n<Toolbar\n  aria-label=\"Text formatting\"\n  groups={[\n    [\n      <IconButton key=\"b\" icon={<Bold />} aria-label=\"Bold\" variant=\"ghost\" />,\n      <IconButton key=\"i\" icon={<Italic />} aria-label=\"Italic\" variant=\"ghost\" />,\n    ],\n    [\n      <IconButton key=\"l\" icon={<AlignLeft />} aria-label=\"Align left\" variant=\"ghost\" />,\n      <IconButton key=\"c\" icon={<AlignCenter />} aria-label=\"Align center\" variant=\"ghost\" />,\n    ],\n  ]}\n/>;\n```"
   },
   "components/tooltip": {
    "title": "Tooltip",
@@ -14816,7 +14821,7 @@
    "title": "TreeView",
    "description": "Expandable/collapsible hierarchical list for nested data like folders or org units.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/treeview",
-   "markdown": "`TreeView` renders nested data — file trees, category hierarchies, permission\ngroups — as an expandable list. Each node can carry its own `children`,\nrecursing to any depth; nodes without children render without a disclosure\narrow. Use `defaultExpandedIds` to open specific branches on first render, and\n`onSelect` to react to clicks on any node (parent or leaf).\n\nFor a tree rendered as a `<select>`-style dropdown rather than an inline\nlist, see `DropDownTree` instead.\n\n## Example\n\n```tsx\nimport { TreeView } from '@officina/ui';\n\n<TreeView\n  nodes={[\n    {\n      id: 'engineering',\n      label: 'Engineering',\n      children: [\n        { id: 'frontend', label: 'Frontend' },\n        { id: 'backend', label: 'Backend' },\n      ],\n    },\n    { id: 'design', label: 'Design' },\n  ]}\n  defaultExpandedIds={['engineering']}\n  onSelect={(id) => console.log('selected', id)}\n/>;\n```"
+   "markdown": "`TreeView` renders nested data — file trees, category hierarchies, permission\ngroups — as an expandable list. Each node can carry its own `children`,\nrecursing to any depth; nodes without children render without a disclosure\narrow. Use `defaultExpandedIds` to open specific branches on first render, and\n`onSelect` to react to clicks on any node (parent or leaf).\n\nThe tree is one tab stop. The arrow keys move between nodes, and open and close\nbranches. Typing a letter jumps to the next node that starts with it. Give the tree an\n`aria-label` unless a heading right above it says what it is.\n\nFor a tree rendered as a `<select>`-style dropdown rather than an inline\nlist, see `DropDownTree` instead.\n\n## Example\n\n```tsx\nimport { TreeView } from '@officina/ui';\n\n<TreeView\n  aria-label=\"Teams\"\n  nodes={[\n    {\n      id: 'engineering',\n      label: 'Engineering',\n      children: [\n        { id: 'frontend', label: 'Frontend' },\n        { id: 'backend', label: 'Backend' },\n      ],\n    },\n    { id: 'design', label: 'Design' },\n  ]}\n  defaultExpandedIds={['engineering']}\n  onSelect={(id) => console.log('selected', id)}\n/>;\n```"
   },
   "components/typography": {
    "title": "Typography",

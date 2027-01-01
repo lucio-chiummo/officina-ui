@@ -12,6 +12,8 @@ is tight and exposes `role="toolbar"`. Pass `overflow` (a list of `Dropdown`
 sections) to fold lower-priority actions behind a trailing overflow menu. Use it
 for editor and view controls where related buttons should read as one bar.
 
+The left and right arrow keys move between its buttons. Name it with `aria-label`.
+
 ## Example
 
 <Demo>
@@ -23,6 +25,7 @@ import { Toolbar, IconButton } from '@officina/ui';
 import { Bold, Italic, AlignLeft, AlignCenter } from 'lucide-react';
 
 <Toolbar
+  aria-label="Text formatting"
   groups={[
     [
       <IconButton key="b" icon={<Bold />} aria-label="Bold" variant="ghost" />,

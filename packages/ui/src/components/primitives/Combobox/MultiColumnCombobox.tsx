@@ -109,7 +109,11 @@ export function MultiColumnCombobox({
           type="text"
           role="combobox"
           aria-expanded={open}
-          aria-controls={`${id}-grid`}
+          aria-haspopup="grid"
+          aria-controls={open ? `${id}-grid` : undefined}
+          aria-activedescendant={
+            open && filtered[activeIndex] ? `${id}-row-${activeIndex}` : undefined
+          }
           aria-autocomplete="list"
           value={inputValue}
           placeholder={selected ? (selected[display] ?? placeholder) : placeholder}
@@ -163,13 +167,13 @@ export function MultiColumnCombobox({
       </div>
 
       {open ? (
-        <div
-          id={`${id}-grid`}
-          role="grid"
-          aria-label={label ?? t.options}
-          className="oui:absolute oui:start-0 oui:end-0 oui:top-full oui:z-30 oui:mt-1 oui:max-h-72 oui:overflow-auto oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-md)]"
-        >
-          <table className="oui:w-full oui:border-collapse oui:text-sm">
+        <div className="oui:absolute oui:start-0 oui:end-0 oui:top-full oui:z-30 oui:mt-1 oui:max-h-72 oui:overflow-auto oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-md)]">
+          <table
+            id={`${id}-grid`}
+            role="grid"
+            aria-label={label ?? t.options}
+            className="oui:w-full oui:border-collapse oui:text-sm"
+          >
             <thead className="oui:sticky oui:top-0 oui:bg-[var(--color-bg-subtle)]">
               <tr>
                 {columns.map((column) => (
@@ -198,6 +202,7 @@ export function MultiColumnCombobox({
                 filtered.map((item, index) => (
                   <tr
                     key={item.id}
+                    id={`${id}-row-${index}`}
                     aria-selected={item.id === value}
                     onClick={() => {
                       commit(item);

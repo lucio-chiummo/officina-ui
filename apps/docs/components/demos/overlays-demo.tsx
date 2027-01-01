@@ -156,9 +156,12 @@ export function ContextMenuDemo() {
         { label: 'Delete', icon: <Trash2 className="size-4" />, danger: true },
       ]}
     >
-      <div className="border-fd-border rounded-md border border-dashed p-6 text-sm">
+      <button
+        type="button"
+        className="border-fd-border rounded-md border border-dashed p-6 text-sm"
+      >
         Right click here
-      </div>
+      </button>
     </ContextMenu>
   );
 }

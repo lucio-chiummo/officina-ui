@@ -58,12 +58,12 @@ describe('SavedViews', () => {
 
     const raw = localStorage.getItem('officina.filters.views.f');
     expect(raw).toContain('Ali accounts');
-    expect(screen.getByRole('tab', { name: 'Ali accounts', selected: true })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Ali accounts', pressed: true })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /clear all/i }));
     expect(screen.queryByRole('button', { name: /remove filter: name contains ali/i })).toBeNull();
 
-    await user.click(screen.getByRole('tab', { name: 'Ali accounts' }));
+    await user.click(screen.getByRole('button', { name: 'Ali accounts' }));
     expect(
       screen.getByRole('button', { name: /remove filter: name contains ali/i }),
     ).toBeInTheDocument();

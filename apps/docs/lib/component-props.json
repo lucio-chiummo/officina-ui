@@ -2079,14 +2079,14 @@
         "type": "ReactNode",
         "required": true,
         "defaultValue": null,
-        "description": "Target region that opens the menu on right-click."
+        "description": "Target region that opens the menu on right-click. Put something that can have focus in it,\nsuch as a button or a link, so that the menu key and Shift+F10 open it too."
       },
       {
         "name": "items",
         "type": "ContextMenuItem[]",
         "required": true,
         "defaultValue": null,
-        "description": "Menu entries, including separators and nested items."
+        "description": "Menu entries."
       }
     ]
   },

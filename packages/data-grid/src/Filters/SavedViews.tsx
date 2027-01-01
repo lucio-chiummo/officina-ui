@@ -252,13 +252,12 @@ function ContextSavedViews({
   return (
     <div className={cn('oui:space-y-2', className)}>
       {pinnedViews.length > 0 ? (
-        <div role="tablist" aria-label={t.pinned} className="oui:flex oui:flex-wrap oui:gap-1.5">
+        <div role="group" aria-label={t.pinned} className="oui:flex oui:flex-wrap oui:gap-1.5">
           {pinnedViews.map((view) => (
             <button
               key={view.id}
               type="button"
-              role="tab"
-              aria-selected={view.id === activeViewId}
+              aria-pressed={view.id === activeViewId}
               onClick={() => {
                 filters.setState(view.state);
                 setActiveViewId(view.id);

@@ -79,6 +79,6 @@ describe('keyboard focus indicators', () => {
 
   it('TreeView nodes', () => {
     render(<TreeView nodes={[{ id: 'root', label: 'Root', children: [] }]} />);
-    for (const button of screen.getAllByRole('button')) expectFocusIndicator(button);
+    for (const button of screen.getAllByRole('treeitem')) expectFocusIndicator(button);
   });
 });

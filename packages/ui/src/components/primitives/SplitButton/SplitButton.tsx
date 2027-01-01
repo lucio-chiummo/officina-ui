@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react';
+
 import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
 import { Button, type ButtonProps } from '@primitives/Button';
+import { Dropdown } from '@primitives/Dropdown';
 import { ChevronDown } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
 
 export interface SplitButtonAction {
   label: string;
@@ -26,7 +28,6 @@ export function SplitButton({
   ...props
 }: SplitButtonProps) {
   const t = useMessages('common', commonText);
-  const [open, setOpen] = useState(false);
   return (
     <div className="oui:relative oui:inline-flex">
       <Button
@@ -38,38 +39,27 @@ export function SplitButton({
       >
         {label}
       </Button>
-      <Button
-        variant={variant}
-        size={size === 'lg' ? 'lg' : 'md'}
-        aria-label={t.moreActions}
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
-        className="oui:rounded-s-none oui:border-s-white/20 oui:px-2"
-      >
-        <ChevronDown className="oui:size-4" aria-hidden />
-      </Button>
-      {open ? (
-        <div
-          role="menu"
-          className="oui:absolute oui:end-0 oui:top-full oui:z-20 oui:mt-1 oui:min-w-44 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-lg)]"
-        >
-          {actions.map((action) => (
-            <button
-              key={action.label}
-              type="button"
-              role="menuitem"
-              disabled={action.disabled}
-              onClick={() => {
-                action.onSelect();
-                setOpen(false);
-              }}
-              className="oui:block oui:w-full oui:rounded oui:px-3 oui:py-2 oui:text-start oui:text-sm oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-50"
-            >
-              {action.label}
-            </button>
-          ))}
-        </div>
-      ) : null}
+      <Dropdown
+        trigger={
+          <Button
+            variant={variant}
+            size={size === 'lg' ? 'lg' : 'md'}
+            aria-label={t.moreActions}
+            className="oui:rounded-s-none oui:border-s-white/20 oui:px-2"
+          >
+            <ChevronDown className="oui:size-4" aria-hidden />
+          </Button>
+        }
+        sections={[
+          {
+            items: actions.map(({ label: name, onSelect, disabled }) => ({
+              label: name,
+              onClick: onSelect,
+              ...(disabled === undefined ? {} : { disabled }),
+            })),
+          },
+        ]}
+      />
     </div>
   );
 }

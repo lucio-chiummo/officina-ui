@@ -260,6 +260,7 @@ export function ScrollSpyDemo() {
 export function TreeViewDemo() {
   return (
     <TreeView
+      aria-label="Components"
       defaultExpandedIds={['forms', 'overlays']}
       nodes={[
         {
