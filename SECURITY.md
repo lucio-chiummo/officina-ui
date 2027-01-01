@@ -2,11 +2,13 @@
 
 ## Report a vulnerability
 
-Report it privately through GitHub: **Security → Report a vulnerability** on
-this repository. Do not open a public issue.
+Please do not open a public GitHub issue. Report it privately via
+[GitHub Security Advisories](https://github.com/lucio-chiummo/officina-ui/security/advisories/new)
+or by emailing l.chiummo.dev@gmail.com. Include:
 
-Include the package and version, what an attacker can do, and the steps or code
-that show it.
+- The package and version, and what an attacker can do
+- Steps to reproduce or a proof of concept
+- Any suggested remediation, if known
 
 ## What to expect
 
