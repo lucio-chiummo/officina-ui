@@ -674,6 +674,8 @@
       "aspect",
       "cropLabel",
       "onCrop",
+      "onError",
+      "outputType",
       "src"
     ],
     "ImageLightbox": [

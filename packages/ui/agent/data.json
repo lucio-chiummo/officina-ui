@@ -2406,7 +2406,7 @@
   "DataGrid": {
    "name": "DataGrid",
    "import": "@officina/data-grid",
-   "description": "Spreadsheet-style data grid with sortable columns, double-click inline cell editing, and sticky headers.",
+   "description": "Spreadsheet-style data grid with sortable columns, inline cell editing, and sticky headers.",
    "status": "beta",
    "page": "components/datagrid",
    "props": [
@@ -2436,7 +2436,7 @@
      "type": "string[]",
      "required": false,
      "defaultValue": null,
-     "description": "Column accessorKey/id values that allow double-click inline editing."
+     "description": "Column accessorKey/id values that can be edited in place, with a double click, or Enter or F2 on\nthe focused cell."
     },
     {
      "name": "filters",
@@ -2457,7 +2457,7 @@
      "type": "(rowIndex: number, columnId: string, value: string) => void",
      "required": false,
      "defaultValue": null,
-     "description": "Called when an editable cell is committed."
+     "description": "Called when an editable cell is committed. `rowIndex` is the row's index in `data`."
     },
     {
      "name": "pageSize",
@@ -13507,9 +13507,9 @@
   },
   "components/datagrid": {
    "title": "DataGrid",
-   "description": "Spreadsheet-style data grid with sortable columns, double-click inline cell editing, and sticky headers.",
+   "description": "Spreadsheet-style data grid with sortable columns, inline cell editing, and sticky headers.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/datagrid",
-   "markdown": "`DataGrid` is the spreadsheet-style cousin of `DataTable`. It is also built on\nTanStack Table and takes `data` plus `columns`, but its focus is in-place\nediting: mark columns in `editableColumns` and users can double-click a cell to\nedit it, committing with `Enter` (and `Escape` to cancel) through\n`onCellChange`. It adds a sticky header (`stickyHeader`), sortable columns, and\noptional pagination. Choose `DataGrid` when users edit values directly in the\ntable; choose `DataTable` for read-heavy lists with selection and export.\n\n## Example\n\n```tsx\nimport { DataGrid } from '@officina/data-grid';\nimport type { ColumnDef } from '@tanstack/react-table';\n\ntype Row = { sku: string; price: number };\n\nconst columns: ColumnDef<Row>[] = [\n  { accessorKey: 'sku', header: 'SKU' },\n  { accessorKey: 'price', header: 'Price' },\n];\n\nfunction PriceGrid({ rows }: { rows: Row[] }) {\n  return (\n    <DataGrid\n      data={rows}\n      columns={columns}\n      editableColumns={['price']}\n      stickyHeader\n      onCellChange={(rowIndex, columnId, value) => console.log(rowIndex, columnId, value)}\n    />\n  );\n}\n```"
+   "markdown": "`DataGrid` is the spreadsheet-style cousin of `DataTable`. It is also built on\nTanStack Table and takes `data` plus `columns`, but its focus is in-place\nediting: mark columns in `editableColumns` and users can double-click a cell to\nedit it, or press `Enter` or `F2` on it. `Enter` commits through `onCellChange`,\nwhose row index refers to your `data`, and `Escape` cancels. It adds a sticky header (`stickyHeader`), sortable columns, and\noptional pagination. Choose `DataGrid` when users edit values directly in the\ntable; choose `DataTable` for read-heavy lists with selection and export.\n\n## Example\n\n```tsx\nimport { DataGrid } from '@officina/data-grid';\nimport type { ColumnDef } from '@tanstack/react-table';\n\ntype Row = { sku: string; price: number };\n\nconst columns: ColumnDef<Row>[] = [\n  { accessorKey: 'sku', header: 'SKU' },\n  { accessorKey: 'price', header: 'Price' },\n];\n\nfunction PriceGrid({ rows }: { rows: Row[] }) {\n  return (\n    <DataGrid\n      data={rows}\n      columns={columns}\n      editableColumns={['price']}\n      stickyHeader\n      onCellChange={(rowIndex, columnId, value) => console.log(rowIndex, columnId, value)}\n    />\n  );\n}\n```"
   },
   "components/datatable": {
    "title": "DataTable",
@@ -14031,7 +14031,7 @@
    "title": "Popover",
    "description": "Click-triggered floating panel anchored to a trigger, with smart positioning and dismiss.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/popover",
-   "markdown": "`Popover` opens a floating panel when its `trigger` is clicked, positioned next\nto the trigger with auto-flip and collision handling. Use it for menus, filters,\nand small contextual forms. It is portaled and dismisses on `Escape` or outside\nclick. Works uncontrolled (`defaultOpen`) or controlled (`open`/`onOpenChange`);\nset `modal` to trap focus and switch to `role=\"dialog\"`. Pass a function as\nchildren to receive a `close` callback.\n\n## Example\n\n```tsx\nimport { Popover } from '@officina/ui';\n\n<Popover trigger={<button>Options</button>} side=\"bottom\" align=\"end\">\n  {({ close }) => (\n    <div className=\"p-2\">\n      <button onClick={close}>Rename</button>\n      <button onClick={close}>Delete</button>\n    </div>\n  )}\n</Popover>;\n```"
+   "markdown": "`Popover` opens a floating panel when its `trigger` is clicked, positioned next\nto the trigger with auto-flip and collision handling. Use it for filters\nand small contextual forms; for a list of actions, use\n[`Dropdown`](https://officina-ui-docs.vercel.app/docs/components/dropdown). It is portaled and dismisses on `Escape` or outside\nclick. Works uncontrolled (`defaultOpen`) or controlled (`open`/`onOpenChange`);\nset `modal` to trap focus. It is announced as a dialog named after its trigger. Pass a function as\nchildren to receive a `close` callback.\n\n## Example\n\n```tsx\nimport { Popover } from '@officina/ui';\n\n<Popover trigger={<button>Options</button>} side=\"bottom\" align=\"end\">\n  {({ close }) => (\n    <div className=\"p-2\">\n      <button onClick={close}>Rename</button>\n      <button onClick={close}>Delete</button>\n    </div>\n  )}\n</Popover>;\n```"
   },
   "components/popper": {
    "title": "Popper",

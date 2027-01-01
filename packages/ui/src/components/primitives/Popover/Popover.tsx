@@ -16,6 +16,7 @@ import {
   cloneElement,
   isValidElement,
   useEffect,
+  useId,
   useState,
   type ReactElement,
   type ReactNode,
@@ -81,6 +82,11 @@ export function Popover({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [actualOpen, onOpenChange]);
 
+  const generatedId = useId();
+  const triggerId = isValidElement<{ id?: string }>(trigger)
+    ? (trigger.props.id ?? generatedId)
+    : undefined;
+
   const floating = useFloating({
     open: actualOpen,
     onOpenChange: setOpen,
@@ -92,7 +98,8 @@ export function Popover({
   const { getReferenceProps, getFloatingProps } = useInteractions([
     useClick(floating.context),
     useDismiss(floating.context),
-    useRole(floating.context, { role: modal ? 'dialog' : 'menu' }),
+    // Not a menu: the content is free, and a menu may only contain menu items.
+    useRole(floating.context, { role: 'dialog' }),
   ]);
   const renderedTrigger = isValidElement(trigger)
     ? (() => {
@@ -101,6 +108,7 @@ export function Popover({
           trigger,
           getReferenceProps({
             ...triggerProps,
+            id: triggerId,
             ref: composeRefs(getElementRef<HTMLElement>(trigger), floating.refs.setReference),
           }),
         );
@@ -117,6 +125,8 @@ export function Popover({
               ref={floating.refs.setFloating}
               style={floating.floatingStyles}
               {...getFloatingProps({
+                // A dialog needs a name: what opened it says what it is for.
+                'aria-labelledby': triggerId,
                 className: cn(
                   'oui:z-[9998] oui:min-w-52 oui:max-w-[min(24rem,calc(100vw-1rem))] oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)]',
                   'oui:bg-[var(--color-bg-base)] oui:p-3.5 oui:text-sm oui:text-[var(--color-fg-base)] oui:shadow-[var(--shadow-xl)] oui:outline-none oui:focus:outline-none oui:focus-visible:outline-none',

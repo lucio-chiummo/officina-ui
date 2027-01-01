@@ -81,6 +81,10 @@ export function DateRangePicker({
       ) : null}
       <DayPicker
         mode="range"
+        // In the popover, focus starts on the selected day, or today.
+        // eslint-disable-next-line jsx-a11y/no-autofocus -- the user just opened the calendar
+        autoFocus={!inline}
+        defaultMonth={value.from}
         resetOnSelect
         selected={value}
         onSelect={(range) => {

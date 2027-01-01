@@ -22,7 +22,7 @@ export function FormDemo() {
   return (
     <Form form={form} onSubmit={() => {}} className="grid w-full gap-3">
       <Field name="workspace" label="Workspace" hint="RHF-backed field wrapper">
-        <Input {...form.register('workspace')} />
+        <Input {...form.register('workspace', { required: 'Enter a name.' })} />
       </Field>
       <Field name="plan" label="Plan">
         <Select {...form.register('plan')}>

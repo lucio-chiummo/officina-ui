@@ -106,24 +106,36 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
           }
           className="oui:w-[min(360px,94vw)] oui:p-3"
         >
-          {props.mode === 'range' ? (
-            <DayPicker
-              mode="range"
-              selected={props.value}
-              onSelect={props.onChange}
-              numberOfMonths={2}
-              classNames={dayPickerClassNames}
-              {...(locale ? { locale } : {})}
-            />
-          ) : (
-            <DayPicker
-              mode="single"
-              selected={props.value}
-              onSelect={props.onChange}
-              classNames={dayPickerClassNames}
-              {...(locale ? { locale } : {})}
-            />
-          )}
+          {({ close }) =>
+            props.mode === 'range' ? (
+              <DayPicker
+                mode="range"
+                // Focus starts on the selected day, or today: the popover would take the first button.
+                // eslint-disable-next-line jsx-a11y/no-autofocus -- the user just opened the calendar
+                autoFocus
+                defaultMonth={props.value?.from}
+                selected={props.value}
+                onSelect={props.onChange}
+                numberOfMonths={2}
+                classNames={dayPickerClassNames}
+                {...(locale ? { locale } : {})}
+              />
+            ) : (
+              <DayPicker
+                mode="single"
+                // eslint-disable-next-line jsx-a11y/no-autofocus -- the user just opened the calendar
+                autoFocus
+                defaultMonth={props.value}
+                selected={props.value}
+                onSelect={(date) => {
+                  props.onChange(date);
+                  close();
+                }}
+                classNames={dayPickerClassNames}
+                {...(locale ? { locale } : {})}
+              />
+            )
+          }
         </Popover>
       </div>
     );

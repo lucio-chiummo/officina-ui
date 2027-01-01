@@ -2118,7 +2118,7 @@
         "type": "string[]",
         "required": false,
         "defaultValue": null,
-        "description": "Column accessorKey/id values that allow double-click inline editing."
+        "description": "Column accessorKey/id values that can be edited in place, with a double click, or Enter or F2 on\nthe focused cell."
       },
       {
         "name": "filters",
@@ -2139,7 +2139,7 @@
         "type": "(rowIndex: number, columnId: string, value: string) => void",
         "required": false,
         "defaultValue": null,
-        "description": "Called when an editable cell is committed."
+        "description": "Called when an editable cell is committed. `rowIndex` is the row's index in `data`."
       },
       {
         "name": "pageSize",

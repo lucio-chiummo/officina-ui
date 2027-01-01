@@ -16,6 +16,12 @@ const PATTERNS = [
   /^\s+([A-Z][a-z]+) <[a-z]/gm,
   // A line of text on its own inside an element
   /^\s+([A-Z][a-z]+(?: [a-z]+)+\.?)\s*$/gm,
+  // Page {page} of {total}
+  /^\s+([A-Z][a-z]+(?: [a-z]+)*) \{/gm,
+  // label ?? 'Options'
+  /\?\?\s*'([A-Z][^']+)'/g,
+  // <Spinner /> Loading…
+  /\/>\s*([A-Z][a-z]+(?: [a-z]+)*…?)\s*$/gm,
   // open ? 'Collapse' : 'Expand'
   /\?\s*'([A-Z][a-z]+(?: [a-z]+)*)'\s*:|:\s*'([A-Z][a-z]+(?: [a-z]+)*)'\}/g,
 ];

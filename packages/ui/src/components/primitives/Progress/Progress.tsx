@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { progressText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { cva, type VariantProps } from 'class-variance-authority';
 
@@ -56,6 +58,7 @@ export function Progress({
   showValue,
   className,
 }: ProgressProps) {
+  const t = useMessages('progress', progressText);
   const pct = Math.min(100, Math.max(0, (value / max) * 100));
 
   return (
@@ -79,7 +82,7 @@ export function Progress({
         aria-valuenow={value}
         aria-valuemin={0}
         aria-valuemax={max}
-        aria-label={ariaLabel ?? label ?? 'Progress'}
+        aria-label={ariaLabel ?? label ?? t.label}
         className={trackVariants({ size })}
       >
         <div className={fillVariants({ variant })} style={{ width: `${pct}%` }} />

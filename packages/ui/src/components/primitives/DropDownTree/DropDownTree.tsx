@@ -182,7 +182,7 @@ export function DropDownTree({
         }
         className="oui:max-h-72 oui:w-[min(320px,94vw)] oui:overflow-auto oui:p-1.5"
       >
-        <ul role="tree" aria-label={label ?? 'Tree options'}>
+        <ul role="tree" aria-label={label ?? common.options}>
           {nodes.map((node) => (
             <Branch
               key={node.id}

@@ -20,6 +20,9 @@ export const commonText = {
   moreActions: 'More actions',
   next: 'Next',
   noResults: 'No results',
+  options: 'Options',
+  /** Position in a table with several pages. */
+  pageOf: (page: number, total: number) => `Page ${page} of ${total}`,
   previous: 'Previous',
   remove: 'Remove',
   /** Label of a button that removes one named thing, such as a tag. */
@@ -35,6 +38,8 @@ export const actionMenuText = { label: 'Actions' };
 export const aiPromptText = {
   label: 'AI prompt',
   placeholder: 'Ask anything…',
+  generating: 'Generating…',
+  hint: 'Cmd/Ctrl + Enter to send',
   send: 'Send prompt',
   stop: 'Stop generating',
 };
@@ -227,6 +232,8 @@ export const passwordInputText = { show: 'Show password', hide: 'Hide password' 
 
 export const pinInputText = { label: 'Security code' };
 
+export const progressText = { label: 'Progress' };
+
 export const progressBarText = { loading: 'Page loading' };
 
 export const qrCodeText = { label: 'QR code' };
@@ -255,6 +262,8 @@ export const sliderText = {
   minimumOf: (label: string) => `${label} minimum`,
   maximumOf: (label: string) => `${label} maximum`,
 };
+
+export const sparklineText = { label: 'Trend' };
 
 export const sortableListText = { handle: 'Drag to reorder' };
 
@@ -327,6 +336,7 @@ export const en = {
   pagination: paginationText,
   passwordInput: passwordInputText,
   pinInput: pinInputText,
+  progress: progressText,
   progressBar: progressBarText,
   qrCode: qrCodeText,
   rating: ratingText,
@@ -334,6 +344,7 @@ export const en = {
   scrollSpy: scrollSpyText,
   slider: sliderText,
   sortableList: sortableListText,
+  sparkline: sparklineText,
   speedDial: speedDialText,
   spotlight: spotlightText,
   swatchPicker: swatchPickerText,
