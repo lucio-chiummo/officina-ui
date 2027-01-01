@@ -38,6 +38,26 @@ read the same provider.
 | `dateLocale` | [date-fns locale](https://date-fns.org/docs/I18n) for date pickers and calendars. Defaults to US English. |
 | `nonce`      | Nonce for the `<style>` tags of `Editor` and `CodeEditor`, for a strict content security policy.          |
 
+## Ready translations
+
+German and Arabic come with the library, complete:
+
+```tsx
+import { ar } from '@officina/ui/messages/ar';
+import { OfficinaProvider } from '@officina/ui/officina-provider';
+import { ar as arabicDates } from 'date-fns/locale/ar';
+
+<html lang="ar" dir="rtl">
+  <OfficinaProvider messages={ar} locale="ar" dateLocale={arabicDates}>
+    <App />
+  </OfficinaProvider>
+</html>;
+```
+
+Use `@officina/ui/messages/de` for German. Both are checked in CI: a test renders
+an app in each language and fails if any English text is left. Corrections from
+native speakers are welcome.
+
 ## What to translate
 
 `englishMessages` holds every piece of text, by group, with its English value.
