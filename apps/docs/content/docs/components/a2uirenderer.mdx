@@ -86,6 +86,65 @@ for (const error of checkA2UIMessage(surfaces, message)) agent.send(error);
 
 Without it, wrong parts are left out and the rest is shown.
 
+## Functions of the agent
+
+A button can run a function of the agent, such as a check of the stock. The agent names
+it in the `functionCall` of the button, and the user starts it with a click. While the
+agent works, the button shows that it is busy. If the function fails, or no answer comes
+in 30 seconds, a message under the button says so, and the user can try again.
+
+The agent can also run a function of the catalog: `formatNumber`, `formatCurrency` and
+`formatDate`, which write values the way the user's language does.
+
+Both need answers, so the connection gets a little longer:
+
+```tsx
+import {
+  A2UIRenderer,
+  answerA2UIMessage,
+  applyA2UIMessage,
+  type A2UISurfaces,
+} from '@officina/a2ui';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+function AgentScreens() {
+  const [surfaces, setSurfaces] = useState<A2UISurfaces>({});
+  // Several messages can come before React draws again, and each needs the newest surfaces.
+  const latest = useRef(surfaces);
+  const change = useCallback((update: (surfaces: A2UISurfaces) => A2UISurfaces) => {
+    latest.current = update(latest.current);
+    setSurfaces(latest.current);
+  }, []);
+
+  useEffect(
+    () =>
+      agent.subscribe((message) => {
+        const answer = answerA2UIMessage(latest.current, message);
+        if (answer) agent.send(answer);
+        change((s) => applyA2UIMessage(s, message));
+      }),
+    [change],
+  );
+
+  return (
+    <A2UIRenderer
+      surfaces={surfaces}
+      onSurfacesChange={change}
+      onAction={(message, metadata) => agent.send(message, metadata)}
+      onFunctionCall={(message, metadata) => agent.send(message, metadata)}
+    />
+  );
+}
+```
+
+- Call `answerA2UIMessage` before `applyA2UIMessage`, which ends the call.
+- Give it the `locale` of your `OfficinaProvider`, if you set one. Otherwise it uses the
+  language of the browser.
+- The value that the agent answers with is not shown. To change the screen, the agent
+  sends `updateDataModel` or `updateComponents`.
+- Without `onFunctionCall`, buttons that run a function of the agent are disabled.
+- Set `functionCallTimeout` if your agent needs more than 30 seconds.
+
 ## Keep agents in check
 
 Treat what an agent sends like input from a stranger: a web page or an email it read
@@ -93,6 +152,11 @@ may have told it what to send.
 
 - It can only use the catalog. There is no HTML, no scripts, no images and no styles.
 - Links open only on the domains in `linkDomains`. By default, none do.
+- Functions of the agent run only after a click, never because a screen is shown. Answers
+  that are unknown, late or sent twice are ignored.
+- The agent cannot run `openUrl`, or read what the user entered with a function: paths to
+  the data of a surface are refused. What `formatDate` returns can show the language and
+  time zone of the user.
 - Screens that are too large, or refer to themselves, are not drawn. Text longer than
   10,000 characters is cut.
 - **Actions come from the user, but the agent wrote the button.** Check on your
@@ -102,8 +166,11 @@ may have told it what to send.
 
 ## Not supported
 
-Functions that the agent runs for the screen or calls on it (`callAgentFunction`,
-`callRendererFunction`), the basic catalog of A2UI, and catalogs of your own.
+- Functions of the agent in a property, in `@checks`, or in the arguments of another
+  function. They would run without a click, and send data that the user has not sent.
+- Calls of the agent to the other functions of the catalog, and paths to the data of a
+  surface in the arguments.
+- The basic catalog of A2UI, and catalogs of your own.
 
 ## API
 

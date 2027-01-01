@@ -34,6 +34,10 @@ export type Field = {
   label: string | undefined;
   /** Whether a link may be followed. */
   isAllowedUrl: (url: string) => boolean;
+  /** Whether a button waits for a function of the agent. */
+  isWaiting: boolean;
+  /** Says that the last call of a button did not work. */
+  failure: string | undefined;
 };
 type ComponentProps<P extends Props> = { props: Resolved<P>; field: Field };
 export type Definition = {
@@ -491,14 +495,18 @@ export const components: Record<string, Definition> = {
       },
     },
     Component: ({ props, field }) => (
-      <Button
-        variant={props.variant ?? 'secondary'}
-        disabled={field.error !== undefined || !props.action}
-        aria-label={field.label}
-        onClick={props.action}
-      >
-        {props.text}
-      </Button>
+      <>
+        <Button
+          variant={props.variant ?? 'secondary'}
+          disabled={field.error !== undefined || !props.action}
+          isLoading={field.isWaiting}
+          aria-label={field.label}
+          onClick={props.action}
+        >
+          {props.text}
+        </Button>
+        <FormError>{field.failure}</FormError>
+      </>
     ),
   }),
   TextInput: define({
@@ -727,6 +735,7 @@ export function catalogDocument() {
       'Use one Stack as the root, and Cards only for content that belongs together.',
       'Bind every input to a path, and send those paths in the context of the button that submits them.',
       'Repeat the checks of the inputs on that button, so it stays disabled until they pass.',
+      'The functionCall of a button can name a function of your own. The button waits for your agentFunctionResponse but does not show its value: change the screen with updateDataModel or updateComponents.',
       'Write in the language of the user. Say what a button does, not "OK" or "Submit".',
       'Never ask for passwords, card numbers or other secrets.',
     ]
@@ -749,13 +758,13 @@ export function catalogDocument() {
     ),
     functions: Object.fromEntries(
       Object.entries(functions).map(
-        ([name, { description, returnType, args, requiresUserActivation }]) => [
+        ([name, { description, returnType, args, requiresUserActivation, allowedCallers }]) => [
           name,
           {
             type: 'object',
             description,
             returnType,
-            allowedCallers: 'rendererOnly',
+            allowedCallers: allowedCallers ?? 'rendererOnly',
             ...(requiresUserActivation && { requiresUserActivation }),
             properties: {
               '@call': { const: name },

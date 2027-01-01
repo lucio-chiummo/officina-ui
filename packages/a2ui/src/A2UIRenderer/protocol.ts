@@ -7,6 +7,17 @@ import { functions } from './functions';
 /** A component as the agent describes it. */
 export type A2UIComponent = { id: string; component: string; [property: string]: unknown };
 
+/** A function of the agent that a button called. */
+export type A2UICall = {
+  functionCallId: string;
+  /** The button. */
+  componentId: string;
+  /** When the button stops waiting, in milliseconds since 1970. */
+  until: number;
+  /** The agent said so, or did not answer in time. Shows until the user presses the button again. */
+  failed?: true;
+};
+
 export type A2UISurface = {
   id: string;
   catalogId?: string;
@@ -15,6 +26,8 @@ export type A2UISurface = {
   components: Record<string, A2UIComponent>;
   /** What the agent sent, with the changes of the user. */
   data: unknown;
+  /** Calls of buttons that wait for the agent or failed, by button. At most one for each. */
+  calls?: Record<string, A2UICall>;
 };
 /** Everything agents are showing, by surface id. Plain data, so you can store it. */
 export type A2UISurfaces = Record<string, A2UISurface>;
@@ -25,7 +38,20 @@ export type A2UIErrorMessage = {
   error: { code: string; message: string; surfaceId: string; path?: string };
 };
 
-const KINDS = ['createSurface', 'updateComponents', 'updateDataModel', 'deleteSurface'];
+/** Says that a function of the agent failed or did not answer. Send it to the agent as it is. */
+export type A2UIFunctionErrorMessage = {
+  version: '1.0';
+  error: { code: string; message: string; functionCallId: string };
+};
+
+const KINDS = [
+  'createSurface',
+  'updateComponents',
+  'updateDataModel',
+  'deleteSurface',
+  'callRendererFunction',
+  'agentFunctionResponse',
+];
 const ID = /^[\p{XID_Start}_]\p{XID_Continue}*$/u;
 
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
@@ -35,7 +61,9 @@ const text = (value: unknown) => (typeof value === 'string' ? value : '');
 const isPath = (path: unknown) => path === undefined || typeof path === 'string';
 
 /** The kind of a message and its content, if it is for this version of the protocol. */
-function open(message: unknown): { kind: string; body: Record<string, unknown> } | undefined {
+export function open(
+  message: unknown,
+): { kind: string; body: Record<string, unknown> } | undefined {
   if (!isObject(message) || !/^1\.\d/.test(text(message['version']))) return undefined;
   const kinds = KINDS.filter((kind) => isObject(own(message, kind)));
   const [kind] = kinds;
@@ -44,10 +72,53 @@ function open(message: unknown): { kind: string; body: Record<string, unknown> }
     : undefined;
 }
 
+/** Whether an answer of the agent has a value or an error. Undefined if it is neither or both. */
+export function responseOf(body: Record<string, unknown>): 'value' | 'error' | undefined {
+  const error = own(body, 'error');
+  if (Object.hasOwn(body, 'value')) return error === undefined ? 'value' : undefined;
+  return isObject(error) &&
+    typeof error['code'] === 'string' &&
+    typeof error['message'] === 'string'
+    ? 'error'
+    : undefined;
+}
+
+/** The surface and the button that wait for an answer with this id. */
+export function waitingCall(surfaces: A2UISurfaces, functionCallId: unknown) {
+  for (const surface of Object.values(surfaces)) {
+    for (const [button, call] of Object.entries(surface.calls ?? {})) {
+      if (call.functionCallId === functionCallId && !call.failed) return { surface, button, call };
+    }
+  }
+  return undefined;
+}
+
+/** Ends the call that has this id. Changes nothing if no button waits for it. */
+export function endCall(surfaces: A2UISurfaces, functionCallId: unknown, failed: boolean) {
+  const waiting = waitingCall(surfaces, functionCallId);
+  if (!waiting) return surfaces;
+  const { surface, button, call } = waiting;
+  const { [button]: _, ...others } = surface.calls ?? {};
+  const calls = failed ? { ...others, [button]: { ...call, failed } } : others;
+  return { ...surfaces, [surface.id]: { ...surface, calls } };
+}
+
+export const failedCallMessage = (
+  functionCallId: string,
+  message: string,
+): A2UIFunctionErrorMessage => ({
+  version: '1.0',
+  error: { code: 'EXPRESSION_ERROR', message, functionCallId },
+});
+
 function withComponents(surface: A2UISurface, value: unknown): A2UISurface {
   const added = list(value).filter(
     (one): one is A2UIComponent =>
       isObject(one) && typeof one['id'] === 'string' && typeof one['component'] === 'string',
+  );
+  // A new button does not say that the old one failed.
+  const calls = Object.entries(surface.calls ?? {}).filter(
+    ([, call]) => !call.failed || !added.some(({ id }) => id === call.componentId),
   );
   return {
     ...surface,
@@ -55,18 +126,25 @@ function withComponents(surface: A2UISurface, value: unknown): A2UISurface {
       ...Object.entries(surface.components),
       ...added.map((one) => [one.id, one] as const),
     ]),
+    ...(surface.calls && { calls: Object.fromEntries(calls) }),
   };
 }
 
 /**
  * Applies a message of an agent. Returns new surfaces and leaves the old ones alone, so it fits
  * `setSurfaces((surfaces) => applyA2UIMessage(surfaces, message))`. A message that cannot be applied
- * changes nothing: `checkA2UIMessage` says why.
+ * changes nothing: `checkA2UIMessage` says why. Nor does a call of the agent: `answerA2UIMessage`
+ * runs it.
  */
 export function applyA2UIMessage(surfaces: A2UISurfaces, message: unknown): A2UISurfaces {
   const opened = open(message);
   if (!opened) return surfaces;
   const { kind, body } = opened;
+  if (kind === 'callRendererFunction') return surfaces;
+  if (kind === 'agentFunctionResponse') {
+    const response = responseOf(body);
+    return response ? endCall(surfaces, body['functionCallId'], response === 'error') : surfaces;
+  }
   const id = text(body['surfaceId']);
   const surface = Object.hasOwn(surfaces, id) ? surfaces[id] : undefined;
 
@@ -105,7 +183,10 @@ function checkDynamic(value: unknown, type: string, path: string, report: Report
     if (typeof name === 'string') {
       if (name === '@index') return;
       const fn = Object.hasOwn(functions, name) ? functions[name] : undefined;
-      if (!fn) return report('VALIDATION_FAILED', `There is no function "${name}".`, path);
+      if (!fn) {
+        const reason = `There is no function "${name}". Only the action of a button can call yours.`;
+        return report('VALIDATION_FAILED', reason, path);
+      }
       if (path.split('/args').length > MAX_CALLS) {
         return report('VALIDATION_FAILED', `Use at most ${MAX_CALLS} calls in each other.`, path);
       }
@@ -119,10 +200,31 @@ function checkDynamic(value: unknown, type: string, path: string, report: Report
   }
 }
 
+/**
+ * The name of the agent's function that an action calls, if it calls one. Functions that the
+ * renderer has run here, and a name with an @ is never for the agent.
+ */
+export function agentFunctionOf(action: unknown, catalogId: string | undefined) {
+  const call = isObject(action) ? own(action, 'functionCall') : undefined;
+  if (!isObject(call) || (call['catalogId'] ?? catalogId) !== A2UI_CATALOG_ID) return undefined;
+  const name = text(call['@call']);
+  return name && !name.startsWith('@') && !Object.hasOwn(functions, name) ? name : undefined;
+}
+
 function checkAction(value: unknown, path: string, report: Report) {
   const event = isObject(value) ? value['event'] : undefined;
   const call = isObject(value) ? value['functionCall'] : undefined;
   if (isObject(event) && typeof event['name'] === 'string') return;
+  if (agentFunctionOf(value, A2UI_CATALOG_ID)) {
+    const args = isObject(call) ? (call['args'] ?? {}) : {};
+    if (!isObject(args)) {
+      return report('VALIDATION_FAILED', 'Expected an object.', `${path}/functionCall/args`);
+    }
+    for (const [name, arg] of Object.entries(args)) {
+      checkDynamic(arg, 'value', `${path}/functionCall/args/${name}`, report);
+    }
+    return;
+  }
   if (isObject(call) && typeof call['@call'] === 'string') {
     return checkDynamic(call, 'value', `${path}/functionCall`, report);
   }
@@ -165,7 +267,12 @@ function checkProp(value: unknown, prop: Prop, path: string, report: Report): vo
   }
 }
 
-function checkProps(given: Record<string, unknown>, props: Props, path: string, report: Report) {
+export function checkProps(
+  given: Record<string, unknown>,
+  props: Props,
+  path: string,
+  report: Report,
+) {
   for (const [name, prop] of Object.entries(props)) {
     const value = own(given, name);
     if (value !== undefined) checkProp(value, prop, `${path}/${name}`, report);
@@ -233,6 +340,7 @@ function findCircle(surface: A2UISurface): string | undefined {
 /**
  * Says what is wrong with a message, before it is applied. Use it while you develop an agent, or
  * send the result back so that the agent can correct itself. An empty list means that all is well.
+ * What is wrong with a call of the agent is in the answer of `answerA2UIMessage`.
  */
 export function checkA2UIMessage(surfaces: A2UISurfaces, message: unknown): A2UIErrorMessage[] {
   const errors: A2UIErrorMessage[] = [];
@@ -249,6 +357,19 @@ export function checkA2UIMessage(surfaces: A2UISurfaces, message: unknown): A2UI
     return errors;
   }
   const { kind, body } = opened;
+  if (kind === 'callRendererFunction' || kind === 'agentFunctionResponse') {
+    const callId = body['functionCallId'];
+    if (typeof callId !== 'string') {
+      report('VALIDATION_FAILED', '"functionCallId" is missing.', '/functionCallId');
+    } else if (kind === 'agentFunctionResponse') {
+      if (!responseOf(body)) {
+        report('VALIDATION_FAILED', 'Expected a value, or an error with code and message.', '');
+      } else if (!waitingCall(surfaces, callId)) {
+        report('INTEGRITY_ERROR', `No call waits for the answer "${callId}".`);
+      }
+    }
+    return errors;
+  }
   if (!id) {
     report('VALIDATION_FAILED', '"surfaceId" is missing.');
     return errors;

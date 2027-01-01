@@ -30,11 +30,25 @@
         "description": "The surfaces to show, from `applyA2UIMessage`."
       },
       {
+        "name": "functionCallTimeout",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "How long a button waits for the agent, in milliseconds. Then it says that it did not work, and\na later answer is ignored. Default: 30000."
+      },
+      {
         "name": "linkDomains",
         "type": "readonly string[]",
         "required": false,
         "defaultValue": null,
         "description": "Domains that links may lead to, with their subdomains. Other links show as text. `'self'`\nallows relative links. Default: none."
+      },
+      {
+        "name": "onFunctionCall",
+        "type": "(message: A2UIFunctionCallMessage | A2UIFunctionErrorMessage, metadata: A2UIMetadata) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when the user presses a button that runs a function of the agent, and with an error when\nthe agent does not answer in time. Without it, such buttons are disabled."
       },
       {
         "name": "surfaceId",
@@ -328,7 +342,7 @@
   },
   "AIMarkdown": {
     "name": "AIMarkdown",
-    "description": "Markdown from a model, safe to show: no HTML, and links and images only for domains you allow.\nRenders again only when its text changes, so a long conversation stays fast while one answer\nstreams.",
+    "description": "Markdown from a model, safe to show: no HTML, and links and images only for domains you allow.\nReads again only what changed, so a long conversation stays fast while one answer streams. Text\nthat is nested too deep to read safely shows as it is.",
     "props": [
       {
         "name": "children",
@@ -556,14 +570,14 @@
         "type": "(id: string) => void | Promise<void>",
         "required": true,
         "defaultValue": null,
-        "description": "Called when the user approves. Run the action here, and only here."
+        "description": "Called when the user approves. Run the action here, and only here. If the promise it returns is\nrejected, the card says so and the user can decide again."
       },
       {
         "name": "onDeny",
         "type": "(id: string) => void | Promise<void>",
         "required": true,
         "defaultValue": null,
-        "description": "Called when the user refuses."
+        "description": "Called when the user refuses. Can fail like `onApprove`."
       },
       {
         "name": "destructive",
@@ -2229,7 +2243,7 @@
         "type": "(value: number | null) => void",
         "required": true,
         "defaultValue": null,
-        "description": "Called with the parsed value (null when cleared)."
+        "description": "Called with the parsed value (null when cleared), always between `min` and `max`. While the user\ntypes a number outside of them, it waits until they leave the field or press Enter."
       },
       {
         "name": "value",
@@ -5414,7 +5428,7 @@
         "type": "(value: number | null) => void",
         "required": true,
         "defaultValue": null,
-        "description": "Called with the parsed value (null when cleared)."
+        "description": "Called with the parsed value (null when cleared), always between `min` and `max`. While the user\ntypes a number outside of them, it waits until they leave the field or press Enter."
       },
       {
         "name": "value",
@@ -7796,7 +7810,7 @@
     "props": [
       {
         "name": "status",
-        "type": "\"pending\" | \"running\" | \"done\" | \"error\"",
+        "type": "\"pending\" | \"running\" | \"done\" | \"error\" | \"denied\"",
         "required": true,
         "defaultValue": null,
         "description": ""

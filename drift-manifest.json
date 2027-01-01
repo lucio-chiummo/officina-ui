@@ -3,8 +3,10 @@
   "source": "packages/ui/src/components/primitives",
   "components": {
     "A2UIRenderer": [
+      "functionCallTimeout",
       "linkDomains",
       "onAction",
+      "onFunctionCall",
       "onSurfacesChange",
       "surfaceId",
       "surfaces"

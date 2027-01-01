@@ -32,6 +32,7 @@ export const de: OfficinaMessages = {
   actionMenu: { label: 'Aktionen' },
   a2ui: {
     tooLarge: 'Diese Ansicht ist zu groß, um sie anzuzeigen.',
+    callFailed: 'Das hat nicht geklappt. Versuche es noch einmal.',
     required: 'Fülle dieses Feld aus.',
     email: 'Gib eine gültige E-Mail-Adresse ein.',
     length: (min, max) =>

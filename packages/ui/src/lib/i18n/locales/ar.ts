@@ -36,6 +36,7 @@ export const ar: OfficinaMessages = {
   actionMenu: { label: 'الإجراءات' },
   a2ui: {
     tooLarge: 'هذا العرض أكبر من أن يُعرض.',
+    callFailed: 'لم ينجح ذلك. حاول مرة أخرى.',
     required: 'املأ هذا الحقل.',
     email: 'أدخل بريدًا إلكترونيًا صالحًا.',
     length: (min, max) =>

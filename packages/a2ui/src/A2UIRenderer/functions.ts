@@ -10,6 +10,7 @@ export type Env = {
   locale: string | undefined;
   /** Messages of the checks, in the user's language. */
   text: {
+    callFailed: string;
     required: string;
     email: string;
     length: (min: number | undefined, max: number | undefined) => string;
@@ -24,11 +25,13 @@ type Fn = {
   args: Props;
   /** Only runs when the user clicks something. */
   requiresUserActivation?: true;
+  /** Default: `rendererOnly`. The agent can call the others at any time, without a click. */
+  allowedCallers?: 'rendererOrAgent';
   run: (args: Record<string, unknown>, env: Env) => unknown;
 };
 
 /** How deep function calls can be nested. */
-const MAX_DEPTH = 50;
+export const MAX_DEPTH = 50;
 
 const asNumber = (value: unknown): number | undefined => {
   const number = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
@@ -168,6 +171,7 @@ export const functions: Record<string, Fn> = {
   formatNumber: {
     description: "Writes a number the way the user's language does.",
     returnType: 'string',
+    allowedCallers: 'rendererOrAgent',
     args: {
       value: { kind: 'number', description: 'The number.', required: true },
       decimals: { kind: 'number', description: 'How many decimals, from 0 to 10.' },
@@ -188,6 +192,7 @@ export const functions: Record<string, Fn> = {
   formatCurrency: {
     description: "Writes an amount of money the way the user's language does.",
     returnType: 'string',
+    allowedCallers: 'rendererOrAgent',
     args: {
       value: { kind: 'number', description: 'The amount.', required: true },
       currency: { kind: 'string', description: 'ISO 4217 code, such as EUR.', required: true },
@@ -205,6 +210,7 @@ export const functions: Record<string, Fn> = {
   formatDate: {
     description: "Writes a date or time the way the user's language does.",
     returnType: 'string',
+    allowedCallers: 'rendererOrAgent',
     args: {
       value: { kind: 'string', description: 'An ISO 8601 date or time.', required: true },
       show: { kind: 'enum', values: ['date', 'time', 'dateTime'], description: 'Default: date.' },

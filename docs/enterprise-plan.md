@@ -224,7 +224,7 @@ accessibility review.
 
 **Status:** 4.1, 4.2 and 4.4 are done as a first beta, not yet released. 4.3 is done in
 `examples/mcp-app`, tested with a host of our own. Still open: trying it in two real hosts,
-which needs accounts there, and the functions an agent runs for an A2UI screen.
+which needs accounts there.
 
 | #   | Work                                                                                                                                                                                                                  | Size |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |

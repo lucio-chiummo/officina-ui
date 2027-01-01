@@ -6,13 +6,23 @@ import {
   a2uiText,
 } from '@officina/ui/internal';
 import { Skeleton } from '@officina/ui/skeleton';
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import type { Prop, Props } from './schema';
 
+import { A2UI_CATALOG_ID } from './catalog';
 import { absolutePath, getData, isObject, own, setData, type Scope } from './data';
 import { asBoolean, asShownText, asText, evaluate, failedCheck, type Env } from './functions';
-import { definitionOf, type A2UISurface, type A2UISurfaces } from './protocol';
+import {
+  agentFunctionOf,
+  definitionOf,
+  endCall,
+  failedCallMessage,
+  type A2UICall,
+  type A2UIFunctionErrorMessage,
+  type A2UISurface,
+  type A2UISurfaces,
+} from './protocol';
 
 /** What the user did. Send it to the agent as it is. */
 export type A2UIActionMessage = {
@@ -27,6 +37,16 @@ export type A2UIActionMessage = {
     context: Record<string, unknown>;
   };
 };
+/** Asks the agent to run one of its functions. Send it to the agent as it is. */
+export type A2UIFunctionCallMessage = {
+  version: '1.0';
+  callAgentFunction: {
+    surfaceId: string;
+    /** The agent copies it into its answer. */
+    functionCallId: string;
+    callFunction: { '@call': string; catalogId: string; args: Record<string, unknown> };
+  };
+};
 /** For the metadata of your transport, when the agent asked for all data of the surface. */
 export type A2UIMetadata = {
   a2uiRendererDataModel?: { version: '1.0'; surfaces: Record<string, unknown> };
@@ -39,6 +59,19 @@ export type A2UIRendererProps = {
   onSurfacesChange: (update: (surfaces: A2UISurfaces) => A2UISurfaces) => void;
   /** Called when the user presses a button that is for the agent. */
   onAction: (message: A2UIActionMessage, metadata: A2UIMetadata) => void;
+  /**
+   * Called when the user presses a button that runs a function of the agent, and with an error when
+   * the agent does not answer in time. Without it, such buttons are disabled.
+   */
+  onFunctionCall?: (
+    message: A2UIFunctionCallMessage | A2UIFunctionErrorMessage,
+    metadata: A2UIMetadata,
+  ) => void;
+  /**
+   * How long a button waits for the agent, in milliseconds. Then it says that it did not work, and
+   * a later answer is ignored. Default: 30000.
+   */
+  functionCallTimeout?: number;
   /** Shows only this surface. Default: all of them, below each other. */
   surfaceId?: string;
   /**
@@ -51,6 +84,11 @@ export type A2UIRendererProps = {
 // A few components can refer to each other so that they make billions, or go around in circles.
 const MAX_NODES = 2000;
 const MAX_DEPTH = 50;
+/** A longer timer would fire at once. */
+const MAX_TIMEOUT = 2 ** 31 - 1;
+
+/** The same button can be there once for each item of a list. */
+const buttonKey = (componentId: string, scope: Scope) => `${scope?.path ?? ''}#${componentId}`;
 
 type Context = {
   surface: A2UISurface;
@@ -58,6 +96,8 @@ type Context = {
   isAllowedUrl: (url: string) => boolean;
   change: (path: string, value: unknown) => void;
   act: (action: unknown, componentId: string, env: Env) => void;
+  /** Whether the app sends calls to the agent. */
+  canCallAgent: boolean;
 };
 const SurfaceContext = createContext<Context | null>(null);
 
@@ -123,6 +163,7 @@ function resolveProp(value: unknown, prop: Prop, id: string, env: Env, context: 
       return shown.map((child, index) => <Node key={keys[index]} {...child} />);
     }
     case 'action':
+      if (!context.canCallAgent && agentFunctionOf(value, env.catalogId)) return undefined;
       return isObject(value) ? () => context.act(value, id, env) : undefined;
     case 'input':
       return {
@@ -178,6 +219,7 @@ function Node({ id, scope }: { id: string; scope: Scope }): ReactNode {
   const a11y = component['@accessibility'];
   const names = isObject(a11y) ? a11y : {};
   const label = asText(evaluate(names['label'], env)) || undefined;
+  const call = surface.calls?.[buttonKey(id, scope)];
   const { Component } = definition;
 
   const content = (
@@ -187,6 +229,8 @@ function Node({ id, scope }: { id: string; scope: Scope }): ReactNode {
         error: isInput && !visited ? undefined : error,
         label,
         isAllowedUrl: context.isAllowedUrl,
+        isWaiting: call !== undefined && !call.failed,
+        failure: call?.failed && env.text.callFailed,
       }}
     />
   );
@@ -207,17 +251,77 @@ function Node({ id, scope }: { id: string; scope: Scope }): ReactNode {
 
 type SurfaceProps = Omit<A2UIRendererProps, 'surfaces' | 'surfaceId'> & { surface: A2UISurface };
 
-function Surface({ surface, onSurfacesChange, onAction, linkDomains }: SurfaceProps) {
+function Surface({
+  surface,
+  onSurfacesChange,
+  onAction,
+  onFunctionCall,
+  functionCallTimeout = 30_000,
+  linkDomains,
+}: SurfaceProps) {
   const text = useMessages('a2ui', a2uiText);
   const { locale } = useOfficina();
+  const timeout = Math.min(functionCallTimeout, MAX_TIMEOUT);
+  const { calls } = surface;
+  useEffect(() => {
+    const timers = Object.values(calls ?? {})
+      .filter((call) => !call.failed)
+      .map(({ functionCallId, until }) =>
+        setTimeout(
+          () => {
+            onSurfacesChange((surfaces) => endCall(surfaces, functionCallId, true));
+            // Without the data of the surface, because no click sends this.
+            onFunctionCall?.(failedCallMessage(functionCallId, 'No answer came in time.'), {});
+          },
+          // The clock may have changed since.
+          Math.min(until - Date.now(), timeout),
+        ),
+      );
+    return () => timers.forEach(clearTimeout);
+  }, [calls, timeout, onSurfacesChange, onFunctionCall]);
+
   const canDraw = useMemo(() => isDrawable(surface), [surface]);
   if (!canDraw) {
     return <p className="oui:text-sm oui:text-[var(--color-fg-muted)]">{text.tooLarge}</p>;
   }
 
   const isAllowed = (url: string) => isAllowedUrl(url, linkDomains);
+  const change = (update: (current: A2UISurface) => A2UISurface) =>
+    onSurfacesChange((surfaces) => {
+      const current = Object.hasOwn(surfaces, surface.id) ? surfaces[surface.id] : undefined;
+      return current ? { ...surfaces, [surface.id]: update(current) } : surfaces;
+    });
+  const metadata: A2UIMetadata = surface.sendDataModel
+    ? { a2uiRendererDataModel: { version: '1.0', surfaces: { [surface.id]: surface.data } } }
+    : {};
   const act: Context['act'] = (action, componentId, env) => {
     const { event, functionCall } = isObject(action) ? action : {};
+    const agentFunction = agentFunctionOf(action, env.catalogId);
+    if (agentFunction && isObject(functionCall)) {
+      const args = evaluate(functionCall['args'], env);
+      const functionCallId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+      const call: A2UICall = { functionCallId, componentId, until: Date.now() + timeout };
+      change((current) => ({
+        ...current,
+        calls: { ...current.calls, [buttonKey(componentId, env.scope)]: call },
+      }));
+      onFunctionCall?.(
+        {
+          version: '1.0',
+          callAgentFunction: {
+            surfaceId: surface.id,
+            functionCallId,
+            callFunction: {
+              '@call': agentFunction,
+              catalogId: A2UI_CATALOG_ID,
+              args: isObject(args) ? args : {},
+            },
+          },
+        },
+        metadata,
+      );
+      return;
+    }
     if (isObject(functionCall)) {
       const args = evaluate(functionCall['args'], env);
       const url = isObject(args) ? asText(args['url']) : '';
@@ -241,9 +345,7 @@ function Surface({ surface, onSurfacesChange, onAction, linkDomains }: SurfacePr
           context: isObject(context) ? context : {},
         },
       },
-      surface.sendDataModel
-        ? { a2uiRendererDataModel: { version: '1.0', surfaces: { [surface.id]: surface.data } } }
-        : {},
+      metadata,
     );
   };
 
@@ -254,13 +356,12 @@ function Surface({ surface, onSurfacesChange, onAction, linkDomains }: SurfacePr
         env: { data: surface.data, catalogId: surface.catalogId, locale, text },
         isAllowedUrl: isAllowed,
         act,
+        canCallAgent: onFunctionCall !== undefined,
         change: (path, value) =>
-          onSurfacesChange((surfaces) => {
-            const current = Object.hasOwn(surfaces, surface.id) ? surfaces[surface.id] : undefined;
-            if (!current) return surfaces;
-            const data = setData(current.data, path, value, { keepsItems: true });
-            return { ...surfaces, [surface.id]: { ...current, data } };
-          }),
+          change((current) => ({
+            ...current,
+            data: setData(current.data, path, value, { keepsItems: true }),
+          })),
       }}
     >
       <Node id="root" scope={undefined} />

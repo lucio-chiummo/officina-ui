@@ -96,16 +96,19 @@ describe('AIMarkdown', () => {
     expect(isTooComplex(markdown)).toBe(false);
     const html = (part: string) =>
       renderToStaticMarkup(<Markdown remarkPlugins={[remarkGfm]}>{part}</Markdown>);
-    expect(splitMarkdown(markdown).map(html).join('\n')).toBe(html(markdown));
+    expect(splitMarkdown(markdown, 0).map(html).join('\n')).toBe(html(markdown));
   });
 
   it('keeps complete parts while the last one grows', () => {
-    expect(splitMarkdown('# A\n\nText\n\n- b\n\nmore')).toHaveLength(3);
-    const { container, rerender } = render(<AIMarkdown>{'First\n\nSec'}</AIMarkdown>);
+    const long = 'word '.repeat(110);
+    expect(splitMarkdown(`# A\n\n${long}\n\n- b\n\n${long}\n\nmore`)).toHaveLength(3);
+    // Thousands of tiny parts would be slower than one.
+    expect(splitMarkdown('a\n\n'.repeat(4000)).length).toBeLessThan(50);
+    const { container, rerender } = render(<AIMarkdown>{`First ${long}\n\nSec`}</AIMarkdown>);
     const first = container.querySelector('p');
-    rerender(<AIMarkdown>{'First\n\nSecond'}</AIMarkdown>);
+    rerender(<AIMarkdown>{`First ${long}\n\nSecond`}</AIMarkdown>);
     expect(container.querySelector('p')).toBe(first);
-    expect(container).toHaveTextContent('First Second');
+    expect(container).toHaveTextContent('word Second');
   });
 
   it('gives the footnotes of two answers different ids', () => {

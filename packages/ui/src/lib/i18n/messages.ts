@@ -37,6 +37,7 @@ export const actionMenuText = { label: 'Actions' };
 
 export const a2uiText = {
   tooLarge: 'This view is too large to show.',
+  callFailed: 'That did not work. Try again.',
   required: 'Fill in this field.',
   email: 'Enter a valid email address.',
   length: (min: number | undefined, max: number | undefined) =>

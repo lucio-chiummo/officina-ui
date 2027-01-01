@@ -7,6 +7,9 @@ const MAX_UNMATCHED = 1000;
 const MAX_COLUMNS = 300;
 const MAX_ROWS = 2000;
 
+/** Thousands of tiny parts would take longer than one. */
+const MIN_PART = 500;
+
 const isBlank = (line: string) => /^[ \t]*$/.test(line);
 const FENCE = /^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/;
 
@@ -112,7 +115,7 @@ export function isTooComplex(text: string): boolean {
  * Splits Markdown into parts that read the same alone as together, so that only the last one has to
  * be read again while an answer grows.
  */
-export function splitMarkdown(text: string): string[] {
+export function splitMarkdown(text: string, minPart = MIN_PART): string[] {
   // Definitions of links and footnotes count everywhere, and HTML can span empty lines.
   if (/\]:/.test(text)) return [text];
   const starts = [0];
@@ -121,7 +124,8 @@ export function splitMarkdown(text: string): string[] {
   eachLine(text, (line, isCode, at) => {
     hasHtml ||= !isCode && /^ {0,3}</.test(line);
     // Text at the margin after an empty line ends every list and quote before it.
-    if (isAfterBlank && /^[^\s>*+\-\d]/.test(line)) starts.push(at);
+    const isLong = at - (starts.at(-1) ?? 0) >= minPart;
+    if (isLong && isAfterBlank && /^[^\s>*+\-\d]/.test(line)) starts.push(at);
     isAfterBlank = !isCode && isBlank(line);
     return !hasHtml;
   });
