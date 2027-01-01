@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 
 import { cn } from '@lib/utils/cn';
 
@@ -49,8 +49,33 @@ export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T
         active(value) ? props.value.filter((item) => item !== value) : [...props.value, value],
       );
   };
+  // A radio group is one tab stop: the checked option, or the first when none is.
+  const enabled = props.options.filter((option) => !option.disabled);
+  const tabStop = (enabled.find((option) => active(option.value)) ?? enabled[0])?.value;
+  /** As in a native radio group, the arrow keys move and select. */
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (props.type !== 'single') return;
+    const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+    const step = {
+      ArrowDown: 1,
+      ArrowUp: -1,
+      ArrowRight: rtl ? -1 : 1,
+      ArrowLeft: rtl ? 1 : -1,
+    }[event.key];
+    if (step === undefined) return;
+    const radios = [
+      ...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]:enabled'),
+    ];
+    const index = radios.findIndex((radio) => radio === event.target);
+    const next = enabled[(index + step + enabled.length) % enabled.length];
+    if (index === -1 || !next) return;
+    event.preventDefault();
+    radios[enabled.indexOf(next)]?.focus();
+    props.onChange(next.value);
+  };
   return (
     <div
+      onKeyDown={onKeyDown}
       role={props.type === 'single' ? 'radiogroup' : 'group'}
       aria-label={props.ariaLabel}
       className={cn(
@@ -63,6 +88,7 @@ export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T
           key={option.value}
           type="button"
           disabled={option.disabled}
+          tabIndex={props.type === 'single' && option.value !== tabStop ? -1 : undefined}
           aria-pressed={props.type === 'multiple' ? active(option.value) : undefined}
           aria-checked={props.type === 'single' ? active(option.value) : undefined}
           role={props.type === 'single' ? 'radio' : undefined}

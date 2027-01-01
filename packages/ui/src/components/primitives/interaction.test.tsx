@@ -166,7 +166,8 @@ describe('primitive interactions', () => {
     render(<RefTriggerPopover />);
     fireEvent.click(screen.getByRole('button', { name: /open popover/i }));
 
-    expect(screen.getByRole('menu')).toBeInTheDocument();
+    // Free content, named after what opened it.
+    expect(screen.getByRole('dialog', { name: 'Open popover' })).toBeInTheDocument();
     await waitFor(() => expect(readReferenceRect).toHaveBeenCalled());
   });
 

@@ -53,7 +53,8 @@ export function FileUpload({
 
   return (
     <>
-      <input {...getInputProps({ name, required, 'aria-label': ariaLabel })} />
+      {/* The drop zone is the control people reach: naming both would announce it twice. */}
+      <input {...getInputProps({ name, required, 'aria-hidden': true })} />
       <div
         {...getRootProps({ onBlur, onFocus })}
         id={id}

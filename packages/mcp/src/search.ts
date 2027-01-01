@@ -1,11 +1,18 @@
-import type { AgentData, Component } from './data.js';
+import type { AgentData, Component, Status } from './data.js';
 
 export type SearchResult = {
   name: string;
   import: string;
   description: string;
+  status?: Status;
   score: number;
 };
+
+/**
+ * Prefers stable components among similar matches. Less than a match in the
+ * name is worth, so a beta component that fits better still comes first.
+ */
+const STATUS_BONUS: Record<Status, number> = { stable: 6, beta: 3, experimental: 0 };
 
 const words = (text: string): string[] =>
   text
@@ -74,7 +81,11 @@ export function searchComponents(data: AgentData, query: string, limit = 10): Se
         name: component.name,
         import: component.import,
         description: component.description,
-        score: base > 0 && ownPage ? base + 1 : base,
+        ...(component.status ? { status: component.status } : {}),
+        score:
+          base > 0
+            ? base + (ownPage ? 1 : 0) + (component.status ? STATUS_BONUS[component.status] : 0)
+            : 0,
       };
     })
     .filter((result) => result.score > 0)

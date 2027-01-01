@@ -7,6 +7,7 @@
    "name": "Accordion",
    "import": "@officina/ui/accordion",
    "description": "Stacked, collapsible panels driven by an items array, with optional single-open behavior.",
+   "status": "stable",
    "page": "components/accordion",
    "props": [
     {
@@ -43,6 +44,7 @@
    "name": "ActionMenu",
    "import": "@officina/ui/menu",
    "description": "Domain-neutral overflow menu for row, toolbar, and contextual actions.\nRenders a `MoreHorizontal` {@link IconButton} trigger unless overridden.",
+   "status": "stable",
    "page": "components/actionmenu",
    "props": [
     {
@@ -103,6 +105,7 @@
    "name": "ActionSheet",
    "import": "@officina/ui/action-sheet",
    "description": "Mobile-first bottom sheet presenting a vertical list of actions.\nDesktop renders the same sheet centered at the bottom with max width.",
+   "status": "beta",
    "page": "components/actionsheet",
    "props": [
     {
@@ -150,6 +153,7 @@
    "name": "ActivityFeed",
    "import": "@officina/ui/activity-feed",
    "description": "Chronological feed of who did what and when, with actor avatars and timestamps.",
+   "status": "beta",
    "page": "components/activityfeed",
    "props": [
     {
@@ -179,6 +183,7 @@
    "name": "AIPrompt",
    "import": "@officina/ui/ai-prompt",
    "description": "Prompt input surface for AI features: suggestion chips, multiline input with\nCmd/Ctrl+Enter submit, busy/stop state, and an output slot. Transport-free —\nwire your own model call in onSubmit.",
+   "status": "beta",
    "page": "components/aiprompt",
    "props": [
     {
@@ -253,6 +258,7 @@
    "name": "Alert",
    "import": "@officina/ui/alert",
    "description": "Inline messages in four semantic variants with optional dismiss.",
+   "status": "stable",
    "page": "components/alert",
    "props": [
     {
@@ -279,6 +285,7 @@
    "name": "AnimatedList",
    "import": "@officina/ui/animated-list",
    "description": "List that animates items in and out as the array changes — premium feel for\nnotifications, activity feeds, and search results. Honors reduced motion and\nrelies on the app-level `MotionConfig reducedMotion=\"user\"`.",
+   "status": "experimental",
    "page": "components/animatedlist",
    "props": [
     {
@@ -325,6 +332,7 @@
    "name": "AnimatedNumber",
    "import": "@officina/ui/animated-number",
    "description": "Count-up number that animates from its previous value to the next. Snaps\ninstantly when the user prefers reduced motion. Drives premium stat displays.",
+   "status": "beta",
    "page": "components/animatednumber",
    "props": [
     {
@@ -355,6 +363,7 @@
    "name": "AppBar",
    "import": "@officina/ui/app-bar",
    "description": "A top application header bar with configurable positioning and color tone.",
+   "status": "beta",
    "page": "components/appbar",
    "props": [
     {
@@ -378,6 +387,7 @@
    "name": "AppBarSection",
    "import": "@officina/ui/app-bar",
    "description": "A top application header bar with configurable positioning and color tone.",
+   "status": "beta",
    "page": "components/appbar",
    "props": [],
    "forwardsInherited": true
@@ -386,6 +396,7 @@
    "name": "AppBarTitle",
    "import": "@officina/ui/app-bar",
    "description": "A top application header bar with configurable positioning and color tone.",
+   "status": "beta",
    "page": "components/appbar",
    "props": [],
    "forwardsInherited": true
@@ -394,6 +405,7 @@
    "name": "AreaChart",
    "import": "@officina/charts",
    "description": "Filled line chart for emphasising the magnitude of numeric series over an ordered axis.",
+   "status": "beta",
    "page": "components/areachart",
    "props": [
     {
@@ -444,6 +456,7 @@
    "name": "AspectRatio",
    "import": "@officina/ui/aspect-ratio",
    "description": "Constrains content to a fixed width-to-height ratio, clipping overflow.",
+   "status": "beta",
    "page": "components/aspectratio",
    "props": [
     {
@@ -460,6 +473,7 @@
    "name": "AsyncSelect",
    "import": "@officina/ui/async-select",
    "description": "Combobox that loads options remotely as you type, powered by a React Query fetcher.",
+   "status": "beta",
    "page": "components/asyncselect",
    "props": [
     {
@@ -581,6 +595,7 @@
    "name": "Avatar",
    "import": "@officina/ui/avatar",
    "description": "User and entity avatars with initials fallback across four sizes.",
+   "status": "stable",
    "page": "components/avatar",
    "props": [
     {
@@ -632,6 +647,7 @@
    "name": "AvatarGroup",
    "import": "@officina/ui/avatar",
    "description": "Overlapping row of Avatar children that collapses overflow into a +N chip.",
+   "status": "beta",
    "page": "components/avatargroup",
    "props": [
     {
@@ -655,6 +671,7 @@
    "name": "AvatarStack",
    "import": "@officina/ui/avatar",
    "description": "Overflow-aware grouped avatars driven by data instead of children.\nRenders a `+N` chip once the count exceeds `max`.",
+   "status": "beta",
    "page": "components/avatarstack",
    "props": [
     {
@@ -692,6 +709,7 @@
    "name": "Backdrop",
    "import": "@officina/ui/backdrop",
    "description": "Dimmed full-screen overlay behind modal content, with an optional blur.",
+   "status": "beta",
    "page": "components/backdrop",
    "props": [
     {
@@ -715,6 +733,7 @@
    "name": "Badge",
    "import": "@officina/ui/badge",
    "description": "Compact status and category labels with six semantic tones and an optional dot.",
+   "status": "stable",
    "page": "components/badge",
    "props": [
     {
@@ -752,6 +771,7 @@
    "name": "Banner",
    "import": "@officina/ui/banner",
    "description": "Full-width page banner with tone, title, actions, and dismiss.",
+   "status": "stable",
    "page": "components/banner",
    "props": [
     {
@@ -813,6 +833,7 @@
    "name": "BarChart",
    "import": "@officina/charts",
    "description": "Grouped bar chart for comparing numeric series across discrete categories.",
+   "status": "beta",
    "page": "components/barchart",
    "props": [
     {
@@ -863,6 +884,7 @@
    "name": "Barcode",
    "import": "@officina/ui/barcode",
    "description": "Renders a string as a vertical-bar barcode SVG for SKUs, tickets, or order ids.",
+   "status": "beta",
    "page": "components/barcode",
    "props": [
     {
@@ -892,6 +914,7 @@
    "name": "BentoCard",
    "import": "@officina/ui/bento-grid",
    "description": "A cell in a BentoGrid that declares its own column and row span.",
+   "status": "beta",
    "page": "components/bentocard",
    "props": [
     {
@@ -922,6 +945,7 @@
    "name": "BentoGrid",
    "import": "@officina/ui/bento-grid",
    "description": "Asymmetric \"bento\" grid for premium dashboard and marketing layouts. Cells\ndeclare their own span via {@link BentoCard}.",
+   "status": "beta",
    "page": "components/bentogrid",
    "props": [
     {
@@ -938,6 +962,7 @@
    "name": "BorderBeam",
    "import": "@officina/ui/border-beam",
    "description": "Surface with a light that travels around its border — a premium accent for\nupsell cards, active states, and hero panels. The beam is purely decorative\nand pauses under `prefers-reduced-motion`.",
+   "status": "experimental",
    "page": "components/borderbeam",
    "props": [
     {
@@ -964,6 +989,7 @@
    "name": "BottomNavigation",
    "import": "@officina/ui/bottom-navigation",
    "description": "A mobile-style bottom bar of icon-and-label destinations with a controlled active value.",
+   "status": "beta",
    "page": "components/bottomnavigation",
    "props": [
     {
@@ -996,6 +1022,7 @@
    "name": "Box",
    "import": "@officina/ui/layout",
    "description": "Minimal polymorphic div with min-width:0 and an `as` prop for layout building blocks.",
+   "status": "beta",
    "page": "components/box",
    "props": [
     {
@@ -1012,6 +1039,7 @@
    "name": "Breadcrumb",
    "import": "@officina/ui/breadcrumb",
    "description": "Hierarchical navigation trail from an items array.",
+   "status": "stable",
    "page": "components/breadcrumb",
    "props": [
     {
@@ -1037,6 +1065,7 @@
    "name": "Button",
    "import": "@officina/ui/button",
    "description": "Trigger actions with seven token-driven variants, six sizes, and a built-in loading state.",
+   "status": "stable",
    "page": "components/button",
    "props": [
     {
@@ -1067,6 +1096,7 @@
    "name": "ButtonGroup",
    "import": "@officina/ui/button",
    "description": "Clusters related buttons into one attached horizontal or vertical unit with seamless edges.",
+   "status": "stable",
    "page": "components/buttongroup",
    "props": [
     {
@@ -1099,6 +1129,7 @@
    "name": "Calendar",
    "import": "@officina/scheduler",
    "description": "Full month/week/day event calendar built on react-big-calendar, for scheduling UIs.",
+   "status": "beta",
    "page": "components/calendar",
    "props": [
     {
@@ -1118,6 +1149,7 @@
    "name": "CandlestickChart",
    "import": "@officina/charts",
    "description": "Candlestick (OHLC) chart for price action over time, with optional volume and zoom.",
+   "status": "beta",
    "page": "components/candlestickchart",
    "props": [
     {
@@ -1161,6 +1193,7 @@
    "name": "Card",
    "import": "@officina/ui/card",
    "description": "Bordered, padded surface — and the header, title, description, content, and footer parts you compose inside it.",
+   "status": "stable",
    "page": "components/card",
    "props": [
     {
@@ -1177,6 +1210,7 @@
    "name": "CardContent",
    "import": "@officina/ui/card",
    "description": "Bordered, padded surface — and the header, title, description, content, and footer parts you compose inside it.",
+   "status": "stable",
    "page": "components/card",
    "props": [],
    "forwardsInherited": true
@@ -1185,6 +1219,7 @@
    "name": "CardDescription",
    "import": "@officina/ui/card",
    "description": "Bordered, padded surface — and the header, title, description, content, and footer parts you compose inside it.",
+   "status": "stable",
    "page": "components/card",
    "props": [],
    "forwardsInherited": true
@@ -1193,6 +1228,7 @@
    "name": "CardFooter",
    "import": "@officina/ui/card",
    "description": "Bordered, padded surface — and the header, title, description, content, and footer parts you compose inside it.",
+   "status": "stable",
    "page": "components/card",
    "props": [],
    "forwardsInherited": true
@@ -1201,6 +1237,7 @@
    "name": "CardHeader",
    "import": "@officina/ui/card",
    "description": "Bordered, padded surface — and the header, title, description, content, and footer parts you compose inside it.",
+   "status": "stable",
    "page": "components/card",
    "props": [],
    "forwardsInherited": true
@@ -1209,6 +1246,7 @@
    "name": "CardTitle",
    "import": "@officina/ui/card",
    "description": "Bordered, padded surface — and the header, title, description, content, and footer parts you compose inside it.",
+   "status": "stable",
    "page": "components/card",
    "props": [],
    "forwardsInherited": true
@@ -1217,6 +1255,7 @@
    "name": "Carousel",
    "import": "@officina/ui/carousel",
    "description": "Swipeable, looping slide carousel with optional arrow and dot navigation.",
+   "status": "beta",
    "page": "components/carousel",
    "props": [
     {
@@ -1256,6 +1295,7 @@
    "name": "Chat",
    "import": "@officina/ui/chat",
    "description": "Conversation thread with bubbles, auto-scroll, and a built-in message composer.",
+   "status": "beta",
    "page": "components/chat",
    "props": [
     {
@@ -1316,6 +1356,7 @@
    "name": "Checkbox",
    "import": "@officina/ui/checkbox",
    "description": "Accessible checkbox with optional label, description, and an indeterminate state.",
+   "status": "stable",
    "page": "components/checkbox",
    "props": [
     {
@@ -1394,6 +1435,7 @@
    "name": "CheckboxGroup",
    "import": "@officina/ui/form",
    "description": "Controlled multi-select of checkboxes backed by an array of selected values.",
+   "status": "stable",
    "page": "components/checkboxgroup",
    "props": [
     {
@@ -1456,6 +1498,7 @@
    "name": "Chip",
    "import": "@officina/ui/chip",
    "description": "Interactive, removable chips in five tones and three variants.",
+   "status": "beta",
    "page": "components/chip",
    "props": [
     {
@@ -1521,6 +1564,7 @@
    "name": "CircularProgress",
    "import": "@officina/ui/circular-progress",
    "description": "Circular determinate progress indicator with center label.",
+   "status": "beta",
    "page": "components/circularprogress",
    "props": [
     {
@@ -1565,6 +1609,7 @@
    "name": "ClickAwayListener",
    "import": "@officina/ui/click-away-listener",
    "description": "Wrapper that fires a callback when a click or touch lands outside its children.",
+   "status": "beta",
    "page": "components/clickawaylistener",
    "props": [
     {
@@ -1583,6 +1628,7 @@
    "name": "CodeBlock",
    "import": "@officina/ui/code-block",
    "description": "Syntax-highlighted code block with optional line numbers and a copy button.",
+   "status": "beta",
    "page": "components/codeblock",
    "props": [
     {
@@ -1626,6 +1672,7 @@
    "name": "CodeEditor",
    "import": "@officina/editor",
    "description": "Syntax-highlighted code editor (CodeMirror) with language modes, themes, and line numbers.",
+   "status": "beta",
    "page": "components/codeeditor",
    "props": [
     {
@@ -1700,6 +1747,7 @@
    "name": "Collapsible",
    "import": "@officina/ui/collapsible",
    "description": "Single disclosure panel with a clickable title header and animated chevron.",
+   "status": "beta",
    "page": "components/collapsible",
    "props": [
     {
@@ -1725,6 +1773,7 @@
    "name": "ColorPicker",
    "import": "@officina/ui/color-picker",
    "description": "Controlled hex color input with a preset palette and a native color field.",
+   "status": "beta",
    "page": "components/colorpicker",
    "props": [
     {
@@ -1789,6 +1838,7 @@
    "name": "ColumnsToggle",
    "import": "@officina/data-grid",
    "description": "Popover with checkboxes to show or hide each hideable column of a TanStack table instance.",
+   "status": "beta",
    "page": "components/columnstoggle",
    "props": [
     {
@@ -1811,6 +1861,7 @@
    "name": "Combobox",
    "import": "@officina/ui/combobox",
    "description": "Searchable single-select with type-to-filter, keyboard navigation, and custom rendering.",
+   "status": "stable",
    "page": "components/combobox",
    "props": [
     {
@@ -1932,6 +1983,7 @@
    "name": "CommandPalette",
    "import": "@officina/ui/command-palette",
    "description": "Cmd/Ctrl+K command menu — register actions from anywhere and search them fuzzy.",
+   "status": "stable",
    "page": "components/commandpalette",
    "props": [
     {
@@ -1954,6 +2006,7 @@
    "name": "Confetti",
    "import": "@officina/ui/confetti",
    "description": "Canvas confetti burst you trigger on success moments like checkout or onboarding.",
+   "status": "experimental",
    "page": "components/confetti",
    "props": [
     {
@@ -1983,6 +2036,7 @@
    "name": "ConfirmDialog",
    "import": "@officina/ui/dialog",
    "description": "Confirmation dialog for destructive actions, with optional type-to-confirm.",
+   "status": "stable",
    "page": "components/confirmdialog",
    "props": [
     {
@@ -2050,6 +2104,7 @@
    "name": "Container",
    "import": "@officina/ui/layout",
    "description": "Centers page content with a max-width and responsive horizontal padding.",
+   "status": "beta",
    "page": "components/container",
    "props": [
     {
@@ -2066,6 +2121,7 @@
    "name": "ContextMenu",
    "import": "@officina/ui/context-menu",
    "description": "Right-click menu that opens at the cursor over a target region.",
+   "status": "beta",
    "page": "components/contextmenu",
    "props": [
     {
@@ -2091,6 +2147,7 @@
    "name": "CopyButton",
    "import": "@officina/ui/copy-button",
    "description": "Copies a string to the clipboard and shows a brief confirmation state.",
+   "status": "stable",
    "page": "components/copybutton",
    "props": [
     {
@@ -2138,6 +2195,7 @@
    "name": "CopyField",
    "import": "@officina/ui/copy-field",
    "description": "Read-only value with an inline copy action, truncation, and a hover tooltip\non the copy button. Transport-free — copies via the clipboard API only.",
+   "status": "beta",
    "page": "components/copyfield",
    "props": [
     {
@@ -2205,6 +2263,7 @@
    "name": "CountdownTimer",
    "import": "@officina/ui/countdown-timer",
    "description": "Live countdown to a target date, ticking once a second in days, hours, minutes, and seconds.",
+   "status": "beta",
    "page": "components/countdowntimer",
    "props": [
     {
@@ -2227,6 +2286,7 @@
    "name": "CurrencyInput",
    "import": "@officina/ui/currency-input",
    "description": "NumberInput preset for money — shows the locale currency symbol and fixes 2-decimal precision.",
+   "status": "stable",
    "page": "components/currencyinput",
    "props": [
     {
@@ -2346,7 +2406,8 @@
   "DataGrid": {
    "name": "DataGrid",
    "import": "@officina/data-grid",
-   "description": "Spreadsheet-style data grid with sortable columns, double-click inline cell editing, and sticky headers.",
+   "description": "Spreadsheet-style data grid with sortable columns, inline cell editing, and sticky headers.",
+   "status": "beta",
    "page": "components/datagrid",
    "props": [
     {
@@ -2375,7 +2436,7 @@
      "type": "string[]",
      "required": false,
      "defaultValue": null,
-     "description": "Column accessorKey/id values that allow double-click inline editing."
+     "description": "Column accessorKey/id values that can be edited in place, with a double click, or Enter or F2 on\nthe focused cell."
     },
     {
      "name": "filters",
@@ -2396,7 +2457,7 @@
      "type": "(rowIndex: number, columnId: string, value: string) => void",
      "required": false,
      "defaultValue": null,
-     "description": "Called when an editable cell is committed."
+     "description": "Called when an editable cell is committed. `rowIndex` is the row's index in `data`."
     },
     {
      "name": "pageSize",
@@ -2421,6 +2482,7 @@
    "name": "DataTable",
    "import": "@officina/data-grid",
    "description": "Data-driven table built on TanStack Table with sorting, pagination, selection, and empty states.",
+   "status": "stable",
    "page": "components/datatable",
    "props": [
     {
@@ -2530,6 +2592,7 @@
    "name": "DatePicker",
    "import": "@officina/ui/date-picker",
    "description": "Field that opens a calendar popover to pick a single date or a date range.",
+   "status": "stable",
    "page": "components/datepicker",
    "props": [
     {
@@ -2650,6 +2713,7 @@
    "name": "DateRangeFilter",
    "import": "@officina/data-grid",
    "description": "Date-range filter whose trigger shows the picked from–to span and opens a range calendar.",
+   "status": "beta",
    "page": "components/daterangefilter",
    "props": [
     {
@@ -2700,6 +2764,7 @@
    "name": "DateRangePicker",
    "import": "@officina/ui/date-picker",
    "description": "Field for picking a start/end date range, with quick presets and min/max bounds.",
+   "status": "stable",
    "page": "components/daterangepicker",
    "props": [
     {
@@ -2767,6 +2832,7 @@
    "name": "DateTimePicker",
    "import": "@officina/ui/time-picker",
    "description": "Combined date and time field that selects a single Date with both day and time of day.",
+   "status": "beta",
    "page": "components/datetimepicker",
    "props": [
     {
@@ -2796,6 +2862,7 @@
    "name": "DateTimeRangePicker",
    "import": "@officina/ui/time-picker",
    "description": "Picks a start and end date-time range, each with its own day and time of day.",
+   "status": "beta",
    "page": "components/datetimerangepicker",
    "props": [
     {
@@ -2842,6 +2909,7 @@
    "name": "DescriptionList",
    "import": "@officina/ui/description-list",
    "description": "Data-driven term/value rows rendered as a semantic dl, inline or stacked.",
+   "status": "stable",
    "page": "components/descriptionlist",
    "props": [
     {
@@ -2865,6 +2933,7 @@
    "name": "DiffViewer",
    "import": "@officina/ui/diff-viewer",
    "description": "Side-by-side before/after text diff with added and removed lines highlighted.",
+   "status": "beta",
    "page": "components/diffviewer",
    "props": [
     {
@@ -2887,6 +2956,7 @@
    "name": "DonutChart",
    "import": "@officina/charts",
    "description": "Donut chart showing category shares of a whole with a hollow centre for a summary metric.",
+   "status": "beta",
    "page": "components/donutchart",
    "props": [
     {
@@ -2930,6 +3000,7 @@
    "name": "Drawer",
    "import": "@officina/ui/dialog",
    "description": "Right-edge sliding panel for create and edit flows, with focus trap and dismiss.",
+   "status": "stable",
    "page": "components/drawer",
    "props": [
     {
@@ -2976,6 +3047,7 @@
    "name": "Dropdown",
    "import": "@officina/ui/dropdown",
    "description": "A trigger-anchored menu of grouped items with icons, shortcuts, and links.",
+   "status": "stable",
    "page": "components/dropdown",
    "props": [
     {
@@ -3008,6 +3080,7 @@
    "name": "DropDownTree",
    "import": "@officina/ui/drop-down-tree",
    "description": "Select-style trigger opening a tree picker — for hierarchical taxonomies.",
+   "status": "beta",
    "page": "components/dropdowntree",
    "props": [
     {
@@ -3068,6 +3141,7 @@
    "name": "Editor",
    "import": "@officina/editor",
    "description": "Rich-text editor (TipTap) with bold, italic, lists, and headings, controlled as HTML.",
+   "status": "beta",
    "page": "components/editor",
    "props": [
     {
@@ -3100,6 +3174,7 @@
    "name": "EmptyState",
    "import": "@officina/ui/empty-state",
    "description": "Placeholder for empty collections with title, copy, and action.",
+   "status": "stable",
    "page": "components/emptystate",
    "props": [
     {
@@ -3140,6 +3215,7 @@
    "name": "ErrorState",
    "import": "@officina/ui/states",
    "description": "Danger-toned placeholder for failed loads, with a message and retry action.",
+   "status": "beta",
    "page": "components/errorstate",
    "props": [
     {
@@ -3166,6 +3242,7 @@
    "name": "ExportToolbar",
    "import": "@officina/data-grid",
    "description": "A dropdown that exports a dataset to CSV, XLSX, JSON, or PDF using your column definitions.",
+   "status": "beta",
    "page": "components/exporttoolbar",
    "props": [
     {
@@ -3202,6 +3279,7 @@
    "name": "FacetedFilter",
    "import": "@officina/data-grid",
    "description": "Multi-select filter of toggleable options with optional counts and an inline search box.",
+   "status": "beta",
    "page": "components/facetedfilter",
    "props": [
     {
@@ -3259,6 +3337,7 @@
    "name": "Field",
    "import": "@officina/ui/form",
    "description": "Labeled control wrapper that pulls validation errors from React Hook Form context by name.",
+   "status": "stable",
    "page": "components/field",
    "props": [
     {
@@ -3306,6 +3385,7 @@
    "name": "Fieldset",
    "import": "@officina/ui/form",
    "description": "Bordered group of related fields with a legend, description, and built-in grid layout.",
+   "status": "stable",
    "page": "components/fieldset",
    "props": [
     {
@@ -3336,6 +3416,7 @@
    "name": "FileItem",
    "import": "@officina/ui/file-upload",
    "description": "Reusable file row with name, size, progress, status, and remove/retry\nactions. Transport-free — the parent owns upload state and callbacks.",
+   "status": "beta",
    "page": "components/fileitem",
    "props": [
     {
@@ -3403,6 +3484,7 @@
    "name": "FileUpload",
    "import": "@officina/ui/file-upload",
    "description": "Click-or-drag dropzone that validates and hands selected files to your upload logic.",
+   "status": "stable",
    "page": "components/fileupload",
    "props": [
     {
@@ -3601,6 +3683,7 @@
    "name": "FilterBar",
    "import": "@officina/data-grid",
    "description": "Add-filter control plus active filter chips, wired to the shared FiltersProvider state.",
+   "status": "beta",
    "page": "components/filterbar",
    "props": [
     {
@@ -3633,6 +3716,7 @@
    "name": "FilterBuilder",
    "import": "@officina/data-grid",
    "description": "Editor for a single filter condition — picks the field, operator, and value input by field type.",
+   "status": "beta",
    "page": "components/filterbuilder",
    "props": [
     {
@@ -3669,6 +3753,7 @@
    "name": "FilterChips",
    "import": "@officina/data-grid",
    "description": "Renders active filters as removable chips with an optional clear-all button.",
+   "status": "beta",
    "page": "components/filterchips",
    "props": [
     {
@@ -3698,6 +3783,7 @@
    "name": "FilterGroupEditor",
    "import": "@officina/data-grid",
    "description": "Advanced query builder for nested AND/OR groups of filter conditions, read from FiltersProvider.",
+   "status": "beta",
    "page": "components/filtergroupeditor",
    "props": [
     {
@@ -3720,6 +3806,7 @@
    "name": "FilterPopover",
    "import": "@officina/data-grid",
    "description": "A labelled filter trigger button with an active-count badge that opens a popover of controls.",
+   "status": "beta",
    "page": "components/filterpopover",
    "props": [
     {
@@ -3784,6 +3871,7 @@
    "name": "FiltersProvider",
    "import": "@officina/data-grid",
    "description": "Context provider that shares one useFilters store with FilterBar, FilterChips, and SavedViews.",
+   "status": "beta",
    "page": "components/filtersprovider",
    "props": [
     {
@@ -3799,6 +3887,7 @@
    "name": "FloatingActionButton",
    "import": "@officina/ui/floating-action-button",
    "description": "A round, fixed-position button pinned to a screen corner for the primary action.",
+   "status": "beta",
    "page": "components/floatingactionbutton",
    "props": [
     {
@@ -3836,6 +3925,7 @@
    "name": "Form",
    "import": "@officina/ui/form",
    "description": "React Hook Form wrapper that provides form context and runs validation on submit.",
+   "status": "stable",
    "page": "components/form",
    "props": [
     {
@@ -3859,6 +3949,7 @@
    "name": "FormActions",
    "import": "@officina/ui/form",
    "description": "React Hook Form wrapper that provides form context and runs validation on submit.",
+   "status": "stable",
    "page": "components/form",
    "props": [
     {
@@ -3882,6 +3973,7 @@
    "name": "FormControl",
    "import": "@officina/ui/form",
    "description": "React Hook Form wrapper that provides form context and runs validation on submit.",
+   "status": "stable",
    "page": "components/form",
    "props": [
     {
@@ -3922,6 +4014,7 @@
    "name": "FormError",
    "import": "@officina/ui/form",
    "description": "React Hook Form wrapper that provides form context and runs validation on submit.",
+   "status": "stable",
    "page": "components/form",
    "props": [],
    "forwardsInherited": true,
@@ -3931,6 +4024,7 @@
    "name": "FormGrid",
    "import": "@officina/ui/form",
    "description": "React Hook Form wrapper that provides form context and runs validation on submit.",
+   "status": "stable",
    "page": "components/form",
    "props": [
     {
@@ -3947,6 +4041,7 @@
    "name": "FormHelperText",
    "import": "@officina/ui/form",
    "description": "React Hook Form wrapper that provides form context and runs validation on submit.",
+   "status": "stable",
    "page": "components/form",
    "props": [
     {
@@ -3963,6 +4058,7 @@
    "name": "FormLabel",
    "import": "@officina/ui/form",
    "description": "React Hook Form wrapper that provides form context and runs validation on submit.",
+   "status": "stable",
    "page": "components/form",
    "props": [
     {
@@ -3986,6 +4082,7 @@
    "name": "FunnelChart",
    "import": "@officina/charts",
    "description": "Funnel chart showing drop-off through ordered stages, from widest to narrowest.",
+   "status": "beta",
    "page": "components/funnelchart",
    "props": [
     {
@@ -4015,6 +4112,7 @@
    "name": "GanttChart",
    "import": "@officina/ui/gantt-chart",
    "description": "Gantt chart laying out tasks as horizontal bars across a shared timeline by start and end date.",
+   "status": "beta",
    "page": "components/ganttchart",
    "props": [
     {
@@ -4037,6 +4135,7 @@
    "name": "Gauge",
    "import": "@officina/ui/gauge",
    "description": "Compact SVG gauge showing a single value as an arc, semicircle, or linear bar.",
+   "status": "beta",
    "page": "components/gauge",
    "props": [
     {
@@ -4112,6 +4211,7 @@
    "name": "GaugeChart",
    "import": "@officina/charts",
    "description": "Gauge chart showing a single value as an arc against a min/max range, like a dial.",
+   "status": "beta",
    "page": "components/gaugechart",
    "props": [
     {
@@ -4169,6 +4269,7 @@
    "name": "GradientText",
    "import": "@officina/ui/gradient-text",
    "description": "Gradient-filled text for premium headings and accents. Uses background-clip\nso it inherits font sizing from the surrounding type scale.",
+   "status": "experimental",
    "page": "components/gradienttext",
    "props": [
     {
@@ -4199,6 +4300,7 @@
    "name": "Grid",
    "import": "@officina/ui/layout",
    "description": "CSS grid layout with a fixed column count or auto-responsive columns by min cell width.",
+   "status": "stable",
    "page": "components/grid",
    "props": [
     {
@@ -4229,6 +4331,7 @@
    "name": "HeatmapChart",
    "import": "@officina/charts",
    "description": "Heatmap charting a value across two categorical axes via colour intensity in a grid.",
+   "status": "beta",
    "page": "components/heatmapchart",
    "props": [
     {
@@ -4272,6 +4375,7 @@
    "name": "HoverCard",
    "import": "@officina/ui/hover-card",
    "description": "Hover-revealed rich card for previews, built on the Tooltip primitive.",
+   "status": "beta",
    "page": "components/hovercard",
    "props": [
     {
@@ -4301,6 +4405,7 @@
    "name": "IconButton",
    "import": "@officina/ui/button",
    "description": "Icon-only button with an enforced accessible label. Optionally wraps itself\nin a {@link Tooltip} so hover/focus surfaces the same intent visually.",
+   "status": "stable",
    "page": "components/iconbutton",
    "props": [
     {
@@ -4355,6 +4460,7 @@
    "name": "ImageCropper",
    "import": "@officina/media",
    "description": "Interactive image cropper that returns the selected region as an image Blob.",
+   "status": "beta",
    "page": "components/imagecropper",
    "props": [
     {
@@ -4362,14 +4468,14 @@
      "type": "(blob: Blob) => void",
      "required": true,
      "defaultValue": null,
-     "description": "Called with the cropped image as a `Blob` when the user confirms."
+     "description": "Called with the selected part of the image, at full resolution, when the user confirms."
     },
     {
      "name": "src",
      "type": "string",
      "required": true,
      "defaultValue": null,
-     "description": "Source image URL or object URL to crop."
+     "description": "Source image URL or object URL to crop. An image from another origin needs CORS headers that\nallow yours."
     },
     {
      "name": "aspect",
@@ -4384,6 +4490,20 @@
      "required": false,
      "defaultValue": null,
      "description": "Label for the confirm/crop button."
+    },
+    {
+     "name": "onError",
+     "type": "(error: Error) => void",
+     "required": false,
+     "defaultValue": null,
+     "description": "Called when the image cannot be cropped, for example because its server sends no CORS headers."
+    },
+    {
+     "name": "outputType",
+     "type": "\"image/png\" | \"image/jpeg\" | \"image/webp\"",
+     "required": false,
+     "defaultValue": "image/png",
+     "description": "File format of the cropped image. JPEG and WebP make smaller files for photos."
     }
    ]
   },
@@ -4391,6 +4511,7 @@
    "name": "ImageLightbox",
    "import": "@officina/media",
    "description": "Full-screen modal gallery for viewing images with navigation between slides.",
+   "status": "beta",
    "page": "components/imagelightbox",
    "props": [
     {
@@ -4427,6 +4548,7 @@
    "name": "ImageList",
    "import": "@officina/ui/image-list",
    "description": "Responsive CSS-grid container that arranges image tiles into evenly spaced columns.",
+   "status": "beta",
    "page": "components/imagelist",
    "props": [
     {
@@ -4450,6 +4572,7 @@
    "name": "ImageListItem",
    "import": "@officina/ui/image-list",
    "description": "Responsive CSS-grid container that arranges image tiles into evenly spaced columns.",
+   "status": "beta",
    "page": "components/imagelist",
    "props": [
     {
@@ -4466,6 +4589,7 @@
    "name": "ImagePreview",
    "import": "@officina/ui/image-preview",
    "description": "Single image preview tile with remove and retry actions plus uploading/error\noverlays. Transport-free — the parent owns the object URL and callbacks.",
+   "status": "beta",
    "page": "components/imagepreview",
    "props": [
     {
@@ -4533,6 +4657,7 @@
    "name": "InfiniteScroll",
    "import": "@officina/ui/infinite-scroll",
    "description": "Loads the next page automatically as a sentinel scrolls into view.",
+   "status": "beta",
    "page": "components/infinitescroll",
    "props": [
     {
@@ -4590,6 +4715,7 @@
    "name": "InlineNotice",
    "import": "@officina/ui/inline-notice",
    "description": "Compact single-row feedback for forms and settings panels — lighter than\n{@link Alert }. No border or fill by default, just toned text + icon.",
+   "status": "stable",
    "page": "components/inlinenotice",
    "props": [
     {
@@ -4634,6 +4760,7 @@
    "name": "Input",
    "import": "@officina/ui/form",
    "description": "Styled single-line text input that forwards a ref and accepts all native input props.",
+   "status": "stable",
    "page": "components/input",
    "props": [],
    "forwardsInherited": true,
@@ -4643,6 +4770,7 @@
    "name": "InputGroup",
    "import": "@officina/ui/input-group",
    "description": "Wraps an input with leading/trailing addons like icons, units, or fixed prefixes.",
+   "status": "stable",
    "page": "components/inputgroup",
    "props": [
     {
@@ -4662,6 +4790,7 @@
    "name": "JSONViewer",
    "import": "@officina/ui/json-viewer",
    "description": "Render any JSON value as a syntax-highlighted, collapsible tree.",
+   "status": "beta",
    "page": "components/jsonviewer",
    "props": [
     {
@@ -4691,6 +4820,7 @@
    "name": "KanbanBoard",
    "import": "@officina/ui/kanban-board",
    "description": "Drag-and-drop board with fixed-width columns for moving cards between lists.",
+   "status": "experimental",
    "page": "components/kanbanboard",
    "props": [
     {
@@ -4727,6 +4857,7 @@
    "name": "Kbd",
    "import": "@officina/ui/kbd",
    "description": "Styled keyboard key badge that renders a single key cap.",
+   "status": "beta",
    "page": "components/kbd",
    "props": [],
    "forwardsInherited": true,
@@ -4736,6 +4867,7 @@
    "name": "LineChart",
    "import": "@officina/charts",
    "description": "Line chart for plotting one or more numeric series over an ordered x axis like time.",
+   "status": "beta",
    "page": "components/linechart",
    "props": [
     {
@@ -4786,6 +4918,7 @@
    "name": "List",
    "import": "@officina/ui/list",
    "description": "Vertical container for stacked rows — the root of the List composition.",
+   "status": "stable",
    "page": "components/list",
    "props": [
     {
@@ -4809,6 +4942,7 @@
    "name": "ListDivider",
    "import": "@officina/ui/list",
    "description": "Vertical container for stacked rows — the root of the List composition.",
+   "status": "stable",
    "page": "components/list",
    "props": [],
    "forwardsInherited": true
@@ -4817,6 +4951,7 @@
    "name": "ListItem",
    "import": "@officina/ui/list",
    "description": "Vertical container for stacked rows — the root of the List composition.",
+   "status": "stable",
    "page": "components/list",
    "props": [],
    "forwardsInherited": true
@@ -4825,6 +4960,7 @@
    "name": "ListItemButton",
    "import": "@officina/ui/list",
    "description": "Vertical container for stacked rows — the root of the List composition.",
+   "status": "stable",
    "page": "components/list",
    "props": [
     {
@@ -4841,6 +4977,7 @@
    "name": "ListItemContent",
    "import": "@officina/ui/list",
    "description": "Vertical container for stacked rows — the root of the List composition.",
+   "status": "stable",
    "page": "components/list",
    "props": [
     {
@@ -4860,6 +4997,7 @@
    "name": "ListItemDecorator",
    "import": "@officina/ui/list",
    "description": "Vertical container for stacked rows — the root of the List composition.",
+   "status": "stable",
    "page": "components/list",
    "props": [],
    "forwardsInherited": true
@@ -4868,6 +5006,7 @@
    "name": "ListSubheader",
    "import": "@officina/ui/list",
    "description": "Vertical container for stacked rows — the root of the List composition.",
+   "status": "stable",
    "page": "components/list",
    "props": [],
    "forwardsInherited": true
@@ -4876,6 +5015,7 @@
    "name": "LoadingOverlay",
    "import": "@officina/ui/loading-overlay",
    "description": "Contained async overlay for panels, forms, and tables. It traps nothing and\nowns no data — drive `visible` from the caller's async state.",
+   "status": "beta",
    "page": "components/loadingoverlay",
    "props": [
     {
@@ -4922,6 +5062,7 @@
    "name": "LoadingState",
    "import": "@officina/ui/states",
    "description": "Inline spinner with a label for panels and empty regions that are loading.",
+   "status": "beta",
    "page": "components/loadingstate",
    "props": [
     {
@@ -4940,6 +5081,7 @@
    "name": "Map",
    "import": "@officina/ui/map",
    "description": "Lightweight decorative map surface that plots labelled pins at relative coordinates.",
+   "status": "beta",
    "page": "components/map",
    "props": [
     {
@@ -4969,6 +5111,7 @@
    "name": "Markdown",
    "import": "@officina/ui/markdown",
    "description": "Render a Markdown string as sanitized, prose-styled HTML with GitHub-flavored syntax.",
+   "status": "beta",
    "page": "components/markdown",
    "props": [],
    "otherProps": [
@@ -4979,6 +5122,7 @@
    "name": "Marquee",
    "import": "@officina/ui/marquee",
    "description": "Continuously scrolls its children horizontally in a seamless loop.",
+   "status": "experimental",
    "page": "components/marquee",
    "props": [
     {
@@ -4997,6 +5141,7 @@
    "name": "MaskedInput",
    "import": "@officina/ui/masked-input",
    "description": "Text input that formats entry against a mask of digit, letter, and literal tokens.",
+   "status": "beta",
    "page": "components/maskedinput",
    "props": [
     {
@@ -5076,6 +5221,7 @@
    "name": "Masonry",
    "import": "@officina/ui/masonry",
    "description": "CSS column masonry layout that packs variable-height items into balanced columns.",
+   "status": "beta",
    "page": "components/masonry",
    "props": [
     {
@@ -5099,6 +5245,7 @@
    "name": "MasonryItem",
    "import": "@officina/ui/masonry",
    "description": "CSS column masonry layout that packs variable-height items into balanced columns.",
+   "status": "beta",
    "page": "components/masonry",
    "props": [],
    "forwardsInherited": true
@@ -5107,6 +5254,7 @@
    "name": "Megamenu",
    "import": "@officina/ui/megamenu",
    "description": "A wide dropdown panel that lays out grouped link columns with descriptions and icons.",
+   "status": "experimental",
    "page": "components/megamenu",
    "props": [
     {
@@ -5139,6 +5287,7 @@
    "name": "MentionInput",
    "import": "@officina/ui/mention-input",
    "description": "Multi-line text input with @-mention autocomplete for tagging people or entities.",
+   "status": "beta",
    "page": "components/mentioninput",
    "props": [
     {
@@ -5180,6 +5329,7 @@
    "name": "Menu",
    "import": "@officina/ui/menu",
    "description": "A dropdown menu that opens from your own trigger element and renders grouped sections of items.",
+   "status": "stable",
    "page": "components/menu",
    "props": [
     {
@@ -5205,6 +5355,7 @@
    "name": "MetadataList",
    "import": "@officina/ui/metadata-list",
    "description": "Compact key/value metadata grid with muted labels, optional leading icons,\nand per-item copy actions. Domain-neutral.",
+   "status": "beta",
    "page": "components/metadatalist",
    "props": [
     {
@@ -5230,6 +5381,7 @@
    "name": "Meter",
    "import": "@officina/ui/meter",
    "description": "Usage/quota meter for dashboards — single fill or stacked segments. Uses the\nnative `meter` ARIA role so assistive tech reads progress correctly.",
+   "status": "beta",
    "page": "components/meter",
    "props": [
     {
@@ -5298,6 +5450,7 @@
    "name": "Modal",
    "import": "@officina/ui/modal",
    "description": "Centered, focus-trapping dialog overlay with backdrop, title, and dismiss handling.",
+   "status": "stable",
    "page": "components/modal",
    "props": [
     {
@@ -5338,6 +5491,7 @@
    "name": "MotionPreset",
    "import": "@officina/ui/animate",
    "description": "Wraps content in a named enter/exit animation preset like fadeIn or slideInRight.",
+   "status": "experimental",
    "page": "components/motionpreset",
    "props": [
     {
@@ -5635,6 +5789,7 @@
    "name": "MultiColumnCombobox",
    "import": "@officina/ui/combobox",
    "description": "Combobox whose popup is a small table — search across all columns, render\nstructured rows. For picking entities with several identifying fields\n(e.g. SKU + name + stock, employee + department + role).",
+   "status": "beta",
    "page": "components/multicolumncombobox",
    "props": [
     {
@@ -5716,6 +5871,7 @@
    "name": "MultiSelect",
    "import": "@officina/ui/multi-select",
    "description": "Multi-choice picker that renders selected options as removable chips, with select-all.",
+   "status": "stable",
    "page": "components/multiselect",
    "props": [
     {
@@ -5829,6 +5985,7 @@
    "name": "MultiViewCalendar",
    "import": "@officina/ui/date-picker",
    "description": "Inline calendar showing multiple months side by side. Unlike DatePicker this\nrenders directly in the page (no popover) — for range dashboards, booking\nflows, and availability views.",
+   "status": "beta",
    "page": "components/multiviewcalendar",
    "props": [
     {
@@ -5901,6 +6058,7 @@
    "name": "NavigationMenu",
    "import": "@officina/ui/navigation-menu",
    "description": "A horizontal site nav where items are plain links or triggers that open rich dropdown panels.",
+   "status": "beta",
    "page": "components/navigationmenu",
    "props": [
     {
@@ -5923,6 +6081,7 @@
    "name": "NoSsr",
    "import": "@officina/ui/no-ssr",
    "description": "Defers rendering its children until after mount, skipping them during SSR.",
+   "status": "beta",
    "page": "components/nossr",
    "props": [
     {
@@ -5938,6 +6097,7 @@
    "name": "NotificationCard",
    "import": "@officina/ui/notification-card",
    "description": "Single notification row with title, icon, metadata, and unread indicator.",
+   "status": "beta",
    "page": "components/notificationcard",
    "props": [
     {
@@ -5984,6 +6144,7 @@
    "name": "NotificationCenter",
    "import": "@officina/ui/notification-center",
    "description": "Bell-trigger dropdown listing notifications with unread count and mark-all actions.",
+   "status": "beta",
    "page": "components/notificationcenter",
    "props": [
     {
@@ -6051,6 +6212,7 @@
    "name": "NumberInput",
    "import": "@officina/ui/number-input",
    "description": "Numeric field with stepper buttons, min/max clamping, precision, and keyboard increments.",
+   "status": "stable",
    "page": "components/numberinput",
    "props": [
     {
@@ -6172,6 +6334,7 @@
    "name": "OfficinaProvider",
    "import": "@officina/ui/officina-provider",
    "description": "Sets the language, number and date formats, and CSP nonce for every Officina\ncomponent inside it. Optional: without it, components use English. Nested\nproviders change only what they set.",
+   "status": "stable",
    "props": [
     {
      "name": "dateLocale",
@@ -6203,6 +6366,7 @@
    "name": "OnboardingTour",
    "import": "@officina/ui/onboarding-tour",
    "description": "Step-by-step spotlight walkthrough that highlights real DOM elements, via driver.js.",
+   "status": "experimental",
    "page": "components/onboardingtour",
    "props": [
     {
@@ -6239,6 +6403,7 @@
    "name": "OrgChart",
    "import": "@officina/ui/org-chart",
    "description": "Render a top-down organizational hierarchy of node cards with connecting lines.",
+   "status": "experimental",
    "page": "components/orgchart",
    "props": [
     {
@@ -6261,6 +6426,7 @@
    "name": "PageBody",
    "import": "@officina/ui/page",
    "description": "PageHeader, PageBody, and PageSection — the three parts that assemble a standard screen layout.",
+   "status": "beta",
    "page": "components/page",
    "props": [],
    "otherProps": [
@@ -6271,6 +6437,7 @@
    "name": "PageHeader",
    "import": "@officina/ui/page",
    "description": "PageHeader, PageBody, and PageSection — the three parts that assemble a standard screen layout.",
+   "status": "beta",
    "page": "components/page",
    "props": [
     {
@@ -6304,6 +6471,7 @@
    "name": "PageSection",
    "import": "@officina/ui/page",
    "description": "PageHeader, PageBody, and PageSection — the three parts that assemble a standard screen layout.",
+   "status": "beta",
    "page": "components/page",
    "props": [
     {
@@ -6330,6 +6498,7 @@
    "name": "Pagination",
    "import": "@officina/ui/pagination",
    "description": "Page-number navigation with ellipsis collapsing for paged tables and lists.",
+   "status": "stable",
    "page": "components/pagination",
    "props": [
     {
@@ -6369,6 +6538,7 @@
    "name": "Panel",
    "import": "@officina/ui/resizable-panels",
    "description": "A single resizable region inside ResizablePanels, with per-panel scroll control.",
+   "status": "beta",
    "page": "components/panel",
    "props": [
     {
@@ -6455,6 +6625,7 @@
    "name": "PanelHandle",
    "import": "@officina/ui/resizable-panels",
    "description": "Draggable divider placed between Panels to resize a ResizablePanels group.",
+   "status": "beta",
    "page": "components/panelhandle",
    "props": [
     {
@@ -6485,6 +6656,7 @@
    "name": "Paper",
    "import": "@officina/ui/paper",
    "description": "Surface container with configurable elevation (shadow) and border variant.",
+   "status": "beta",
    "page": "components/paper",
    "props": [
     {
@@ -6508,6 +6680,7 @@
    "name": "PasswordInput",
    "import": "@officina/ui/password-input",
    "description": "Password field with a show/hide toggle and an optional live strength meter.",
+   "status": "stable",
    "page": "components/passwordinput",
    "props": [
     {
@@ -6545,6 +6718,7 @@
    "name": "PhoneInput",
    "import": "@officina/ui/phone-input",
    "description": "International phone field with a country selector that formats numbers as you type.",
+   "status": "beta",
    "page": "components/phoneinput",
    "props": [
     {
@@ -6566,6 +6740,7 @@
    "name": "PieChart",
    "import": "@officina/charts",
    "description": "Pie chart showing how a few categories divide a single whole as proportional slices.",
+   "status": "beta",
    "page": "components/piechart",
    "props": [
     {
@@ -6616,6 +6791,7 @@
    "name": "PinInput",
    "import": "@officina/ui/pin-input",
    "description": "Segmented one-time-code input with one cell per character and a blinking caret.",
+   "status": "beta",
    "page": "components/pininput",
    "props": [
     {
@@ -6687,6 +6863,7 @@
    "name": "Player",
    "import": "@officina/media",
    "description": "Responsive video/audio player wrapping react-player, with poster and native controls.",
+   "status": "beta",
    "page": "components/player",
    "props": [
     {
@@ -6719,6 +6896,7 @@
    "name": "Popover",
    "import": "@officina/ui/popover",
    "description": "Click-triggered floating panel anchored to a trigger, with smart positioning and dismiss.",
+   "status": "stable",
    "page": "components/popover",
    "props": [
     {
@@ -6793,6 +6971,7 @@
    "name": "Popper",
    "import": "@officina/ui/popper",
    "description": "Low-level positioning primitive that anchors a floating panel to a DOM element.",
+   "status": "beta",
    "page": "components/popper",
    "props": [
     {
@@ -6832,6 +7011,7 @@
    "name": "Portal",
    "import": "@officina/ui/portal",
    "description": "Renders children into another DOM node, with SSR-safe hydration.",
+   "status": "beta",
    "page": "components/portal",
    "props": [
     {
@@ -6854,6 +7034,7 @@
    "name": "PrimitiveLink",
    "import": "@officina/ui/link",
    "description": "Styled anchor with accent/muted tones and safe external-link handling.",
+   "status": "beta",
    "page": "components/primitivelink",
    "props": [
     {
@@ -6877,6 +7058,7 @@
    "name": "Progress",
    "import": "@officina/ui/progress",
    "description": "Determinate progress bar with tones, sizes, and value label.",
+   "status": "stable",
    "page": "components/progress",
    "props": [
     {
@@ -6937,6 +7119,7 @@
    "name": "PropertyItem",
    "import": "@officina/ui/property-list",
    "description": "'Dense label/value rows for detail panels and settings summaries.'",
+   "status": "beta",
    "page": "components/propertylist",
    "props": [
     {
@@ -6983,6 +7166,7 @@
    "name": "PropertyList",
    "import": "@officina/ui/property-list",
    "description": "Dense label/value rows for detail panels and settings summaries.\nDomain-neutral — labels and values are caller-supplied nodes.",
+   "status": "beta",
    "page": "components/propertylist",
    "props": [
     {
@@ -7027,6 +7211,7 @@
    "name": "QRCode",
    "import": "@officina/ui/qr-code",
    "description": "Renders a string as a scannable QR code SVG with configurable size and accessible label.",
+   "status": "beta",
    "page": "components/qrcode",
    "props": [
     {
@@ -7057,6 +7242,7 @@
    "name": "RadarChart",
    "import": "@officina/charts",
    "description": "Radar chart comparing several entities across shared metric axes radiating from a centre.",
+   "status": "beta",
    "page": "components/radarchart",
    "props": [
     {
@@ -7093,6 +7279,7 @@
    "name": "RadioCardGroup",
    "import": "@officina/ui/form",
    "description": "Single-choice card selector for plans, roles, layouts, or preferences.\nThin preset over {@link RadioGroup} locked to the `card` variant.",
+   "status": "beta",
    "page": "components/radiocardgroup",
    "props": [
     {
@@ -7163,6 +7350,7 @@
    "name": "RadioGroup",
    "import": "@officina/ui/radio-group",
    "description": "Single-choice radio selector driven by an options array, with plain or card layouts.",
+   "status": "stable",
    "page": "components/radiogroup",
    "props": [
     {
@@ -7233,6 +7421,7 @@
    "name": "RangeFilter",
    "import": "@officina/data-grid",
    "description": "Numeric min–max filter with a dual-handle slider and paired number inputs, inside a popover.",
+   "status": "beta",
    "page": "components/rangefilter",
    "props": [
     {
@@ -7290,6 +7479,7 @@
    "name": "RangeSlider",
    "import": "@officina/ui/slider",
    "description": "Controlled two-thumb slider for selecting a lower and upper bound within a range.",
+   "status": "beta",
    "page": "components/rangeslider",
    "props": [
     {
@@ -7382,6 +7572,7 @@
    "name": "Rating",
    "import": "@officina/ui/rating",
    "description": "Star rating input with half-step precision and read-only mode.",
+   "status": "beta",
    "page": "components/rating",
    "props": [
     {
@@ -7459,6 +7650,7 @@
    "name": "ResizablePanels",
    "import": "@officina/ui/resizable-panels",
    "description": "Drag-to-resize split layout in a horizontal or vertical direction.",
+   "status": "beta",
    "page": "components/resizablepanels",
    "props": [
     {
@@ -7484,6 +7676,7 @@
    "name": "Ripple",
    "import": "@officina/ui/ripple",
    "description": "Wraps interactive content with a material-style click ripple. Decorative and\nskipped under `prefers-reduced-motion`. Keep it around buttons, list rows, or\nany pressable surface.",
+   "status": "experimental",
    "page": "components/ripple",
    "props": [
     {
@@ -7503,6 +7696,7 @@
    "name": "RowActions",
    "import": "@officina/ui/menu",
    "description": "Compact action cluster for table rows and list items. Shows up to `max`\ninline icon buttons (each with a tooltip), then collapses overflow into an\n{@link ActionMenu}. Domain-neutral — it never imports table primitives.",
+   "status": "beta",
    "page": "components/rowactions",
    "props": [
     {
@@ -7542,6 +7736,7 @@
    "name": "SankeyChart",
    "import": "@officina/charts",
    "description": "Sankey diagram showing weighted flows between nodes, with link width set by volume.",
+   "status": "beta",
    "page": "components/sankeychart",
    "props": [
     {
@@ -7578,6 +7773,7 @@
    "name": "SavedViews",
    "import": "@officina/data-grid",
    "description": "Save, switch, share, and persist named filter presets (\"views\") for a filtered table.",
+   "status": "beta",
    "page": "components/savedviews",
    "props": [
     {
@@ -7693,6 +7889,7 @@
    "name": "ScatterChart",
    "import": "@officina/charts",
    "description": "Scatter/bubble chart plotting points by x and y to reveal correlation, with optional size.",
+   "status": "beta",
    "page": "components/scatterchart",
    "props": [
     {
@@ -7736,6 +7933,7 @@
    "name": "Scheduler",
    "import": "@officina/scheduler",
    "description": "Full event scheduler: day/week/month/agenda views, drag to move, drag edges\nto resize, slot selection to create, optional resource lanes. Controlled —\npass events and apply changes in onEventsChange.",
+   "status": "beta",
    "page": "components/scheduler",
    "props": [
     {
@@ -7831,6 +8029,7 @@
    "name": "Scrollbar",
    "import": "@officina/ui/scrollbar",
    "description": "Themed custom scrollbar overlay that auto-hides and follows light/dark mode.",
+   "status": "beta",
    "page": "components/scrollbar",
    "props": [
     {
@@ -7871,6 +8070,7 @@
    "name": "ScrollSpy",
    "import": "@officina/ui/scroll-spy",
    "description": "Sticky section nav that highlights the link for whichever section is in view.",
+   "status": "beta",
    "page": "components/scrollspy",
    "props": [
     {
@@ -7910,6 +8110,7 @@
    "name": "SearchFilter",
    "import": "@officina/data-grid",
    "description": "Debounced search box preset for filtering tables and lists by free text.",
+   "status": "beta",
    "page": "components/searchfilter",
    "props": [
     {
@@ -7956,6 +8157,7 @@
    "name": "SearchInput",
    "import": "@officina/ui/search-input",
    "description": "Search field with a leading icon, clear button, and a debounced change callback.",
+   "status": "stable",
    "page": "components/searchinput",
    "props": [
     {
@@ -8014,6 +8216,7 @@
    "name": "Select",
    "import": "@officina/ui/select",
    "description": "Styled wrapper around the native HTML select element for simple single-choice menus.",
+   "status": "stable",
    "page": "components/select",
    "props": [],
    "forwardsInherited": true,
@@ -8023,6 +8226,7 @@
    "name": "Separator",
    "import": "@officina/ui/separator",
    "description": "Horizontal or vertical divider with an optional inline label.",
+   "status": "stable",
    "page": "components/separator",
    "props": [
     {
@@ -8046,6 +8250,7 @@
    "name": "Sheet",
    "import": "@officina/ui/dialog",
    "description": "Bottom sheet on mobile that becomes a centered dialog on desktop.",
+   "status": "beta",
    "page": "components/sheet",
    "props": [
     {
@@ -8071,6 +8276,7 @@
    "name": "Shortcut",
    "import": "@officina/ui/kbd",
    "description": "Platform-aware keyboard shortcut display built on {@link Kbd}. Renders\n`\"mod+k\"` as ⌘K on Apple platforms and Ctrl+K elsewhere.",
+   "status": "beta",
    "page": "components/shortcut",
    "props": [
     {
@@ -8096,6 +8302,7 @@
    "name": "SignaturePad",
    "import": "@officina/ui/signature-pad",
    "description": "Canvas where users draw a signature, emitted as a PNG data URL on every stroke.",
+   "status": "experimental",
    "page": "components/signaturepad",
    "props": [
     {
@@ -8118,6 +8325,7 @@
    "name": "Skeleton",
    "import": "@officina/ui/skeleton",
    "description": "Placeholder shapes for loading states — blocks and multi-line text.",
+   "status": "stable",
    "page": "components/skeleton",
    "props": [
     {
@@ -8155,6 +8363,7 @@
    "name": "SkeletonRow",
    "import": "@officina/ui/states",
    "description": "Stack of pulsing placeholder bars with varied widths, for loading list/table rows.",
+   "status": "beta",
    "page": "components/skeletonrow",
    "props": [
     {
@@ -8173,6 +8382,7 @@
    "name": "Slider",
    "import": "@officina/ui/slider",
    "description": "Controlled single-thumb slider for picking a numeric value within a min/max range.",
+   "status": "stable",
    "page": "components/slider",
    "props": [
     {
@@ -8258,6 +8468,7 @@
    "name": "SortableList",
    "import": "@officina/ui/sortable-list",
    "description": "Vertically reorderable list where each item has a drag handle.",
+   "status": "beta",
    "page": "components/sortablelist",
    "props": [
     {
@@ -8287,6 +8498,7 @@
    "name": "Sparkline",
    "import": "@officina/ui/sparkline",
    "description": "Tiny inline line or bar chart for showing a trend at a glance inside text, tables, or cards.",
+   "status": "beta",
    "page": "components/sparkline",
    "props": [
     {
@@ -8335,6 +8547,7 @@
    "name": "SpeedDial",
    "import": "@officina/ui/speed-dial",
    "description": "A floating trigger that expands to reveal a stack of quick actions.",
+   "status": "experimental",
    "page": "components/speeddial",
    "props": [
     {
@@ -8367,6 +8580,7 @@
    "name": "Spinner",
    "import": "@officina/ui/spinner",
    "description": "Indeterminate loading indicator across five sizes.",
+   "status": "stable",
    "page": "components/spinner",
    "props": [
     {
@@ -8390,6 +8604,7 @@
    "name": "SplitButton",
    "import": "@officina/ui/split-button",
    "description": "A primary button paired with an attached dropdown of secondary actions.",
+   "status": "beta",
    "page": "components/splitbutton",
    "props": [
     {
@@ -8434,6 +8649,7 @@
    "name": "Spotlight",
    "import": "@officina/ui/spotlight",
    "description": "Full-screen command/search overlay with an auto-focused input and results slot.",
+   "status": "beta",
    "page": "components/spotlight",
    "props": [
     {
@@ -8484,6 +8700,7 @@
    "name": "SpotlightCard",
    "import": "@officina/ui/spotlight-card",
    "description": "Surface with a radial glow that follows the cursor — the signature premium\nhover used by Linear/Vercel-style dashboards. Pointer-driven only, so it adds\nno ambient motion.",
+   "status": "experimental",
    "page": "components/spotlightcard",
    "props": [
     {
@@ -8514,6 +8731,7 @@
    "name": "Stack",
    "import": "@officina/ui/layout",
    "description": "Flex layout for arranging children in a row or column with consistent gap spacing.",
+   "status": "stable",
    "page": "components/stack",
    "props": [
     {
@@ -8565,6 +8783,7 @@
    "name": "StackedBarChart",
    "import": "@officina/charts",
    "description": "Stacked bar chart showing how parts add up to a total across categories.",
+   "status": "beta",
    "page": "components/stackedbarchart",
    "props": [
     {
@@ -8615,6 +8834,7 @@
    "name": "StatCard",
    "import": "@officina/ui/stat-card",
    "description": "Single KPI tile with value, trend delta, and an optional sparkline.",
+   "status": "beta",
    "page": "components/statcard",
    "props": [
     {
@@ -8675,6 +8895,7 @@
    "name": "StatusDot",
    "import": "@officina/ui/status-label",
    "description": "Minimal tone-coded status dot with optional pulse.",
+   "status": "beta",
    "page": "components/statusdot",
    "props": [
     {
@@ -8698,6 +8919,7 @@
    "name": "StatusLabel",
    "import": "@officina/ui/status-label",
    "description": "Generic status text with a leading dot or icon. Tone is token-driven and\nintentionally domain-neutral — callers supply the label text.",
+   "status": "stable",
    "page": "components/statuslabel",
    "props": [
     {
@@ -8742,6 +8964,7 @@
    "name": "Stepper",
    "import": "@officina/ui/stepper",
    "description": "Numbered step indicator showing progress through a sequence, horizontal or vertical.",
+   "status": "stable",
    "page": "components/stepper",
    "props": [
     {
@@ -8781,6 +9004,7 @@
    "name": "SwatchPicker",
    "import": "@officina/ui/swatch-picker",
    "description": "Controlled color/accent preset selector. Domain-neutral — the app wires\n`value`/`onChange` to its own theme state (e.g. brand accent color).",
+   "status": "beta",
    "page": "components/swatchpicker",
    "props": [
     {
@@ -8828,6 +9052,7 @@
    "name": "Switch",
    "import": "@officina/ui/switch",
    "description": "Accessible on/off toggle with label and description, controlled or uncontrolled.",
+   "status": "stable",
    "page": "components/switch",
    "props": [
     {
@@ -8901,6 +9126,7 @@
    "name": "SwitchGroup",
    "import": "@officina/ui/form",
    "description": "Stacked rows of labeled switches for settings panels, tracked as an array of on values.",
+   "status": "beta",
    "page": "components/switchgroup",
    "props": [
     {
@@ -8949,6 +9175,7 @@
    "name": "Table",
    "import": "@officina/ui/table",
    "description": "Styled HTML table root you compose with the Table parts to build a static, hand-built table.",
+   "status": "stable",
    "page": "components/table",
    "props": [],
    "forwardsInherited": true
@@ -8957,6 +9184,7 @@
    "name": "TableBody",
    "import": "@officina/ui/table",
    "description": "Styled HTML table root you compose with the Table parts to build a static, hand-built table.",
+   "status": "stable",
    "page": "components/table",
    "props": [],
    "forwardsInherited": true
@@ -8965,6 +9193,7 @@
    "name": "TableCaption",
    "import": "@officina/ui/table",
    "description": "Styled HTML table root you compose with the Table parts to build a static, hand-built table.",
+   "status": "stable",
    "page": "components/table",
    "props": [],
    "forwardsInherited": true
@@ -8973,6 +9202,7 @@
    "name": "TableCell",
    "import": "@officina/ui/table",
    "description": "Styled HTML table root you compose with the Table parts to build a static, hand-built table.",
+   "status": "stable",
    "page": "components/table",
    "props": [],
    "forwardsInherited": true
@@ -8981,6 +9211,7 @@
    "name": "TableFooter",
    "import": "@officina/ui/table",
    "description": "Styled HTML table root you compose with the Table parts to build a static, hand-built table.",
+   "status": "stable",
    "page": "components/table",
    "props": [],
    "forwardsInherited": true
@@ -8989,6 +9220,7 @@
    "name": "TableHead",
    "import": "@officina/ui/table",
    "description": "Styled HTML table root you compose with the Table parts to build a static, hand-built table.",
+   "status": "stable",
    "page": "components/table",
    "props": [],
    "forwardsInherited": true
@@ -8997,6 +9229,7 @@
    "name": "TableHeader",
    "import": "@officina/ui/table",
    "description": "Styled HTML table root you compose with the Table parts to build a static, hand-built table.",
+   "status": "stable",
    "page": "components/table",
    "props": [],
    "forwardsInherited": true
@@ -9005,6 +9238,7 @@
    "name": "TableRow",
    "import": "@officina/ui/table",
    "description": "Styled HTML table root you compose with the Table parts to build a static, hand-built table.",
+   "status": "stable",
    "page": "components/table",
    "props": [],
    "forwardsInherited": true
@@ -9013,6 +9247,7 @@
    "name": "TableToolbar",
    "import": "@officina/data-grid",
    "description": "Toolbar bar above a table with slots for search, filters, bulk actions, and a columns toggle.",
+   "status": "beta",
    "page": "components/tabletoolbar",
    "props": [
     {
@@ -9056,6 +9291,7 @@
    "name": "Tabs",
    "import": "@officina/ui/tabs",
    "description": "Accessible tabbed panels driven by an items array.",
+   "status": "stable",
    "page": "components/tabs",
    "props": [
     {
@@ -9102,6 +9338,7 @@
    "name": "Tag",
    "import": "@officina/ui/tag",
    "description": "Compact category labels in four tones.",
+   "status": "stable",
    "page": "components/tag",
    "props": [
     {
@@ -9127,6 +9364,7 @@
    "name": "TagInput",
    "import": "@officina/ui/tag-input",
    "description": "Token input for entering a list of tags with delimiters, validation, and suggestions.",
+   "status": "beta",
    "page": "components/taginput",
    "props": [
     {
@@ -9220,6 +9458,7 @@
    "name": "Textarea",
    "import": "@officina/ui/textarea",
    "description": "Styled multi-line text input that forwards a ref and accepts all native textarea props.",
+   "status": "stable",
    "page": "components/textarea",
    "props": [],
    "forwardsInherited": true,
@@ -9229,6 +9468,7 @@
    "name": "TextareaAutosize",
    "import": "@officina/ui/textarea-autosize",
    "description": "Textarea that grows and shrinks with its content between configurable min and max rows.",
+   "status": "beta",
    "page": "components/textareaautosize",
    "props": [
     {
@@ -9252,6 +9492,7 @@
    "name": "Tilt",
    "import": "@officina/ui/tilt",
    "description": "3D pointer-tilt surface for premium feature and pricing cards. Tilt follows\nthe cursor and resets on leave. Disabled under `prefers-reduced-motion`.",
+   "status": "experimental",
    "page": "components/tilt",
    "props": [
     {
@@ -9275,6 +9516,7 @@
    "name": "Timeline",
    "import": "@officina/ui/timeline",
    "description": "Render a chronological sequence of events as a vertical or horizontal timeline.",
+   "status": "beta",
    "page": "components/timeline",
    "props": [
     {
@@ -9300,6 +9542,7 @@
    "name": "TimePicker",
    "import": "@officina/ui/time-picker",
    "description": "Controlled time-of-day input with 12/24-hour formats and optional seconds.",
+   "status": "stable",
    "page": "components/timepicker",
    "props": [
     {
@@ -9350,6 +9593,7 @@
    "name": "ToggleButton",
    "import": "@officina/ui/toggle-button",
    "description": "A button with a controlled on/off pressed state, exposed via aria-pressed.",
+   "status": "beta",
    "page": "components/togglebutton",
    "props": [
     {
@@ -9394,6 +9638,7 @@
    "name": "ToggleGroup",
    "import": "@officina/ui/toggle-group",
    "description": "A segmented control for single- or multi-select choices from a set of options.",
+   "status": "stable",
    "page": "components/togglegroup",
    "props": [
     {
@@ -9440,6 +9685,7 @@
    "name": "Toolbar",
    "import": "@officina/ui/toolbar",
    "description": "A horizontal action bar that renders divided control groups with an optional overflow menu.",
+   "status": "beta",
    "page": "components/toolbar",
    "props": [
     {
@@ -9462,6 +9708,7 @@
    "name": "Tooltip",
    "import": "@officina/ui/tooltip",
    "description": "Hover- and focus-triggered label that floats beside an element, with delay and arrow.",
+   "status": "stable",
    "page": "components/tooltip",
    "props": [
     {
@@ -9515,6 +9762,7 @@
    "name": "TransferList",
    "import": "@officina/ui/transfer-list",
    "description": "Dual-pane picker for moving items between an available and a selected list.",
+   "status": "beta",
    "page": "components/transferlist",
    "props": [
     {
@@ -9565,6 +9813,7 @@
    "name": "TreeList",
    "import": "@officina/ui/tree-list",
    "description": "Hierarchical data grid — rows expand/collapse in place while staying aligned\nto columns. KendoUI TreeList equivalent for org structures, BOM tables,\naccount trees, and file systems.",
+   "status": "beta",
    "page": "components/treelist",
    "props": [
     {
@@ -9625,6 +9874,7 @@
    "name": "TreemapChart",
    "import": "@officina/charts",
    "description": "Treemap sizing nested rectangles by value to compare parts of a hierarchy.",
+   "status": "beta",
    "page": "components/treemapchart",
    "props": [
     {
@@ -9654,6 +9904,7 @@
    "name": "TreeView",
    "import": "@officina/ui/tree-view",
    "description": "Expandable/collapsible hierarchical list for nested data like folders or org units.",
+   "status": "beta",
    "page": "components/treeview",
    "props": [
     {
@@ -9686,6 +9937,7 @@
    "name": "Typography",
    "import": "@officina/ui/typography",
    "description": "Polymorphic text component with a full variant, tone, and weight scale.",
+   "status": "beta",
    "page": "components/typography",
    "props": [
     {
@@ -9777,6 +10029,7 @@
    "name": "VirtualList",
    "import": "@officina/ui/virtual-list",
    "description": "Virtualized list that renders only visible rows for large datasets.",
+   "status": "beta",
    "page": "components/virtuallist",
    "props": [
     {
@@ -9820,6 +10073,7 @@
    "name": "WaterfallChart",
    "import": "@officina/charts",
    "description": "Waterfall chart showing how sequential increases and decreases bridge a start to an end total.",
+   "status": "beta",
    "page": "components/waterfallchart",
    "props": [
     {
@@ -9849,6 +10103,7 @@
    "name": "Window",
    "import": "@officina/ui/window",
    "description": "Draggable, resizable floating window. Non-modal — page behind stays\ninteractive. For multi-window dashboards, tool palettes, and pop-out panels.",
+   "status": "experimental",
    "page": "components/window",
    "props": [
     {
@@ -9938,6 +10193,7 @@
    "name": "Wizard",
    "import": "@officina/ui/wizard",
    "description": "Multi-step flow with a built-in Stepper, Next/Back buttons, and per-step validation.",
+   "status": "beta",
    "page": "components/wizard",
    "props": [
     {
@@ -11971,9 +12227,6 @@
   }
  },
  "inheritedProps": [
-  "__@hasInstance@15087",
-  "__@iterator@15099",
-  "__@unscopables@15101",
   "_dragX",
   "_dragY",
   "abbr",
@@ -12890,13 +13143,13 @@
    "title": "AI agents",
    "description": "Give coding agents the exact components, props and tokens of the Officina version you installed, and let them check their code.",
    "url": "https://officina-ui-docs.vercel.app/docs/ai-agents",
-   "markdown": "Coding agents guess props when they do not know a library. Officina gives them\nthree ways to stop guessing.\n\n## MCP server\n\n`@officina/mcp` is a read-only server that runs on your machine. It reads the\ndata inside the `@officina/ui` your project has installed, so agents see the props\nof that version, not the latest. It never writes files or opens a network\nconnection.\n\n```bash\n# Claude Code, from your project folder\nclaude mcp add officina -- npx -y @officina/mcp\n```\n\nFor other agents, add a server with the command `npx` and the arguments\n`-y @officina/mcp`.\n\n| Tool                | What it does                                                                         |\n| ------------------- | ------------------------------------------------------------------------------------ |\n| `search_components` | Finds components by what they do, such as \"date range\" or \"file upload\"              |\n| `get_component`     | Import path, every prop with type and default, and the docs page with examples       |\n| `list_tokens`       | The CSS variables for colours, radii, shadows and motion, with light and dark values |\n| `check_usage`       | Checks a file: modules and names it imports, unknown or missing props, wrong values  |\n| `get_guide`         | Installation, theming and the other guides                                           |\n\n`check_usage` does not replace your compiler. It catches what agents most often get\nwrong, with a fix for each: a component imported from a module that does not have\nit, a prop that does not exist, a missing required prop, or `variant=\"primry\"`.\n\n## Agent skill\n\n`@officina/ui` ships a skill with the rules agents should follow: which module to\nimport from, which packages hold the larger components, and how to use tokens.\nCopy it into your project:\n\n```bash\nnpx @officina/mcp skill                       # to .claude/skills/officina-ui\nnpx @officina/mcp skill --dir .agents/skills  # elsewhere\n```\n\nWithout the MCP server, the skill points agents to\n`node_modules/@officina/ui/agent/data.json`, which holds the same data.\n\n## Docs for language models\n\nEvery docs page is available as Markdown: add `.md` to its URL. The index is at\n[`/llms.txt`](/llms.txt), and all pages in one file at\n[`/llms-full.txt`](/llms-full.txt). These describe the latest version."
+   "markdown": "Coding agents guess props when they do not know a library. Officina gives them\nthree ways to stop guessing.\n\n## MCP server\n\n`@officina/mcp` is a read-only server that runs on your machine. It reads the\ndata inside the `@officina/ui` your project has installed, so agents see the props\nof that version, not the latest. It never writes files or opens a network\nconnection.\n\n```bash\n# Claude Code, from your project folder\nclaude mcp add officina -- npx -y @officina/mcp\n```\n\nFor other agents, add a server with the command `npx` and the arguments\n`-y @officina/mcp`.\n\n| Tool                | What it does                                                                                                 |\n| ------------------- | ------------------------------------------------------------------------------------------------------------ |\n| `search_components` | Finds components by what they do, such as \"date range\" or \"file upload\", stable ones first                   |\n| `get_component`     | Import path, every prop with type and default, and the docs page with examples                               |\n| `list_tokens`       | The CSS variables for colours, radii, shadows and motion, with light and dark values                         |\n| `check_usage`       | Checks a file: modules and names it imports, unknown or missing props, wrong values, experimental components |\n| `get_guide`         | Installation, theming and the other guides                                                                   |\n\n`check_usage` does not replace your compiler. It catches what agents most often get\nwrong, with a fix for each: a component imported from a module that does not have\nit, a prop that does not exist, a missing required prop, or `variant=\"primry\"`.\n\n## Agent skill\n\n`@officina/ui` ships a skill with the rules agents should follow: which module to\nimport from, which packages hold the larger components, and how to use tokens.\nCopy it into your project:\n\n```bash\nnpx @officina/mcp skill                       # to .claude/skills/officina-ui\nnpx @officina/mcp skill --dir .agents/skills  # elsewhere\n```\n\nWithout the MCP server, the skill points agents to\n`node_modules/@officina/ui/agent/data.json`, which holds the same data.\n\n## Docs for language models\n\nEvery docs page is available as Markdown: add `.md` to its URL. The index is at\n[`/llms.txt`](/llms.txt), and all pages in one file at\n[`/llms-full.txt`](/llms-full.txt). These describe the latest version."
   },
   "index": {
    "title": "Introduction",
-   "description": "Officina UI is an Apache-2.0 React component library — 250+ typed, token-driven primitives shipped as a single package.",
+   "description": "Officina UI is an Apache-2.0 React component library with more than 200 typed, token-driven components.",
    "url": "https://officina-ui-docs.vercel.app/docs",
-   "markdown": "Officina UI is a React component library. One package, `@officina/ui`, gives you\n**250+ primitives** — forms, data display, overlays, charts, scheduling, and\neditor surfaces — all typed, accessible, and styled entirely through CSS\ncustom properties.\n\n```bash\npnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router @tanstack/react-table\n```\n\n## What you get\n\n- **One install, no add-ons.** Everything from `Button` to `Scheduler`,\n  `TreeList`, `Gauge`, and `CandlestickChart` lives in the same package. There\n  is no pro tier and no separate icon or chart kit to license.\n- **Token-driven theming.** Components read CSS variables rather than hardcoded\n  values, so rebranding is a matter of overriding a handful of tokens. See\n  [Theming](https://officina-ui-docs.vercel.app/docs/theming).\n- **Types that match the docs.** The prop tables on this site are generated from\n  the component source, so they cannot drift from what you install.\n- **Accessible by default.** ARIA roles, keyboard navigation, and focus\n  management ship with the components rather than being left to the consumer.\n\n## What it is not\n\nOfficina UI is a component library, not an application framework. It has no\nrouter, no data layer, and no opinion about how you fetch or authenticate. It\nrenders in any React 18.3 or 19 app — Next.js, Vite, Remix, or your own setup.\n\n## Quick taste\n\n```tsx\nimport { Button } from '@officina/ui';\n\nexport function Example() {\n  return <Button variant=\"primary\">Get started</Button>;\n}\n```\n\n## Where to next\n\n- [Installation](https://officina-ui-docs.vercel.app/docs/installation) — add the package and wire up its two\n  stylesheets.\n- [Theming](https://officina-ui-docs.vercel.app/docs/theming) — override tokens to match your brand.\n- [Peer dependencies](https://officina-ui-docs.vercel.app/docs/peer-dependencies) — the libraries to install next\n  to it.\n- [Components](https://officina-ui-docs.vercel.app/docs/components/button) — live demos and API tables for every\n  primitive."
+   "markdown": "Officina UI is a React component library with **more than 200 components**: forms,\ndata display, overlays, charts, scheduling, and editor surfaces. All are typed and\nstyled entirely through CSS custom properties.\n\n```bash\npnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router\n```\n\n## What you get\n\n- **A core, and packages for the heavy parts.** `@officina/ui` has most components.\n  Charts, data grids, editors, media and schedulers have [their own\n  packages](https://officina-ui-docs.vercel.app/docs/installation#packages-for-larger-components), so you only\n  download and audit what you use.\n- **No pro tier.** Every package is open source, under the same licence.\n- **Clear guarantees.** Each component is labelled [stable, beta or\n  experimental](https://officina-ui-docs.vercel.app/docs/support#component-status).\n- **Token-driven theming.** Components read CSS variables rather than hardcoded\n  values, so rebranding is a matter of overriding a handful of tokens. See\n  [Theming](https://officina-ui-docs.vercel.app/docs/theming).\n- **Types that match the docs.** The prop tables on this site are generated from\n  the component source, so they cannot drift from what you install.\n- **Accessible by default.** ARIA roles, keyboard navigation, and focus\n  management ship with the components. CI scans every demo with axe-core, in\n  light and dark.\n\n## What it is not\n\nOfficina UI is a component library, not an application framework. It has no\nrouter, no data layer, and no opinion about how you fetch or authenticate. It\nrenders in any React 18.3 or 19 app — Next.js, Vite, Remix, or your own setup.\n\n## Quick taste\n\n```tsx\nimport { Button } from '@officina/ui';\n\nexport function Example() {\n  return <Button variant=\"primary\">Get started</Button>;\n}\n```\n\n## Where to next\n\n- [Installation](https://officina-ui-docs.vercel.app/docs/installation) — add the package and wire up its two\n  stylesheets.\n- [Theming](https://officina-ui-docs.vercel.app/docs/theming) — override tokens to match your brand.\n- [Peer dependencies](https://officina-ui-docs.vercel.app/docs/peer-dependencies) — the libraries to install next\n  to it.\n- [Components](https://officina-ui-docs.vercel.app/docs/components/button) — live demos and API tables for every\n  primitive."
   },
   "installation": {
    "title": "Installation",
@@ -12926,7 +13179,7 @@
    "title": "Support",
    "description": "Which versions get fixes, how breaking changes are announced, and which browsers and frameworks Officina UI supports.",
    "url": "https://officina-ui-docs.vercel.app/docs/support",
-   "markdown": "## Versions\n\nOfficina UI follows [semantic versioning](https://semver.org). All `@officina`\npackages share one version: install and upgrade them together.\n\n- **Until 1.0**, minor versions (0.4, 0.5) may contain breaking changes. Each one\n  is listed in the changelog with what to do, and a codemod when one helps. Fixes,\n  security fixes included, go into the latest minor version.\n- **From 1.0**, breaking changes only come in major versions. A feature is\n  deprecated, with a warning in development, for at least one minor version\n  before it is removed. Security fixes also go into the previous major version\n  for 12 months after the next one is released.\n\n## Browsers\n\nThe compiled styles use cascade layers, `@property` and `color-mix()`, so the\nlibrary needs:\n\n| Browser         | Version |\n| --------------- | ------- |\n| Chrome and Edge | 111+    |\n| Firefox         | 128+    |\n| Safari          | 16.4+   |\n\nOlder browsers show components without part of their styling.\n\n## Frameworks\n\nReact 18.3 and 19. CI installs the packed packages in new Vite 6, 7 and 8 apps,\na React 18 app and a Next.js app, and checks them in a browser in development\nand production.\n\n## Upgrading to 0.4\n\n- Charts, data grids, editors, media and schedulers moved into their own\n  packages. Run `npx @officina/ui@latest src` to rewrite the imports; it lists\n  the packages to install.\n- All CSS classes carry the `oui:` prefix. If you used Tailwind to style\n  Officina components through its classes, pass your own `className` instead.\n- `DatePicker` shows dates as \"Jan 1, 2026\" (or your `locale`), not \"2026-01-01\".\n- `NumberInput`'s up and down buttons leave the tab order: the field takes the\n  arrow keys, as a native number field does.\n- Form controls have darker borders, from the new `--color-border-input` token.\n\nSee the [changelog](https://github.com/lucio-chiummo/officina-ui/blob/main/packages/ui/CHANGELOG.md)\nfor every change."
+   "markdown": "## Versions\n\nOfficina UI follows [semantic versioning](https://semver.org). All `@officina`\npackages share one version: install and upgrade them together.\n\n- **Until 1.0**, minor versions (0.4, 0.5) may contain breaking changes. Each one\n  is listed in the changelog with what to do, and a codemod when one helps. Fixes,\n  security fixes included, go into the latest minor version.\n- **From 1.0**, breaking changes to [stable components](#component-status) only come in major versions. A feature is\n  deprecated, with a warning in development, for at least one minor version\n  before it is removed. Security fixes also go into the previous major version\n  for 12 months after the next one is released.\n\n## Component status\n\nEvery component page shows one of three labels. They are also in the data for\n[AI agents](https://officina-ui-docs.vercel.app/docs/ai-agents), and you can filter the\n[component overview](https://officina-ui-docs.vercel.app/docs/components) by them.\n\n| Label            | What it promises                                                                                                                                                                                              |\n| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Stable**       | The 60 components most business apps need. From 1.0, breaking changes only come in major versions, after a deprecation. Keyboard, visual and screen reader tests, and the conformance report, focus on these. |\n| **Beta**         | Works and is tested, but may change in a minor version, also after 1.0. The changelog lists each change.                                                                                                      |\n| **Experimental** | Decorative, or without an accessible standard to follow yet. May change or be removed in a minor version.                                                                                                     |\n\nThe parts of a component, such as `CardHeader`, have the label of its page.\n`OfficinaProvider` and the `toast` function are stable. Charts stay beta until\neach has an alternative that screen readers can read.\n\n## Browsers\n\nThe compiled styles use cascade layers, `@property` and `color-mix()`, so the\nlibrary needs:\n\n| Browser         | Version |\n| --------------- | ------- |\n| Chrome and Edge | 111+    |\n| Firefox         | 128+    |\n| Safari          | 16.4+   |\n\nOlder browsers show components without part of their styling.\n\n## Frameworks\n\nReact 18.3 and 19. CI installs the packed packages in new Vite 6, 7 and 8 apps,\na React 18 app and a Next.js app, and checks them in a browser in development\nand production.\n\n## Upgrading to 0.4\n\n- Charts, data grids, editors, media and schedulers moved into their own\n  packages. Run `npx @officina/ui@latest src` to rewrite the imports; it lists\n  the packages to install.\n- All CSS classes carry the `oui:` prefix. If you used Tailwind to style\n  Officina components through its classes, pass your own `className` instead.\n- `DatePicker` shows dates as \"Jan 1, 2026\" (or your `locale`), not \"2026-01-01\".\n- `NumberInput`'s up and down buttons leave the tab order: the field takes the\n  arrow keys, as a native number field does.\n- Form controls have darker borders, from the new `--color-border-input` token.\n\nSee the [changelog](https://github.com/lucio-chiummo/officina-ui/blob/main/packages/ui/CHANGELOG.md)\nfor every change."
   },
   "theming": {
    "title": "Theming",
@@ -13254,9 +13507,9 @@
   },
   "components/datagrid": {
    "title": "DataGrid",
-   "description": "Spreadsheet-style data grid with sortable columns, double-click inline cell editing, and sticky headers.",
+   "description": "Spreadsheet-style data grid with sortable columns, inline cell editing, and sticky headers.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/datagrid",
-   "markdown": "`DataGrid` is the spreadsheet-style cousin of `DataTable`. It is also built on\nTanStack Table and takes `data` plus `columns`, but its focus is in-place\nediting: mark columns in `editableColumns` and users can double-click a cell to\nedit it, committing with `Enter` (and `Escape` to cancel) through\n`onCellChange`. It adds a sticky header (`stickyHeader`), sortable columns, and\noptional pagination. Choose `DataGrid` when users edit values directly in the\ntable; choose `DataTable` for read-heavy lists with selection and export.\n\n## Example\n\n```tsx\nimport { DataGrid } from '@officina/data-grid';\nimport type { ColumnDef } from '@tanstack/react-table';\n\ntype Row = { sku: string; price: number };\n\nconst columns: ColumnDef<Row>[] = [\n  { accessorKey: 'sku', header: 'SKU' },\n  { accessorKey: 'price', header: 'Price' },\n];\n\nfunction PriceGrid({ rows }: { rows: Row[] }) {\n  return (\n    <DataGrid\n      data={rows}\n      columns={columns}\n      editableColumns={['price']}\n      stickyHeader\n      onCellChange={(rowIndex, columnId, value) => console.log(rowIndex, columnId, value)}\n    />\n  );\n}\n```"
+   "markdown": "`DataGrid` is the spreadsheet-style cousin of `DataTable`. It is also built on\nTanStack Table and takes `data` plus `columns`, but its focus is in-place\nediting: mark columns in `editableColumns` and users can double-click a cell to\nedit it, or press `Enter` or `F2` on it. `Enter` commits through `onCellChange`,\nwhose row index refers to your `data`, and `Escape` cancels. It adds a sticky header (`stickyHeader`), sortable columns, and\noptional pagination. Choose `DataGrid` when users edit values directly in the\ntable; choose `DataTable` for read-heavy lists with selection and export.\n\n## Example\n\n```tsx\nimport { DataGrid } from '@officina/data-grid';\nimport type { ColumnDef } from '@tanstack/react-table';\n\ntype Row = { sku: string; price: number };\n\nconst columns: ColumnDef<Row>[] = [\n  { accessorKey: 'sku', header: 'SKU' },\n  { accessorKey: 'price', header: 'Price' },\n];\n\nfunction PriceGrid({ rows }: { rows: Row[] }) {\n  return (\n    <DataGrid\n      data={rows}\n      columns={columns}\n      editableColumns={['price']}\n      stickyHeader\n      onCellChange={(rowIndex, columnId, value) => console.log(rowIndex, columnId, value)}\n    />\n  );\n}\n```"
   },
   "components/datatable": {
    "title": "DataTable",
@@ -13490,7 +13743,7 @@
    "title": "ImageCropper",
    "description": "Interactive image cropper that returns the selected region as an image Blob.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/imagecropper",
-   "markdown": "`ImageCropper` lets users drag a selection over an image and confirm a crop —\nideal for avatar and cover-photo flows. Pass the `src` to crop and an optional\n`aspect` ratio (width / height) to lock the selection shape; leave it off for a\nfree-form crop. On confirm, `onCrop` is called with the cropped region as a\n`Blob` you can upload or preview.\n\n## Example\n\n```tsx\nimport { ImageCropper } from '@officina/media';\n\n<ImageCropper\n  src={objectUrl}\n  aspect={1}\n  cropLabel=\"Save crop\"\n  onCrop={(blob) => uploadAvatar(blob)}\n/>;\n```"
+   "markdown": "`ImageCropper` lets users drag a selection over an image and confirm a crop —\nideal for avatar and cover-photo flows. Pass the `src` to crop and an optional\n`aspect` ratio (width / height) to lock the selection shape; leave it off for a\nfree-form crop. On confirm, `onCrop` is called with the cropped region as a\n`Blob` you can upload or preview, at the image's full resolution.\n\nThe result is a PNG. For photos, set `outputType` to `image/jpeg` or `image/webp`\nto get a smaller file.\n\nAn image from another origin can only be cropped when its server allows your\norigin with CORS headers. Otherwise `onError` is called, so you can tell the user.\nFiles the user picks, through `URL.createObjectURL`, always work.\n\n## Example\n\n```tsx\nimport { ImageCropper } from '@officina/media';\n\n<ImageCropper\n  src={objectUrl}\n  aspect={1}\n  cropLabel=\"Save crop\"\n  onCrop={(blob) => uploadAvatar(blob)}\n/>;\n```"
   },
   "components/imagelightbox": {
    "title": "ImageLightbox",
@@ -13512,9 +13765,9 @@
   },
   "components/index": {
    "title": "Overview",
-   "description": "All 250+ Officina UI components by category — start here to find the right primitive.",
+   "description": "Every Officina UI component by category — start here to find the right primitive.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/index",
-   "markdown": "Every component below ships in `@officina/ui`. Pages include a live demo and a\nprops table generated from the component source.\n\nCompound components are documented on one page, not one page per part: `Card`\ncovers `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and\n`CardFooter`; `Table` covers its seven section and cell parts; `List`, `Form`,\n`AppBar`, and `Page layout` work the same way.\n\n## Categories\n\n| Category                 | What's in it                                                                                  | Start with                                                                                        |\n| ------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |\n| **Inputs & Forms**       | Text, number, date, and selection controls, plus the `Form` composition and validation wiring | [Form](https://officina-ui-docs.vercel.app/docs/components/form), [Input](https://officina-ui-docs.vercel.app/docs/components/input), [Select](https://officina-ui-docs.vercel.app/docs/components/select) |\n| **Buttons & Actions**    | Buttons, toggles, menus, and action toolbars                                                  | [Button](https://officina-ui-docs.vercel.app/docs/components/button), [ActionMenu](https://officina-ui-docs.vercel.app/docs/components/actionmenu)                      |\n| **Navigation**           | Tabs, menus, breadcrumbs, steppers, and app chrome                                            | [Tabs](https://officina-ui-docs.vercel.app/docs/components/tabs), [AppBar](https://officina-ui-docs.vercel.app/docs/components/appbar)                                  |\n| **Overlays & Popups**    | Modals, drawers, popovers, tooltips, and context menus                                        | [Modal](https://officina-ui-docs.vercel.app/docs/components/modal), [Popover](https://officina-ui-docs.vercel.app/docs/components/popover)                              |\n| **Feedback & Status**    | Alerts, banners, loading and empty states, progress, badges                                   | [Alert](https://officina-ui-docs.vercel.app/docs/components/alert), [EmptyState](https://officina-ui-docs.vercel.app/docs/components/emptystate)                        |\n| **Data Display**         | Lists, cards, avatars, timelines, boards, and code/text viewers                               | [Card](https://officina-ui-docs.vercel.app/docs/components/card), [List](https://officina-ui-docs.vercel.app/docs/components/list)                                      |\n| **Tables & Data Grids**  | Hand-composed `Table` plus the data-driven `DataTable` and `DataGrid`                         | [Table](https://officina-ui-docs.vercel.app/docs/components/table), [DataTable](https://officina-ui-docs.vercel.app/docs/components/datatable)                          |\n| **Filters**              | The filter model, builder UI, chips, and per-type filter controls                             | [FilterBar](https://officina-ui-docs.vercel.app/docs/components/filterbar)                                                           |\n| **Charts**               | 18 chart types built on ECharts                                                               | [LineChart](https://officina-ui-docs.vercel.app/docs/components/linechart), [BarChart](https://officina-ui-docs.vercel.app/docs/components/barchart)                    |\n| **Media**                | Images, lightbox, cropper, map, player, QR and barcodes                                       | [ImageList](https://officina-ui-docs.vercel.app/docs/components/imagelist)                                                           |\n| **Layout**               | Boxes, grids, stacks, panels, and the page layout parts                                       | [Stack](https://officina-ui-docs.vercel.app/docs/components/stack), [Page layout](https://officina-ui-docs.vercel.app/docs/components/page)                             |\n| **Content & Typography** | Text styling, links, animated numbers                                                         | [Typography](https://officina-ui-docs.vercel.app/docs/components/typography)                                                         |\n| **Motion & Effects**     | Animation presets and decorative effects                                                      | [MotionPreset](https://officina-ui-docs.vercel.app/docs/components/motionpreset)                                                     |\n| **Utilities**            | SSR guards, copy fields, top progress bar                                                     | [NoSSR](https://officina-ui-docs.vercel.app/docs/components/nossr)                                                                   |\n\n## Choosing a table\n\nThree components render tabular data, and picking the wrong one is the most\ncommon false start:\n\n- **[Table](https://officina-ui-docs.vercel.app/docs/components/table)** — you write the markup by hand. Right for\n  small, static datasets where you want full control.\n- **[DataTable](https://officina-ui-docs.vercel.app/docs/components/datatable)** — sorting, filtering, pagination,\n  and selection, driven by a TanStack Table instance you own.\n- **[DataGrid](https://officina-ui-docs.vercel.app/docs/components/datagrid)** — virtualized, spreadsheet-style\n  grid for large datasets.\n\n`DataTable` and `DataGrid` need `@tanstack/react-table` installed; see\n[Peer dependencies](https://officina-ui-docs.vercel.app/docs/peer-dependencies)."
+   "markdown": "Most components ship in `@officina/ui`; charts, data grids, editors, media and\nschedulers have [their own packages](https://officina-ui-docs.vercel.app/docs/installation#packages-for-larger-components).\nEach page shows the import, a live demo, and a props table generated from the\ncomponent source.\n\nCompound components are documented on one page, not one page per part: `Card`\ncovers `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and\n`CardFooter`; `Table` covers its seven section and cell parts; `List`, `Form`,\n`AppBar`, and `Page layout` work the same way.\n\n## Categories\n\n| Category                 | What's in it                                                                                  | Start with                                                                                        |\n| ------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |\n| **Inputs & Forms**       | Text, number, date, and selection controls, plus the `Form` composition and validation wiring | [Form](https://officina-ui-docs.vercel.app/docs/components/form), [Input](https://officina-ui-docs.vercel.app/docs/components/input), [Select](https://officina-ui-docs.vercel.app/docs/components/select) |\n| **Buttons & Actions**    | Buttons, toggles, menus, and action toolbars                                                  | [Button](https://officina-ui-docs.vercel.app/docs/components/button), [ActionMenu](https://officina-ui-docs.vercel.app/docs/components/actionmenu)                      |\n| **Navigation**           | Tabs, menus, breadcrumbs, steppers, and app chrome                                            | [Tabs](https://officina-ui-docs.vercel.app/docs/components/tabs), [AppBar](https://officina-ui-docs.vercel.app/docs/components/appbar)                                  |\n| **Overlays & Popups**    | Modals, drawers, popovers, tooltips, and context menus                                        | [Modal](https://officina-ui-docs.vercel.app/docs/components/modal), [Popover](https://officina-ui-docs.vercel.app/docs/components/popover)                              |\n| **Feedback & Status**    | Alerts, banners, loading and empty states, progress, badges                                   | [Alert](https://officina-ui-docs.vercel.app/docs/components/alert), [EmptyState](https://officina-ui-docs.vercel.app/docs/components/emptystate)                        |\n| **Data Display**         | Lists, cards, avatars, timelines, boards, and code/text viewers                               | [Card](https://officina-ui-docs.vercel.app/docs/components/card), [List](https://officina-ui-docs.vercel.app/docs/components/list)                                      |\n| **Tables & Data Grids**  | Hand-composed `Table` plus the data-driven `DataTable` and `DataGrid`                         | [Table](https://officina-ui-docs.vercel.app/docs/components/table), [DataTable](https://officina-ui-docs.vercel.app/docs/components/datatable)                          |\n| **Filters**              | The filter model, builder UI, chips, and per-type filter controls                             | [FilterBar](https://officina-ui-docs.vercel.app/docs/components/filterbar)                                                           |\n| **Charts**               | 18 chart types built on ECharts                                                               | [LineChart](https://officina-ui-docs.vercel.app/docs/components/linechart), [BarChart](https://officina-ui-docs.vercel.app/docs/components/barchart)                    |\n| **Media**                | Images, lightbox, cropper, map, player, QR and barcodes                                       | [ImageList](https://officina-ui-docs.vercel.app/docs/components/imagelist)                                                           |\n| **Layout**               | Boxes, grids, stacks, panels, and the page layout parts                                       | [Stack](https://officina-ui-docs.vercel.app/docs/components/stack), [Page layout](https://officina-ui-docs.vercel.app/docs/components/page)                             |\n| **Content & Typography** | Text styling, links, animated numbers                                                         | [Typography](https://officina-ui-docs.vercel.app/docs/components/typography)                                                         |\n| **Motion & Effects**     | Animation presets and decorative effects                                                      | [MotionPreset](https://officina-ui-docs.vercel.app/docs/components/motionpreset)                                                     |\n| **Utilities**            | SSR guards, copy fields, top progress bar                                                     | [NoSSR](https://officina-ui-docs.vercel.app/docs/components/nossr)                                                                   |\n\n## All components by status\n\nEach component is stable, beta or experimental. [Support](https://officina-ui-docs.vercel.app/docs/support#component-status)\nsays what each label promises.\n\n## Choosing a table\n\nThree components render tabular data, and picking the wrong one is the most\ncommon false start:\n\n- **[Table](https://officina-ui-docs.vercel.app/docs/components/table)** — you write the markup by hand. Right for\n  small, static datasets where you want full control.\n- **[DataTable](https://officina-ui-docs.vercel.app/docs/components/datatable)** — sorting, filtering, pagination,\n  and selection, driven by a TanStack Table instance you own.\n- **[DataGrid](https://officina-ui-docs.vercel.app/docs/components/datagrid)** — virtualized, spreadsheet-style\n  grid for large datasets.\n\n`DataTable` and `DataGrid` need `@tanstack/react-table` installed; see\n[Peer dependencies](https://officina-ui-docs.vercel.app/docs/peer-dependencies)."
   },
   "components/infinitescroll": {
    "title": "InfiniteScroll",
@@ -13778,7 +14031,7 @@
    "title": "Popover",
    "description": "Click-triggered floating panel anchored to a trigger, with smart positioning and dismiss.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/popover",
-   "markdown": "`Popover` opens a floating panel when its `trigger` is clicked, positioned next\nto the trigger with auto-flip and collision handling. Use it for menus, filters,\nand small contextual forms. It is portaled and dismisses on `Escape` or outside\nclick. Works uncontrolled (`defaultOpen`) or controlled (`open`/`onOpenChange`);\nset `modal` to trap focus and switch to `role=\"dialog\"`. Pass a function as\nchildren to receive a `close` callback.\n\n## Example\n\n```tsx\nimport { Popover } from '@officina/ui';\n\n<Popover trigger={<button>Options</button>} side=\"bottom\" align=\"end\">\n  {({ close }) => (\n    <div className=\"p-2\">\n      <button onClick={close}>Rename</button>\n      <button onClick={close}>Delete</button>\n    </div>\n  )}\n</Popover>;\n```"
+   "markdown": "`Popover` opens a floating panel when its `trigger` is clicked, positioned next\nto the trigger with auto-flip and collision handling. Use it for filters\nand small contextual forms; for a list of actions, use\n[`Dropdown`](https://officina-ui-docs.vercel.app/docs/components/dropdown). It is portaled and dismisses on `Escape` or outside\nclick. Works uncontrolled (`defaultOpen`) or controlled (`open`/`onOpenChange`);\nset `modal` to trap focus. It is announced as a dialog named after its trigger. Pass a function as\nchildren to receive a `close` callback.\n\n## Example\n\n```tsx\nimport { Popover } from '@officina/ui';\n\n<Popover trigger={<button>Options</button>} side=\"bottom\" align=\"end\">\n  {({ close }) => (\n    <div className=\"p-2\">\n      <button onClick={close}>Rename</button>\n      <button onClick={close}>Delete</button>\n    </div>\n  )}\n</Popover>;\n```"
   },
   "components/popper": {
    "title": "Popper",

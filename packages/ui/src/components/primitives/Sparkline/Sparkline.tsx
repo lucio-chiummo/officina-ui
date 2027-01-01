@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { sparklineText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { useId } from 'react';
 
@@ -43,6 +45,7 @@ export function Sparkline({
   'aria-label': ariaLabel,
   className,
 }: SparklineProps) {
+  const t = useMessages('sparkline', sparklineText);
   const gradientId = useId();
 
   if (data.length === 0) return null;
@@ -54,7 +57,7 @@ export function Sparkline({
         className={cn('oui:flex oui:items-end oui:gap-0.5', className)}
         style={{ width, height }}
         role="img"
-        aria-label={ariaLabel ?? 'Trend sparkline'}
+        aria-label={ariaLabel ?? t.label}
       >
         {data.map((v, i) => (
           <div
@@ -80,7 +83,7 @@ export function Sparkline({
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       role="img"
-      aria-label={ariaLabel ?? 'Trend sparkline'}
+      aria-label={ariaLabel ?? t.label}
       className={className}
     >
       {fill ? (

@@ -1,6 +1,7 @@
 ---
 title: ImageCropper
 description: Interactive image cropper that returns the selected region as an image Blob.
+status: beta
 ---
 
 import { ImageCropperDemo } from '@/components/demos/composed-demo';
@@ -9,7 +10,14 @@ import { ImageCropperDemo } from '@/components/demos/composed-demo';
 ideal for avatar and cover-photo flows. Pass the `src` to crop and an optional
 `aspect` ratio (width / height) to lock the selection shape; leave it off for a
 free-form crop. On confirm, `onCrop` is called with the cropped region as a
-`Blob` you can upload or preview.
+`Blob` you can upload or preview, at the image's full resolution.
+
+The result is a PNG. For photos, set `outputType` to `image/jpeg` or `image/webp`
+to get a smaller file.
+
+An image from another origin can only be cropped when its server allows your
+origin with CORS headers. Otherwise `onError` is called, so you can tell the user.
+Files the user picks, through `URL.createObjectURL`, always work.
 
 ## Example
 

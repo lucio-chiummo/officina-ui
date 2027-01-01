@@ -211,13 +211,16 @@ function DataTableBase<TData extends object>({
                   const headerContent = (
                     <>
                       {flexRender(header.column.columnDef.header, header.getContext())}
-                      {sort === 'asc' ? '▲' : sort === 'desc' ? '▼' : null}
+                      {sort ? <span aria-hidden="true">{sort === 'asc' ? '▲' : '▼'}</span> : null}
                     </>
                   );
                   return (
                     <th
                       key={header.id}
                       scope="col"
+                      aria-sort={
+                        sort === 'asc' ? 'ascending' : sort === 'desc' ? 'descending' : undefined
+                      }
                       className={cn(padCell, 'oui:font-medium oui:text-[var(--color-fg-muted)]')}
                     >
                       {header.isPlaceholder ? null : canSort ? (
@@ -277,7 +280,7 @@ function DataTableBase<TData extends object>({
       </div>
       <div className="oui:flex oui:items-center oui:justify-between oui:gap-3 oui:border-t oui:border-[var(--color-border)] oui:p-3 oui:text-xs">
         <span className="oui:text-[var(--color-fg-muted)]">
-          Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount() || 1}
+          {common.pageOf(table.getState().pagination.pageIndex + 1, table.getPageCount() || 1)}
         </span>
         <div className="oui:flex oui:items-center oui:gap-1">
           <button

@@ -43,7 +43,7 @@ const b64urlEncode = (s: string): string => {
     typeof Buffer !== 'undefined'
       ? Buffer.from(s, 'utf-8').toString('base64')
       : btoa(unescape(encodeURIComponent(s)));
-  return bytes.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  return bytes.replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 };
 
 const b64urlDecode = (s: string): string => {

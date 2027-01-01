@@ -83,9 +83,354 @@ function dialogScenario(buttonName) {
   };
 }
 
+/** Popups other than dialogs: Enter opens it with focus inside, Escape closes it and gives focus back. */
+function popupScenario(triggerName, popup, whileOpen = async () => {}) {
+  return async (page) => {
+    const trigger = preview(page).getByRole('button', { name: triggerName }).first();
+    await trigger.focus();
+    const handle = await trigger.elementHandle();
+    await page.keyboard.press('Enter');
+    await eventually(async () => assert.ok(await popup(page).isVisible(), 'Enter opens it'));
+    await eventually(async () =>
+      assert.ok(
+        await popup(page).evaluate((el) => el.contains(document.activeElement)),
+        'focus moves into it',
+      ),
+    );
+    await whileOpen(page);
+    await page.keyboard.press('Escape');
+    await eventually(async () => assert.equal(await popup(page).count(), 0, 'Escape closes it'));
+    await eventually(async () =>
+      assert.ok(
+        await handle.evaluate((el) => el === document.activeElement),
+        'focus returns to the button',
+      ),
+    );
+  };
+}
+
+/**
+ * Enter opens the menu, arrows move, and Escape closes it and gives focus back.
+ * Headless UI keeps focus on the menu and points at the active item with
+ * aria-activedescendant, one of the two patterns the APG allows.
+ */
+function menuScenario(triggerName) {
+  return async (page) => {
+    const trigger = preview(page).getByRole('button', { name: triggerName });
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const menu = page.getByRole('menu');
+    const active = async () => {
+      const id = await attr(menu, 'aria-activedescendant');
+      assert.ok(id, 'the menu points at an active item');
+      assert.equal(await page.locator(`[id="${id}"]`).getAttribute('role'), 'menuitem');
+      return id;
+    };
+    const first = await eventually(active);
+    await page.keyboard.press('ArrowDown');
+    await eventually(async () =>
+      assert.notEqual(await active(), first, 'ArrowDown moves to the next item'),
+    );
+    await page.keyboard.press('Escape');
+    await eventually(async () =>
+      assert.equal((await focused(page)).name, triggerName, 'Escape closes and gives focus back'),
+    );
+  };
+}
+
+/** Space turns a checkbox or switch off and on again. */
+function toggleScenario(role) {
+  return async (page) => {
+    const control = preview(page).getByRole(role).first();
+    await control.focus();
+    const before = await control.isChecked();
+    await page.keyboard.press('Space');
+    await eventually(async () =>
+      assert.equal(await control.isChecked(), !before, 'Space toggles it'),
+    );
+    await page.keyboard.press('Space');
+    await eventually(async () =>
+      assert.equal(await control.isChecked(), before, 'Space toggles it back'),
+    );
+  };
+}
+
+/** The arrow keys change a number field by one step. */
+async function spinButtonScenario(page) {
+  const input = preview(page).getByRole('spinbutton').first();
+  await input.focus();
+  const value = async () => Number((await input.inputValue()).replace(/[^\d.-]/g, ''));
+  const before = await value();
+  await page.keyboard.press('ArrowUp');
+  await eventually(async () => assert.ok((await value()) > before, 'ArrowUp adds a step'));
+  await page.keyboard.press('ArrowDown');
+  await eventually(async () => assert.equal(await value(), before, 'ArrowDown takes it back'));
+}
+
+/** Enter on the dismiss button removes the message, and focus does not get lost. */
+async function dismissScenario(page) {
+  const dismiss = preview(page).getByRole('button', { name: 'Dismiss' });
+  await dismiss.focus();
+  await page.keyboard.press('Enter');
+  await eventually(async () => assert.equal(await dismiss.count(), 0, 'Enter dismisses it'));
+}
+
+const grid = (page) => page.getByRole('grid').first();
+
+/** The day that has focus in a calendar. */
+const focusedDay = (page) =>
+  page.evaluate(
+    () => document.activeElement?.closest('[role="gridcell"]')?.getAttribute('data-day') ?? null,
+  );
+
+/** Inside an open calendar: the arrow keys move by a day and a week. */
+async function calendarKeys(page) {
+  await eventually(async () => assert.ok(await focusedDay(page), 'focus starts on a day'));
+  const start = new Date(await focusedDay(page)).getTime();
+  const days = async () =>
+    Math.round((new Date(await focusedDay(page)).getTime() - start) / 86_400_000);
+  await page.keyboard.press('ArrowRight');
+  await eventually(async () => assert.equal(await days(), 1, 'ArrowRight moves a day'));
+  await page.keyboard.press('ArrowDown');
+  await eventually(async () => assert.equal(await days(), 8, 'ArrowDown moves a week'));
+}
+
 const SCENARIOS = {
   modal: dialogScenario('Open modal'),
   drawer: dialogScenario('Open drawer'),
+
+  confirmdialog: async (page) => {
+    await preview(page).getByRole('button', { name: 'Delete item' }).focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.equal((await focused(page)).name, 'Cancel', 'focus starts on the safe answer'),
+    );
+    await page.waitForTimeout(400);
+    for (let i = 0; i < 5; i++) {
+      await page.keyboard.press('Tab');
+      assert.ok((await focused(page)).inDialog, `Tab ${i + 1} keeps focus in the dialog`);
+    }
+    await page.keyboard.press('Escape');
+    await eventually(async () =>
+      assert.equal((await focused(page)).name, 'Delete item', 'Escape closes, focus returns'),
+    );
+  },
+
+  checkbox: toggleScenario('checkbox'),
+  switch: toggleScenario('switch'),
+
+  checkboxgroup: async (page) => {
+    const boxes = preview(page).getByRole('checkbox');
+    await boxes.first().focus();
+    await page.keyboard.press('Tab');
+    assert.ok(
+      await boxes.nth(1).evaluate((el) => el === document.activeElement),
+      'Tab moves to the next checkbox',
+    );
+    await page.keyboard.press('Space');
+    await eventually(async () => assert.ok(await boxes.nth(1).isChecked(), 'Space checks it'));
+    await page.keyboard.press('Tab');
+    assert.ok(
+      await boxes.nth(2).evaluate((el) => el !== document.activeElement),
+      'Tab skips a disabled one',
+    );
+  },
+
+  select: async (page) => {
+    const select = preview(page).getByRole('combobox').first();
+    await select.focus();
+    const before = await select.inputValue();
+    await page.keyboard.press('ArrowDown');
+    await eventually(async () =>
+      assert.notEqual(await select.inputValue(), before, 'ArrowDown picks the next option'),
+    );
+  },
+
+  multiselect: async (page) => {
+    const trigger = preview(page).getByRole('button').first();
+    await trigger.focus();
+    const handle = await trigger.elementHandle();
+    await page.keyboard.press('Enter');
+    const options = page.getByRole('option');
+    await eventually(async () => assert.ok((await options.count()) > 1, 'Enter opens the list'));
+    const count = () => page.getByRole('option', { selected: true }).count();
+    const before = await count();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.equal(Math.abs((await count()) - before), 1, 'Enter changes one option'),
+    );
+    assert.ok((await options.count()) > 1, 'the list stays open to pick more');
+    await page.keyboard.press('Escape');
+    await eventually(async () => assert.equal(await options.count(), 0, 'Escape closes it'));
+    await eventually(async () =>
+      assert.ok(
+        await handle.evaluate((el) => el === document.activeElement),
+        'focus returns to the button',
+      ),
+    );
+  },
+
+  datepicker: async (page) => {
+    await popupScenario('Pick date', grid, calendarKeys)(page);
+    const trigger = preview(page).getByRole('button').first();
+    await page.keyboard.press('Enter');
+    await eventually(async () => assert.ok(await focusedDay(page), 'opens again on a day'));
+    await page.keyboard.press('Enter');
+    await eventually(async () => assert.equal(await grid(page).count(), 0, 'Enter picks a day'));
+    await eventually(async () =>
+      assert.match((await trigger.textContent()) ?? '', /\d{4}/, 'the button shows the date'),
+    );
+    await eventually(async () =>
+      assert.ok(
+        await trigger.evaluate((el) => el === document.activeElement),
+        'focus returns to the button',
+      ),
+    );
+  },
+
+  daterangepicker: popupScenario('Pick range', (page) => page.getByRole('dialog'), calendarKeys),
+  timepicker: popupScenario('09:30', (page) => page.getByRole('dialog')),
+  popover: popupScenario('Open popover', (page) => page.getByRole('dialog')),
+
+  numberinput: spinButtonScenario,
+  currencyinput: spinButtonScenario,
+
+  passwordinput: async (page) => {
+    const input = preview(page).getByRole('textbox', { name: 'Password', exact: true });
+    await input.focus();
+    await page.keyboard.type('secret');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.equal(await attr(input, 'type'), 'text', 'the button after the field shows it'),
+    );
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.equal(await attr(input, 'type'), 'password', 'and hides it'),
+    );
+  },
+
+  searchinput: async (page) => {
+    const input = preview(page).getByRole('textbox', { name: 'Search', exact: true });
+    await input.focus();
+    await page.keyboard.press('Tab');
+    assert.equal((await focused(page)).name, 'Clear', 'Tab moves to the clear button');
+    await page.keyboard.press('Enter');
+    await eventually(async () => assert.equal(await input.inputValue(), '', 'Enter clears it'));
+    await eventually(async () =>
+      assert.ok(
+        await input.evaluate((el) => el === document.activeElement),
+        'focus returns to the field, as the button disappears',
+      ),
+    );
+  },
+
+  fileupload: async (page) => {
+    const area = preview(page).getByRole('button', { name: 'File upload area' }).first();
+    await area.focus();
+    let choosers = 0;
+    page.on('filechooser', () => choosers++);
+    // Chrome reports file dialogs only once Playwright has asked it to.
+    await page.waitForTimeout(200);
+    for (const key of ['Enter', 'Space']) {
+      const before = choosers;
+      await page.keyboard.press(key);
+      await eventually(async () =>
+        assert.equal(choosers, before + 1, `${key} opens the file dialog`),
+      );
+    }
+  },
+
+  togglegroup: async (page) => {
+    const radios = preview(page).getByRole('radio');
+    await preview(page).getByRole('radio', { checked: true }).focus();
+    await page.keyboard.press('ArrowRight');
+    await eventually(async () => {
+      assert.equal(await attr(radios.nth(1), 'aria-checked'), 'true', 'ArrowRight picks the next');
+      assert.ok(await radios.nth(1).evaluate((el) => el === document.activeElement), 'with focus');
+    });
+  },
+
+  actionmenu: menuScenario('Record actions'),
+  dropdown: menuScenario('Actions'),
+
+  copybutton: async (page) => {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await preview(page).getByRole('button').first().focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.match((await focused(page)).name ?? '', /copied/i, 'the button says it copied'),
+    );
+  },
+
+  breadcrumb: async (page) => {
+    const nav = preview(page).getByRole('navigation');
+    await nav.getByRole('link').first().focus();
+    await page.keyboard.press('Tab');
+    assert.equal((await focused(page)).name, 'Projects', 'Tab moves to the next link');
+    assert.equal(
+      await nav.locator('[aria-current="page"]').count(),
+      1,
+      'the last item is marked as the current page',
+    );
+  },
+
+  pagination: async (page) => {
+    const nav = preview(page).getByRole('navigation').first();
+    const current = async () => (await nav.locator('[aria-current="page"]').textContent())?.trim();
+    const before = await current();
+    const other = before === '2' ? '3' : '2';
+    await nav.getByRole('button', { name: other, exact: true }).focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () => assert.equal(await current(), other, 'Enter goes to the page'));
+    assert.equal((await focused(page)).name, other, 'focus stays on it');
+  },
+
+  stepper: async (page) => {
+    const steps = preview(page).getByRole('button');
+    await steps.first().focus();
+    await page.keyboard.press('Tab');
+    assert.ok(
+      await steps.nth(1).evaluate((el) => el === document.activeElement),
+      'Tab moves to the next step',
+    );
+    assert.equal(
+      await preview(page).locator('[aria-current="step"]').count(),
+      1,
+      'the current step is marked',
+    );
+  },
+
+  alert: dismissScenario,
+  banner: dismissScenario,
+  inlinenotice: dismissScenario,
+
+  datatable: async (page) => {
+    const header = preview(page).getByRole('columnheader').first();
+    await header.getByRole('button').focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.match((await attr(header, 'aria-sort')) ?? '', /ascending|descending/, 'Enter sorts'),
+    );
+    assert.ok(
+      await header.getByRole('button').evaluate((el) => el === document.activeElement),
+      'focus stays on the header',
+    );
+  },
+
+  form: async (page) => {
+    const input = preview(page).getByRole('textbox').first();
+    await input.focus();
+    await page.keyboard.press('ControlOrMeta+A');
+    await page.keyboard.press('Delete');
+    await page.keyboard.press('Enter');
+    await eventually(async () => {
+      assert.equal(await attr(input, 'aria-invalid'), 'true', 'Enter submits and shows the error');
+      assert.ok(await attr(input, 'aria-describedby'), 'the error is tied to the field');
+    });
+    assert.ok(await input.evaluate((el) => el === document.activeElement), 'focus is on the field');
+  },
 
   tabs: async (page) => {
     const tabs = preview(page).getByRole('tab');
@@ -111,29 +456,7 @@ const SCENARIOS = {
     assert.equal((await focused(page)).role, 'tabpanel', 'Tab moves to the panel');
   },
 
-  // Headless UI keeps focus on the menu and points at the active item with
-  // aria-activedescendant, one of the two patterns the APG allows.
-  menu: async (page) => {
-    const trigger = preview(page).getByRole('button', { name: 'Open menu' });
-    await trigger.focus();
-    await page.keyboard.press('Enter');
-    const menu = page.getByRole('menu');
-    const active = async () => {
-      const id = await attr(menu, 'aria-activedescendant');
-      assert.ok(id, 'the menu points at an active item');
-      assert.equal(await page.locator(`[id="${id}"]`).getAttribute('role'), 'menuitem');
-      return id;
-    };
-    const first = await eventually(active);
-    await page.keyboard.press('ArrowDown');
-    await eventually(async () =>
-      assert.notEqual(await active(), first, 'ArrowDown moves to the next item'),
-    );
-    await page.keyboard.press('Escape');
-    await eventually(async () =>
-      assert.equal((await focused(page)).name, 'Open menu', 'Escape closes and gives focus back'),
-    );
-  },
+  menu: menuScenario('Open menu'),
 
   accordion: async (page) => {
     const header = preview(page).getByRole('button', { name: 'Token-aware styling' });
@@ -272,28 +595,36 @@ const browser = await chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : { channel: 'chrome' },
 );
 const failures = [];
-try {
-  for (const [slug, scenario] of selected) {
-    const page = await browser.newPage();
-    try {
-      await page.goto(`${url}/docs/components/${slug}`, {
-        waitUntil: 'networkidle',
-        timeout: 60_000,
-      });
-      // Keys pressed before React hydrates the demo reach no handler.
-      await page.waitForFunction(() => {
-        const el = document.querySelector('.officina-ui.rounded-b-lg *');
-        return Boolean(el && Object.keys(el).some((key) => key.startsWith('__reactProps')));
-      });
-      await scenario(page);
-      console.log(`✓ ${slug}`);
-    } catch (error) {
-      failures.push(slug);
-      console.log(`✗ ${slug}: ${String(error.message).split('\n')[0]}`);
-    } finally {
-      await page.close();
-    }
+async function run([slug, scenario]) {
+  // A context each: pages that share one compete for the clipboard and storage.
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  try {
+    await page.goto(`${url}/docs/components/${slug}`, {
+      waitUntil: 'networkidle',
+      timeout: 60_000,
+    });
+    // Keys pressed before React hydrates the demo reach no handler.
+    await page.waitForFunction(() => {
+      const el = document.querySelector('.officina-ui.rounded-b-lg *');
+      return Boolean(el && Object.keys(el).some((key) => key.startsWith('__reactProps')));
+    });
+    await scenario(page);
+    console.log(`✓ ${slug}`);
+  } catch (error) {
+    failures.push(slug);
+    console.log(`✗ ${slug}: ${String(error.message).split('\n')[0]}`);
+  } finally {
+    await context.close();
   }
+}
+
+try {
+  const queue = [...selected];
+  const worker = async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) await run(next);
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
 } finally {
   await browser.close();
   stop();

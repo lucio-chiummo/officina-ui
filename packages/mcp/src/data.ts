@@ -10,11 +10,16 @@ export type Prop = {
   description: string;
 };
 
+/** How much a component is guaranteed to stay the same. */
+export type Status = 'stable' | 'beta' | 'experimental';
+
 export type Component = {
   name: string;
   /** Module to import it from, such as `@officina/ui/button`. */
   import: string;
   description: string;
+  /** Missing in data from versions that had no labels yet, and on functions. */
+  status?: Status;
   /** Key in `pages` of the page that documents it. */
   page?: string;
   props: Prop[];

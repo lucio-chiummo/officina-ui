@@ -1,29 +1,33 @@
 ---
 title: Introduction
-description: Officina UI is an Apache-2.0 React component library — 250+ typed, token-driven primitives shipped as a single package.
+description: Officina UI is an Apache-2.0 React component library with more than 200 typed, token-driven components.
 ---
 
-Officina UI is a React component library. One package, `@officina/ui`, gives you
-**250+ primitives** — forms, data display, overlays, charts, scheduling, and
-editor surfaces — all typed, accessible, and styled entirely through CSS
-custom properties.
+Officina UI is a React component library with **more than 200 components**: forms,
+data display, overlays, charts, scheduling, and editor surfaces. All are typed and
+styled entirely through CSS custom properties.
 
 ```bash
-pnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router @tanstack/react-table
+pnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router
 ```
 
 ## What you get
 
-- **One install, no add-ons.** Everything from `Button` to `Scheduler`,
-  `TreeList`, `Gauge`, and `CandlestickChart` lives in the same package. There
-  is no pro tier and no separate icon or chart kit to license.
+- **A core, and packages for the heavy parts.** `@officina/ui` has most components.
+  Charts, data grids, editors, media and schedulers have [their own
+  packages](/docs/installation#packages-for-larger-components), so you only
+  download and audit what you use.
+- **No pro tier.** Every package is open source, under the same licence.
+- **Clear guarantees.** Each component is labelled [stable, beta or
+  experimental](/docs/support#component-status).
 - **Token-driven theming.** Components read CSS variables rather than hardcoded
   values, so rebranding is a matter of overriding a handful of tokens. See
   [Theming](/docs/theming).
 - **Types that match the docs.** The prop tables on this site are generated from
   the component source, so they cannot drift from what you install.
 - **Accessible by default.** ARIA roles, keyboard navigation, and focus
-  management ship with the components rather than being left to the consumer.
+  management ship with the components. CI scans every demo with axe-core, in
+  light and dark.
 
 ## What it is not
 

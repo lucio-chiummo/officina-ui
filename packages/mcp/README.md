@@ -24,13 +24,13 @@ For other agents, such as Cursor or VS Code, add a server with the command
 
 ## Tools
 
-| Tool                | What it does                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------ |
-| `search_components` | Finds components by what they do, such as "date range" or "file upload"              |
-| `get_component`     | Import path, every prop with type and default, and the docs page with examples       |
-| `list_tokens`       | The CSS variables for colours, radii, shadows and motion, with light and dark values |
-| `check_usage`       | Checks a file: modules and names it imports, unknown or missing props, wrong values  |
-| `get_guide`         | Installation, theming and the other guides                                           |
+| Tool                | What it does                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `search_components` | Finds components by what they do, such as "date range" or "file upload", stable ones first                   |
+| `get_component`     | Import path, every prop with type and default, and the docs page with examples                               |
+| `list_tokens`       | The CSS variables for colours, radii, shadows and motion, with light and dark values                         |
+| `check_usage`       | Checks a file: modules and names it imports, unknown or missing props, wrong values, experimental components |
+| `get_guide`         | Installation, theming and the other guides                                                                   |
 
 `check_usage` does not type-check. Run your compiler as well.
 

@@ -118,10 +118,11 @@ export function NumberInputDemo() {
 
 export function SearchInputDemo() {
   const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('invoices');
   return (
     <div className="grid w-full gap-3 md:grid-cols-2">
       <SearchInput value={search} onChange={setSearch} placeholder="Search primitives" />
-      <SearchInput value="invoices" onChange={() => {}} placeholder="Search" />
+      <SearchInput value={filter} onChange={setFilter} placeholder="Search" />
     </div>
   );
 }

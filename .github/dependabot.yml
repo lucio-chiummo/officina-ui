@@ -8,3 +8,8 @@ updates:
     groups:
       actions:
         patterns: ['*']
+    ignore:
+      # v2 renames the inputs and outputs release.yml uses, and refuses Changesets CLI v2:
+      # move to it together with CLI v3, by hand.
+      - dependency-name: changesets/action
+        update-types: ['version-update:semver-major']

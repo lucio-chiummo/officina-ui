@@ -50,7 +50,10 @@ describe('DataTable', () => {
     const user = userEvent.setup();
     render(<DataTable data={data} columns={columns} />);
     expect(screen.getAllByRole('row')).toHaveLength(4);
+    const header = screen.getByRole('columnheader', { name: /name/i });
+    expect(header).not.toHaveAttribute('aria-sort');
     await user.click(screen.getByRole('button', { name: /name/i }));
+    expect(header).toHaveAttribute('aria-sort', 'ascending');
     const rows = screen.getAllByRole('row');
     expect(rows[1]).toHaveTextContent('Alpha');
   });

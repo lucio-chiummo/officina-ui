@@ -7,6 +7,7 @@ import {
   type FilterGroup,
   type FilterState,
 } from './types';
+import { validateState } from './validate';
 
 const REST_OP_SUFFIX: Record<string, string> = {
   eq: 'eq',
@@ -122,13 +123,17 @@ const buildRsql = (group: FilterGroup): URLSearchParams => {
   return params;
 };
 
+/** An object with one key, which stays plain data whatever the key is called. */
+const entry = (key: string, value: unknown): Record<string, unknown> =>
+  Object.fromEntries([[key, value]]);
+
 const groupToGraphqlWhere = (group: FilterGroup): Record<string, unknown> => {
   const branches: Array<Record<string, unknown>> = [];
   for (const node of group.conditions) {
     if (isGroup(node)) {
       branches.push(groupToGraphqlWhere(node));
     } else {
-      branches.push({ [node.field]: { [node.op]: node.value } });
+      branches.push(entry(node.field, entry(node.op, node.value)));
     }
   }
   const key = group.combinator === 'AND' ? '_and' : '_or';
@@ -143,21 +148,24 @@ const buildGraphql = (group: FilterGroup): URLSearchParams => {
   return params;
 };
 
+/**
+ * The query a server gets for a filter state. Conditions on a field that is not in `fields`, or with
+ * an operator that field does not allow, are left out: a state read from a URL can hold anything.
+ */
 export function toQueryParams<TRow>(
   state: FilterState,
-  _fields: FilterFieldDef<TRow>[],
+  fields: FilterFieldDef<TRow>[],
   dialect: FilterDialect = 'rest',
 ): URLSearchParams {
-  if (!state || !state.root || state.root.conditions.length === 0) {
-    return new URLSearchParams();
-  }
+  const { root } = validateState(state, fields);
+  if (root.conditions.length === 0) return new URLSearchParams();
   switch (dialect) {
     case 'rsql':
-      return buildRsql(state.root);
+      return buildRsql(root);
     case 'graphql-where':
-      return buildGraphql(state.root);
+      return buildGraphql(root);
     case 'rest':
     default:
-      return buildRest(state.root);
+      return buildRest(root);
   }
 }

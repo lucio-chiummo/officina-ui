@@ -1,11 +1,77 @@
-import { render, screen } from '@testing-library/react';
-import { expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ImageCropper, ImageLightbox, Player } from './index';
 
 it('renders ImageCropper with its confirm button', () => {
   render(<ImageCropper src="photo.png" onCrop={vi.fn()} cropLabel="Use photo" />);
   expect(screen.getByRole('button', { name: 'Use photo' })).toBeInTheDocument();
+});
+
+describe('ImageCropper output', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  /** jsdom has no canvas and loads no images: fake a 1000 x 500 image shown at 400 x 200. */
+  function setup(props: Partial<Parameters<typeof ImageCropper>[0]> = {}) {
+    const drawImage = vi.fn();
+    const sizes: number[][] = [];
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      drawImage,
+    } as unknown as ReturnType<HTMLCanvasElement['getContext']>);
+    const toBlob = vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation(function (
+      this: HTMLCanvasElement,
+      callback,
+      type,
+    ) {
+      sizes.push([this.width, this.height]);
+      callback(new Blob(['cropped'], { type: type ?? '' }));
+    });
+    const onCrop = vi.fn();
+    const { container } = render(<ImageCropper src="photo.png" onCrop={onCrop} {...props} />);
+    const image = container.querySelector('img');
+    if (!image) throw new Error('no image');
+    for (const [name, value] of Object.entries({
+      naturalWidth: 1000,
+      naturalHeight: 500,
+      width: 400,
+      height: 200,
+    })) {
+      Object.defineProperty(image, name, { value, configurable: true });
+    }
+    fireEvent.load(image);
+    return { drawImage, onCrop, sizes, toBlob };
+  }
+
+  it('returns only the selected part, at full resolution', async () => {
+    const { drawImage, onCrop, sizes } = setup();
+    await userEvent.click(screen.getByRole('button', { name: 'Crop' }));
+    await waitFor(() => expect(onCrop).toHaveBeenCalledOnce());
+    expect(drawImage.mock.calls[0].slice(1)).toEqual([100, 50, 800, 400, 0, 0, 800, 400]);
+    expect(sizes).toEqual([[800, 400]]);
+    expect(onCrop.mock.calls[0][0]).toMatchObject({ type: 'image/png' });
+  });
+
+  it('starts with a selection of the asked shape, in the asked format', async () => {
+    const { onCrop, sizes } = setup({ aspect: 1, outputType: 'image/jpeg' });
+    await userEvent.click(screen.getByRole('button', { name: 'Crop' }));
+    await waitFor(() => expect(onCrop).toHaveBeenCalledOnce());
+    expect(sizes[0][0]).toBe(sizes[0][1]);
+    expect(onCrop.mock.calls[0][0]).toMatchObject({ type: 'image/jpeg' });
+  });
+
+  it('reports an image it cannot read', async () => {
+    const onError = vi.fn();
+    const { onCrop, toBlob } = setup({ onError });
+    toBlob.mockImplementation(() => {
+      throw new Error('encoding failed');
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Crop' }));
+    await waitFor(() => expect(onError).toHaveBeenCalledOnce());
+    expect(onError.mock.calls[0][0]).toMatchObject({ message: 'encoding failed' });
+    expect(onCrop).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Crop' })).toBeEnabled();
+  });
 });
 
 it('opens ImageLightbox on the given slide', async () => {

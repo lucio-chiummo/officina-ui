@@ -166,6 +166,7 @@ function toMarkdown(mdx: string): string {
         : part
             .replace(/^import .*;\n/gm, '')
             .replace(/^<Demo[^>]*>[\s\S]*?^<\/Demo>\n?/gm, '')
+            .replace(/^<ComponentIndex \/>\n?/gm, '')
             .replace(/^## API\n+/gm, '')
             .replace(/^<PropsTable name="[^"]+" \/>\n?/gm, '')
             .replace(/^<\/?Callout[^>]*>\n?/gm, '')
@@ -183,10 +184,19 @@ function frontmatter(mdx: string, key: string): string {
 
 type Page = { title: string; description: string; url: string; markdown: string };
 
+/** What each label promises: apps/docs/content/docs/support.mdx. */
+const STATUSES = ['stable', 'beta', 'experimental'] as const;
+type Status = (typeof STATUSES)[number];
+
+/** Components without a page of their own. */
+const STATUS_WITHOUT_PAGE: Record<string, Status> = { OfficinaProvider: 'stable' };
+
 const pagesDir = join(root, 'apps/docs/content/docs');
 const pages: Record<string, Page> = {};
 /** Component → slug of the page that documents it. */
 const pageOf: Record<string, string> = {};
+/** Slug of a component page → the status in its front matter. */
+const statusOf: Record<string, Status> = {};
 
 for (const dir of ['', 'components']) {
   for (const file of readdirSync(join(pagesDir, dir)).filter((f) => f.endsWith('.mdx'))) {
@@ -199,6 +209,16 @@ for (const dir of ['', 'components']) {
       url,
       markdown: toMarkdown(mdx),
     };
+    if (dir === 'components' && file !== 'index.mdx') {
+      const value = frontmatter(mdx, 'status');
+      const status = STATUSES.find((known) => known === value);
+      if (!status) {
+        throw new Error(
+          `${join(dir, file)} needs a front matter line "status:" with one of: ${STATUSES.join(', ')}`,
+        );
+      }
+      statusOf[slug] = status;
+    }
     for (const [, name] of mdx.matchAll(/<PropsTable name="([^"]+)" \/>/g)) pageOf[name] ??= slug;
   }
 }
@@ -244,6 +264,8 @@ type AgentComponent = {
   variants?: Variant[];
   import: string;
   description: string;
+  /** Parts of a compound component have the status of the page that documents them. */
+  status?: Status;
   page?: string;
   props: PropDoc[];
   /** Also accepts the props in `inheritedProps`, such as HTML attributes. */
@@ -260,6 +282,7 @@ for (const [name, doc] of Object.entries(componentProps)) {
   if (!specifier) continue;
   const slug = pageOf[name];
   const variants = variantsOf[name];
+  const status = slug ? statusOf[slug] : STATUS_WITHOUT_PAGE[name];
   const accepts = acceptsOf[name];
   const documented = new Set(doc.props.map((prop) => prop.name));
   const otherProps = (accepts?.own ?? []).filter(
@@ -274,6 +297,7 @@ for (const [name, doc] of Object.entries(componentProps)) {
     name,
     import: specifier,
     description: doc.description || (slug ? pages[slug].description : ''),
+    ...(status ? { status } : {}),
     ...(slug ? { page: slug } : {}),
     props,
     ...(variants ? { variants } : {}),

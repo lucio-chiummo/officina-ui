@@ -2,7 +2,14 @@
  * ConfirmDialog — destructive-action confirmation.
  * Why: PLAN.md §9.5/§9.6 — typed-confirm pattern for delete-team / danger-zone.
  */
-import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from '@headlessui/react';
+import {
+  Description,
+  Dialog,
+  DialogPanel,
+  DialogTitle,
+  Transition,
+  TransitionChild,
+} from '@headlessui/react';
 import { useMessages } from '@lib/i18n/context';
 import { commonText, confirmDialogText } from '@lib/i18n/messages';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
@@ -72,7 +79,7 @@ export function ConfirmDialog({
 
   return (
     <Transition show={open} as={Fragment}>
-      <Dialog onClose={() => requestClose()} className="oui:relative oui:z-50">
+      <Dialog role="alertdialog" onClose={() => requestClose()} className="oui:relative oui:z-50">
         <TransitionChild
           as={Fragment}
           enter="oui:ease-out oui:duration-150"
@@ -98,7 +105,9 @@ export function ConfirmDialog({
               <DialogTitle className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
                 {title}
               </DialogTitle>
-              <p className="oui:mt-2 oui:text-sm oui:text-[var(--color-fg-muted)]">{description}</p>
+              <Description className="oui:mt-2 oui:text-sm oui:text-[var(--color-fg-muted)]">
+                {description}
+              </Description>
               {typeToConfirm ? (
                 <label className="oui:mt-4 oui:block oui:text-sm">
                   <span className="oui:text-[var(--color-fg-muted)]">
@@ -114,7 +123,12 @@ export function ConfirmDialog({
                 </label>
               ) : null}
               <div className="oui:mt-6 oui:flex oui:justify-end oui:gap-2">
-                <Button variant="secondary" onClick={() => requestClose(true)}>
+                {/* Focus starts on the answer that changes nothing. */}
+                <Button
+                  variant="secondary"
+                  data-autofocus={typeToConfirm ? undefined : true}
+                  onClick={() => requestClose(true)}
+                >
                   {cancelLabel}
                 </Button>
                 <Button

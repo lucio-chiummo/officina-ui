@@ -1,15 +1,17 @@
 ---
 title: Popover
 description: Click-triggered floating panel anchored to a trigger, with smart positioning and dismiss.
+status: stable
 ---
 
 import { PopoverDemo } from '@/components/demos/overlays-demo';
 
 `Popover` opens a floating panel when its `trigger` is clicked, positioned next
-to the trigger with auto-flip and collision handling. Use it for menus, filters,
-and small contextual forms. It is portaled and dismisses on `Escape` or outside
+to the trigger with auto-flip and collision handling. Use it for filters
+and small contextual forms; for a list of actions, use
+[`Dropdown`](/docs/components/dropdown). It is portaled and dismisses on `Escape` or outside
 click. Works uncontrolled (`defaultOpen`) or controlled (`open`/`onOpenChange`);
-set `modal` to trap focus and switch to `role="dialog"`. Pass a function as
+set `modal` to trap focus. It is announced as a dialog named after its trigger. Pass a function as
 children to receive a `close` callback.
 
 ## Example

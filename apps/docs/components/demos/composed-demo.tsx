@@ -483,9 +483,20 @@ const sampleImage =
   );
 
 export function ImageCropperDemo() {
+  const [result, setResult] = useState<string>();
   return (
-    <div className="w-full max-w-md">
-      <ImageCropper src={sampleImage} aspect={16 / 9} onCrop={() => {}} />
+    <div className="w-full max-w-md space-y-3">
+      <ImageCropper
+        src={sampleImage}
+        aspect={16 / 9}
+        onCrop={(blob) => {
+          if (result) URL.revokeObjectURL(result);
+          setResult(URL.createObjectURL(blob));
+        }}
+      />
+      {result ? (
+        <img src={result} alt="Cropped result" className="w-40 rounded-[var(--radius-md)]" />
+      ) : null}
     </div>
   );
 }

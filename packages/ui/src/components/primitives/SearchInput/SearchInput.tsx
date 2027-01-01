@@ -2,7 +2,7 @@ import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Search, X } from 'lucide-react';
-import { forwardRef, useEffect, type InputHTMLAttributes } from 'react';
+import { forwardRef, useEffect, useRef, type InputHTMLAttributes } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 
 export type SearchInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value'> & {
@@ -42,8 +42,9 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
   useEffect(() => {
     debounced(value);
   }, [debounced, value]);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   return (
-    <div className={cn('oui:relative', className)}>
+    <div ref={wrapperRef} className={cn('oui:relative', className)}>
       <Search className="oui:pointer-events-none oui:absolute oui:start-3 oui:top-1/2 oui:size-4 oui:-translate-y-1/2 oui:text-[var(--color-fg-subtle)]" />
       <input
         ref={ref}
@@ -62,7 +63,11 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
         <button
           type="button"
           aria-label={clearLabel}
-          onClick={() => onChange('')}
+          onClick={() => {
+            onChange('');
+            // The button disappears: without this, focus would be lost.
+            wrapperRef.current?.querySelector('input')?.focus();
+          }}
           className="oui:absolute oui:end-2 oui:top-1/2 oui:-translate-y-1/2 oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
         >
           <X className="oui:size-4" />

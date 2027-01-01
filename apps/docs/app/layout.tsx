@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 export const metadata: Metadata = {
   title: { default: 'Officina UI', template: '%s — Officina UI' },
   description:
-    'Officina UI — the most complete open-source React component library. 250+ primitives with live demos and full API reference.',
+    'Officina UI — the most complete open-source React component library. More than 200 components with live demos and full API reference.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

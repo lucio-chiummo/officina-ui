@@ -11,10 +11,26 @@ packages share one version: install and upgrade them together.
 - **Until 1.0**, minor versions (0.4, 0.5) may contain breaking changes. Each one
   is listed in the changelog with what to do, and a codemod when one helps. Fixes,
   security fixes included, go into the latest minor version.
-- **From 1.0**, breaking changes only come in major versions. A feature is
+- **From 1.0**, breaking changes to [stable components](#component-status) only come in major versions. A feature is
   deprecated, with a warning in development, for at least one minor version
   before it is removed. Security fixes also go into the previous major version
   for 12 months after the next one is released.
+
+## Component status
+
+Every component page shows one of three labels. They are also in the data for
+[AI agents](/docs/ai-agents), and you can filter the
+[component overview](/docs/components) by them.
+
+| Label            | What it promises                                                                                                                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Stable**       | The 60 components most business apps need. From 1.0, breaking changes only come in major versions, after a deprecation. Keyboard, visual and screen reader tests, and the conformance report, focus on these. |
+| **Beta**         | Works and is tested, but may change in a minor version, also after 1.0. The changelog lists each change.                                                                                                      |
+| **Experimental** | Decorative, or without an accessible standard to follow yet. May change or be removed in a minor version.                                                                                                     |
+
+The parts of a component, such as `CardHeader`, have the label of its page.
+`OfficinaProvider` and the `toast` function are stable. Charts stay beta until
+each has an alternative that screen readers can read.
 
 ## Browsers
 

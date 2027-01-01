@@ -21,13 +21,13 @@ claude mcp add officina -- npx -y @officina/mcp
 For other agents, add a server with the command `npx` and the arguments
 `-y @officina/mcp`.
 
-| Tool                | What it does                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------ |
-| `search_components` | Finds components by what they do, such as "date range" or "file upload"              |
-| `get_component`     | Import path, every prop with type and default, and the docs page with examples       |
-| `list_tokens`       | The CSS variables for colours, radii, shadows and motion, with light and dark values |
-| `check_usage`       | Checks a file: modules and names it imports, unknown or missing props, wrong values  |
-| `get_guide`         | Installation, theming and the other guides                                           |
+| Tool                | What it does                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `search_components` | Finds components by what they do, such as "date range" or "file upload", stable ones first                   |
+| `get_component`     | Import path, every prop with type and default, and the docs page with examples                               |
+| `list_tokens`       | The CSS variables for colours, radii, shadows and motion, with light and dark values                         |
+| `check_usage`       | Checks a file: modules and names it imports, unknown or missing props, wrong values, experimental components |
+| `get_guide`         | Installation, theming and the other guides                                                                   |
 
 `check_usage` does not replace your compiler. It catches what agents most often get
 wrong, with a fix for each: a component imported from a module that does not have

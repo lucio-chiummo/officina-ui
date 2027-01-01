@@ -3,7 +3,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { loadData } from './data.js';
-import { createServer } from './server.js';
+import { cell, createServer } from './server.js';
 
 let client: Client;
 
@@ -20,6 +20,12 @@ beforeAll(async () => {
   await createServer(loadData('/nonexistent'), '0.0.0-test').connect(serverSide);
   client = new Client({ name: 'test', version: '1' });
   await client.connect(clientSide);
+});
+
+it('keeps any text inside one Markdown table cell', () => {
+  expect(cell('a | b')).toBe('a \\| b');
+  expect(cell('a \\| b')).toBe('a \\\\\\| b');
+  expect(cell('one\n\n  two ')).toBe('one two');
 });
 
 describe('server', () => {
@@ -48,6 +54,16 @@ describe('server', () => {
     expect(text).toContain("import { Button } from '@officina/ui/button';");
     expect(text).toContain('| `variant` |');
     expect(text).toContain('```tsx');
+  });
+
+  it('shows the status of components', async () => {
+    const search = await call('search_components', { query: 'button' });
+    expect(search.text).toMatch(/^- \*\*Button\*\* \(`@officina\/ui\/button`, stable\)/);
+    expect((await call('get_component', { name: 'Button' })).text).toContain('Status: stable.');
+    expect((await call('get_component', { name: 'LineChart' })).text).toContain('Status: beta.');
+    expect((await call('get_component', { name: 'Confetti' })).text).toContain(
+      'Status: experimental.',
+    );
   });
 
   it('suggests a name for unknown components', async () => {

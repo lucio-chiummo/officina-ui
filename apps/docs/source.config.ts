@@ -1,7 +1,14 @@
-import { defineDocs, defineConfig } from 'fumadocs-mdx/config';
+import { defineDocs, defineConfig, frontmatterSchema } from 'fumadocs-mdx/config';
+import { z } from 'zod';
+
+import { STATUSES } from './lib/status';
 
 export const docs = defineDocs({
   dir: 'content/docs',
+  docs: {
+    // Required on component pages: `pnpm agent:generate` fails without it.
+    schema: frontmatterSchema.extend({ status: z.enum(STATUSES).optional() }),
+  },
 });
 
 export default defineConfig({

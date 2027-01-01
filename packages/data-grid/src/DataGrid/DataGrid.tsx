@@ -33,9 +33,12 @@ export type DataGridProps<TData extends object> = {
   data: TData[];
   /** Column definitions. */
   columns: DataGridColumn<TData>[];
-  /** Column accessorKey/id values that allow double-click inline editing. */
+  /**
+   * Column accessorKey/id values that can be edited in place, with a double click, or Enter or F2 on
+   * the focused cell.
+   */
   editableColumns?: string[];
-  /** Called when an editable cell is committed. */
+  /** Called when an editable cell is committed. `rowIndex` is the row's index in `data`. */
   onCellChange?: (rowIndex: number, columnId: string, value: string) => void;
   /** Row height/padding density. */
   density?: 'comfortable' | 'compact';
@@ -50,7 +53,7 @@ export type DataGridProps<TData extends object> = {
   className?: string;
 };
 
-type EditingCell = { rowIndex: number; columnId: string } | null;
+type EditingCell = { rowId: string; columnId: string } | null;
 
 function SortIcon({ sorted }: { sorted: false | 'asc' | 'desc' }) {
   if (sorted === 'asc') return <ChevronUp className="oui:size-3.5 oui:shrink-0" />;
@@ -59,35 +62,53 @@ function SortIcon({ sorted }: { sorted: false | 'asc' | 'desc' }) {
 }
 
 function EditableCell({
+  label,
   value,
   onCommit,
   onAbort,
 }: {
+  label: string;
   value: string;
   onCommit: (next: string) => void;
   onAbort: () => void;
 }) {
   const ref = useRef<HTMLInputElement>(null);
+  /** Enter and Escape end the editing; the blur that follows must not commit again. */
+  const isDone = useRef(false);
 
   useEffect(() => {
     ref.current?.focus();
   }, []);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'Enter' && e.key !== 'Escape') return;
+    e.preventDefault();
+    e.stopPropagation();
+    isDone.current = true;
+    const cell = e.currentTarget.closest('td');
     if (e.key === 'Enter') onCommit(e.currentTarget.value);
-    if (e.key === 'Escape') onAbort();
+    else onAbort();
+    // The field disappears: keep the place in the grid.
+    cell?.focus();
   };
 
   return (
     <input
       ref={ref}
       defaultValue={value}
-      onBlur={(e) => onCommit(e.currentTarget.value)}
+      aria-label={label}
+      onBlur={(e) => {
+        if (!isDone.current) onCommit(e.currentTarget.value);
+      }}
       onKeyDown={handleKeyDown}
       className="oui:w-full oui:rounded oui:border oui:border-[var(--color-accent)] oui:bg-[var(--color-bg-base)] oui:px-1.5 oui:py-0.5 oui:text-sm oui:ring-2 oui:ring-[var(--color-accent)]/25 oui:outline-none"
     />
   );
 }
+
+/** What the field that edits a cell is called: the header, when it is plain text. */
+const headerLabel = (header: unknown, columnId: string) =>
+  typeof header === 'string' ? header : columnId;
 
 type DataGridBaseProps<TData extends object> = Omit<DataGridProps<TData>, 'filters'>;
 
@@ -150,33 +171,45 @@ function DataGridBase<TData extends object>({
               {hg.headers.map((header) => (
                 <th
                   key={header.id}
+                  scope="col"
+                  aria-sort={
+                    header.column.getIsSorted() === 'asc'
+                      ? 'ascending'
+                      : header.column.getIsSorted() === 'desc'
+                        ? 'descending'
+                        : undefined
+                  }
                   className={cn(
                     'oui:text-start oui:text-xs oui:font-semibold oui:tracking-wider oui:whitespace-nowrap oui:text-[var(--color-fg-muted)] oui:uppercase',
                     tdClass,
-                    header.column.getCanSort() && 'oui:cursor-pointer oui:select-none',
                   )}
-                  onClick={header.column.getToggleSortingHandler()}
                 >
-                  <div className="oui:flex oui:items-center oui:gap-1">
-                    {flexRender(header.column.columnDef.header, header.getContext())}
-                    {header.column.getCanSort() && (
+                  {header.isPlaceholder ? null : header.column.getCanSort() ? (
+                    <button
+                      type="button"
+                      onClick={header.column.getToggleSortingHandler()}
+                      className="oui:flex oui:cursor-pointer oui:items-center oui:gap-1 oui:rounded oui:tracking-wider oui:uppercase oui:select-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+                    >
+                      {flexRender(header.column.columnDef.header, header.getContext())}
                       <SortIcon sorted={header.column.getIsSorted()} />
-                    )}
-                  </div>
+                    </button>
+                  ) : (
+                    flexRender(header.column.columnDef.header, header.getContext())
+                  )}
                 </th>
               ))}
             </tr>
           ))}
         </thead>
         <tbody>
-          {table.getRowModel().rows.map((row, rowIndex) => (
+          {table.getRowModel().rows.map((row) => (
             <tr
               key={row.id}
               className="oui:border-b oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:transition-colors oui:last:border-0 oui:hover:bg-[var(--color-bg-muted)]"
             >
               {row.getVisibleCells().map((cell) => {
                 const isEditingThis =
-                  editing?.rowIndex === rowIndex && editing.columnId === cell.column.id;
+                  editing?.rowId === row.id && editing.columnId === cell.column.id;
                 const canEdit = isEditable(cell.column.id);
 
                 return (
@@ -187,17 +220,28 @@ function DataGridBase<TData extends object>({
                       tdClass,
                       canEdit &&
                         !isEditingThis &&
-                        'oui:cursor-pointer oui:hover:bg-[var(--color-accent-muted)]',
+                        'oui:cursor-pointer oui:hover:bg-[var(--color-accent-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:focus-visible:ring-inset',
                     )}
-                    onDoubleClick={() => {
-                      if (canEdit) setEditing({ rowIndex, columnId: cell.column.id });
-                    }}
+                    {...(canEdit
+                      ? {
+                          tabIndex: 0,
+                          onDoubleClick: () =>
+                            setEditing({ rowId: row.id, columnId: cell.column.id }),
+                          onKeyDown: (event: KeyboardEvent<HTMLTableCellElement>) => {
+                            if (event.target !== event.currentTarget) return;
+                            if (event.key !== 'Enter' && event.key !== 'F2') return;
+                            event.preventDefault();
+                            setEditing({ rowId: row.id, columnId: cell.column.id });
+                          },
+                        }
+                      : {})}
                   >
                     {isEditingThis ? (
                       <EditableCell
+                        label={headerLabel(cell.column.columnDef.header, cell.column.id)}
                         value={cellValue(row, cell.column.id)}
                         onCommit={(next) => {
-                          onCellChange?.(rowIndex, cell.column.id, next);
+                          onCellChange?.(row.index, cell.column.id, next);
                           setEditing(null);
                         }}
                         onAbort={() => setEditing(null)}
@@ -215,9 +259,7 @@ function DataGridBase<TData extends object>({
 
       {table.getPageCount() > 1 && (
         <div className="oui:flex oui:items-center oui:justify-between oui:border-t oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-4 oui:py-2 oui:text-xs oui:text-[var(--color-fg-muted)]">
-          <span>
-            Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
-          </span>
+          <span>{t.pageOf(table.getState().pagination.pageIndex + 1, table.getPageCount())}</span>
           <div className="oui:flex oui:gap-1">
             <button
               type="button"
@@ -246,6 +288,7 @@ function DataGridWithFilters<TData extends object>({
   filters,
   data,
   className,
+  onCellChange,
   ...props
 }: DataGridProps<TData> & { filters: DataGridFilters<TData> }) {
   const { dialect, fields, mode, onServerQueryChange, urlKey } = filters;
@@ -270,7 +313,20 @@ function DataGridWithFilters<TData extends object>({
     <FiltersProvider value={controls}>
       <div className="oui:space-y-2">
         <FilterBar />
-        <DataGridBase data={visibleData} {...(className ? { className } : {})} {...props} />
+        <DataGridBase
+          data={visibleData}
+          {...(className ? { className } : {})}
+          {...(onCellChange
+            ? {
+                // The grid only knows the filtered rows: point at the row in `data`.
+                onCellChange: (rowIndex: number, columnId: string, value: string) => {
+                  const row = visibleData[rowIndex];
+                  if (row) onCellChange(data.indexOf(row), columnId, value);
+                },
+              }
+            : {})}
+          {...props}
+        />
       </div>
     </FiltersProvider>
   );
