@@ -1,15 +1,15 @@
 import type { Locale } from 'date-fns';
 import type { DateRange } from 'react-day-picker';
 
+import { DayPicker } from '@lib/DayPicker';
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { datePickerText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
-import { format } from 'date-fns';
 import 'react-day-picker/style.css';
+import { format } from 'date-fns';
 import { forwardRef, useId, type FocusEventHandler } from 'react';
 
 import { Popover } from '../Popover';
-import { DayPicker } from './DayPicker';
 import { dayPickerClassNames } from './dayPickerStyles';
 
 type SharedProps = {

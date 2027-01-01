@@ -1,6 +1,7 @@
 import type { Locale } from 'date-fns';
 import type { DateRange } from 'react-day-picker';
 
+import { DayPicker } from '@lib/DayPicker';
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { datePickerText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
@@ -10,7 +11,6 @@ import { useState } from 'react';
 
 import { Button } from '../Button';
 import { Popover } from '../Popover';
-import { DayPicker } from './DayPicker';
 import { dayPickerClassNames } from './dayPickerStyles';
 
 export type { DateRange } from 'react-day-picker';
