@@ -12,6 +12,10 @@ optional `icon`, `disabled`, `danger`, and `onClick`. The menu stays within the
 viewport and closes on `Escape` or an outside click. Use it for per-row or
 per-element actions where a right-click is the natural gesture.
 
+The menu key and Shift+F10 open it from whatever has focus in the region, so put a
+button or a link in it. Touch screens and some keyboards have neither: offer the same
+actions somewhere else too, for example in a [Dropdown](/docs/components/dropdown).
+
 ## Example
 
 <Demo>
@@ -27,7 +31,9 @@ import { ContextMenu } from '@officina/ui';
     { label: 'Delete', danger: true, onClick: () => remove(id) },
   ]}
 >
-  <div className="rounded border p-4">Right-click this card</div>
+  <button type="button" className="rounded border p-4">
+    Right-click this card
+  </button>
 </ContextMenu>;
 ```
 

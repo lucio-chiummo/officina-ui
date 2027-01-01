@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react';
+
+import { useTree, type Tree } from '@lib/useTree';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
 
 export type TreeNode = {
   id: string;
@@ -18,28 +20,31 @@ type TreeViewProps = {
   onSelect?: (id: string) => void;
   /** Extra classes for the tree container. */
   className?: string;
+  /** Name of the tree for screen readers, such as "Folders". */
+  'aria-label'?: string;
 };
 
-export function TreeView({ nodes, defaultExpandedIds = [], onSelect, className }: TreeViewProps) {
-  const [expanded, setExpanded] = useState<Set<string>>(new Set(defaultExpandedIds));
-
-  const toggle = (id: string) =>
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+export function TreeView({
+  nodes,
+  defaultExpandedIds = [],
+  onSelect,
+  className,
+  'aria-label': ariaLabel,
+}: TreeViewProps) {
+  const tree = useTree(nodes, defaultExpandedIds);
 
   return (
-    <ul role="tree" className={cn('oui:list-none oui:text-sm', className)}>
+    <ul
+      {...tree.treeProps}
+      aria-label={ariaLabel}
+      className={cn('oui:list-none oui:text-sm', className)}
+    >
       {nodes.map((node) => (
         <TreeItem
           key={node.id}
           node={node}
           depth={0}
-          expanded={expanded}
-          toggle={toggle}
+          tree={tree}
           {...(onSelect ? { onSelect } : {})}
         />
       ))}
@@ -50,25 +55,24 @@ export function TreeView({ nodes, defaultExpandedIds = [], onSelect, className }
 function TreeItem({
   node,
   depth,
-  expanded,
-  toggle,
+  tree,
   onSelect,
 }: {
   node: TreeNode;
   depth: number;
-  expanded: Set<string>;
-  toggle: (id: string) => void;
+  tree: Tree;
   onSelect?: (id: string) => void;
 }) {
   const hasChildren = (node.children?.length ?? 0) > 0;
-  const isOpen = expanded.has(node.id);
+  const isOpen = tree.expanded.has(node.id);
 
   return (
-    <li role="treeitem" aria-selected={false} aria-expanded={hasChildren ? isOpen : undefined}>
+    <li role="none">
       <button
+        {...tree.itemProps(node, depth)}
         type="button"
         onClick={() => {
-          if (hasChildren) toggle(node.id);
+          if (hasChildren) tree.toggle(node.id);
           onSelect?.(node.id);
         }}
         style={{ paddingInlineStart: `${String(depth * 16 + 8)}px` }}
@@ -95,8 +99,7 @@ function TreeItem({
               key={child.id}
               node={child}
               depth={depth + 1}
-              expanded={expanded}
-              toggle={toggle}
+              tree={tree}
               {...(onSelect ? { onSelect } : {})}
             />
           ))}

@@ -63,6 +63,17 @@ export function ImageCropper({
     <div className="oui:space-y-3">
       <ReactCrop
         crop={crop}
+        ariaLabels={{
+          cropArea: t.area,
+          nDragHandle: t.top,
+          sDragHandle: t.bottom,
+          wDragHandle: t.left,
+          eDragHandle: t.right,
+          nwDragHandle: t.topLeft,
+          neDragHandle: t.topRight,
+          swDragHandle: t.bottomLeft,
+          seDragHandle: t.bottomRight,
+        }}
         onChange={(_, next) => setCrop(next)}
         {...(aspect !== undefined ? { aspect } : {})}
       >

@@ -1,3 +1,4 @@
+import { OfficinaProvider } from '@officina/ui/officina-provider';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -83,4 +84,14 @@ it('lets a class passed to Player replace its own', () => {
   const { container } = render(<Player src="video.mp4" className="oui:rounded-none" />);
   expect(container.firstChild).toHaveClass('oui:rounded-none');
   expect(container.firstChild).not.toHaveClass('oui:rounded-lg');
+});
+
+it('ImageCropper names its handles in the language of the app', () => {
+  render(
+    <OfficinaProvider messages={{ imageCropper: { topLeft: 'Obere linke Ecke' } }}>
+      <ImageCropper src="photo.png" onCrop={vi.fn()} />
+    </OfficinaProvider>,
+  );
+  expect(screen.getByLabelText(/^Obere linke Ecke/)).toBeInTheDocument();
+  expect(screen.getByLabelText(/^Selected part/)).toBeInTheDocument();
 });

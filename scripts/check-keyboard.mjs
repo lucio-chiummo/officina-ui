@@ -116,7 +116,7 @@ function popupScenario(triggerName, popup, whileOpen = async () => {}) {
  */
 function menuScenario(triggerName) {
   return async (page) => {
-    const trigger = preview(page).getByRole('button', { name: triggerName });
+    const trigger = preview(page).getByRole('button', { name: triggerName }).first();
     await trigger.focus();
     await page.keyboard.press('Enter');
     const menu = page.getByRole('menu');
@@ -452,11 +452,79 @@ const SCENARIOS = {
     await eventually(async () =>
       assert.equal(await attr(tabs.first(), 'aria-selected'), 'true', 'Home selects the first tab'),
     );
+    await preview(page).evaluate((el) => el.setAttribute('dir', 'rtl'));
+    await page.keyboard.press('ArrowLeft');
+    await eventually(async () =>
+      assert.equal(
+        await attr(tabs.nth(1), 'aria-selected'),
+        'true',
+        'in right-to-left text, ArrowLeft selects the next tab',
+      ),
+    );
     await page.keyboard.press('Tab');
     assert.equal((await focused(page)).role, 'tabpanel', 'Tab moves to the panel');
   },
 
   menu: menuScenario('Open menu'),
+  splitbutton: menuScenario('More actions'),
+
+  contextmenu: async (page) => {
+    const target = preview(page).getByRole('button', { name: 'Right click here' });
+    await target.focus();
+    await page.keyboard.press('Shift+F10');
+    const menu = page.getByRole('menu');
+    await eventually(async () => assert.ok(await menu.isVisible(), 'Shift+F10 opens it'));
+    await page.keyboard.press('ArrowDown');
+    await eventually(async () =>
+      assert.equal((await focused(page)).name, 'Settings', 'ArrowDown moves to the first item'),
+    );
+    await page.keyboard.press('ArrowUp');
+    await eventually(async () =>
+      assert.equal((await focused(page)).name, 'Delete', 'ArrowUp goes around'),
+    );
+    await page.keyboard.press('Escape');
+    await eventually(async () => assert.equal(await menu.count(), 0, 'Escape closes it'));
+    assert.equal((await focused(page)).name, 'Right click here', 'focus returns');
+  },
+
+  treeview: async (page) => {
+    const items = preview(page).getByRole('treeitem');
+    await items.first().focus();
+    const name = async () => (await focused(page)).name;
+    await page.keyboard.press('ArrowLeft');
+    await eventually(async () =>
+      assert.equal(await attr(items.first(), 'aria-expanded'), 'false', 'ArrowLeft closes'),
+    );
+    await page.keyboard.press('ArrowRight');
+    await eventually(async () =>
+      assert.equal(await attr(items.first(), 'aria-expanded'), 'true', 'ArrowRight opens'),
+    );
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await name(), 'Combobox', 'and then moves to the first child');
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await name(), 'Forms', 'ArrowLeft goes back to the parent');
+    await page.keyboard.press('End');
+    assert.equal(await name(), 'Charts', 'End moves to the last');
+    await page.keyboard.press('Tab');
+    assert.notEqual((await focused(page)).role, 'treeitem', 'the tree is one tab stop');
+  },
+
+  toolbar: async (page) => {
+    await preview(page).getByRole('button', { name: 'Bold' }).focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal((await focused(page)).name, 'Italic', 'ArrowRight moves to the next button');
+  },
+
+  swatchpicker: async (page) => {
+    const checked = preview(page).getByRole('radio', { checked: true });
+    await checked.focus();
+    const before = (await focused(page)).name;
+    await page.keyboard.press('ArrowRight');
+    await eventually(async () => {
+      assert.notEqual((await focused(page)).name, before, 'ArrowRight moves');
+      assert.equal(await attr(checked, 'aria-label'), (await focused(page)).name, 'and selects');
+    });
+  },
 
   accordion: async (page) => {
     const header = preview(page).getByRole('button', { name: 'Token-aware styling' });

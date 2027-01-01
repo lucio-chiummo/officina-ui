@@ -1,5 +1,6 @@
 import { useMessages } from '@lib/i18n/context';
 import { commonText, swatchPickerText } from '@lib/i18n/messages';
+import { onRadioGroupKeyDown } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 import { Check } from 'lucide-react';
 
@@ -44,21 +45,30 @@ export function SwatchPicker({
   const ariaLabel = ariaLabelProp ?? t.label;
   const dot = size === 'sm' ? 'oui:size-6' : 'oui:size-8';
   const normalized = value.toLowerCase();
+  const options = swatches.map(normalize);
+  // A radio group is one tab stop: the selected swatch, or the first when none is.
+  const tabStop = Math.max(
+    0,
+    options.findIndex((swatch) => swatch.value.toLowerCase() === normalized),
+  );
 
   return (
+    // Focus is on the swatches, one tab stop together.
+    // eslint-disable-next-line jsx-a11y/interactive-supports-focus
     <div
       role="radiogroup"
+      onKeyDown={onRadioGroupKeyDown}
       aria-label={ariaLabel}
       className={cn('oui:flex oui:flex-wrap oui:items-center oui:gap-2', className)}
     >
-      {swatches.map((entry) => {
-        const swatch = normalize(entry);
+      {options.map((swatch, index) => {
         const selected = swatch.value.toLowerCase() === normalized;
         return (
           <button
             key={swatch.value}
             type="button"
             role="radio"
+            tabIndex={index === tabStop ? 0 : -1}
             aria-checked={selected}
             aria-label={swatch.label ?? swatch.value}
             title={swatch.label ?? swatch.value}

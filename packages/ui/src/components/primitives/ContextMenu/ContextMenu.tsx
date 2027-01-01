@@ -1,3 +1,4 @@
+import { onMenuKeyDown } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
@@ -10,35 +11,54 @@ export type ContextMenuItem = {
 };
 
 export type ContextMenuProps = {
-  /** Target region that opens the menu on right-click. */
+  /**
+   * Target region that opens the menu on right-click. Put something that can have focus in it,
+   * such as a button or a link, so that the menu key and Shift+F10 open it too.
+   */
   children: ReactNode;
-  /** Menu entries, including separators and nested items. */
+  /** Menu entries. */
   items: ContextMenuItem[];
   className?: string;
+  /** Name of the menu for screen readers, such as "Actions for this file". */
+  'aria-label'?: string;
 };
 
-export function ContextMenu({ children, items, className }: ContextMenuProps) {
+export function ContextMenu({
+  children,
+  items,
+  className,
+  'aria-label': ariaLabel,
+}: ContextMenuProps) {
   const [point, setPoint] = useState<{ x: number; y: number } | null>(null);
   const ref = useRef<HTMLDivElement>(null);
+  const returnFocusTo = useRef<Element | null>(null);
+  const isOpen = point !== null;
+
+  /** Closes the menu. Focus goes back to where it was, unless the action moved it. */
+  const close = () => {
+    const hadFocus = ref.current?.contains(document.activeElement);
+    setPoint(null);
+    if (hadFocus && returnFocusTo.current instanceof HTMLElement) returnFocusTo.current.focus();
+  };
+
   useEffect(() => {
-    const close = (event: MouseEvent) => {
+    if (!isOpen) return;
+    // The menu itself takes focus, as when a menu of the system opens: the arrow keys go to an item.
+    ref.current?.focus();
+    const onClick = (event: MouseEvent) => {
       if (!ref.current?.contains(event.target as Node)) setPoint(null);
     };
-    const onEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setPoint(null);
-    };
-    window.addEventListener('click', close);
-    window.addEventListener('keydown', onEscape);
-    return () => {
-      window.removeEventListener('click', close);
-      window.removeEventListener('keydown', onEscape);
-    };
-  }, []);
+    window.addEventListener('click', onClick);
+    return () => window.removeEventListener('click', onClick);
+  }, [isOpen]);
+
   return (
     <div
       className={className}
       onContextMenu={(event) => {
         event.preventDefault();
+        if (ref.current?.contains(event.target as Node)) return;
+        if (!isOpen) returnFocusTo.current = document.activeElement;
         const menuWidth = 220;
         const menuHeight = Math.max(44, items.length * 36 + 8);
         const x = Math.min(event.clientX, window.innerWidth - menuWidth - 8);
@@ -51,7 +71,19 @@ export function ContextMenu({ children, items, className }: ContextMenuProps) {
         <div
           ref={ref}
           role="menu"
-          className="oui:fixed oui:z-[9997] oui:min-w-44 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]"
+          aria-label={ariaLabel}
+          tabIndex={-1}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              // Only the menu closes, not a dialog around it.
+              event.stopPropagation();
+              close();
+            } else if (event.key === 'Tab') {
+              event.preventDefault();
+              close();
+            } else onMenuKeyDown(event);
+          }}
+          className="oui:fixed oui:z-[9997] oui:min-w-44 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none"
           style={{ left: point.x, top: point.y }}
         >
           {items.map((item) => (
@@ -59,13 +91,14 @@ export function ContextMenu({ children, items, className }: ContextMenuProps) {
               key={item.label}
               type="button"
               role="menuitem"
+              tabIndex={-1}
               disabled={item.disabled}
               onClick={() => {
+                close();
                 item.onClick?.();
-                setPoint(null);
               }}
               className={cn(
-                'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-1.5 oui:text-start oui:text-sm oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-45',
+                'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-1.5 oui:text-start oui:text-sm oui:outline-none oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:disabled:opacity-45',
                 item.danger && 'oui:text-[var(--color-danger-fg)]',
               )}
             >

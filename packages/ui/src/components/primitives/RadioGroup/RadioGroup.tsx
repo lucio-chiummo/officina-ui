@@ -1,6 +1,7 @@
 import type { FocusEventHandler, ReactElement, ReactNode, Ref } from 'react';
 
 import { Radio, RadioGroup as HeadlessRadioGroup } from '@headlessui/react';
+import { mirrorArrowKeys } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 import { CheckCircle2 } from 'lucide-react';
 import { forwardRef } from 'react';
@@ -56,6 +57,7 @@ function RadioGroupInner<T = string>(
   return (
     <HeadlessRadioGroup
       ref={ref}
+      onKeyDownCapture={mirrorArrowKeys}
       value={value}
       onChange={onChange}
       {...(name ? { name } : {})}

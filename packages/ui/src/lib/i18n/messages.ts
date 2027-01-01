@@ -267,7 +267,18 @@ export const ganttText = { empty: 'No tasks' };
 
 export const gaugeText = { label: 'Gauge' };
 
-export const imageCropperText = { crop: 'Crop' };
+export const imageCropperText = {
+  crop: 'Crop',
+  area: 'Selected part. Move it with the arrow keys.',
+  top: 'Top edge. Move it with the arrow keys.',
+  bottom: 'Bottom edge. Move it with the arrow keys.',
+  left: 'Left edge. Move it with the arrow keys.',
+  right: 'Right edge. Move it with the arrow keys.',
+  topLeft: 'Top left corner. Move it with the arrow keys.',
+  topRight: 'Top right corner. Move it with the arrow keys.',
+  bottomLeft: 'Bottom left corner. Move it with the arrow keys.',
+  bottomRight: 'Bottom right corner. Move it with the arrow keys.',
+};
 
 export const imagePreviewText = { remove: 'Remove image' };
 

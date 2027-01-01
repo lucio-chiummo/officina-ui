@@ -12,6 +12,10 @@ recursing to any depth; nodes without children render without a disclosure
 arrow. Use `defaultExpandedIds` to open specific branches on first render, and
 `onSelect` to react to clicks on any node (parent or leaf).
 
+The tree is one tab stop. The arrow keys move between nodes, and open and close
+branches. Typing a letter jumps to the next node that starts with it. Give the tree an
+`aria-label` unless a heading right above it says what it is.
+
 For a tree rendered as a `<select>`-style dropdown rather than an inline
 list, see `DropDownTree` instead.
 
@@ -25,6 +29,7 @@ list, see `DropDownTree` instead.
 import { TreeView } from '@officina/ui';
 
 <TreeView
+  aria-label="Teams"
   nodes={[
     {
       id: 'engineering',

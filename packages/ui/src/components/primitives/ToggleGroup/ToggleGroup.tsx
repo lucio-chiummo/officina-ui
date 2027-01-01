@@ -1,6 +1,6 @@
-import type { KeyboardEvent, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
-import { directionOf } from '@lib/useDirection';
+import { onRadioGroupKeyDown } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 
 export type ToggleOption<T extends string = string> = {
@@ -53,30 +53,9 @@ export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T
   // A radio group is one tab stop: the checked option, or the first when none is.
   const enabled = props.options.filter((option) => !option.disabled);
   const tabStop = (enabled.find((option) => active(option.value)) ?? enabled[0])?.value;
-  /** As in a native radio group, the arrow keys move and select. */
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (props.type !== 'single') return;
-    const rtl = directionOf(event.currentTarget) === 'rtl';
-    const step = {
-      ArrowDown: 1,
-      ArrowUp: -1,
-      ArrowRight: rtl ? -1 : 1,
-      ArrowLeft: rtl ? 1 : -1,
-    }[event.key];
-    if (step === undefined) return;
-    const radios = [
-      ...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]:enabled'),
-    ];
-    const index = radios.findIndex((radio) => radio === event.target);
-    const next = enabled[(index + step + enabled.length) % enabled.length];
-    if (index === -1 || !next) return;
-    event.preventDefault();
-    radios[enabled.indexOf(next)]?.focus();
-    props.onChange(next.value);
-  };
   return (
     <div
-      onKeyDown={onKeyDown}
+      onKeyDown={props.type === 'single' ? onRadioGroupKeyDown : undefined}
       role={props.type === 'single' ? 'radiogroup' : 'group'}
       aria-label={props.ariaLabel}
       className={cn(

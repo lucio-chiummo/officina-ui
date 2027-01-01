@@ -1,4 +1,5 @@
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
+import { mirrorArrowKeys } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 import { type ReactNode } from 'react';
 
@@ -41,6 +42,7 @@ export function Tabs({
   return (
     <TabGroup {...tabGroupProps} className={cn('oui:w-full', className)}>
       <TabList
+        onKeyDownCapture={mirrorArrowKeys}
         className={cn(
           'oui:flex oui:gap-1',
           variant === 'underline'

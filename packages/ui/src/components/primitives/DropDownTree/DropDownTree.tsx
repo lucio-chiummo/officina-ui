@@ -1,5 +1,6 @@
 import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
+import { useTree, type Tree } from '@lib/useTree';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, ChevronRight, Check } from 'lucide-react';
 import { useId, useMemo, useState, type ReactNode } from 'react';
@@ -41,62 +42,61 @@ function findLabel(nodes: TreeNode[], id: string | undefined): ReactNode {
 function Branch({
   node,
   depth,
-  expanded,
-  toggle,
+  tree,
   value,
   select,
   leafOnly,
 }: {
   node: TreeNode;
   depth: number;
-  expanded: Set<string>;
-  toggle: (id: string) => void;
+  tree: Tree;
   value: string | undefined;
   select: (id: string) => void;
   leafOnly: boolean;
 }) {
-  const t = useMessages('common', commonText);
   const hasChildren = (node.children?.length ?? 0) > 0;
-  const isOpen = expanded.has(node.id);
+  const isOpen = tree.expanded.has(node.id);
   const selectable = !leafOnly || !hasChildren;
   const isSelected = value === node.id;
 
   return (
-    <li role="treeitem" aria-expanded={hasChildren ? isOpen : undefined} aria-selected={isSelected}>
+    <li role="none">
       <div
         className="oui:flex oui:items-center oui:gap-1"
         style={{ paddingInlineStart: `${depth * 16}px` }}
       >
         {hasChildren ? (
+          // For the mouse. With the keyboard, the arrow keys open and close the row next to it.
           <button
             type="button"
-            aria-label={isOpen ? t.collapse : t.expand}
-            onClick={() => {
-              toggle(node.id);
-            }}
-            className="oui:rounded oui:p-0.5 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+            tabIndex={-1}
+            aria-hidden="true"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => tree.toggle(node.id)}
+            className="oui:rounded oui:p-0.5 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)]"
           >
             {isOpen ? (
               <ChevronDown className="oui:size-3.5" />
             ) : (
-              <ChevronRight className="oui:size-3.5" />
+              <ChevronRight className="oui:size-3.5 oui:rtl:-scale-x-100" />
             )}
           </button>
         ) : (
           <span className="oui:w-[18px]" aria-hidden="true" />
         )}
         <button
+          {...{ ...tree.itemProps(node, depth), 'aria-selected': isSelected }}
           type="button"
-          disabled={!selectable}
           onClick={() => {
             if (selectable) select(node.id);
+            else tree.toggle(node.id);
           }}
           className={cn(
             'oui:flex oui:grow oui:items-center oui:justify-between oui:gap-2 oui:rounded-md oui:px-2 oui:py-1.5 oui:text-start oui:text-sm oui:transition-colors oui:duration-[var(--motion-fast)]',
             'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
             selectable
               ? 'oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-subtle)]'
-              : 'oui:cursor-default oui:text-[var(--color-fg-muted)]',
+              : 'oui:text-[var(--color-fg-muted)]',
             isSelected &&
               'oui:bg-[var(--color-accent)]/8 oui:font-medium oui:text-[var(--color-accent)]',
           )}
@@ -115,8 +115,7 @@ function Branch({
               key={child.id}
               node={child}
               depth={depth + 1}
-              expanded={expanded}
-              toggle={toggle}
+              tree={tree}
               value={value}
               select={select}
               leafOnly={leafOnly}
@@ -142,18 +141,9 @@ export function DropDownTree({
   const common = useMessages('common', commonText);
   const placeholder = placeholderProp ?? common.select;
   const id = useId();
-  const [expanded, setExpanded] = useState<Set<string>>(new Set(defaultExpandedIds));
+  const tree = useTree(nodes, defaultExpandedIds, value);
   const [open, setOpen] = useState(false);
   const display = useMemo(() => findLabel(nodes, value), [nodes, value]);
-
-  const toggle = (nodeId: string) => {
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(nodeId)) next.delete(nodeId);
-      else next.add(nodeId);
-      return next;
-    });
-  };
 
   return (
     <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
@@ -182,14 +172,13 @@ export function DropDownTree({
         }
         className="oui:max-h-72 oui:w-[min(320px,94vw)] oui:overflow-auto oui:p-1.5"
       >
-        <ul role="tree" aria-label={label ?? common.options}>
+        <ul {...tree.treeProps} aria-label={label ?? common.options}>
           {nodes.map((node) => (
             <Branch
               key={node.id}
               node={node}
               depth={0}
-              expanded={expanded}
-              toggle={toggle}
+              tree={tree}
               value={value}
               select={(nodeId) => {
                 onChange(nodeId);

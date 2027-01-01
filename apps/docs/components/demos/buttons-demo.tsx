@@ -181,6 +181,7 @@ export function RowActionsDemo() {
 export function ToolbarDemo() {
   return (
     <Toolbar
+      aria-label="Text formatting"
       groups={[
         [
           <Button key="b" variant="ghost" size="icon-sm" aria-label="Bold">
