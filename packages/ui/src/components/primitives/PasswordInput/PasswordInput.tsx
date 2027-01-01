@@ -58,7 +58,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             type="button"
             aria-label={visible ? hideLabel : revealLabel}
             onClick={() => setVisible((next) => !next)}
-            className="oui:absolute oui:top-1/2 oui:end-2 oui:-translate-y-1/2 oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
+            className="oui:absolute oui:end-2 oui:top-1/2 oui:-translate-y-1/2 oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
           >
             {visible ? <EyeOff className="oui:size-4" /> : <Eye className="oui:size-4" />}
           </button>
