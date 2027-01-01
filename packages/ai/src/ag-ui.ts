@@ -34,20 +34,34 @@ function readable(name: string): string {
 const MAX_DEPTH = 100;
 
 /** The digits of a number, without the ways to write the same one differently. */
-const digits = (number: string) =>
-  (number.toLowerCase().split('e')[0] ?? '').replace(/[-.]/g, '').replace(/^0+|0+$/g, '');
+function digits(number: string): string {
+  const all = (number.toLowerCase().split('e')[0] ?? '').replace(/[-.]/g, '');
+  // Not with a regular expression, which is slow for a number with many zeros in the middle.
+  let start = 0;
+  let end = all.length;
+  while (all[start] === '0') start += 1;
+  while (end > start && all[end - 1] === '0') end -= 1;
+  return all.slice(start, end);
+}
 
-/** Whether the parsed value of JSON shows everything that its text says. */
+/** Whether the parsed value of valid JSON shows everything that its text says. */
 function isFaithful(json: string): boolean {
   let depth = 0;
-  for (const [token] of json.matchAll(/"(?:[^"\\]|\\.)*"|[[\]{}]|-?\d[\d.eE+-]*/g)) {
-    if (token === '[' || token === '{') {
+  for (let at = 0; at < json.length; at += 1) {
+    const sign = json.charAt(at);
+    if (sign === '"') {
+      at += 1;
+      while (at < json.length && json[at] !== '"') at += json[at] === '\\' ? 2 : 1;
+    } else if (sign === '[' || sign === '{') {
       depth += 1;
       if (depth > MAX_DEPTH) return false;
-    } else if (token === ']' || token === '}') {
+    } else if (sign === ']' || sign === '}') {
       depth -= 1;
-    } else if (!token.startsWith('"') && digits(token) !== digits(String(Number(token)))) {
-      return false;
+    } else if (/[-\d]/.test(sign)) {
+      const start = at;
+      while (/[\d.eE+-]/.test(json.charAt(at + 1))) at += 1;
+      const number = json.slice(start, at + 1);
+      if (digits(number) !== digits(String(Number(number)))) return false;
     }
   }
   return true;

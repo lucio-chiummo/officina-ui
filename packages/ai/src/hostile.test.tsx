@@ -188,6 +188,20 @@ describe('approval', () => {
     },
   );
 
+  it('reads a number with many zeros and a text with many escapes quickly', () => {
+    const json = `{"a":1${'0'.repeat(200_000)}1,"b":"${'\\"'.repeat(200_000)}"}`;
+    const start = performance.now();
+    const messages = play([started, ...call(json), asks()]);
+    expect(performance.now() - start).toBeLessThan(2000);
+    expect(card(messages)?.details).toEqual({ Pay: json });
+  });
+
+  it('keeps reading after a text with quotes in it', () => {
+    const json = '{"a":"say \\"1\\" \\\\","b":12345678901234567891}';
+    const messages = play([started, ...call(json), asks()]);
+    expect(card(messages)?.details).toEqual({ Pay: json });
+  });
+
   it('marks the call that the user refused', () => {
     const waiting = play([started, ...call('{}'), asks()]);
     expect(setApprovalStatus(waiting, 'i1', 'denied')[0]?.parts).toMatchObject([
