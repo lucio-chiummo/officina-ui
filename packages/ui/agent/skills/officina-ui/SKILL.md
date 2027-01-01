@@ -1,6 +1,6 @@
 ---
 name: officina-ui
-description: Build React UI with the Officina UI component library (@officina/ui and the @officina/ai, charts, data-grid, editor, media and scheduler packages). Use when a project depends on @officina/ui, or when asked to build screens, forms, tables or dashboards with Officina.
+description: Build React UI with the Officina UI component library (@officina/ui and the @officina/a2ui, ai, charts, data-grid, editor, media and scheduler packages). Use when a project depends on @officina/ui, or when asked to build screens, forms, tables or dashboards with Officina.
 ---
 
 # Building with Officina UI
@@ -36,6 +36,7 @@ describe the latest version, not necessarily the installed one.
 
   | Package               | Components                                        |
   | --------------------- | ------------------------------------------------- |
+  | `@officina/a2ui`      | `A2UIRenderer`                                    |
   | `@officina/ai`        | `AIConversation` and its parts                    |
   | `@officina/charts`    | `LineChart`, `BarChart`, `PieChart`, other charts |
   | `@officina/data-grid` | `DataTable`, `DataGrid`, filters, `ExportToolbar` |

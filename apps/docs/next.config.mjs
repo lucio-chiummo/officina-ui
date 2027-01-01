@@ -18,6 +18,7 @@ const config = {
     '@officina/charts',
     '@officina/data-grid',
     '@officina/editor',
+    '@officina/a2ui',
     '@officina/ai',
     '@officina/media',
     '@officina/scheduler',

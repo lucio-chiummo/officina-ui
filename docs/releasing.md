@@ -7,7 +7,7 @@
    a GitHub release with a bill of materials. npm versions cannot be replaced, so
    read the changelog in the pull request first.
 
-`@officina/ui`, `ai`, `charts`, `data-grid`, `editor`, `media` and `scheduler` always have
+`@officina/ui`, `a2ui`, `ai`, `charts`, `data-grid`, `editor`, `media` and `scheduler` always have
 the same version. `@officina/mcp` has its own.
 
 ## Before the first release of a new package
@@ -17,7 +17,7 @@ publishing](https://docs.npmjs.com/trusted-publishers), which only works for
 packages that already exist. `pnpm release` therefore stops, before publishing
 anything, while a package is missing on npm.
 
-For 0.4, that is `@officina/mcp` and the five packages split from `@officina/ui`, and the new `@officina/ai`.
+For 0.4, that is `@officina/mcp` and the five packages split from `@officina/ui`, and the new `@officina/ai` and `@officina/a2ui`.
 
 ### 1. Publish a placeholder for each
 
@@ -31,7 +31,7 @@ Then publish an empty package for each new name. npm may ask you to confirm each
 one with two-factor authentication.
 
 ```bash
-cd "$(mktemp -d)" && for p in mcp ai charts data-grid editor media scheduler; do
+cd "$(mktemp -d)" && for p in mcp a2ui ai charts data-grid editor media scheduler; do
   mkdir -p "$p"
   cat > "$p/package.json" <<EOF
 {

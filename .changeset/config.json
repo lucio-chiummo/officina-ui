@@ -5,6 +5,7 @@
   "fixed": [
     [
       "@officina/ui",
+      "@officina/a2ui",
       "@officina/ai",
       "@officina/charts",
       "@officina/data-grid",

@@ -1,0 +1,106 @@
+---
+title: A2UIRenderer
+description: Screens that an AI agent describes as data, drawn with Officina components through the A2UI protocol.
+status: beta
+---
+
+import { A2UIDemo } from '@/components/demos/a2ui-demo';
+
+`A2UIRenderer` lets an agent show more than text: a form, a table, the state of an
+order. The agent does not write code. It describes the screen as data, with the
+[A2UI](https://a2ui.org) 1.0 protocol, and picks from a fixed catalog of Officina
+components.
+
+For the conversation itself, use [AIConversation](/docs/components/aiconversation).
+
+## Example
+
+<Demo>
+  <A2UIDemo />
+</Demo>
+
+```tsx
+import { A2UIRenderer, applyA2UIMessage, type A2UISurfaces } from '@officina/a2ui';
+import { useEffect, useState } from 'react';
+
+function AgentScreens() {
+  const [surfaces, setSurfaces] = useState<A2UISurfaces>({});
+
+  useEffect(
+    () => agent.subscribe((message) => setSurfaces((s) => applyA2UIMessage(s, message))),
+    [],
+  );
+
+  return (
+    <A2UIRenderer
+      surfaces={surfaces}
+      onSurfacesChange={setSurfaces}
+      onAction={(message, metadata) => agent.send(message, metadata)}
+      linkDomains={['example.com']}
+    />
+  );
+}
+```
+
+`agent` stands for your connection. A2UI messages travel over AG-UI, A2A, MCP or
+your own API, and `A2UIRenderer` does not care which.
+
+- What the user enters goes into the data of the surface. The agent sees it only
+  when the user presses a button that sends it.
+- Components may arrive in any order. Until one is there, a placeholder shows.
+- `surfaces` is plain data. Store it to show the same screen later.
+
+## Tell the agent about the components
+
+The catalog is a JSON Schema file. Put it in the prompt of your agent, or give it to
+the A2UI library your agent uses:
+
+```ts
+import catalog from '@officina/a2ui/catalog.json' with { type: 'json' };
+```
+
+Agents name it by `A2UI_CATALOG_ID` when they create a surface. The id holds the
+version: a change that would break agents gets a new one.
+
+| For       | Components                                                                                                                        |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Layout    | `Stack`, `Grid`, `Card`, `Tabs`, `Accordion`, `Divider`                                                                           |
+| Content   | `Heading`, `Text`, `Link`, `Badge`, `Alert`, `Progress`, `Stat`, `Details`, `Table`, `Steps`, `EmptyState`                        |
+| Input     | `TextInput`, `TextArea`, `NumberInput`, `DateInput`, `Select`, `RadioGroup`, `Checkbox`, `Switch`                                 |
+| Action    | `Button`                                                                                                                          |
+| Functions | `required`, `email`, `length`, `numeric`, `and`, `or`, `not`, `concat`, `formatNumber`, `formatCurrency`, `formatDate`, `openUrl` |
+
+## Correct the agent
+
+Models make mistakes. `checkA2UIMessage` says what is wrong with a message, in the
+form the protocol has for it, so you can send the answer straight back:
+
+```ts
+import { checkA2UIMessage } from '@officina/a2ui';
+
+for (const error of checkA2UIMessage(surfaces, message)) agent.send(error);
+```
+
+Without it, wrong parts are left out and the rest is shown.
+
+## Keep agents in check
+
+Treat what an agent sends like input from a stranger: a web page or an email it read
+may have told it what to send.
+
+- It can only use the catalog. There is no HTML, no scripts, no images and no styles.
+- Links open only on the domains in `linkDomains`. By default, none do.
+- Screens that are too large, or refer to themselves, are not drawn.
+- **Actions come from the user, but the agent wrote the button.** Check on your
+  server what the user may do, and show your own confirmation before anything that
+  costs money or cannot be undone.
+- The screen looks like a part of your app. Say near it that it comes from an AI.
+
+## Not supported
+
+Functions that the agent runs for the screen or calls on it (`callAgentFunction`,
+`callRendererFunction`), the basic catalog of A2UI, and catalogs of your own.
+
+## API
+
+<PropsTable name="A2UIRenderer" />

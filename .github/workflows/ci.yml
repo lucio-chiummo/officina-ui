@@ -35,6 +35,8 @@ jobs:
         run: pnpm check:a11y
       - name: Drive core components with the keyboard in Chrome
         run: pnpm check:keyboard
+      - name: Show the MCP app starter in a test host
+        run: pnpm check:mcp-app
       # Another version of Chrome can draw the same page differently.
       - name: Install the Chromium that made the pictures
         run: pnpm exec playwright-core install --no-shell chromium

@@ -2,6 +2,13 @@
   "version": 1,
   "source": "packages/ui/src/components/primitives",
   "components": {
+    "A2UIRenderer": [
+      "linkDomains",
+      "onAction",
+      "onSurfacesChange",
+      "surfaceId",
+      "surfaces"
+    ],
     "Accordion": [
       "allowMultiple",
       "className",
