@@ -1,6 +1,6 @@
-import { Check, Circle, Loader2, X } from 'lucide-react';
+import { Ban, Check, Circle, Loader2, X } from 'lucide-react';
 
-export type Status = 'pending' | 'running' | 'done' | 'error';
+export type Status = 'pending' | 'running' | 'done' | 'error' | 'denied';
 
 export function StatusIcon({ status }: { status: Status }) {
   if (status === 'running') {
@@ -22,6 +22,14 @@ export function StatusIcon({ status }: { status: Status }) {
   if (status === 'error') {
     return (
       <X className="oui:size-4 oui:shrink-0 oui:text-[var(--color-danger)]" aria-hidden="true" />
+    );
+  }
+  if (status === 'denied') {
+    return (
+      <Ban
+        className="oui:size-4 oui:shrink-0 oui:text-[var(--color-fg-muted)]"
+        aria-hidden="true"
+      />
     );
   }
   return (

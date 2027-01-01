@@ -5,7 +5,7 @@
   "title": "Officina UI",
   "description": "Components of Officina UI that agents can use to describe a screen.",
   "catalogId": "https://github.com/lucio-chiummo/officina-ui/a2ui/catalogs/v1/catalog.json",
-  "instructions": "- Use one Stack as the root, and Cards only for content that belongs together.\n- Bind every input to a path, and send those paths in the context of the button that submits them.\n- Repeat the checks of the inputs on that button, so it stays disabled until they pass.\n- Write in the language of the user. Say what a button does, not \"OK\" or \"Submit\".\n- Never ask for passwords, card numbers or other secrets.",
+  "instructions": "- Use one Stack as the root, and Cards only for content that belongs together.\n- Bind every input to a path, and send those paths in the context of the button that submits them.\n- Repeat the checks of the inputs on that button, so it stays disabled until they pass.\n- The functionCall of a button can name a function of your own. The button waits for your agentFunctionResponse but does not show its value: change the screen with updateDataModel or updateComponents.\n- Write in the language of the user. Say what a button does, not \"OK\" or \"Submit\".\n- Never ask for passwords, card numbers or other secrets.",
   "components": {
     "Stack": {
       "type": "object",
@@ -1161,7 +1161,7 @@
       "type": "object",
       "description": "Writes a number the way the user's language does.",
       "returnType": "string",
-      "allowedCallers": "rendererOnly",
+      "allowedCallers": "rendererOrAgent",
       "properties": {
         "@call": {
           "const": "formatNumber"
@@ -1193,7 +1193,7 @@
       "type": "object",
       "description": "Writes an amount of money the way the user's language does.",
       "returnType": "string",
-      "allowedCallers": "rendererOnly",
+      "allowedCallers": "rendererOrAgent",
       "properties": {
         "@call": {
           "const": "formatCurrency"
@@ -1226,7 +1226,7 @@
       "type": "object",
       "description": "Writes a date or time the way the user's language does.",
       "returnType": "string",
-      "allowedCallers": "rendererOnly",
+      "allowedCallers": "rendererOrAgent",
       "properties": {
         "@call": {
           "const": "formatDate"

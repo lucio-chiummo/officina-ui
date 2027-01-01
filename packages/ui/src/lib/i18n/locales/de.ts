@@ -32,6 +32,7 @@ export const de: OfficinaMessages = {
   actionMenu: { label: 'Aktionen' },
   a2ui: {
     tooLarge: 'Diese Ansicht ist zu groß, um sie anzuzeigen.',
+    callFailed: 'Das hat nicht geklappt. Versuche es noch einmal.',
     required: 'Fülle dieses Feld aus.',
     email: 'Gib eine gültige E-Mail-Adresse ein.',
     length: (min, max) =>
@@ -69,6 +70,9 @@ export const de: OfficinaMessages = {
     output: 'Ergebnis',
     approvalNeeded: 'Braucht deine Zustimmung',
     approvalWaiting: (title) => `Braucht deine Zustimmung: ${title}`,
+    approvalUnknown: 'Unbekannte Aktion',
+    approvalUnknownHint:
+      'Der Assistent hat nicht gesagt, um welche Aktion es geht. Lehne sie im Zweifel ab.',
     approve: 'Zustimmen',
     deny: 'Ablehnen',
     approved: 'Zugestimmt',

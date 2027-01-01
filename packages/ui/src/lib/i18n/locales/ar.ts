@@ -36,6 +36,7 @@ export const ar: OfficinaMessages = {
   actionMenu: { label: 'الإجراءات' },
   a2ui: {
     tooLarge: 'هذا العرض أكبر من أن يُعرض.',
+    callFailed: 'لم ينجح ذلك. حاول مرة أخرى.',
     required: 'املأ هذا الحقل.',
     email: 'أدخل بريدًا إلكترونيًا صالحًا.',
     length: (min, max) =>
@@ -73,6 +74,8 @@ export const ar: OfficinaMessages = {
     output: 'النتيجة',
     approvalNeeded: 'يحتاج إلى موافقتك',
     approvalWaiting: (title) => `يحتاج إلى موافقتك: ${title}`,
+    approvalUnknown: 'إجراء غير معروف',
+    approvalUnknownHint: 'لم يوضح المساعد ما هو هذا الإجراء. ارفضه إذا لم تكن متأكدًا.',
     approve: 'موافقة',
     deny: 'رفض',
     approved: 'تمت الموافقة',

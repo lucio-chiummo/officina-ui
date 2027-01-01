@@ -3,6 +3,7 @@ import type { FocusEventHandler, ReactElement, ReactNode, Ref } from 'react';
 import { Radio, RadioGroup as HeadlessRadioGroup } from '@headlessui/react';
 import { mirrorArrowKeys } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
+import { AriaDiv } from '@lib/withAria';
 import { CheckCircle2 } from 'lucide-react';
 import { forwardRef } from 'react';
 
@@ -32,6 +33,12 @@ export type RadioGroupProps<T = string> = {
   required?: boolean;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Accessible name when no visible label is present. */
+  'aria-label'?: string;
+  /** Id of the element that labels the group. */
+  'aria-labelledby'?: string;
+  /** Id(s) of element(s) describing the field (helper/error text). */
+  'aria-describedby'?: string;
   className?: string;
   onBlur?: FocusEventHandler<HTMLElement>;
   onFocus?: FocusEventHandler<HTMLElement>;
@@ -48,6 +55,9 @@ function RadioGroupInner<T = string>(
     id,
     required,
     invalid,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedBy,
     className,
     onBlur,
     onFocus,
@@ -56,6 +66,10 @@ function RadioGroupInner<T = string>(
 ) {
   return (
     <HeadlessRadioGroup
+      as={AriaDiv}
+      aria-label={ariaLabel}
+      labelledBy={ariaLabelledby}
+      describedBy={ariaDescribedBy}
       ref={ref}
       onKeyDownCapture={mirrorArrowKeys}
       value={value}

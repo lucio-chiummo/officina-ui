@@ -5,7 +5,7 @@ import { StatusIcon, type Status } from './StatusIcon';
 export type ProgressStep = {
   id: string;
   label: string;
-  status: Status;
+  status: Exclude<Status, 'denied'>;
 };
 
 export type ProgressStepsProps = {

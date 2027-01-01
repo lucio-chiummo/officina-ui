@@ -30,15 +30,62 @@ function readable(name: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-/** Arguments and results arrive as text that is usually JSON. */
+/** Deeper JSON cannot be written out again without a risk of running out of stack. */
+const MAX_DEPTH = 100;
+
+/** The digits of a number, without the ways to write the same one differently. */
+function digits(number: string): string {
+  const all = (number.toLowerCase().split('e')[0] ?? '').replace(/[-.]/g, '');
+  // Not with a regular expression, which is slow for a number with many zeros in the middle.
+  let start = 0;
+  let end = all.length;
+  while (all[start] === '0') start += 1;
+  while (end > start && all[end - 1] === '0') end -= 1;
+  return all.slice(start, end);
+}
+
+/** Whether the parsed value of valid JSON shows everything that its text says. */
+function isFaithful(json: string): boolean {
+  let depth = 0;
+  for (let at = 0; at < json.length; at += 1) {
+    const sign = json.charAt(at);
+    if (sign === '"') {
+      at += 1;
+      while (at < json.length && json[at] !== '"') at += json[at] === '\\' ? 2 : 1;
+    } else if (sign === '[' || sign === '{') {
+      depth += 1;
+      if (depth > MAX_DEPTH) return false;
+    } else if (sign === ']' || sign === '}') {
+      depth -= 1;
+    } else if (/[-\d]/.test(sign)) {
+      const start = at;
+      while (/[\d.eE+-]/.test(json.charAt(at + 1))) at += 1;
+      const number = json.slice(start, at + 1);
+      if (digits(number) !== digits(String(Number(number)))) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Arguments and results arrive as text that is usually JSON. It stays text when the value would
+ * differ from it, such as 12345678901234567891, which JavaScript rounds.
+ */
 function parsed(value: unknown): unknown {
   if (typeof value !== 'string') return value;
   if (value.trim() === '') return undefined;
   try {
-    return JSON.parse(value) as unknown;
+    const json = JSON.parse(value) as unknown;
+    return isFaithful(value) ? json : value;
   } catch {
     return value;
   }
+}
+
+/** The opposite of `parsed`, for arguments that go on after their end. */
+function unparsed(value: unknown): string {
+  if (value === undefined) return '';
+  return typeof value === 'string' ? value : JSON.stringify(value);
 }
 
 /** The text of a message, whose content can also be a list with images and files. */
@@ -61,21 +108,39 @@ function toolPart(id: string, name: string, options: AGUIOptions): ToolPart {
   };
 }
 
-/** Changes the last message, which belongs to the current run. Starts one if there is none. */
-function inRun(messages: AIMessage[], change: (parts: AIPart[]) => AIPart[]): AIMessage[] {
+/** The answer of the current run. The app can add messages of the user after it. */
+function openRun(messages: AIMessage[]): AIMessage | undefined {
+  return messages.filter((one) => one.role === 'assistant' && one.status === 'streaming').at(-1);
+}
+
+const replace = (messages: AIMessage[], old: AIMessage, next: AIMessage) =>
+  messages.map((message) => (message === old ? next : message));
+
+function startRun(messages: AIMessage[], runId: string): AIMessage[] {
+  const used = new Set(messages.map((message) => message.id));
+  let id = runId || `run-${messages.length}`;
+  for (let count = 2; used.has(id); count += 1) id = `${runId || 'run'}-${count}`;
+  return [...messages, { id, role: 'assistant', status: 'streaming', parts: [] }];
+}
+
+/**
+ * Whether the last run is over, and nothing has asked for another. What still arrives then is late
+ * or a repetition.
+ */
+function isOver(messages: AIMessage[]): boolean {
   const last = messages.at(-1);
-  if (last?.role === 'assistant' && last.status === 'streaming') {
-    return [...messages.slice(0, -1), { ...last, parts: change(last.parts) }];
-  }
-  return [
-    ...messages,
-    {
-      id: `run-${messages.length}`,
-      role: 'assistant',
-      status: 'streaming',
-      parts: change([]),
-    },
-  ];
+  return (
+    last?.role === 'assistant' &&
+    last.status !== 'streaming' &&
+    !last.parts.some((part) => part.type === 'approval' && part.approval.status !== 'pending')
+  );
+}
+
+/** Changes the answer of the current run. Starts one if there is none. */
+function inRun(messages: AIMessage[], change: (parts: AIPart[]) => AIPart[]): AIMessage[] {
+  const run = openRun(messages);
+  if (run) return replace(messages, run, { ...run, parts: change(run.parts) });
+  return isOver(messages) ? messages : inRun(startRun(messages, ''), change);
 }
 
 /** Changes one tool call, wherever it is: its result can arrive in a later run. */
@@ -99,7 +164,7 @@ function changeTool(
 }
 
 const lastPart = (messages: AIMessage[], type: 'text' | 'tool') => {
-  const parts = messages.at(-1)?.parts.filter((part) => part.type === type) ?? [];
+  const parts = openRun(messages)?.parts.filter((part) => part.type === type) ?? [];
   const last = parts.at(-1);
   return (last && partId(last)) ?? '';
 };
@@ -121,9 +186,15 @@ function addText(messages: AIMessage[], id: string, delta: string): AIMessage[] 
 }
 
 function startText(messages: AIMessage[], id: string, role: string): AIMessage[] {
-  if (hasPart(messages, id) || messages.some((message) => message.id === id)) return messages;
+  // The app has added the user's own message already.
+  const isKnown = messages.some((message) => message.role === 'user' && message.id === id);
+  if (isKnown || hasPart(messages, id)) return messages;
   if (role === 'user') {
-    return [...messages, { id, role: 'user', parts: [{ type: 'text', id, text: '' }] }];
+    const message: AIMessage = { id, role: 'user', parts: [{ type: 'text', id, text: '' }] };
+    // Before the answer that is on its way, which goes on.
+    const run = openRun(messages);
+    const at = run ? messages.indexOf(run) : messages.length;
+    return [...messages.slice(0, at), message, ...messages.slice(at)];
   }
   // Instructions to the model are not for the user.
   if (role !== 'assistant') return messages;
@@ -159,14 +230,11 @@ function endStep(
   matches: (step: Step) => boolean,
   status: 'done' | 'error',
 ): AIMessage[] {
-  const last = messages.at(-1);
-  if (!last) return messages;
-  return [
-    ...messages.slice(0, -1),
-    changeSteps(last, (step) =>
-      step.status === 'running' && matches(step) ? { ...step, status } : step,
-    ),
-  ];
+  const run = openRun(messages);
+  if (!run) return messages;
+  const change = (step: Step) =>
+    step.status === 'running' && matches(step) ? { ...step, status } : step;
+  return replace(messages, run, changeSteps(run, change));
 }
 
 function interruptPart(messages: AIMessage[], interrupt: Fields): AIPart | undefined {
@@ -183,7 +251,9 @@ function interruptPart(messages: AIMessage[], interrupt: Fields): AIPart | undef
   const input = parsed(tool?.input);
   const approval: Approval = {
     id,
-    title: tool?.title ?? (message || readable(text(interrupt['reason']))),
+    // Without the call, only the agent says what this is for. The card warns about that.
+    title: tool?.title ?? '',
+    toolCallId: toolId,
     status: 'pending',
   };
   if (message && message !== approval.title) approval.description = message;
@@ -200,42 +270,45 @@ function endRun(messages: AIMessage[], event: AGUIEvent): AIMessage[] {
   const failed = event.type === 'RUN_ERROR' && !aborted;
   const stopped = aborted || outcome['type'] === 'cancelled';
   const interrupts = outcome['type'] === 'interrupt' ? list(outcome['interrupts']) : [];
+  // An error can come without a run, when there was no connection to start one.
+  const isLate = event.type === 'RUN_FINISHED' || isOver(messages);
+  if (isLate && !openRun(messages)) return messages;
   const waiting = new Set(interrupts.map((interrupt) => text(interrupt['toolCallId'])));
 
   const ended = inRun(messages, (parts) => [
     ...parts,
     ...interrupts.flatMap((interrupt) => interruptPart(messages, interrupt) ?? []),
   ]);
-  const last = ended.at(-1);
+  const last = openRun(ended);
   if (!last) return messages;
   const message = changeSteps(last, (step) =>
     step.status === 'running' ? { ...step, status: failed || stopped ? 'error' : 'done' } : step,
   );
   const status = failed ? 'error' : stopped ? 'stopped' : 'done';
-  return [
-    ...ended.slice(0, -1),
-    {
-      ...message,
-      status,
-      parts: message.parts.map((part): AIPart => {
-        if (part.type !== 'tool' || part.tool.status !== 'running') return part;
-        // Without a result, a call either waits for the user, was cut off, or runs in the app.
-        const next = waiting.has(part.tool.id)
-          ? 'pending'
-          : failed || stopped
-            ? 'error'
-            : part.tool.status;
-        return { ...part, tool: { ...part.tool, input: parsed(part.tool.input), status: next } };
-      }),
-    },
-  ];
+  return replace(ended, last, {
+    ...message,
+    status,
+    parts: message.parts.map((part): AIPart => {
+      if (part.type !== 'tool' || part.tool.status !== 'running') return part;
+      // Without a result, a call either waits for the user, was cut off, or runs in the app.
+      const next = waiting.has(part.tool.id)
+        ? 'pending'
+        : failed || stopped
+          ? 'error'
+          : part.tool.status;
+      return { ...part, tool: { ...part.tool, input: parsed(part.tool.input), status: next } };
+    }),
+  });
 }
 
 /** The agent's own list of messages. Keeps what only the screen knows, such as approvals and ratings. */
 function fromSnapshot(current: AIMessage[], snapshot: Fields[], options: AGUIOptions): AIMessage[] {
   const built: AIMessage[] = [];
+  const ids = new Set<string>();
   for (const item of snapshot) {
     const id = text(item['id']);
+    if (id && ids.has(id)) continue;
+    ids.add(id);
     const content = contentText(item['content']);
     if (item['role'] === 'user') {
       built.push({ id, role: 'user', parts: [{ type: 'text', id, text: content }] });
@@ -250,7 +323,7 @@ function fromSnapshot(current: AIMessage[], snapshot: Fields[], options: AGUIOpt
         const fn = isObject(call['function']) ? call['function'] : {};
         const part = toolPart(text(call['id']), text(fn['name']), options);
         part.tool.input = parsed(fn['arguments']);
-        answer.parts.push(part);
+        if (!hasPart(built, text(call['id']))) answer.parts.push(part);
       }
     } else if (item['role'] === 'tool') {
       const answer = built.at(-1);
@@ -270,6 +343,7 @@ function fromSnapshot(current: AIMessage[], snapshot: Fields[], options: AGUIOpt
     const before = current.filter(
       (old) =>
         old.role === 'assistant' &&
+        !used.has(old) &&
         old.parts.some((part) => partId(part) !== undefined && ids.has(partId(part))),
     );
     for (const old of before) used.add(old);
@@ -301,11 +375,13 @@ function fromSnapshot(current: AIMessage[], snapshot: Fields[], options: AGUIOpt
       };
     });
   });
-  // An answer that has only just begun is not in the snapshot yet.
-  const last = current.at(-1);
-  if (last?.role === 'assistant' && last.status === 'streaming' && !used.has(last)) {
-    result.push(last);
-  }
+  // An answer that has only just begun, failed or was stopped is not in the agent's messages.
+  current.forEach((old, index) => {
+    if (old.role !== 'assistant' || (old.status ?? 'done') === 'done' || used.has(old)) return;
+    const before = current[index - 1]?.id;
+    const at = result.findIndex((message) => message.id === before);
+    result.splice(before !== undefined && at < 0 ? result.length : at + 1, 0, old);
+  });
   return result;
 }
 
@@ -327,16 +403,14 @@ export function applyAGUIEvent(
   const delta = text(event['delta']);
 
   switch (event.type) {
-    case 'RUN_STARTED':
-      return [
-        ...messages,
-        {
-          id: text(event['runId']) || `run-${messages.length}`,
-          role: 'assistant',
-          status: 'streaming',
-          parts: [],
-        },
-      ];
+    case 'RUN_STARTED': {
+      const runId = text(event['runId']);
+      const run = openRun(messages);
+      if (run && run.id === runId) return messages;
+      // A run whose end never came would stay busy forever.
+      const closed = run ? endRun(messages, { type: 'RUN_ERROR', code: 'abort' }) : messages;
+      return startRun(closed, runId);
+    }
     case 'RUN_FINISHED':
     case 'RUN_ERROR':
       return endRun(messages, event);
@@ -367,7 +441,7 @@ export function applyAGUIEvent(
     case 'TOOL_CALL_ARGS':
       return changeTool(messages, toolId, (tool) => ({
         ...tool,
-        input: text(tool.input) + delta,
+        input: unparsed(tool.input) + delta,
       }));
     case 'TOOL_CALL_END':
       return changeTool(messages, toolId, (tool) => ({ ...tool, input: parsed(tool.input) }));
@@ -402,22 +476,26 @@ export function applyAGUIEvent(
   }
 }
 
-/** Records the user's decision on an approval card. Call it from `onApprove` and `onDeny`. */
+/**
+ * Records the user's decision on an approval card, and on the call that waits for it. Call it from
+ * `onApprove` and `onDeny`.
+ */
 export function setApprovalStatus(
   messages: AIMessage[],
   approvalId: string,
   status: Approval['status'],
 ): AIMessage[] {
-  return messages.map((message) =>
-    message.parts.some((part) => part.type === 'approval' && part.approval.id === approvalId)
-      ? {
-          ...message,
-          parts: message.parts.map((part) =>
-            part.type === 'approval' && part.approval.id === approvalId
-              ? { ...part, approval: { ...part.approval, status } }
-              : part,
-          ),
-        }
-      : message,
-  );
+  const approval = messages
+    .flatMap((message) => message.parts)
+    .find((part) => part.type === 'approval' && part.approval.id === approvalId);
+  const toolCallId = approval?.type === 'approval' ? approval.approval.toolCallId : undefined;
+  const change = (part: AIPart): AIPart => {
+    if (part.type === 'approval' && part.approval.id === approvalId) {
+      return { ...part, approval: { ...part.approval, status } };
+    }
+    if (part.type !== 'tool' || part.tool.id !== toolCallId) return part;
+    if (part.tool.status !== 'pending' || status === 'pending') return part;
+    return { ...part, tool: { ...part.tool, status: status === 'denied' ? 'denied' : 'running' } };
+  };
+  return messages.map((message) => ({ ...message, parts: message.parts.map(change) }));
 }

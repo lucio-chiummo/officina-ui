@@ -84,12 +84,21 @@ export function AIConversation({
   const announcements = useAnnouncements(messages, t);
   const scrollRef = useRef<HTMLDivElement>(null);
   const followRef = useRef(true);
+  const retried = useRef(false);
   const busy = busyProp ?? messages.at(-1)?.status === 'streaming';
 
   // Follow the answer, unless the user scrolled up to read.
   useEffect(() => {
     const list = scrollRef.current;
     if (list && followRef.current) list.scrollTop = list.scrollHeight;
+  }, [messages]);
+
+  // The retry button goes away when the answer starts again. Keep the focus of whoever pressed it.
+  useEffect(() => {
+    const active = document.activeElement;
+    if (!retried.current || scrollRef.current?.contains(active)) return;
+    retried.current = false;
+    if (!active || active === document.body) scrollRef.current?.focus();
   }, [messages]);
 
   const renderPart = (message: AIMessage, part: AIPart, index: number) => {
@@ -112,11 +121,11 @@ export function AIConversation({
       case 'steps':
         return <ProgressSteps key={index} steps={part.steps} />;
       case 'tool':
-        return <ToolCall key={part.tool.id} tool={part.tool} />;
+        return <ToolCall key={`tool-${part.tool.id}`} tool={part.tool} />;
       case 'approval':
         return (
           <ApprovalCard
-            key={part.approval.id}
+            key={`approval-${part.approval.id}`}
             approval={part.approval}
             onApprove={(id) => onApprove?.(id, message.id)}
             onDeny={(id) => onDeny?.(id, message.id)}
@@ -216,7 +225,10 @@ export function AIConversation({
                       variant="secondary"
                       size="sm"
                       className="oui:self-start"
-                      onClick={() => onRetry(message.id)}
+                      onClick={() => {
+                        retried.current = true;
+                        onRetry(message.id);
+                      }}
                     >
                       <RotateCcw className="oui:size-3.5" aria-hidden="true" />
                       {common.retry}

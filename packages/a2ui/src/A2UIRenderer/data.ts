@@ -41,8 +41,16 @@ export function getData(data: unknown, path: string): unknown {
   return value;
 }
 
-/** Returns new data with a value at the path. `null` removes what is there. */
-export function setData(data: unknown, path: string, value: unknown): unknown {
+/**
+ * Returns new data with a value at the path. `null` removes what is there, as the protocol says.
+ * With `keepsItems` it stays in a list: a user who clears a field does not delete a row.
+ */
+export function setData(
+  data: unknown,
+  path: string,
+  value: unknown,
+  { keepsItems = false } = {},
+): unknown {
   const set = (current: unknown, rest: string[]): unknown => {
     const [segment, ...deeper] = rest;
     if (segment === undefined) return value;
@@ -52,7 +60,7 @@ export function setData(data: unknown, path: string, value: unknown): unknown {
       const index = position(segment, list);
       // A far-away index would make a list with a billion gaps.
       if (index === undefined || index > list.length) return list;
-      if (removes) return list.filter((_, at) => at !== index);
+      if (removes && !keepsItems) return list.filter((_, at) => at !== index);
       const next = [...list];
       next[index] = set(list[index], deeper);
       return next;

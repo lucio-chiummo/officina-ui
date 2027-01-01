@@ -6,7 +6,10 @@ import { formatValue } from './format-value';
 
 export type Approval = {
   id: string;
-  /** The action, as a question or a verb: "Refund order 1042?". */
+  /**
+   * The action, as a question or a verb: "Refund order 1042?". When it is empty, the card says that
+   * the action is unknown.
+   */
   title: string;
   /** What happens when the user approves. */
   description?: string;
@@ -15,15 +18,20 @@ export type Approval = {
    * model's description of it, which can differ.
    */
   details?: Record<string, unknown>;
+  /** The call that waits for this approval. `setApprovalStatus` changes its status too. */
+  toolCallId?: string;
   status: 'pending' | 'approved' | 'denied';
 };
 
 export type ApprovalCardProps = {
   /** The action that waits for the user. */
   approval: Approval;
-  /** Called when the user approves. Run the action here, and only here. */
+  /**
+   * Called when the user approves. Run the action here, and only here. If the promise it returns is
+   * rejected, the card says so and the user can decide again.
+   */
   onApprove: (id: string) => void | Promise<void>;
-  /** Called when the user refuses. */
+  /** Called when the user refuses. Can fail like `onApprove`. */
   onDeny: (id: string) => void | Promise<void>;
   /** Style the approve button as dangerous, for actions that cannot be undone. */
   destructive?: boolean;
@@ -46,6 +54,7 @@ export function ApprovalCard({
   const cardRef = useRef<HTMLDivElement>(null);
   const clicked = useRef(false);
   const [deciding, setDeciding] = useState<'approve' | 'deny' | null>(null);
+  const [hasFailed, setHasFailed] = useState(false);
   const pending = approval.status === 'pending';
 
   // The buttons are gone after the decision. Keep the focus of whoever pressed one here.
@@ -62,8 +71,11 @@ export function ApprovalCard({
     if (deciding) return;
     clicked.current = true;
     setDeciding(choice);
+    setHasFailed(false);
     try {
       await (choice === 'approve' ? onApprove : onDeny)(approval.id);
+    } catch {
+      setHasFailed(true);
     } finally {
       setDeciding(null);
     }
@@ -84,8 +96,11 @@ export function ApprovalCard({
         {t.approvalNeeded}
       </p>
       <p id={titleId} dir="auto" className="oui:mt-0.5 oui:font-semibold oui:break-words">
-        {approval.title}
+        {approval.title || t.approvalUnknown}
       </p>
+      {approval.title ? null : (
+        <p className="oui:mt-1 oui:text-[var(--color-danger-fg)]">{t.approvalUnknownHint}</p>
+      )}
       {approval.description ? (
         <p dir="auto" className="oui:mt-1 oui:text-[var(--color-fg-muted)]">
           {approval.description}
@@ -107,6 +122,11 @@ export function ApprovalCard({
             </div>
           ))}
         </dl>
+      ) : null}
+      {pending && hasFailed ? (
+        <p role="alert" className="oui:mt-3 oui:text-[var(--color-danger-fg)]">
+          {t.error}
+        </p>
       ) : null}
       {pending ? (
         <div className="oui:mt-3 oui:flex oui:flex-wrap oui:gap-2">
