@@ -13,6 +13,11 @@ picking a format serializes the data and triggers a file download. The trigger
 disables itself when there is no data or no columns. It pairs naturally with
 `DataTable`.
 
+In CSV files, text that a spreadsheet would run as a formula, such as `=1+1`, gets a `'`
+in front, because the rows may hold what strangers typed. If another program reads the
+file and needs the exact text, use `toCsv(rows, columns, { escapeFormulas: false })` with
+`downloadCsv`. A column whose `value` returns `null` exports an empty cell.
+
 ## Example
 
 <Demo>

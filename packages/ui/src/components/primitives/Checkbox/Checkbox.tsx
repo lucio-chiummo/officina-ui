@@ -64,6 +64,8 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
     ...(defaultChecked !== undefined ? { defaultChecked } : {}),
     ...(onChange !== undefined ? { onChange } : {}),
     ...(disabled !== undefined ? { disabled } : {}),
+    // Read as "partly checked", and sets data-indeterminate for the styles.
+    ...(indeterminate ? { indeterminate } : {}),
     ...(required !== undefined ? { 'aria-required': required } : {}),
     ...(invalid !== undefined ? { 'aria-invalid': invalid } : {}),
     ...(onBlur !== undefined ? { onBlur } : {}),
@@ -88,7 +90,6 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
         'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
         className,
       )}
-      {...(indeterminate ? { 'data-indeterminate': true } : {})}
     >
       {indeterminate ? (
         <Minus
