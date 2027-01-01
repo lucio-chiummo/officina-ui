@@ -67,6 +67,30 @@ describe('toQueryParams', () => {
     expect(where._and).toHaveLength(3);
   });
 
+  it.each(['rest', 'rsql', 'graphql-where'] as const)(
+    'leaves out fields and operators that are not allowed (%s)',
+    (dialect) => {
+      const untrusted: FilterState = {
+        root: {
+          id: 'r',
+          combinator: 'AND',
+          conditions: [
+            { id: '1', field: 'name', op: 'eq', value: 'a' },
+            { id: '2', field: 'role==admin,name', op: 'eq', value: 'x' },
+            { id: '3', field: '__proto__', op: 'eq', value: 'x' },
+            { id: '4', field: 'name', op: 'between', value: [1, 2] },
+          ],
+        },
+      };
+      const only: FilterState = {
+        root: { ...untrusted.root, conditions: untrusted.root.conditions.slice(0, 1) },
+      };
+      expect(toQueryParams(untrusted, fields, dialect).toString()).toBe(
+        toQueryParams(only, fields, dialect).toString(),
+      );
+    },
+  );
+
   it('empty state returns empty params', () => {
     const params = toQueryParams(
       { root: { id: 'r', combinator: 'AND', conditions: [] } },

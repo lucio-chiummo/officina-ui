@@ -17,7 +17,14 @@ const STATUS_NOTE: Record<Status, string> = {
     'Status: experimental. It may change or be removed in a minor version: prefer a stable component where one fits.',
 };
 
-const cell = (value: string) => value.replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
+/** Text for a Markdown table cell: on one line, with nothing that ends the cell. */
+export const cell = (value: string) =>
+  value
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join(' ')
+    .replace(/[\\|]/g, '\\$&');
 
 export function describeComponent(loaded: LoadedData, component: Component): string {
   const { data } = loaded;

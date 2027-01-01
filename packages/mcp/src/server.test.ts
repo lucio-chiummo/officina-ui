@@ -3,7 +3,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { loadData } from './data.js';
-import { createServer } from './server.js';
+import { cell, createServer } from './server.js';
 
 let client: Client;
 
@@ -20,6 +20,12 @@ beforeAll(async () => {
   await createServer(loadData('/nonexistent'), '0.0.0-test').connect(serverSide);
   client = new Client({ name: 'test', version: '1' });
   await client.connect(clientSide);
+});
+
+it('keeps any text inside one Markdown table cell', () => {
+  expect(cell('a | b')).toBe('a \\| b');
+  expect(cell('a \\| b')).toBe('a \\\\\\| b');
+  expect(cell('one\n\n  two ')).toBe('one two');
 });
 
 describe('server', () => {

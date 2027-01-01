@@ -40,6 +40,8 @@ async function measure(entry, name) {
     logLevel: 'error',
     build: {
       write: false,
+      // As the packages are built. Vite's default still covers Safari 14.
+      target: 'es2022',
       minify: 'esbuild',
       rollupOptions: {
         input: 'virtual:entry',

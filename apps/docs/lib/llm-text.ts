@@ -20,7 +20,12 @@ const docs = componentProps as Record<string, ComponentDoc>;
 export const SITE_URL = 'https://officina-ui-docs.vercel.app';
 
 function cell(text: string): string {
-  return text.replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
+  return text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join(' ')
+    .replace(/[\\|]/g, '\\$&');
 }
 
 /** Markdown version of what the PropsTable component renders. */

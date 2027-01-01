@@ -55,6 +55,14 @@
     "onlyBuiltDependencies": [
       "esbuild",
       "sharp"
-    ]
+    ],
+    "overrides": {
+      "esbuild@<0.28.1": "^0.28.1",
+      "minimatch@>=10 <11.0.8": "^11.0.8",
+      "parse5@<8.1.1": "^8.1.1",
+      "postcss-selector-parser@<6.1.6": "^6.1.6",
+      "postcss@<8.5.23": "^8.5.23",
+      "semver@<6.3.2": "^6.3.2"
+    }
   }
 }
