@@ -4,7 +4,7 @@ import { focusByLetter, inlineKeys } from './keyboard';
 
 type Node = { id: string; children?: Node[] };
 
-const ITEM = '[role="treeitem"]';
+const ITEM = '[data-tree-id]';
 
 /** The nodes that show: those with every parent open. */
 function visible(nodes: Node[], expanded: Set<string>): string[] {

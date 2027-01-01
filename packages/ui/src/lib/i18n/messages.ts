@@ -95,6 +95,7 @@ export const aiPromptText = {
   label: 'AI prompt',
   placeholder: 'Ask anything…',
   generating: 'Generating…',
+  done: 'The answer is ready.',
   hint: 'Cmd/Ctrl + Enter to send',
   send: 'Send prompt',
   stop: 'Stop generating',
@@ -130,6 +131,7 @@ export const carouselText = {
   previous: 'Previous slide',
   next: 'Next slide',
   goTo: (slide: number) => `Go to slide ${slide}`,
+  position: (slide: number, total: number) => `Slide ${slide} of ${total}`,
 };
 
 export const chatText = {
@@ -203,6 +205,8 @@ export const fileUploadText = {
   drop: 'Drop files here...',
   uploaded: 'Uploaded',
   failed: 'Failed',
+  removeFile: (name: string) => `Remove ${name}`,
+  retryFile: (name: string) => `Retry ${name}`,
 };
 
 export const filtersText = {

@@ -1,8 +1,10 @@
 import { useMessages } from '@lib/i18n/context';
 import { commonText, spotlightText } from '@lib/i18n/messages';
+import { useDialogFocus } from '@lib/useDialogFocus';
+import { useEscape } from '@lib/useEscape';
 import { cn } from '@lib/utils/cn';
 import { SearchInput } from '@primitives/SearchInput';
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
 
 export interface SpotlightProps {
   /** Whether the spotlight overlay is open. */
@@ -30,27 +32,25 @@ export function Spotlight({
   const t = useMessages('spotlight', spotlightText);
   const common = useMessages('common', commonText);
   const placeholder = placeholderProp ?? common.search;
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    inputRef.current?.focus();
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onOpenChange(false);
-    }
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [onOpenChange, open]);
+  const [dialog, setDialog] = useState<HTMLDivElement | null>(null);
+  useDialogFocus(dialog, open);
+  useEscape(open, () => onOpenChange(false));
 
   if (!open) return null;
   return (
     <div
       className="oui:fixed oui:inset-0 oui:z-50 oui:bg-black/40 oui:p-4"
+      ref={setDialog}
       role="dialog"
       aria-modal="true"
+      aria-label={common.search}
+      data-officina-modal=""
+      tabIndex={-1}
     >
       <button
         aria-label={t.close}
+        // Escape does the same with the keyboard, and focus starts in the search field.
+        tabIndex={-1}
         className="oui:absolute oui:inset-0 oui:cursor-default"
         onClick={() => onOpenChange(false)}
       />
@@ -59,7 +59,7 @@ export function Spotlight({
           'oui:relative oui:mx-auto oui:mt-[10vh] oui:max-w-2xl oui:rounded-xl oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:shadow-[var(--shadow-xl)]',
         )}
       >
-        <SearchInput ref={inputRef} value={value} onChange={onChange} placeholder={placeholder} />
+        <SearchInput value={value} onChange={onChange} placeholder={placeholder} />
         <div className="oui:mt-3 oui:max-h-[55vh] oui:overflow-auto">{children}</div>
       </div>
     </div>

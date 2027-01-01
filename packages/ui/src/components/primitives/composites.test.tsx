@@ -120,9 +120,11 @@ describe('AvatarStack', () => {
 describe('CopyField', () => {
   it('copies the underlying value', async () => {
     render(<CopyField label="Token" value="tok_abc" />);
-    fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Copy Token' }));
     expect(writeText).toHaveBeenCalledWith('tok_abc');
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Copied Token' })).toBeInTheDocument(),
+    );
   });
 });
 
@@ -153,9 +155,9 @@ describe('FileItem', () => {
     expect(screen.getByText('1.5 KB')).toBeInTheDocument();
     expect(screen.getByText('Upload failed')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Retry report.pdf' }));
     expect(onRetry).toHaveBeenCalledOnce();
-    fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove report.pdf' }));
     expect(onRemove).toHaveBeenCalledOnce();
   });
 });

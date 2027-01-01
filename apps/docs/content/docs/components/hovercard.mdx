@@ -1,6 +1,6 @@
 ---
 title: HoverCard
-description: Hover-revealed rich card for previews, built on the Tooltip primitive.
+description: Rich card for previews that opens on hover or focus.
 status: beta
 ---
 
@@ -8,8 +8,7 @@ import { HoverCardDemo } from '@/components/demos/overlays-demo';
 
 `HoverCard` reveals a wider, padded card on hover or focus — use it for rich
 previews like user profiles, link previews, or definitions, where a plain
-`Tooltip` is too small. It wraps `Tooltip`, so it inherits the same portaling,
-delay, and `Escape`-to-close behavior. Pass the hover target via `trigger` and
+`Tooltip` is too small. It may hold links and buttons. Pass the hover target via `trigger` and
 the card body as children; control which edge it opens on with `side`.
 
 ## Example
@@ -26,6 +25,13 @@ import { HoverCard } from '@officina/ui';
   <p>Maintainer · joined 2024</p>
 </HoverCard>;
 ```
+
+## Keyboard
+
+| Key      | What it does                                                               |
+| -------- | -------------------------------------------------------------------------- |
+| `Tab`    | On the trigger, opens the card. Then moves to the links and buttons in it. |
+| `Escape` | Closes it. Focus goes back to the trigger.                                 |
 
 ## API
 

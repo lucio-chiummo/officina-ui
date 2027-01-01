@@ -92,6 +92,7 @@ export const ar: OfficinaMessages = {
     label: 'طلب للذكاء الاصطناعي',
     placeholder: 'اسأل عن أي شيء…',
     generating: 'جارٍ الإنشاء…',
+    done: 'الإجابة جاهزة.',
     hint: 'Cmd/Ctrl + Enter للإرسال',
     send: 'إرسال الطلب',
     stop: 'إيقاف الإنشاء',
@@ -121,6 +122,7 @@ export const ar: OfficinaMessages = {
     previous: 'الشريحة السابقة',
     next: 'الشريحة التالية',
     goTo: (slide) => `الانتقال إلى الشريحة ${slide}`,
+    position: (slide, total) => `الشريحة ${slide} من ${total}`,
   },
   chat: {
     empty: 'لا توجد رسائل بعد.',
@@ -177,6 +179,8 @@ export const ar: OfficinaMessages = {
     drop: 'أفلت الملفات هنا…',
     uploaded: 'تم الرفع',
     failed: 'فشل الرفع',
+    removeFile: (name) => `إزالة ${name}`,
+    retryFile: (name) => `إعادة محاولة ${name}`,
   },
   filters: {
     addFilter: 'إضافة عامل تصفية',

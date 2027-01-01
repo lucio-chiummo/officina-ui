@@ -89,6 +89,7 @@ export const de: OfficinaMessages = {
     label: 'KI-Eingabe',
     placeholder: 'Frag etwas …',
     generating: 'Wird generiert …',
+    done: 'Die Antwort ist fertig.',
     hint: 'Strg/Cmd + Enter zum Senden',
     send: 'Eingabe senden',
     stop: 'Generierung stoppen',
@@ -118,6 +119,7 @@ export const de: OfficinaMessages = {
     previous: 'Vorherige Folie',
     next: 'Nächste Folie',
     goTo: (slide) => `Zu Folie ${slide}`,
+    position: (slide, total) => `Folie ${slide} von ${total}`,
   },
   chat: {
     empty: 'Noch keine Nachrichten.',
@@ -174,6 +176,8 @@ export const de: OfficinaMessages = {
     drop: 'Dateien hier ablegen …',
     uploaded: 'Hochgeladen',
     failed: 'Fehlgeschlagen',
+    removeFile: (name) => `${name} entfernen`,
+    retryFile: (name) => `${name} erneut versuchen`,
   },
   filters: {
     addFilter: 'Filter hinzufügen',

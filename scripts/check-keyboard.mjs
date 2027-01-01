@@ -547,6 +547,57 @@ const SCENARIOS = {
     assert.notEqual((await focused(page)).role, 'treeitem', 'the tree is one tab stop');
   },
 
+  treelist: async (page) => {
+    const rows = preview(page).locator('tbody [role="row"]');
+    await rows.first().focus();
+    const text = () => page.evaluate(() => document.activeElement?.textContent ?? '');
+    await page.keyboard.press('ArrowRight');
+    assert.match(await text(), /^components/, 'ArrowRight moves into an open branch');
+    await page.keyboard.press('ArrowLeft');
+    assert.match(await text(), /^src/, 'ArrowLeft goes back to the parent');
+    await page.keyboard.press('Enter');
+    await eventually(async () => assert.equal(await rows.count(), 2, 'Enter closes the branch'));
+    await page.keyboard.press('End');
+    assert.match(await text(), /^package/, 'End moves to the last');
+    await page.keyboard.press('Tab');
+    assert.notEqual((await focused(page)).role, 'row', 'the table is one tab stop');
+  },
+
+  hovercard: async (page) => {
+    const trigger = preview(page).getByRole('button', { name: 'Hover card' });
+    // With Tab, because focus from a script does not count as the keyboard.
+    await trigger.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await eventually(async () =>
+      assert.equal(await page.getByRole('dialog').count(), 1, 'opens on focus'),
+    );
+    await page.keyboard.press('Tab');
+    await eventually(async () =>
+      assert.equal((await focused(page)).name, 'Open profile', 'Tab reaches the link inside'),
+    );
+    await page.keyboard.press('Escape');
+    await eventually(async () =>
+      assert.equal(await page.getByRole('dialog').count(), 0, 'Escape closes it'),
+    );
+    await eventually(async () =>
+      assert.equal((await focused(page)).name, 'Hover card', 'focus goes back to the trigger'),
+    );
+  },
+
+  spotlight: dialogScenario('Open search overlay'),
+
+  carousel: async (page) => {
+    await preview(page).getByRole('button', { name: 'Next slide' }).focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.match((await preview(page).getByRole('status').textContent()) ?? '', /^Slide 2 of/),
+    );
+    await eventually(async () =>
+      assert.ok((await preview(page).locator('[inert]').count()) > 0, 'hidden slides are inert'),
+    );
+  },
+
   toolbar: async (page) => {
     await preview(page).getByRole('button', { name: 'Bold' }).focus();
     await page.keyboard.press('ArrowRight');

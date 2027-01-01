@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { useMessages } from '@lib/i18n/context';
-import { commonText, fileUploadText } from '@lib/i18n/messages';
+import { fileUploadText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { AlertCircle, CheckCircle2, File as FileIcon, RotateCw, X } from 'lucide-react';
 
@@ -57,7 +57,6 @@ export function FileItem({
   onRetry,
   className,
 }: FileItemProps) {
-  const t = useMessages('common', commonText);
   const upload = useMessages('fileUpload', fileUploadText);
   return (
     <div
@@ -86,7 +85,14 @@ export function FileItem({
           ) : null}
         </div>
         {status === 'uploading' && progress !== undefined ? (
-          <div className="oui:mt-1.5 oui:h-1 oui:overflow-hidden oui:rounded-full oui:bg-[var(--color-bg-muted)]">
+          <div
+            role="progressbar"
+            aria-label={name}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(Math.min(Math.max(progress, 0), 100))}
+            className="oui:mt-1.5 oui:h-1 oui:overflow-hidden oui:rounded-full oui:bg-[var(--color-bg-muted)]"
+          >
             <div
               className="oui:h-full oui:rounded-full oui:bg-[var(--color-accent)] oui:transition-[width] oui:duration-[var(--motion-base)]"
               style={{ width: `${Math.min(Math.max(progress, 0), 100)}%` }}
@@ -117,7 +123,7 @@ export function FileItem({
         {status === 'error' && onRetry ? (
           <button
             type="button"
-            aria-label={t.retry}
+            aria-label={upload.retryFile(name)}
             onClick={onRetry}
             className="oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded oui:text-[var(--color-fg-muted)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
@@ -127,8 +133,20 @@ export function FileItem({
         {onRemove ? (
           <button
             type="button"
-            aria-label={t.remove}
-            onClick={onRemove}
+            aria-label={upload.removeFile(name)}
+            data-file-remove=""
+            onClick={(event) => {
+              const button = event.currentTarget;
+              const all = [...document.querySelectorAll<HTMLElement>('[data-file-remove]')];
+              const index = all.indexOf(button);
+              const nextButton = all[index + 1] ?? all[index - 1];
+              onRemove();
+              // Without this, focus is lost with the row.
+              setTimeout(() => {
+                if (!button.isConnected && document.activeElement === document.body)
+                  nextButton?.focus();
+              });
+            }}
             className="oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded oui:text-[var(--color-fg-muted)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
             <X className="oui:size-3.5" />

@@ -48,6 +48,8 @@ export function AIPrompt({
   const label = labelProp ?? t.label;
   const id = useId();
   const [value, setValue] = useState('');
+  const [wasBusy, setWasBusy] = useState(busy);
+  if (busy && !wasBusy) setWasBusy(true);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const submit = () => {
@@ -153,11 +155,16 @@ export function AIPrompt({
           <span className="oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
             {hint ?? t.hint}
           </span>
-          {busy ? (
-            <span className="oui:inline-flex oui:items-center oui:gap-1 oui:text-[10px] oui:text-[var(--color-fg-muted)]">
-              <Loader2 className="oui:size-3 oui:animate-spin" aria-hidden="true" /> {t.generating}
-            </span>
-          ) : null}
+          <span role="status">
+            {busy ? (
+              <span className="oui:inline-flex oui:items-center oui:gap-1 oui:text-[10px] oui:text-[var(--color-fg-muted)]">
+                <Loader2 className="oui:size-3 oui:animate-spin" aria-hidden="true" />{' '}
+                {t.generating}
+              </span>
+            ) : output && wasBusy ? (
+              <span className="oui:sr-only">{t.done}</span>
+            ) : null}
+          </span>
         </div>
       </form>
     </div>
