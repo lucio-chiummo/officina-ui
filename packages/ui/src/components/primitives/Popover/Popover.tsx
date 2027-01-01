@@ -11,11 +11,11 @@ import {
   useInteractions,
   useRole,
 } from '@floating-ui/react';
+import { useEscape } from '@lib/useEscape';
 import { cn } from '@lib/utils/cn';
 import {
   cloneElement,
   isValidElement,
-  useEffect,
   useId,
   useState,
   type ReactElement,
@@ -25,6 +25,7 @@ import {
 import {
   composeRefs,
   getElementRef,
+  portalRoot,
   toPlacement,
   type FloatingAlign,
   type FloatingSide,
@@ -70,17 +71,7 @@ export function Popover({
     setUncontrolledOpen(next);
     onOpenChange?.(next);
   };
-  useEffect(() => {
-    if (!actualOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setUncontrolledOpen(false);
-        onOpenChange?.(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [actualOpen, onOpenChange]);
+  useEscape(actualOpen, () => setOpen(false));
 
   const generatedId = useId();
   const triggerId = isValidElement<{ id?: string }>(trigger)
@@ -97,7 +88,7 @@ export function Popover({
   });
   const { getReferenceProps, getFloatingProps } = useInteractions([
     useClick(floating.context),
-    useDismiss(floating.context),
+    useDismiss(floating.context, { escapeKey: false }),
     // Not a menu: the content is free, and a menu may only contain menu items.
     useRole(floating.context, { role: 'dialog' }),
   ]);
@@ -119,7 +110,7 @@ export function Popover({
     <>
       {renderedTrigger}
       {actualOpen ? (
-        <FloatingPortal>
+        <FloatingPortal {...portalRoot(floating.refs.domReference.current)}>
           <FloatingFocusManager context={floating.context} modal={modal}>
             <div
               ref={floating.refs.setFloating}

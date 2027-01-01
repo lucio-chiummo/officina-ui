@@ -152,6 +152,7 @@ export const ar: OfficinaMessages = {
     empty: 'لا توجد نتائج',
     selectAll: 'تحديد كل الصفوف',
     selectRow: 'تحديد الصف',
+    openRow: 'فتح الصف',
   },
   datePicker: { placeholder: 'اختر تاريخًا', rangePlaceholder: 'اختر فترة' },
   dateTimeRange: { start: 'وقت البدء', end: 'وقت الانتهاء' },
@@ -293,7 +294,13 @@ export const ar: OfficinaMessages = {
   speedDial: { open: 'فتح الإجراءات' },
   spotlight: { close: 'إغلاق البحث' },
   swatchPicker: { label: 'اللون' },
-  timePicker: { label: 'الوقت', hours: 'الساعات', minutes: 'الدقائق', seconds: 'الثواني' },
+  timePicker: {
+    label: 'الوقت',
+    hours: 'الساعات',
+    minutes: 'الدقائق',
+    seconds: 'الثواني',
+    period: 'صباحًا أو مساءً',
+  },
   transferList: {
     available: 'المتاح',
     selected: 'المحدد',

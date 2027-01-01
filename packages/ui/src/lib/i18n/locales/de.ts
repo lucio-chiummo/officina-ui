@@ -148,6 +148,7 @@ export const de: OfficinaMessages = {
     empty: 'Keine Ergebnisse',
     selectAll: 'Alle Zeilen auswählen',
     selectRow: 'Zeile auswählen',
+    openRow: 'Zeile öffnen',
   },
   datePicker: { placeholder: 'Datum auswählen', rangePlaceholder: 'Zeitraum auswählen' },
   dateTimeRange: { start: 'Startzeit', end: 'Endzeit' },
@@ -289,7 +290,13 @@ export const de: OfficinaMessages = {
   speedDial: { open: 'Aktionen öffnen' },
   spotlight: { close: 'Suche schließen' },
   swatchPicker: { label: 'Farbe' },
-  timePicker: { label: 'Uhrzeit', hours: 'Stunden', minutes: 'Minuten', seconds: 'Sekunden' },
+  timePicker: {
+    label: 'Uhrzeit',
+    hours: 'Stunden',
+    minutes: 'Minuten',
+    seconds: 'Sekunden',
+    period: 'Vor- oder nachmittags',
+  },
   transferList: {
     available: 'Verfügbar',
     selected: 'Ausgewählt',

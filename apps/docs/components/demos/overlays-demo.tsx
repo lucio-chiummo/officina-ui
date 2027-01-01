@@ -9,6 +9,7 @@ import {
   ClickAwayListener,
   ConfirmDialog,
   ContextMenu,
+  DatePicker,
   Drawer,
   HoverCard,
   Modal,
@@ -27,6 +28,7 @@ import { useRef, useState } from 'react';
 
 export function ModalDemo() {
   const [open, setOpen] = useState(false);
+  const [date, setDate] = useState<Date>();
   return (
     <>
       <Button variant="secondary" onClick={() => setOpen(true)}>
@@ -42,6 +44,7 @@ export function ModalDemo() {
           Use Modal for low-level overlay composition. Use Dialog, Drawer, or Sheet for product
           workflows.
         </p>
+        <DatePicker className="mt-4" label="Due date" value={date} onChange={setDate} />
       </Modal>
     </>
   );

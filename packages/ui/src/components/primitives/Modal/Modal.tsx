@@ -1,9 +1,10 @@
 import { useMessages } from '@lib/i18n/context';
 import { modalText } from '@lib/i18n/messages';
 import { useDialogFocus } from '@lib/useDialogFocus';
+import { useEscape } from '@lib/useEscape';
 import { cn } from '@lib/utils/cn';
 import { X } from 'lucide-react';
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 
 import { Backdrop } from '../Backdrop';
 import { Button } from '../Button';
@@ -30,26 +31,31 @@ export function Modal({ children, className, description, onClose, open, title }
   const [dialog, setDialog] = useState<HTMLDivElement | null>(null);
   useDialogFocus(dialog, open);
 
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [onClose, open]);
+  useEscape(open, onClose);
+  const pressedOutside = useRef(false);
 
   if (!open) return null;
 
   return (
     <Portal>
       <Backdrop open />
-      <div className="oui:fixed oui:inset-0 oui:z-50 oui:grid oui:place-items-center oui:p-4">
+      <div
+        role="presentation"
+        // Both, so that selecting text and letting go outside the dialog does not close it.
+        onMouseDown={(event) => {
+          pressedOutside.current = event.target === event.currentTarget;
+        }}
+        onClick={(event) => {
+          if (pressedOutside.current && event.target === event.currentTarget) onClose();
+        }}
+        className="oui:fixed oui:inset-0 oui:z-50 oui:grid oui:place-items-center oui:p-4"
+      >
         <div
           aria-describedby={description ? descriptionId : undefined}
           aria-labelledby={title ? titleId : undefined}
           aria-modal="true"
           role="dialog"
+          data-officina-modal=""
           ref={setDialog}
           tabIndex={-1}
           className={cn(

@@ -170,6 +170,8 @@ export const dataTableText = {
   empty: 'No results',
   selectAll: 'Select all rows',
   selectRow: 'Select row',
+  /** Comes before the text of the first cell. */
+  openRow: 'Open row',
 };
 
 export const datePickerText = { placeholder: 'Select a date', rangePlaceholder: 'Select dates' };
@@ -351,6 +353,7 @@ export const timePickerText = {
   hours: 'Hours',
   minutes: 'Minutes',
   seconds: 'Seconds',
+  period: 'AM or PM',
 };
 
 export const transferListText = {

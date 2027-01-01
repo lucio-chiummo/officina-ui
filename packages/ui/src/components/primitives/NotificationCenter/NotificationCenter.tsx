@@ -13,9 +13,12 @@ import {
 } from '@floating-ui/react';
 import { useMessages } from '@lib/i18n/context';
 import { commonText, notificationCenterText } from '@lib/i18n/messages';
+import { useEscape } from '@lib/useEscape';
 import { cn } from '@lib/utils/cn';
 import { Bell, Check } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
+
+import { portalRoot } from '../_internal/floating';
 
 export type Notification = {
   id: string;
@@ -97,7 +100,8 @@ export function NotificationCenter({
   });
 
   const click = useClick(context);
-  const dismiss = useDismiss(context);
+  const dismiss = useDismiss(context, { escapeKey: false });
+  useEscape(open, () => setOpen(false));
   const role = useRole(context);
   const { getReferenceProps, getFloatingProps } = useInteractions([click, dismiss, role]);
 
@@ -119,7 +123,7 @@ export function NotificationCenter({
       </button>
 
       {open && (
-        <FloatingPortal>
+        <FloatingPortal {...portalRoot(refs.domReference.current)}>
           <FloatingFocusManager context={context} modal={false}>
             <div
               ref={refs.setFloating}

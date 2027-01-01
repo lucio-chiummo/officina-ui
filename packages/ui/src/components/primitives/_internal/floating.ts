@@ -39,6 +39,15 @@ export function composeRefs<T>(...refs: Array<Ref<T> | undefined>) {
   };
 }
 
+/**
+ * Where to put a popup of this element: in the `Modal` around it, or else at the end of the page.
+ * Outside the modal, its focus trap would skip the popup, and `aria-modal` would hide it.
+ */
+export function portalRoot(element: Element | null): { root?: HTMLElement } {
+  const dialog = element?.closest<HTMLElement>('[role="dialog"]');
+  return dialog?.hasAttribute('data-officina-modal') ? { root: dialog } : {};
+}
+
 export function useOfficinaFloating({
   side = 'bottom',
   align = 'center',

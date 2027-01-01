@@ -197,7 +197,36 @@ async function calendarKeys(page) {
 }
 
 const SCENARIOS = {
-  modal: dialogScenario('Open modal'),
+  modal: async (page) => {
+    await dialogScenario('Open modal')(page);
+    // A popup inside it: Tab reaches it, and Escape closes one layer at a time.
+    await page.keyboard.press('Enter');
+    await page.getByRole('button', { name: /^Due date/ }).focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () => assert.ok(await focusedDay(page), 'focus starts on a day'));
+    const inCalendar = () =>
+      page.evaluate(() => Boolean(document.activeElement?.closest('.rdp-root')));
+    await page.keyboard.press('Shift+Tab');
+    assert.ok(await inCalendar(), 'Shift+Tab stays in the calendar');
+    await page.keyboard.press('Tab');
+    assert.ok(await focusedDay(page), 'Tab goes back to the days');
+    for (let i = 0; i < 8; i++) {
+      await page.keyboard.press('Tab');
+      assert.ok((await focused(page)).inDialog, `Tab ${i + 1} stays in the modal`);
+    }
+    if ((await grid(page).count()) === 0) {
+      await page.getByRole('button', { name: /^Due date/ }).focus();
+      await page.keyboard.press('Enter');
+      await eventually(async () => assert.ok(await focusedDay(page), 'opens again'));
+    }
+    await page.keyboard.press('Escape');
+    await eventually(async () => assert.equal(await grid(page).count(), 0, 'closes the calendar'));
+    assert.equal(await page.getByRole('dialog').count(), 1, 'the modal stays open');
+    await page.keyboard.press('Escape');
+    await eventually(async () =>
+      assert.equal(await page.getByRole('dialog').count(), 0, 'the next Escape closes the modal'),
+    );
+  },
   drawer: dialogScenario('Open drawer'),
 
   confirmdialog: async (page) => {
