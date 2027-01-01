@@ -1,7 +1,7 @@
 /**
  * Contrast themes (Windows high contrast, `forced-colors: active`) drop shadows and replace
  * background colors, so a focus ring or a selected state that is made of those disappears. This
- * check opens the docs demos of every stable component in such a theme, a light and a dark one,
+ * check opens the docs demos of every stable and beta component in such a theme, a light and a dark one,
  * and fails when
  *   - an element that Tab reaches, in the demo or in its popup, looks the same with focus, or
  *   - a selected, checked, current or active state looks the same as its opposite.
@@ -29,7 +29,10 @@ const { values } = parseArgs({
 
 const contentDir = join(root, 'apps/docs/content/docs/components');
 const slugs = readdirSync(contentDir)
-  .filter((file) => /^status: stable$/m.test(readFileSync(join(contentDir, file), 'utf8')))
+  .filter((file) => {
+    const page = readFileSync(join(contentDir, file), 'utf8');
+    return /^status: (stable|beta)$/m.test(page) && page.includes('<Demo');
+  })
   .map((file) => file.replace(/\.mdx$/, ''))
   .filter((slug) => !values.only || values.only.split(',').includes(slug));
 
@@ -230,7 +233,14 @@ async function checkFocus(page, where, fail) {
       else el.removeAttribute('style');
       delete el.dataset.style;
     });
-    const { pixels } = await compare(page, withFocus, without);
+    let { pixels } = await compare(page, withFocus, without);
+    // Some parts show focus in another way, such as an outline around the cell of a PinInput.
+    if (pixels < VISIBLE_PIXELS && where === 'demo') {
+      await element.evaluate((el) => el.blur());
+      await page.waitForTimeout(50);
+      ({ pixels } = await compare(page, withFocus, await page.screenshot({ clip })));
+      await element.evaluate((el) => el.focus({ preventScroll: true }));
+    }
     if (pixels < VISIBLE_PIXELS) fail(`focus on ${info.name} in the ${where} does not show`);
   }
   return seen.size;

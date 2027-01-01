@@ -96,6 +96,7 @@ export function CodeEditor({
       onBlur={() => setShowHint(false)}
       className={cn(
         'oui:relative oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)] oui:text-sm',
+        'oui:focus-within:border-[var(--color-accent)] oui:focus-within:ring-3 oui:focus-within:ring-[var(--color-accent)]/15 oui:forced-colors:focus-within:outline-2 oui:forced-colors:focus-within:outline-[Highlight]',
         className,
       )}
     >

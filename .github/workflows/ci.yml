@@ -61,8 +61,6 @@ jobs:
         run: pnpm check:a11y
       - name: Drive core components with the keyboard in Chrome
         run: pnpm check:keyboard
-      - name: Check focus and selected states in contrast themes
-        run: pnpm check:forced-colors
       - name: Show the MCP app starter in a test host
         run: pnpm check:mcp-app
       # Another version of Chrome can draw the same page differently.
@@ -79,11 +77,27 @@ jobs:
             visual-report
           if-no-files-found: ignore
 
+  # Apart from the other browser checks, because it opens every demo twice and takes minutes.
+  contrast-themes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:ui
+      - run: pnpm build:docs
+      - name: Check focus and selected states in contrast themes
+        run: pnpm check:forced-colors
+
   # The check that pull requests wait for. It runs whatever happens to the jobs
   # above, because a skipped check counts as passed.
   build:
     if: always()
-    needs: [static, browser]
+    needs: [static, browser, contrast-themes]
     runs-on: ubuntu-latest
     permissions: {}
     steps:
@@ -92,7 +106,7 @@ jobs:
           NEEDS: ${{ toJSON(needs) }}
         run: |
           jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
-          jq -e 'length == 2 and all(.result == "success")' <<< "$NEEDS"
+          jq -e 'length == 3 and all(.result == "success")' <<< "$NEEDS"
 
   # Installs the packed library the way a user does. The docs site cannot stand
   # in for this: it resolves the library through the workspace.

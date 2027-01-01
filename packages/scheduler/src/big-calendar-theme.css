@@ -72,6 +72,7 @@
   & .rbc-timeslot-group {
     min-height: 49px;
   }
+  & .rbc-button-link:focus-visible,
   & .rbc-time-slot:focus-visible,
   & .rbc-day-bg:focus-visible {
     outline: 2px solid var(--color-accent);
