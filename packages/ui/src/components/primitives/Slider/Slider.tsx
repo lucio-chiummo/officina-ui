@@ -68,8 +68,13 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
     <div ref={wrapperRef} className={cn('oui:flex oui:flex-col oui:gap-2', className)}>
       {label ? (
         <div className="oui:flex oui:items-baseline oui:justify-between oui:gap-3">
+          {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- the thumb itself is reached with Tab */}
           <label
             htmlFor={sliderId}
+            // A thumb is no native field, so the browser does not focus it.
+            onClick={() =>
+              wrapperRef.current?.querySelector<HTMLElement>('[role="slider"]')?.focus()
+            }
             className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
           >
             {label}
@@ -89,17 +94,18 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
         min={min}
         max={max}
         step={step}
-        className="oui:relative oui:flex oui:h-5 oui:w-full oui:touch-none oui:items-center oui:select-none"
+        className="oui:relative oui:flex oui:h-5 oui:w-full oui:touch-none oui:items-center oui:select-none oui:data-[disabled]:cursor-not-allowed oui:data-[disabled]:opacity-50"
       >
         <RadixSlider.Track className="oui:relative oui:h-1 oui:grow oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:forced-colors:bg-[GrayText]">
           <RadixSlider.Range className="oui:absolute oui:h-full oui:rounded-full oui:bg-[var(--color-accent)] oui:forced-colors:bg-[Highlight]" />
         </RadixSlider.Track>
-        {value.map((_, i) => (
+        {value.map((current, i) => (
           <RadixSlider.Thumb
             // eslint-disable-next-line react/no-array-index-key -- thumb count is fixed by parent state
             key={i}
             id={i === 0 ? sliderId : undefined}
-            aria-label={label ? t.thumbOf(label, i + 1) : t.thumb}
+            aria-label={label ? (value.length > 1 ? t.thumbOf(label, i + 1) : label) : t.thumb}
+            aria-valuetext={formatValue?.(current)}
             aria-invalid={invalid ? true : undefined}
             aria-describedby={ariaDescribedBy}
             onBlur={onBlur}

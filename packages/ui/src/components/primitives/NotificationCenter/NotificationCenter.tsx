@@ -40,9 +40,9 @@ export type NotificationCenterProps = {
   onMarkRead?: (id: string) => void;
   /** Called when the clear-all action is pressed. */
   onClear?: () => void;
-  /** Called when the "see all" footer link is pressed. */
+  /** Called when the "see all" footer link is pressed. Without it, the link shows the rest here. */
   onSeeAll?: () => void;
-  /** Maximum number of items shown before scrolling. */
+  /** Number of items shown before "see all" is pressed. */
   maxVisible?: number;
   /** Content rendered when there are no notifications. */
   emptyState?: ReactNode;
@@ -86,11 +86,16 @@ export function NotificationCenter({
   const common = useMessages('common', commonText);
   const label = labelProp ?? t.title;
   const id = useId();
-  const [open, setOpen] = useState(false);
+  const [open, setOpenState] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const setOpen = (next: boolean) => {
+    setOpenState(next);
+    if (!next) setShowAll(false);
+  };
   const unreadCount = notifications.filter((n) => n.unread).length;
   const sorted = sortByTimestamp(notifications);
-  const visible = sorted.slice(0, maxVisible);
-  const hasMore = sorted.length > maxVisible;
+  const visible = showAll ? sorted : sorted.slice(0, maxVisible);
+  const hasMore = sorted.length > visible.length;
 
   const { refs, floatingStyles, context } = useFloating({
     open,
@@ -247,7 +252,11 @@ export function NotificationCenter({
                   <button
                     type="button"
                     onClick={() => {
-                      onSeeAll?.();
+                      if (!onSeeAll) {
+                        act(() => setShowAll(true));
+                        return;
+                      }
+                      onSeeAll();
                       setOpen(false);
                     }}
                     className="oui:w-full oui:text-center oui:text-xs oui:font-medium oui:text-[var(--color-accent)] oui:-outline-offset-2 oui:outline-[var(--color-accent)] oui:hover:underline oui:focus-visible:outline-2"

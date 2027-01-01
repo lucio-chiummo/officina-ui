@@ -7,14 +7,16 @@ interface HotkeyOptions {
   event?: 'keydown' | 'keyup';
   /** Element to attach listener to. Defaults to window. */
   target?: HTMLElement | null;
-  /** Skip when focus is inside an input/textarea/select */
+  /** Skip while the person types in a field or an editor. Defaults to true. */
   ignoreInputs?: boolean;
 }
+
+const KEY_NAMES: Record<string, string> = { space: ' ', esc: 'escape', plus: '+' };
 
 function parseKey(combo: string): { modifiers: Modifier[]; key: string } {
   const parts = combo.toLowerCase().split('+');
   const key = parts.pop()!;
-  return { modifiers: parts as Modifier[], key };
+  return { modifiers: parts as Modifier[], key: KEY_NAMES[key] ?? key };
 }
 
 function matchesCombo(e: KeyboardEvent, modifiers: Modifier[], key: string): boolean {
@@ -24,11 +26,13 @@ function matchesCombo(e: KeyboardEvent, modifiers: Modifier[], key: string): boo
     alt: e.altKey,
     shift: e.shiftKey,
   };
+  // Signs such as "?" need Shift on some keyboards and not on others.
+  const isSign = key.length === 1 && !/[\p{L}\p{N}\s]/u.test(key);
   return (
     e.key.toLowerCase() === key &&
     modifiers.every((m) => pressed[m]) &&
     (['ctrl', 'meta', 'alt', 'shift'] as Modifier[])
-      .filter((m) => !modifiers.includes(m))
+      .filter((m) => !modifiers.includes(m) && !(isSign && m === 'shift'))
       .every((m) => !pressed[m])
   );
 }
@@ -47,8 +51,10 @@ export function useHotkeys(
     const listener = (e: Event) => {
       const ke = e as KeyboardEvent;
       if (ignoreInputs) {
-        const tag = (ke.target as HTMLElement)?.tagName;
-        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+        // The composed path also sees fields inside a shadow root.
+        const origin = ke.composedPath()[0];
+        const fields = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+        if (origin instanceof Element && origin.closest(fields)) return;
       }
       if (keys.some(({ modifiers, key }) => matchesCombo(ke, modifiers, key))) {
         handler(ke);

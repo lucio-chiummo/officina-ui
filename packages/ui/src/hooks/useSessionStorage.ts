@@ -1,34 +1,11 @@
-import { useCallback, useState } from 'react';
+import { createStorageHook } from './storage';
 
+const useStorage = createStorageHook(() => window.sessionStorage);
+
+/**
+ * State that stays until the tab is closed. Components with the same key share it.
+ * The server, and the first render after it, use `defaultValue`.
+ */
 export function useSessionStorage<T>(key: string, defaultValue: T) {
-  const [value, setValueState] = useState<T>(() => {
-    try {
-      const raw = sessionStorage.getItem(key);
-      return raw !== null ? (JSON.parse(raw) as T) : defaultValue;
-    } catch {
-      return defaultValue;
-    }
-  });
-
-  const setValue = useCallback(
-    (next: T | ((prev: T) => T)) => {
-      setValueState((prev) => {
-        const resolved = typeof next === 'function' ? (next as (p: T) => T)(prev) : next;
-        try {
-          sessionStorage.setItem(key, JSON.stringify(resolved));
-        } catch {
-          return resolved;
-        }
-        return resolved;
-      });
-    },
-    [key],
-  );
-
-  const remove = useCallback(() => {
-    sessionStorage.removeItem(key);
-    setValueState(defaultValue);
-  }, [key, defaultValue]);
-
-  return [value, setValue, remove] as const;
+  return useStorage(key, defaultValue);
 }
