@@ -1,21 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 interface WindowSize {
   width: number;
   height: number;
 }
 
+const subscribe = (onChange: () => void) => {
+  window.addEventListener('resize', onChange);
+  return () => window.removeEventListener('resize', onChange);
+};
+
+/** The size of the window. 0 by 0 on the server and while the page hydrates, so that both agree. */
 export function useWindowSize(): WindowSize {
-  const [size, setSize] = useState<WindowSize>({
-    width: typeof window !== 'undefined' ? window.innerWidth : 0,
-    height: typeof window !== 'undefined' ? window.innerHeight : 0,
-  });
-
-  useEffect(() => {
-    const handler = () => setSize({ width: window.innerWidth, height: window.innerHeight });
-    window.addEventListener('resize', handler);
-    return () => window.removeEventListener('resize', handler);
-  }, []);
-
-  return size;
+  const width = useSyncExternalStore(
+    subscribe,
+    () => window.innerWidth,
+    () => 0,
+  );
+  const height = useSyncExternalStore(
+    subscribe,
+    () => window.innerHeight,
+    () => 0,
+  );
+  return { width, height };
 }

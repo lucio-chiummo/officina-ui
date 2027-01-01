@@ -21,6 +21,7 @@ import {
   type FilterFieldOption,
   type FilterOperator,
 } from '../filters-core';
+import { toDate, toDay } from '../filters-core/dates';
 import { DateRangeFilter } from './DateRangeFilter';
 import { FacetedFilter } from './FacetedFilter';
 import { keepFocus } from './keep-focus';
@@ -38,20 +39,6 @@ export type FilterBuilderProps<TRow = unknown> = {
 
 /** Periods for "within" date filters. Their labels come from the messages. */
 const RELATIVE_PERIODS = ['today', '7d', '30d', '90d', '1y'];
-
-const toInputDate = (value: unknown): string => {
-  if (value instanceof Date) return value.toISOString().slice(0, 10);
-  if (typeof value === 'string') return value.slice(0, 10);
-  if (typeof value === 'number') return new Date(value).toISOString().slice(0, 10);
-  return '';
-};
-
-const dateFromInput = (value: unknown): Date | undefined => {
-  const input = toInputDate(value);
-  if (!input) return undefined;
-  const date = new Date(`${input}T00:00:00`);
-  return Number.isNaN(date.getTime()) ? undefined : date;
-};
 
 const asArray = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 
@@ -159,8 +146,8 @@ function DateValueEditor<TRow>({
   if (condition.op === 'between') {
     const [from, to] = asArray(condition.value);
     const range: DateRange = {
-      from: dateFromInput(from),
-      to: dateFromInput(to),
+      from: toDate(from),
+      to: toDate(to),
     };
     return (
       <DateRangeFilter
@@ -168,7 +155,7 @@ function DateValueEditor<TRow>({
         value={range}
         onChange={(next) =>
           onChange({
-            value: [toInputDate(next.from), toInputDate(next.to)],
+            value: [toDay(next.from), toDay(next.to)],
           })
         }
         inline
@@ -179,7 +166,7 @@ function DateValueEditor<TRow>({
   return (
     <Input
       type="date"
-      value={toInputDate(condition.value)}
+      value={toDay(condition.value)}
       onChange={(event) => onChange({ value: event.target.value })}
       aria-label={t.valueOf(field.label)}
       className="oui:h-8 oui:text-xs"

@@ -1,4 +1,4 @@
-import { useMessages, filtersText } from '@officina/ui/internal';
+import { useMessages, useOfficina, filtersText } from '@officina/ui/internal';
 import { nanoid } from 'nanoid';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -21,6 +21,7 @@ import {
   type FilterMode,
   type FilterState,
 } from '../filters-core';
+import { toDate } from '../filters-core/dates';
 
 export type UseFiltersOptions<TRow> = {
   fields: FilterFieldDef<TRow>[];
@@ -103,10 +104,21 @@ const writeUrlState = (urlKey: string, state: FilterState): void => {
 const formatValue = <TRow>(
   field: FilterFieldDef<TRow>,
   value: unknown,
-  words: { yes: string; no: string },
+  words: { yes: string; no: string; relative: Record<string, string> },
+  dates: Intl.DateTimeFormat,
 ): string => {
   if (field.format) return field.format(value);
   if (value == null) return '';
+  if (field.type === 'date') {
+    // A period such as "7d", or one or two dates.
+    if (typeof value === 'string' && words.relative[value]) return words.relative[value];
+    return (Array.isArray(value) ? value : [value])
+      .map((item) => {
+        const date = toDate(item);
+        return date ? dates.format(date) : String(item);
+      })
+      .join(' – ');
+  }
   if (Array.isArray(value)) {
     return value
       .map((v) => {
@@ -119,7 +131,6 @@ const formatValue = <TRow>(
   if (opt) return opt.label;
   if (typeof value === 'boolean') return value ? words.yes : words.no;
   if (typeof value === 'string' || typeof value === 'number') return String(value);
-  if (value instanceof Date) return value.toISOString().slice(0, 10);
   return JSON.stringify(value);
 };
 
@@ -129,6 +140,8 @@ const OPERATOR_SYMBOL: Record<string, string> = { gt: '>', gte: '≥', lt: '<', 
 export function useFilters<TRow>(opts: UseFiltersOptions<TRow>): UseFiltersReturn<TRow> {
   const { fields, mode, defaultState, urlKey, dialect = 'rest', onChange } = opts;
   const t = useMessages('filters', filtersText);
+  const { locale, dateLocale } = useOfficina();
+  const language = locale ?? dateLocale?.code;
 
   const [rawState, setRawState] = useState<FilterState>(() => {
     if (urlKey) {
@@ -217,6 +230,7 @@ export function useFilters<TRow>(opts: UseFiltersOptions<TRow>): UseFiltersRetur
 
   const chips = useMemo<FilterChip[]>(() => {
     const out: FilterChip[] = [];
+    const dates = new Intl.DateTimeFormat(language, { dateStyle: 'medium' });
     const walk = (group: FilterGroup) => {
       for (const node of group.conditions) {
         if (isGroup(node)) {
@@ -228,13 +242,13 @@ export function useFilters<TRow>(opts: UseFiltersOptions<TRow>): UseFiltersRetur
         const opLabel = OPERATOR_SYMBOL[node.op] ?? t.operators[node.op] ?? node.op;
         const label = isNullaryOp(node.op)
           ? `${field.label} ${opLabel}`
-          : `${field.label} ${opLabel} ${formatValue(field, node.value, t)}`;
+          : `${field.label} ${opLabel} ${formatValue(field, node.value, t, dates)}`;
         out.push({ id: node.id, label, onRemove: () => removeCondition(node.id) });
       }
     };
     walk(validated.root);
     return out;
-  }, [validated, fields, removeCondition, t]);
+  }, [validated, fields, removeCondition, t, language]);
 
   const activeCount = useMemo(() => countActiveConditions(validated), [validated]);
   const encodedUrl = useMemo(() => toUrl(validated), [validated]);

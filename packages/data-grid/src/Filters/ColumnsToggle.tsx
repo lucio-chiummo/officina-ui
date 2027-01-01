@@ -26,16 +26,19 @@ export function ColumnsToggle<TData>({ table, label: labelProp }: ColumnsToggleP
     >
       <div className="oui:space-y-1">
         {columns.map((column) => (
-          <label
+          <div
             key={column.id}
-            className="oui:flex oui:cursor-pointer oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-1.5 oui:text-sm oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)]"
+            className="oui:rounded-md oui:px-2 oui:py-1.5 oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)]"
           >
             <Checkbox
+              // A header that is a component or an element has no text to show here.
+              label={
+                typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id
+              }
               checked={column.getIsVisible()}
               onChange={(checked) => column.toggleVisibility(checked)}
             />
-            <span className="oui:truncate">{String(column.columnDef.header ?? column.id)}</span>
-          </label>
+          </div>
         ))}
       </div>
     </Popover>

@@ -1,3 +1,4 @@
+import { toDate, toDay, toSpan } from './dates';
 import { isNullaryOp } from './operators';
 import {
   isGroup,
@@ -27,14 +28,7 @@ const readValue = <TRow>(row: TRow, field: FilterFieldDef<TRow>): unknown => {
 
 const toComparable = (raw: unknown, type: FilterFieldDef['type']): unknown => {
   if (raw == null) return raw;
-  if (type === 'date') {
-    if (raw instanceof Date) return raw.getTime();
-    if (typeof raw === 'string' || typeof raw === 'number') {
-      const t = new Date(raw).getTime();
-      return Number.isNaN(t) ? undefined : t;
-    }
-    return undefined;
-  }
+  if (type === 'date') return toDate(raw)?.getTime();
   if (type === 'number') {
     if (typeof raw === 'number') return raw;
     if (typeof raw === 'string' && raw !== '') {
@@ -52,11 +46,19 @@ const toComparable = (raw: unknown, type: FilterFieldDef['type']): unknown => {
 };
 
 const RELATIVE_MS: Record<string, number> = {
-  today: 24 * 60 * 60 * 1000,
   '7d': 7 * 24 * 60 * 60 * 1000,
   '30d': 30 * 24 * 60 * 60 * 1000,
   '90d': 90 * 24 * 60 * 60 * 1000,
   '1y': 365 * 24 * 60 * 60 * 1000,
+};
+
+/** Compares a date with the days or moments of a condition. A range includes its last day. */
+const evalDate = (time: unknown, op: FilterCondition['op'], target: unknown): boolean => {
+  const [first, last] = (Array.isArray(target) ? target : [target]).map(toSpan);
+  if (typeof time !== 'number' || !first) return false;
+  if (op === 'before') return time < first[0];
+  if (op === 'after') return time > first[1];
+  return last !== undefined && time >= first[0] && time <= last[1];
 };
 
 const evalCondition = <TRow>(row: TRow, cond: FilterCondition, fields: FieldMap<TRow>): boolean => {
@@ -113,21 +115,18 @@ const evalCondition = <TRow>(row: TRow, cond: FilterCondition, fields: FieldMap<
     }
     case 'between': {
       if (!Array.isArray(target) || target.length !== 2) return false;
+      if (field.type === 'date') return evalDate(v, cond.op, target);
       const lo = toComparable(target[0], field.type);
       const hi = toComparable(target[1], field.type);
       if (typeof v !== 'number' || typeof lo !== 'number' || typeof hi !== 'number') return false;
       return v >= lo && v <= hi;
     }
-    case 'before': {
-      const t = toComparable(target, field.type);
-      return typeof v === 'number' && typeof t === 'number' && v < t;
-    }
-    case 'after': {
-      const t = toComparable(target, field.type);
-      return typeof v === 'number' && typeof t === 'number' && v > t;
-    }
+    case 'before':
+    case 'after':
+      return evalDate(v, cond.op, target);
     case 'relative': {
       if (typeof target !== 'string') return false;
+      if (target === 'today') return toDay(raw) !== '' && toDay(raw) === toDay(new Date());
       const window = RELATIVE_MS[target];
       if (!window || typeof v !== 'number') return false;
       const age = Date.now() - v;

@@ -13,6 +13,10 @@ everything from the surrounding `FiltersProvider`, so it takes no data props of
 its own — only optional labels and an optional `savedViews` slot. Render it
 inside `FiltersProvider`.
 
+Date conditions hold calendar days, such as `2026-03-02`. In client mode they follow the
+time zone of the person: a range includes all of its last day, and "today" is the calendar
+day. In server mode the days are sent as they are, and your server decides the time zone.
+
 ## Example
 
 <Demo>

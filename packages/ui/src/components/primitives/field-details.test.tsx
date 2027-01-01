@@ -104,3 +104,8 @@ it('shows lists in which a name is there twice', () => {
   expect(error).not.toHaveBeenCalled();
   error.mockRestore();
 });
+
+it('Checkbox tells screen readers that it is partly checked', () => {
+  render(<Checkbox indeterminate label="All rows" />);
+  expect(screen.getByRole('checkbox', { name: 'All rows' })).toBePartiallyChecked();
+});

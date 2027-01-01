@@ -159,6 +159,26 @@ describe('toCsv', () => {
     );
     expect(csv).toBe('a,b\nhi,"a,b"\n"q""","line\nbreak"');
   });
+
+  it('keeps text from running as a formula in a spreadsheet', () => {
+    const rows = ['=1+1', '@SUM(A1)', '+cmd|calc', '-5', '+49 170 (0) 12', '-1.5e3x'].map((a) => ({
+      a,
+    }));
+    expect(toCsv(rows, ['a']).split('\n')).toEqual([
+      'a',
+      "'=1+1",
+      "'@SUM(A1)",
+      "'+cmd|calc",
+      '-5',
+      '+49 170 (0) 12',
+      "'-1.5e3x",
+    ]);
+    expect(toCsv([{ a: '=1+1' }], ['a'], { escapeFormulas: false })).toBe('a\n=1+1');
+  });
+
+  it('does not export a value that the column leaves out', () => {
+    expect(toCsv([{ card: '4242' }], [{ key: 'card', value: () => null }])).toBe('card\n');
+  });
 });
 
 describe('DataTable with the keyboard', () => {

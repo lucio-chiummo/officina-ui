@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import type { FilterFieldDef } from '../filters-core';
+import type { FilterFieldDef, FilterOperator } from '../filters-core';
 
 import { useFilters } from './useFilters';
 
@@ -81,5 +81,21 @@ describe('useFilters', () => {
     const { result } = renderHook(() => useFilters({ fields, mode: 'client' }));
     act(() => result.current.addCondition('name'));
     expect([...result.current.queryParams.keys()]).toHaveLength(0);
+  });
+
+  it('writes dates and periods in chips for people', () => {
+    const dated: FilterFieldDef<{ at: string }>[] = [{ id: 'at', label: 'At', type: 'date' }];
+    const chip = (op: FilterOperator, value: unknown) =>
+      renderHook(() =>
+        useFilters({
+          fields: dated,
+          mode: 'client',
+          defaultState: {
+            root: { id: 'r', combinator: 'AND', conditions: [{ id: 'c', field: 'at', op, value }] },
+          },
+        }),
+      ).result.current.chips[0]?.label;
+    expect(chip('relative', '7d')).toBe('At within 7 days');
+    expect(chip('between', ['2026-03-02', '2026-03-04'])).toMatch(/Mar 2, 2026 – Mar 4, 2026$/);
   });
 });

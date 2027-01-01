@@ -38,7 +38,8 @@ export function getExportHeader<T>(column: ExportColumn<T>): string {
 }
 
 export function getExportValue<T extends object>(row: T, column: ExportColumn<T>): unknown {
-  const value = column.value?.(row) ?? row[column.key];
+  // Not `??`: a `value` that returns nothing, for example to hide a number, must not export it.
+  const value = column.value ? column.value(row) : row[column.key];
   return column.format ? column.format(value, row) : value;
 }
 
