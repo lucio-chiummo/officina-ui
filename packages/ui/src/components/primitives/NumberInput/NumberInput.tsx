@@ -3,12 +3,15 @@ import { numberInputText } from '@lib/i18n/messages';
 import { clamp } from '@lib/utils/clamp';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { forwardRef, type FocusEventHandler, type KeyboardEvent } from 'react';
+import { forwardRef, useState, type FocusEventHandler, type KeyboardEvent } from 'react';
 
 export type NumberInputProps = {
   /** Current value, or null when empty. */
   value: number | null;
-  /** Called with the parsed value (null when cleared). */
+  /**
+   * Called with the parsed value (null when cleared), always between `min` and `max`. While the user
+   * types a number outside of them, it waits until they leave the field or press Enter.
+   */
   onChange: (value: number | null) => void;
   /** Minimum allowed value. */
   min?: number;
@@ -71,10 +74,24 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   ref,
 ) {
   const t = useMessages('numberInput', numberInputText);
-  const commit = (next: number | null) =>
+  // The first digit of 25 can be too small. It is kept here instead of being changed at once.
+  const [draft, setDraft] = useState<number | null>(null);
+  const shown = draft ?? value;
+  const commit = (next: number | null) => {
+    setDraft(null);
     onChange(next === null ? null : Number(clamp(next, min, max).toFixed(precision ?? 10)));
-  const bump = (factor: number) => commit((value ?? 0) + step * factor);
+  };
+  const type = (text: string) => {
+    const next = text === '' ? null : Number(text);
+    if (next === null || clamp(next, min, max) === next) commit(next);
+    else setDraft(next);
+  };
+  const settle = () => {
+    if (draft !== null) commit(draft);
+  };
+  const bump = (factor: number) => commit((shown ?? 0) + step * factor);
   const keyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') settle();
     if (event.key === 'ArrowUp') bump(1);
     if (event.key === 'ArrowDown') bump(-1);
     if (event.key === 'PageUp') bump(10);
@@ -98,11 +115,11 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         aria-label={ariaLabel}
         aria-valuemin={min}
         aria-valuemax={max}
-        aria-valuenow={value ?? undefined}
+        aria-valuenow={shown ?? undefined}
         aria-invalid={invalid ? true : undefined}
         aria-required={required ? true : undefined}
         aria-describedby={ariaDescribedBy}
-        value={value ?? ''}
+        value={shown ?? ''}
         min={min}
         max={max}
         step={step}
@@ -112,8 +129,11 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         data-density-control="input"
         data-density-size={size}
         onKeyDown={keyDown}
-        onChange={(event) => commit(event.target.value === '' ? null : Number(event.target.value))}
-        onBlur={onBlur}
+        onChange={(event) => type(event.target.value)}
+        onBlur={(event) => {
+          settle();
+          onBlur?.(event);
+        }}
         onFocus={onFocus}
         className={cn(
           'officina-number-input oui:block oui:w-full oui:appearance-none oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:text-[var(--color-fg-base)] oui:outline-none',

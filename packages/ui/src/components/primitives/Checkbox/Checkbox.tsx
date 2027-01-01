@@ -1,5 +1,6 @@
 import { Checkbox as HuiCheckbox, Field, Label, Description } from '@headlessui/react';
 import { cn } from '@lib/utils/cn';
+import { AriaSpan } from '@lib/withAria';
 import { Check, Minus } from 'lucide-react';
 import { forwardRef, type FocusEventHandler } from 'react';
 
@@ -27,6 +28,10 @@ export type CheckboxProps = {
   className?: string;
   /** Element id, also associates the label. */
   id?: string;
+  /** Name for screen readers, in place of the visible `label`. */
+  'aria-label'?: string;
+  /** Id(s) of element(s) describing the field (helper/error text). */
+  'aria-describedby'?: string;
   onBlur?: FocusEventHandler<HTMLElement>;
   onFocus?: FocusEventHandler<HTMLElement>;
 };
@@ -45,6 +50,8 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
     description,
     className,
     id,
+    'aria-label': ariaLabel,
+    'aria-describedby': ariaDescribedBy,
     onBlur,
     onFocus,
   },
@@ -65,6 +72,9 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
 
   const control = (
     <HuiCheckbox
+      aria-label={ariaLabel}
+      as={AriaSpan}
+      describedBy={ariaDescribedBy}
       ref={ref}
       {...checkboxProps}
       className={cn(

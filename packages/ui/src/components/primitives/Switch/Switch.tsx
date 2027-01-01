@@ -1,5 +1,6 @@
 import { Switch as HuiSwitch, Field, Label, Description } from '@headlessui/react';
 import { cn } from '@lib/utils/cn';
+import { AriaButton } from '@lib/withAria';
 import { forwardRef, type FocusEventHandler } from 'react';
 
 export type SwitchProps = {
@@ -24,10 +25,12 @@ export type SwitchProps = {
   className?: string;
   /** Element id, also used to associate the label. */
   id?: string;
-  /** Accessible name when no visible `label` is provided. */
+  /** Name for screen readers, in place of the visible `label`. */
   'aria-label'?: string;
   /** Id of an external element labelling the switch. */
   'aria-labelledby'?: string;
+  /** Id(s) of element(s) describing the field (helper/error text). */
+  'aria-describedby'?: string;
   onBlur?: FocusEventHandler<HTMLButtonElement>;
   onFocus?: FocusEventHandler<HTMLButtonElement>;
 };
@@ -47,6 +50,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
     id,
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedBy,
     onBlur,
     onFocus,
   },
@@ -72,6 +76,9 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
 
   const control = (
     <HuiSwitch
+      as={AriaButton}
+      describedBy={ariaDescribedBy}
+      type="button"
       ref={ref}
       {...switchProps}
       className={cn(

@@ -1,5 +1,3 @@
-import type { ComponentType } from 'react';
-
 import { Accordion } from '@officina/ui/accordion';
 import { Alert } from '@officina/ui/alert';
 import { Badge } from '@officina/ui/badge';
@@ -22,9 +20,10 @@ import { Switch } from '@officina/ui/switch';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@officina/ui/table';
 import { Tabs } from '@officina/ui/tabs';
 import { Textarea } from '@officina/ui/textarea';
+import { useId, type ComponentType, type ReactNode } from 'react';
 
 import { isObject, own } from './data';
-import { asBoolean, asText, functions } from './functions';
+import { asBoolean, asShownText, asText, functions } from './functions';
 import { propSchema, propsSchema, type Props, type Resolved } from './schema';
 
 /** What the renderer knows about a component besides its properties. */
@@ -116,6 +115,26 @@ function FieldBox({ props, field, children: control }: FieldBoxProps) {
         </>
       )}
     </FormControl>
+  );
+}
+
+/** For controls that have their label next to them, or are a group of their own. */
+function ChoiceBox({
+  field,
+  children: control,
+}: {
+  field: Field;
+  children: (aria: { 'aria-describedby'?: string; 'aria-label'?: string }) => ReactNode;
+}) {
+  const id = useId();
+  return (
+    <div className="oui:flex oui:flex-col oui:gap-1.5">
+      {control({
+        ...(field.error !== undefined && { 'aria-describedby': id }),
+        ...(field.label && { 'aria-label': field.label }),
+      })}
+      <FormError id={id}>{field.error}</FormError>
+    </div>
   );
 }
 
@@ -211,7 +230,13 @@ export const components: Record<string, Definition> = {
     },
     Component: ({ props }) =>
       props.items.length > 0 && (
-        <Tabs items={props.items.map((item) => ({ label: item.label, content: item.child }))} />
+        <Tabs
+          items={props.items.map((item, index) => ({
+            id: String(index),
+            label: item.label,
+            content: item.child,
+          }))}
+        />
       ),
   }),
   Accordion: define({
@@ -406,7 +431,7 @@ export const components: Record<string, Definition> = {
                 {props.columns.slice(0, 20).map((column, at) => (
                   // eslint-disable-next-line react/no-array-index-key
                   <TableCell key={at} className={column.align === 'end' ? 'oui:text-end' : ''}>
-                    {asText(own(row, column.key))}
+                    {asShownText(own(row, column.key))}
                   </TableCell>
                 ))}
               </TableRow>
@@ -496,6 +521,7 @@ export const components: Record<string, Definition> = {
         {(attributes) => (
           <Input
             {...attributes}
+            aria-label={field.label}
             type={props.type ?? 'text'}
             value={asText(props.value.value)}
             placeholder={props.placeholder}
@@ -520,6 +546,7 @@ export const components: Record<string, Definition> = {
         {(attributes) => (
           <Textarea
             {...attributes}
+            aria-label={field.label}
             value={asText(props.value.value)}
             placeholder={props.placeholder}
             onChange={(event) => props.value.set(event.target.value)}
@@ -547,6 +574,7 @@ export const components: Record<string, Definition> = {
             aria-describedby={attributes['aria-describedby']}
             invalid={field.error !== undefined}
             required={props.required}
+            {...(field.label && { ariaLabel: field.label })}
             value={asNumber(props.value.value)}
             onChange={props.value.set}
             {...(props.min !== undefined && { min: props.min })}
@@ -590,6 +618,7 @@ export const components: Record<string, Definition> = {
         {(attributes) => (
           <Select
             {...attributes}
+            aria-label={field.label}
             value={asText(props.value.value)}
             onChange={(event) => props.value.set(event.target.value)}
           >
@@ -610,37 +639,52 @@ export const components: Record<string, Definition> = {
     description: 'One of a few choices, all visible.',
     checkable: true,
     props: { label, value: input('string', 'The value of the choice.'), options, help, required },
-    Component: ({ props, field }) => (
-      <fieldset className="oui:flex oui:flex-col oui:gap-1.5">
-        <legend className="oui:mb-1.5 oui:text-sm oui:font-medium">{props.label}</legend>
-        <RadioGroup
-          options={unique(props.options)}
-          value={asText(props.value.value)}
-          onChange={props.value.set}
-          required={props.required}
-          invalid={field.error !== undefined}
-        />
-        {props.help && <FormHelperText>{props.help}</FormHelperText>}
-        <FormError>{field.error}</FormError>
-      </fieldset>
-    ),
+    Component: ({ props, field }) => {
+      const id = useId();
+      return (
+        <ChoiceBox field={field}>
+          {(aria) => (
+            <>
+              <p id={`${id}-label`} className="oui:text-sm oui:font-medium">
+                {props.label}
+              </p>
+              <RadioGroup
+                options={unique(props.options)}
+                value={asText(props.value.value)}
+                onChange={props.value.set}
+                required={props.required}
+                invalid={field.error !== undefined}
+                {...aria}
+                {...(!field.label && { 'aria-labelledby': `${id}-label` })}
+                aria-describedby={[props.help && `${id}-help`, aria['aria-describedby']]
+                  .filter(Boolean)
+                  .join(' ')}
+              />
+              {props.help && <FormHelperText id={`${id}-help`}>{props.help}</FormHelperText>}
+            </>
+          )}
+        </ChoiceBox>
+      );
+    },
   }),
   Checkbox: define({
     description: 'Yes or no, such as agreeing to something.',
     checkable: true,
     props: { label, value: input('boolean', 'Whether it is checked.'), help, required },
     Component: ({ props, field }) => (
-      <div className="oui:flex oui:flex-col oui:gap-1.5">
-        <Checkbox
-          label={props.label}
-          checked={asBoolean(props.value.value)}
-          onChange={props.value.set}
-          required={props.required}
-          invalid={field.error !== undefined}
-          {...(props.help && { description: props.help })}
-        />
-        <FormError>{field.error}</FormError>
-      </div>
+      <ChoiceBox field={field}>
+        {(aria) => (
+          <Checkbox
+            label={props.label}
+            checked={asBoolean(props.value.value)}
+            onChange={props.value.set}
+            required={props.required}
+            invalid={field.error !== undefined}
+            {...(props.help && { description: props.help })}
+            {...aria}
+          />
+        )}
+      </ChoiceBox>
     ),
   }),
   Switch: define({
@@ -648,16 +692,18 @@ export const components: Record<string, Definition> = {
     checkable: true,
     props: { label, value: input('boolean', 'Whether it is on.'), help },
     Component: ({ props, field }) => (
-      <div className="oui:flex oui:flex-col oui:gap-1.5">
-        <Switch
-          label={props.label}
-          checked={asBoolean(props.value.value)}
-          onChange={props.value.set}
-          invalid={field.error !== undefined}
-          {...(props.help && { description: props.help })}
-        />
-        <FormError>{field.error}</FormError>
-      </div>
+      <ChoiceBox field={field}>
+        {(aria) => (
+          <Switch
+            label={props.label}
+            checked={asBoolean(props.value.value)}
+            onChange={props.value.set}
+            invalid={field.error !== undefined}
+            {...(props.help && { description: props.help })}
+            {...aria}
+          />
+        )}
+      </ChoiceBox>
     ),
   }),
 };

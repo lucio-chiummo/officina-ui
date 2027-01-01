@@ -69,6 +69,9 @@ export const de: OfficinaMessages = {
     output: 'Ergebnis',
     approvalNeeded: 'Braucht deine Zustimmung',
     approvalWaiting: (title) => `Braucht deine Zustimmung: ${title}`,
+    approvalUnknown: 'Unbekannte Aktion',
+    approvalUnknownHint:
+      'Der Assistent hat nicht gesagt, um welche Aktion es geht. Lehne sie im Zweifel ab.',
     approve: 'Zustimmen',
     deny: 'Ablehnen',
     approved: 'Zugestimmt',

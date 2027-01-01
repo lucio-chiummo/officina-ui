@@ -1,4 +1,5 @@
 import { cn } from '@lib/utils/cn';
+import { uniqueKeys } from '@lib/utils/unique-keys';
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
 export type DescriptionItem = {
@@ -20,11 +21,12 @@ export function DescriptionList({
   className,
   ...props
 }: DescriptionListProps) {
+  const keys = uniqueKeys(items.map((item) => item.term));
   return (
     <dl {...props} className={cn('oui:border-t oui:border-[var(--color-border)]', className)}>
-      {items.map((item) => (
+      {items.map((item, index) => (
         <div
-          key={item.term}
+          key={keys[index]}
           className={cn(
             'oui:border-b oui:border-[var(--color-border)] oui:py-2.5',
             layout === 'inline' ? 'oui:flex oui:gap-4' : 'oui:flex oui:flex-col oui:gap-1',

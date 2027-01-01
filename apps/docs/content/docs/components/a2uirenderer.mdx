@@ -49,6 +49,9 @@ your own API, and `A2UIRenderer` does not care which.
   when the user presses a button that sends it.
 - Components may arrive in any order. Until one is there, a placeholder shows.
 - `surfaces` is plain data. Store it to show the same screen later.
+- Dates and numbers follow the language and time zone of the machine that draws them.
+  If you render on a server, pass a `locale` to
+  [OfficinaProvider](/docs/languages), and draw screens with times only in the browser.
 
 ## Tell the agent about the components
 
@@ -90,7 +93,8 @@ may have told it what to send.
 
 - It can only use the catalog. There is no HTML, no scripts, no images and no styles.
 - Links open only on the domains in `linkDomains`. By default, none do.
-- Screens that are too large, or refer to themselves, are not drawn.
+- Screens that are too large, or refer to themselves, are not drawn. Text longer than
+  10,000 characters is cut.
 - **Actions come from the user, but the agent wrote the button.** Check on your
   server what the user may do, and show your own confirmation before anything that
   costs money or cannot be undone.

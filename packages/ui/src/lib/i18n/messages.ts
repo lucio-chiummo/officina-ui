@@ -74,6 +74,9 @@ export const aiConversationText = {
   output: 'Result',
   approvalNeeded: 'Needs your approval',
   approvalWaiting: (title: string) => `Needs your approval: ${title}`,
+  approvalUnknown: 'Unknown action',
+  approvalUnknownHint:
+    'The assistant did not say which action this is for. Deny it if you are not sure.',
   approve: 'Approve',
   deny: 'Deny',
   approved: 'Approved',

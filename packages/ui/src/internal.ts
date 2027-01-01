@@ -5,6 +5,7 @@
 export { useOptionalTranslation } from '@hooks/useOptionalTranslation';
 export { cn } from '@lib/utils/cn';
 export { interopDefault } from '@lib/utils/interop-default';
+export { uniqueKeys } from '@lib/utils/unique-keys';
 export { hostOf, isAllowedUrl } from '@lib/utils/safe-url';
 export { DayPicker } from '@lib/DayPicker';
 export { dayPickerClassNames } from '@primitives/DatePicker/dayPickerStyles';

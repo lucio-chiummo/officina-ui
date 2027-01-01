@@ -122,7 +122,11 @@ function Assistant() {
 - A run becomes one answer, with its steps, subagents, tool calls and text.
 - A run that stops to have a tool call approved ends with an approval card. It
   shows the arguments of the call, and the agent's own words only below the title.
-  The `payload` to send back is up to your agent.
+  The `payload` to send back is up to your agent. If the agent does not say which
+  call it means, the card warns the user.
+- Arguments show as the agent wrote them when reading them as values would change
+  them, such as a number with more digits than JavaScript can hold.
+- Events that arrive after the end of a run, or twice, change nothing.
 - Tools and steps are shown by name, `search_orders` as "Search orders". Pass
   `{ toolTitle, stepTitle }` as the third argument for better ones.
 - When a run fails, the user sees a general message. Read the details from the
@@ -141,6 +145,8 @@ sender of an email it summarises. These defaults limit the harm:
   request, so an agent could use its address to leak data.
 - **Actions** wait for a click on an approval card, which never takes the focus by
   itself.
+- **Text** that is nested so deep that reading it would freeze the page shows as
+  plain text.
 
 The card cannot protect you alone. Run the action in `onApprove` and nowhere else,
 check the user's permission on your server, and fill `details` with the values of
@@ -151,7 +157,7 @@ the tool call, not with the model's description of it.
 - A notice above the conversation says that it is an AI, and each answer is
   labelled. Change the notice with `disclosure`.
 - Screen readers hear an answer sentence by sentence while it arrives. Approvals
-  and errors are announced too.
+  and errors are announced too. An older conversation that you load is not read out.
 - The list follows the answer, unless the user scrolls up.
 - The input keeps its focus and stays usable while an answer arrives.
 

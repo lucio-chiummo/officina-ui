@@ -1,9 +1,12 @@
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
 import { mirrorArrowKeys } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
+import { uniqueKeys } from '@lib/utils/unique-keys';
 import { type ReactNode } from 'react';
 
 export type TabItem = {
+  /** Tells the tabs apart, so that one keeps its content when its label changes. Default: the label. */
+  id?: string;
   label: string;
   content: ReactNode;
   icon?: ReactNode;
@@ -39,6 +42,8 @@ export function Tabs({
     ...(onChange !== undefined ? { onChange } : {}),
   };
 
+  const keys = uniqueKeys(items.map((item) => item.id ?? item.label));
+
   return (
     <TabGroup {...tabGroupProps} className={cn('oui:w-full', className)}>
       <TabList
@@ -50,9 +55,9 @@ export function Tabs({
             : 'oui:rounded-lg oui:bg-[var(--color-bg-muted)] oui:p-1',
         )}
       >
-        {items.map((item) => (
+        {items.map((item, index) => (
           <Tab
-            key={item.label}
+            key={keys[index]}
             {...(item.disabled !== undefined ? { disabled: item.disabled } : {})}
             className={({ selected }) =>
               cn(
@@ -92,8 +97,8 @@ export function Tabs({
         ))}
       </TabList>
       <TabPanels className="oui:mt-4">
-        {items.map((item) => (
-          <TabPanel key={item.label} className="oui:focus:outline-none">
+        {items.map((item, index) => (
+          <TabPanel key={keys[index]} className="oui:focus:outline-none">
             {item.content}
           </TabPanel>
         ))}

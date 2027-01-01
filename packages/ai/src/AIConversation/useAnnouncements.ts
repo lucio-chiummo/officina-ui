@@ -16,21 +16,25 @@ const waiting = (message: AIMessage) =>
     part.type === 'approval' && part.approval.status === 'pending' ? [part.approval] : [],
   );
 
-/** Where the last complete sentence or line ends. */
-function sentenceEnd(text: string): number {
-  let end = 0;
-  for (const match of text.matchAll(/[.!?…؟](?=\s)|[。！？\n]/g)) end = match.index + 1;
+/** Where the last complete sentence or line after a position ends. */
+function sentenceEnd(text: string, from: number): number {
+  let end = from;
+  for (const match of text.slice(from).matchAll(/[.!?…؟](?=\s)|[。！？\n]/g))
+    end = from + match.index + 1;
   return end;
 }
 
 /** Markdown without the signs a screen reader would read out. */
 function plain(markdown: string): string {
-  return markdown
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/^[ \t]*(?:#{1,6}|>|[-*+])[ \t]+/gm, '')
-    .replace(/[*`~|]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return (
+    markdown
+      // Brackets cannot hold brackets here: searching for the end of each would take minutes.
+      .replace(/!?\[([^[\]]*)\]\([^()]*(?:\([^()]*\)[^()]*)?\)/g, '$1')
+      .replace(/^[ \t]*(?:#{1,6}|>|[-*+])[ \t]+/gm, '')
+      .replace(/[*`~|]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 /**
@@ -48,15 +52,21 @@ export function useAnnouncements(messages: AIMessage[], t: typeof aiConversation
     const known = (seen.current ??= new Map<string, Seen>());
     const added: string[] = [];
 
+    const arrived = messages.filter(
+      (one) => one.role === 'assistant' && one.status !== 'streaming' && !known.has(one.id),
+    );
+
     for (const message of messages) {
       if (message.role !== 'assistant') continue;
       const text = textOf(message);
       const streaming = message.status === 'streaming';
-      const end = streaming ? sentenceEnd(text) : text.length;
-      const before = known.get(message.id);
+      let before = known.get(message.id);
+      // Shorter than it was: the answer started again, as after a retry.
+      if (before && text.length < before.length) before = { ...before, length: 0 };
+      const end = streaming ? sentenceEnd(text, before?.length ?? 0) : text.length;
       const approvals = waiting(message);
       known.set(message.id, {
-        length: Math.max(end, before?.length ?? 0),
+        length: end,
         status: message.status,
         approvals: new Set([
           ...(before?.approvals ?? []),
@@ -64,11 +74,15 @@ export function useAnnouncements(messages: AIMessage[], t: typeof aiConversation
         ]),
       });
       if (first) continue;
+      // So is an older conversation that is loaded later.
+      if (!before && !streaming && (arrived.length > 1 || message !== messages.at(-1))) continue;
 
-      if (!before && streaming && end === 0) added.push(t.replying);
+      const starts = streaming && before?.status !== 'streaming';
+      if (starts && end === (before?.length ?? 0)) added.push(t.replying);
       added.push(plain(text.slice(before?.length ?? 0, end)));
       for (const approval of approvals) {
-        if (!before?.approvals.has(approval.id)) added.push(t.approvalWaiting(approval.title));
+        if (!before?.approvals.has(approval.id))
+          added.push(t.approvalWaiting(approval.title || t.approvalUnknown));
       }
       if (message.status !== before?.status) {
         if (message.status === 'error') added.push(message.error ?? t.error);

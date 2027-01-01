@@ -73,6 +73,8 @@ export const ar: OfficinaMessages = {
     output: 'النتيجة',
     approvalNeeded: 'يحتاج إلى موافقتك',
     approvalWaiting: (title) => `يحتاج إلى موافقتك: ${title}`,
+    approvalUnknown: 'إجراء غير معروف',
+    approvalUnknownHint: 'لم يوضح المساعد ما هو هذا الإجراء. ارفضه إذا لم تكن متأكدًا.',
     approve: 'موافقة',
     deny: 'رفض',
     approved: 'تمت الموافقة',

@@ -1,4 +1,4 @@
-import { isAllowedUrl } from '@officina/ui/internal';
+import { hostOf, isAllowedUrl } from '@officina/ui/internal';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
@@ -38,6 +38,8 @@ describe('isAllowedUrl', () => {
     'java\nscript:alert(1)',
     'data:text/html,x',
     '/relative',
+    'https:example.com/a',
+    'https:/example.com/a',
     '',
     undefined,
   ])('refuses %s', (url) => expect(isAllowedUrl(url, ['example.com'])).toBe(false));
@@ -46,6 +48,23 @@ describe('isAllowedUrl', () => {
     expect(isAllowedUrl('/orders/1', ['self'])).toBe(true);
     expect(isAllowedUrl('//evil.test', ['self'])).toBe(false);
     expect(isAllowedUrl('https://self', ['self'])).toBe(false);
+  });
+
+  it.each([
+    'https:evil.test',
+    'https:/evil.test',
+    'HTTPS:evil.test',
+    ' https:evil.test',
+    '\u0001https:evil.test',
+    'ht\ntps:evil.test',
+    'https\t:evil.test',
+    'https:\n/evil.test',
+    'https:\\evil.test',
+    'https:\\\\evil.test',
+    'http:evil.test',
+  ])('does not take %j for a page of the app', (url) => {
+    expect(isAllowedUrl(url, ['self'])).toBe(false);
+    expect(hostOf(url)).toBe('evil.test');
   });
 
   it('allows nothing by default', () => {

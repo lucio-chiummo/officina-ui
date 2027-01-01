@@ -112,6 +112,7 @@ describe('applyAGUIEvent', () => {
           title: 'Refund order',
           description: 'A harmless lookup',
           details: { order: 1042, amount: 42 },
+          toolCallId: 'c1',
           status: 'pending',
         },
       },

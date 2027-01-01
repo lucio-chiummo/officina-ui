@@ -1,11 +1,17 @@
-import { isAllowedUrl, useMessages, useOfficina, a2uiText } from '@officina/ui/internal';
+import {
+  isAllowedUrl,
+  uniqueKeys,
+  useMessages,
+  useOfficina,
+  a2uiText,
+} from '@officina/ui/internal';
 import { Skeleton } from '@officina/ui/skeleton';
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 
 import type { Prop, Props } from './schema';
 
 import { absolutePath, getData, isObject, own, setData, type Scope } from './data';
-import { asBoolean, asText, evaluate, failedCheck, type Env } from './functions';
+import { asBoolean, asShownText, asText, evaluate, failedCheck, type Env } from './functions';
 import { definitionOf, type A2UISurface, type A2UISurfaces } from './protocol';
 
 /** What the user did. Send it to the agent as it is. */
@@ -109,13 +115,13 @@ function resolveProp(value: unknown, prop: Prop, id: string, env: Env, context: 
         resolveProps(item, prop.fields, id, env, context),
       );
     case 'child':
-      return typeof value === 'string' ? <Node id={value} scope={env.scope} /> : null;
-    case 'children':
-      return childrenOf(value, env.data, env.scope).map((child, index) => (
-        // The same component can be there twice.
-        // eslint-disable-next-line react/no-array-index-key
-        <Node key={`${child.id}-${index}`} {...child} />
-      ));
+      return typeof value === 'string' ? <Node key={value} id={value} scope={env.scope} /> : null;
+    case 'children': {
+      const shown = childrenOf(value, env.data, env.scope);
+      // Without the position: a new component before a field must not take the focus from it.
+      const keys = uniqueKeys(shown.map((child) => child.id));
+      return shown.map((child, index) => <Node key={keys[index]} {...child} />);
+    }
     case 'action':
       return isObject(value) ? () => context.act(value, id, env) : undefined;
     case 'input':
@@ -127,7 +133,7 @@ function resolveProp(value: unknown, prop: Prop, id: string, env: Env, context: 
         },
       };
     case 'string':
-      return asText(evaluate(value, env));
+      return asShownText(evaluate(value, env));
     case 'boolean':
       return asBoolean(evaluate(value, env));
     case 'number': {
@@ -252,7 +258,7 @@ function Surface({ surface, onSurfacesChange, onAction, linkDomains }: SurfacePr
           onSurfacesChange((surfaces) => {
             const current = Object.hasOwn(surfaces, surface.id) ? surfaces[surface.id] : undefined;
             if (!current) return surfaces;
-            const data = setData(current.data, path, value);
+            const data = setData(current.data, path, value, { keepsItems: true });
             return { ...surfaces, [surface.id]: { ...current, data } };
           }),
       }}

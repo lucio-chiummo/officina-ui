@@ -7,7 +7,9 @@ status: stable
 import { NumberInputDemo } from '@/components/demos/inputs-demo';
 
 `NumberInput` is a controlled numeric field whose `value` is a `number` or `null`
-when empty. It clamps to `min`/`max`, rounds to `precision` decimals, and shows
+when empty. `onChange` only gets values between `min` and `max`: a number outside of
+them can be typed, and is corrected when the user leaves the field or presses Enter.
+It rounds to `precision` decimals, and shows
 optional +/- stepper buttons. Arrow keys step by `step`, `PageUp`/`PageDown` step
 by ten, and `Home`/`End` jump to the bounds. Add a `prefix` or `suffix` to show a
 unit inside the field.

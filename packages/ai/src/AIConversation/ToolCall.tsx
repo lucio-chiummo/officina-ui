@@ -8,8 +8,11 @@ export type ToolCallData = {
   id: string;
   /** What the tool does, for people: "Search orders" rather than `search_orders`. */
   title: string;
-  /** `pending` while the call waits for something, such as the user's approval. */
-  status: 'pending' | 'running' | 'done' | 'error';
+  /**
+   * `pending` while the call waits for something, such as the user's approval, and `denied` when
+   * the user refused it.
+   */
+  status: 'pending' | 'running' | 'done' | 'error' | 'denied';
   /** What the agent passed to the tool. */
   input?: unknown;
   /** What the tool returned, or why it failed. */

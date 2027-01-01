@@ -36,9 +36,32 @@ const asNumber = (value: unknown): number | undefined => {
 };
 const asList = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 
+/** The data never changes in place, and a hundred components can show the same part of it. */
+const written = new WeakMap<object, string>();
+
 export function asText(value: unknown): string {
   if (value === null || value === undefined) return '';
-  return typeof value === 'string' ? value : JSON.stringify(value);
+  if (typeof value === 'string') return value;
+  if (typeof value !== 'object') return JSON.stringify(value);
+  let text = written.get(value);
+  if (text === undefined) {
+    try {
+      text = JSON.stringify(value);
+    } catch {
+      text = ''; // Nested too deep.
+    }
+    written.set(value, text);
+  }
+  return text;
+}
+
+/** More than anyone reads in one place. Hundreds of components can show the same megabyte. */
+const MAX_TEXT = 10_000;
+
+/** Text to show. What the user enters is not cut, so it does not go through this. */
+export function asShownText(value: unknown): string {
+  const text = asText(value);
+  return text.length > MAX_TEXT ? `${text.slice(0, MAX_TEXT)}…` : text;
 }
 
 export function asBoolean(value: unknown): boolean {
@@ -133,7 +156,14 @@ export const functions: Record<string, Fn> = {
     description: 'Joins text, paths and the results of other functions.',
     returnType: 'string',
     args: { values: { kind: 'value', description: 'A list of values to join.', required: true } },
-    run: ({ values }) => asList(values).map(asText).join(''),
+    run: ({ values }) => {
+      let text = '';
+      for (const value of asList(values)) {
+        if (text.length > MAX_TEXT) break;
+        text += asText(value);
+      }
+      return asShownText(text);
+    },
   },
   formatNumber: {
     description: "Writes a number the way the user's language does.",

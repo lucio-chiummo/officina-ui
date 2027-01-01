@@ -4,6 +4,7 @@ export function formatValue(value: unknown): string {
   try {
     return JSON.stringify(value, null, 2) ?? String(value);
   } catch {
-    return String(value);
+    // Refers to itself, or is nested too deep for any way to write it.
+    return '…';
   }
 }

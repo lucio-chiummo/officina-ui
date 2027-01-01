@@ -31,6 +31,9 @@ const ID = /^[\p{XID_Start}_]\p{XID_Continue}*$/u;
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 const text = (value: unknown) => (typeof value === 'string' ? value : '');
 
+/** No path means all data. Anything but text must not mean that by accident. */
+const isPath = (path: unknown) => path === undefined || typeof path === 'string';
+
 /** The kind of a message and its content, if it is for this version of the protocol. */
 function open(message: unknown): { kind: string; body: Record<string, unknown> } | undefined {
   if (!isObject(message) || !/^1\.\d/.test(text(message['version']))) return undefined;
@@ -85,12 +88,15 @@ export function applyA2UIMessage(surfaces: A2UISurfaces, message: unknown): A2UI
   if (kind === 'updateComponents') {
     return { ...surfaces, [id]: withComponents(surface, body['components']) };
   }
-  if (!('value' in body)) return surfaces;
+  if (!('value' in body) || !isPath(body['path'])) return surfaces;
   const path = absolutePath(text(body['path']), undefined);
   return { ...surfaces, [id]: { ...surface, data: setData(surface.data, path, body['value']) } };
 }
 
 type Report = (code: string, message: string, path: string) => void;
+
+/** The renderer computes nothing that is nested deeper. */
+const MAX_CALLS = 50;
 
 function checkDynamic(value: unknown, type: string, path: string, report: Report) {
   if (isObject(value)) {
@@ -100,6 +106,9 @@ function checkDynamic(value: unknown, type: string, path: string, report: Report
       if (name === '@index') return;
       const fn = Object.hasOwn(functions, name) ? functions[name] : undefined;
       if (!fn) return report('VALIDATION_FAILED', `There is no function "${name}".`, path);
+      if (path.split('/args').length > MAX_CALLS) {
+        return report('VALIDATION_FAILED', `Use at most ${MAX_CALLS} calls in each other.`, path);
+      }
       checkProps(isObject(value['args']) ? value['args'] : {}, fn.args, `${path}/args`, report);
       return;
     }
@@ -146,8 +155,13 @@ function checkProp(value: unknown, prop: Prop, path: string, report: Report): vo
     }
     case 'action':
       return checkAction(value, path, report);
+    case 'input':
+      if (!isObject(value) || typeof value['@path'] !== 'string') {
+        fail('Expected a path, such as {"@path": "/name"}: what the user enters is stored there.');
+      }
+      return;
     default:
-      checkDynamic(value, prop.kind === 'input' ? (prop.of ?? 'string') : prop.kind, path, report);
+      checkDynamic(value, prop.kind, path, report);
   }
 }
 
@@ -174,6 +188,46 @@ export function definitionOf(
   return Object.hasOwn(components, component.component)
     ? components[component.component]
     : undefined;
+}
+
+/** The ids of the components that a component names itself. Templates end where their data does. */
+function childIds(component: Record<string, unknown>, props: Props): string[] {
+  return Object.entries(props).flatMap(([name, prop]) => {
+    const value = own(component, name);
+    if (prop.kind === 'child') return typeof value === 'string' ? [value] : [];
+    if (prop.kind === 'children') return list(value).filter((id) => typeof id === 'string');
+    if (prop.kind !== 'items') return [];
+    return list(value)
+      .filter(isObject)
+      .flatMap((item) => childIds(item, prop.fields));
+  });
+}
+
+/** The first component that is in itself, maybe through others. */
+function findCircle(surface: A2UISurface): string | undefined {
+  const done = new Set<string>();
+  const open = new Set<string>();
+  // A list instead of calls of itself, because an agent decides how deep this goes.
+  const rest = Object.keys(surface.components).map((id) => ({ id, leaves: false }));
+  for (let next = rest.pop(); next; next = rest.pop()) {
+    const { id, leaves } = next;
+    if (leaves) {
+      open.delete(id);
+      done.add(id);
+    } else if (open.has(id)) {
+      return id;
+    } else if (!done.has(id)) {
+      const component = Object.hasOwn(surface.components, id) ? surface.components[id] : undefined;
+      const definition = component && definitionOf(component, surface);
+      if (!definition) continue;
+      open.add(id);
+      rest.push({ id, leaves: true });
+      for (const child of childIds(component, definition.props)) {
+        rest.push({ id: child, leaves: false });
+      }
+    }
+  }
+  return undefined;
 }
 
 /**
@@ -210,9 +264,15 @@ export function checkA2UIMessage(surfaces: A2UISurfaces, message: unknown): A2UI
   }
   if (kind === 'updateDataModel') {
     if (!('value' in body)) report('VALIDATION_FAILED', '"value" is missing. Use null to delete.');
+    if (!isPath(body['path'])) report('VALIDATION_FAILED', 'Expected text.', '/path');
     return errors;
   }
 
+  const given = body['components'];
+  if (!Array.isArray(given) && (kind === 'updateComponents' || given !== undefined)) {
+    report('VALIDATION_FAILED', 'Expected a list.', '/components');
+    return errors;
+  }
   const catalogId = kind === 'createSurface' ? body['catalogId'] : surface?.catalogId;
   list(body['components']).forEach((component, index) => {
     const path = `/components/${index}`;
@@ -236,5 +296,10 @@ export function checkA2UIMessage(surfaces: A2UISurfaces, message: unknown): A2UI
     }
     checkProps(given, definition.props, path, report);
   });
+  const changed = applyA2UIMessage(surfaces, message)[id];
+  const circle = changed && findCircle(changed);
+  if (circle !== undefined) {
+    report('VALIDATION_FAILED', `Component "${circle}" is in itself.`, '/components');
+  }
   return errors;
 }
