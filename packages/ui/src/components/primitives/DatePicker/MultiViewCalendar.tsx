@@ -60,6 +60,7 @@ export function MultiViewCalendar(props: MultiViewCalendarProps) {
         <DayPicker
           {...(locale ? { locale } : {})}
           mode="range"
+          defaultMonth={props.value?.from}
           selected={props.value}
           onSelect={props.onChange}
           numberOfMonths={months}
@@ -69,6 +70,7 @@ export function MultiViewCalendar(props: MultiViewCalendarProps) {
         <DayPicker
           {...(locale ? { locale } : {})}
           mode="single"
+          defaultMonth={props.value}
           selected={props.value}
           onSelect={props.onChange}
           numberOfMonths={months}

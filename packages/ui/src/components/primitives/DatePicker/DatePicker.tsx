@@ -26,6 +26,11 @@ type SharedProps = {
   disabled?: boolean;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /**
+   * Name for screen readers, which also read the chosen date. Use it when the label on the page is
+   * not the `label` of this component.
+   */
+  'aria-label'?: string;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
   onBlur?: FocusEventHandler<HTMLButtonElement>;
@@ -95,7 +100,14 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               type="button"
               disabled={props.disabled}
               // The label alone would hide the chosen date from screen readers.
-              aria-labelledby={props.label ? `${id}-label ${id}-value` : undefined}
+              aria-label={props['aria-label']}
+              aria-labelledby={
+                props['aria-label']
+                  ? `${id} ${id}-value`
+                  : props.label
+                    ? `${id}-label ${id}-value`
+                    : undefined
+              }
               aria-describedby={props['aria-describedby']}
               onBlur={props.onBlur}
               onFocus={props.onFocus}

@@ -18,6 +18,16 @@ describe('DatePicker', () => {
     expect(screen.getByRole('button')).toHaveTextContent('1. Jan. 2026');
   });
 
+  it('reads its name and the date', () => {
+    render(
+      <>
+        <label htmlFor="due">Due</label>
+        <DatePicker id="due" aria-label="Due date" value={newYear} onChange={() => {}} />
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'Due date Jan 1, 2026' })).toBeInTheDocument();
+  });
+
   it('shows ranges', () => {
     render(
       <DatePicker
@@ -41,11 +51,7 @@ describe('MultiViewCalendar', () => {
         locale={de}
       />,
     );
-    // It opens on the current month.
-    expect(
-      screen.getByText(
-        /^(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember) \d{4}$/,
-      ),
-    ).toBeInTheDocument();
+    // It opens on the month of the value.
+    expect(screen.getByText('Mai 2026')).toBeInTheDocument();
   });
 });
