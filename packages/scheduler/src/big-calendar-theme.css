@@ -68,6 +68,15 @@
   & .rbc-day-slot .rbc-background-event:focus {
     outline: 2px solid var(--color-fg-base);
   }
+  /* Two slots of 24px and a border: the smallest size for touch in WCAG 2.2. They were 20px. */
+  & .rbc-timeslot-group {
+    min-height: 49px;
+  }
+  & .rbc-time-slot:focus-visible,
+  & .rbc-day-bg:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
   & .rbc-show-more {
     color: var(--color-accent-fg);
     background: transparent;

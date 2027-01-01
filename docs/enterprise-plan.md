@@ -184,8 +184,7 @@ every demo is scanned with axe-core in Chrome, light and dark, and the issues it
 60 components have keyboard tests in Chrome, and every stable one is compared with its
 picture in light, dark and right-to-left and checked in two contrast themes. Our own
 review against the keyboard and visual criteria of WCAG 2.2 AA is done, and its findings are
-fixed, but it does not replace 2.8. Two things need a mouse or touch still: selecting empty slots in `Scheduler`, and the zoom slider
-of `CandlestickChart`. For 2.4, the pages of 64 components list their keys; testing with screen
+fixed, but it does not replace 2.8. For 2.4, the pages of 64 components list their keys; testing with screen
 readers needs people, and so does 2.8.
 
 | #   | Work                                                                                                                                           | Size |

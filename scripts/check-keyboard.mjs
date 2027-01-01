@@ -849,14 +849,43 @@ const SCENARIOS = {
     );
   },
 
+  candlestickchart: async (page) => {
+    const first = preview(page).getByRole('slider', { name: 'First date shown' });
+    const last = preview(page).getByRole('slider', { name: 'Last date shown' });
+    await preview(page).locator('canvas').first().waitFor();
+    await first.focus();
+    await page.keyboard.press('ArrowRight');
+    // The value comes back from ECharts, so this shows that the chart did zoom.
+    await eventually(async () => assert.equal(await attr(first, 'aria-valuetext'), 'Jun 3'));
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('ArrowLeft');
+    await eventually(async () => assert.equal(await attr(last, 'aria-valuetext'), 'Jun 4'));
+    await page.keyboard.press('Home');
+    await eventually(async () => assert.equal(await attr(last, 'aria-valuetext'), 'Jun 3'));
+  },
+
   scheduler: async (page) => {
     const demo = preview(page);
+    const form = page.getByRole('dialog', { name: 'Event' });
+    const slot = demo.getByRole('button', { name: /^Select / });
+    assert.equal(await slot.count(), 1, 'the empty slots are one tab stop');
+    await slot.focus();
+    await page.keyboard.press('Home');
+    await page.keyboard.press('ArrowDown');
+    assert.match((await focused(page)).name, /12:30/, 'the keys move to another slot');
+    await page.keyboard.press('Enter');
+    await form.waitFor();
+    await page.waitForTimeout(400);
+    await page.keyboard.press('Escape');
+    await form.waitFor({ state: 'detached' });
+    await eventually(async () =>
+      assert.match((await focused(page)).name, /12:30/, 'focus returns to the slot'),
+    );
     await demo.getByRole('button', { name: 'Month' }).focus();
     await page.keyboard.press('Enter');
     const event = demo.getByRole('button', { name: /^Design review, / });
     await event.focus();
     await page.keyboard.press('Enter');
-    const form = page.getByRole('dialog', { name: 'Event' });
     await form.waitFor();
     await page.waitForTimeout(400);
     await form.getByLabel('Title').focus();

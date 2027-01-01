@@ -1,5 +1,7 @@
+import type { EChartsType } from 'echarts/core';
+
 import { chartText, cn, interopDefault, useMessages } from '@officina/ui/internal';
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { echarts } from './echarts-init';
 import {
@@ -150,6 +152,7 @@ function ChartFrame({
   name,
   table,
   option,
+  zoomDates,
 }: {
   height?: number | undefined;
   className?: string | undefined;
@@ -170,7 +173,10 @@ function ChartFrame({
   name: string | undefined;
   table: (t: typeof chartText) => ChartTable;
   option: unknown;
+  /** The dates along the axis of a chart with a zoom slider, which ECharts gives no keys. */
+  zoomDates?: string[] | false;
 }) {
+  const zoom = useZoom();
   const t = useMessages('chart', chartText);
   const label = name ?? t[type];
   const { columns, rows } = table(t);
@@ -183,8 +189,11 @@ function ChartFrame({
       style={{ height }}
     >
       <div role="img" aria-label={label} className="oui:size-full">
-        <EChartsCanvas option={option} />
+        <EChartsCanvas option={option} {...(zoomDates && zoom.canvasProps)} />
       </div>
+      {zoomDates && zoomDates.length > 1 ? (
+        <ZoomSliders dates={zoomDates} range={zoom.range} onChange={zoom.show} />
+      ) : null}
       <div className="oui:sr-only">
         <table>
           <caption>{label}</caption>
@@ -218,6 +227,75 @@ function ChartFrame({
         </table>
         {rows.length > MAX_ROWS ? <p>{t.moreRows(rows.length - MAX_ROWS)}</p> : null}
       </div>
+    </div>
+  );
+}
+
+type ZoomRange = [first: number, last: number];
+
+/** The part of the axis that the chart shows, whether the keyboard, the mouse or touch set it. */
+function useZoom() {
+  const chart = useRef<EChartsType | null>(null);
+  const [range, setRange] = useState<ZoomRange | null>(null);
+  // Kept for the life of the chart: ECharts starts again when the handlers change.
+  const [canvasProps] = useState(() => ({
+    onChartReady: (instance: EChartsType) => {
+      chart.current = instance;
+    },
+    onEvents: {
+      datazoom: (_event: unknown, instance: EChartsType) => {
+        const { dataZoom } = instance.getOption() as {
+          dataZoom?: { startValue: number; endValue: number }[];
+        };
+        const shown = dataZoom?.[0];
+        if (shown) setRange([shown.startValue, shown.endValue]);
+      },
+    },
+  }));
+  const show = ([startValue, endValue]: ZoomRange) =>
+    chart.current?.dispatchAction({ type: 'dataZoom', startValue, endValue });
+  return { canvasProps, range, show };
+}
+
+/** The zoom slider for the keyboard and screen readers. It shows while it has the focus. */
+function ZoomSliders({
+  dates,
+  range,
+  onChange,
+}: {
+  dates: string[];
+  range: ZoomRange | null;
+  onChange: (range: ZoomRange) => void;
+}) {
+  const t = useMessages('chart', chartText);
+  const max = dates.length - 1;
+  const last = Math.min(range?.[1] ?? max, max);
+  const first = Math.min(range?.[0] ?? 0, last);
+  const slider = (label: string, value: number, change: (next: number) => void) => (
+    <label className="oui:flex oui:min-w-0 oui:flex-1 oui:flex-col oui:gap-1">
+      <span className="oui:truncate">
+        {label}: {dates[value]}
+      </span>
+      <input
+        type="range"
+        min={0}
+        max={max}
+        value={value}
+        aria-label={label}
+        aria-valuetext={dates[value]}
+        onChange={(event) => change(Number(event.target.value))}
+        className="oui:w-full oui:accent-[var(--color-accent)] oui:focus-visible:outline-2 oui:focus-visible:outline-offset-2 oui:focus-visible:outline-[var(--color-accent)]"
+      />
+    </label>
+  );
+  return (
+    <div
+      // Time runs from left to right in the chart, in every language.
+      dir="ltr"
+      className="oui:pointer-events-none oui:absolute oui:inset-x-4 oui:top-2 oui:flex oui:gap-4 oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-2 oui:text-xs oui:text-[var(--color-fg-base)] oui:opacity-0 oui:focus-within:pointer-events-auto oui:focus-within:opacity-100"
+    >
+      {slider(t.firstShown, first, (next) => onChange([Math.min(next, last), last]))}
+      {slider(t.lastShown, last, (next) => onChange([first, Math.max(next, first)]))}
     </div>
   );
 }
@@ -284,7 +362,10 @@ const ReactECharts = lazy(async () => {
   return { default: interopDefault(module.default) };
 });
 
-function EChartsCanvas({ option }: { option: unknown }) {
+function EChartsCanvas({
+  option,
+  ...handlers
+}: { option: unknown } & Partial<ReturnType<typeof useZoom>['canvasProps']>) {
   // ECharts needs the DOM, so the server and the first client render show the
   // placeholder instead.
   const [mounted, setMounted] = useState(false);
@@ -297,7 +378,7 @@ function EChartsCanvas({ option }: { option: unknown }) {
 
   return (
     <Suspense fallback={placeholder}>
-      <ReactECharts echarts={echarts} option={option} style={echartsStyle} />
+      <ReactECharts echarts={echarts} option={option} style={echartsStyle} {...handlers} />
     </Suspense>
   );
 }
@@ -1029,6 +1110,7 @@ export function CandlestickChart({
       height={height}
       className={className}
       option={option}
+      zoomDates={showZoom && dates}
       table={(text) => ({
         columns: [
           text.date,

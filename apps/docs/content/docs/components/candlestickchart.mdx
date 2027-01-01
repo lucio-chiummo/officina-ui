@@ -36,6 +36,16 @@ const data = [
 Screen readers get a name for the chart and its data as a hidden table of up to
 100 rows. The name is the type of chart: pass `aria-label` to say what it shows.
 
+## Keyboard
+
+With `showZoom`, two sliders appear at the top of the chart when they get the focus.
+
+| Key           | What it does                                                               |
+| ------------- | -------------------------------------------------------------------------- |
+| `Tab`         | Goes to the slider for the first date shown, then to the one for the last. |
+| Arrow keys    | Move that date by one.                                                     |
+| `Home`, `End` | Go to the first or last date of the data.                                  |
+
 ## API
 
 <PropsTable name="CandlestickChart" />
