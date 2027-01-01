@@ -16,6 +16,7 @@ pnpm docs:props && pnpm agent:generate   # after changing props or docs pages; c
 pnpm check:consumer vite8   # also: vite6, vite7, react18, next
 pnpm check:size             # after build:ui; fails when a component outgrows its budget
 pnpm check:a11y             # after build:ui and build:docs; axe-core on every demo, light and dark
+pnpm check:mcp-app          # after build:ui; shows examples/mcp-app in a test host
 pnpm check:keyboard         # after build:ui and build:docs; keyboard scenarios for core components
 pnpm check:visual           # after build:ui and build:docs; pictures of stable components, --update after an intended change
 ```
@@ -29,7 +30,7 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
 ## Conventions
 
 - `packages/ui` is the core, published as `@officina/ui`. Components with large
-  dependencies live in `packages/{ai,charts,data-grid,editor,media,scheduler}/src/<Name>/`
+  dependencies live in `packages/{a2ui,ai,charts,data-grid,editor,media,scheduler}/src/<Name>/`
   and are exported from `src/index.ts`. Those packages import the core only as
   `@officina/ui/<entry>`, with shared helpers in `@officina/ui/internal`. The core
   never imports them.

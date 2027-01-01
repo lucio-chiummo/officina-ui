@@ -1,6 +1,4 @@
-import { aiConversationText, cn, useMessages } from '@officina/ui/internal';
-
-import { hostOf, isAllowedUrl } from './safe-url';
+import { aiConversationText, cn, hostOf, isAllowedUrl, useMessages } from '@officina/ui/internal';
 
 export type AISource = {
   id: string;

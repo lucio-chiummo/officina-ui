@@ -1,4 +1,50 @@
 {
+  "A2UI_CATALOG_ID": {
+    "name": "A2UI_CATALOG_ID",
+    "description": "Identifies version 1 of the catalog. A change that breaks agents gets a new one.",
+    "props": []
+  },
+  "A2UIRenderer": {
+    "name": "A2UIRenderer",
+    "description": "Shows screens that an agent describes as data, with the A2UI protocol. The agent picks from a\nfixed catalog of components and can run no code: everything it sends is checked before it is used.",
+    "props": [
+      {
+        "name": "onAction",
+        "type": "(message: A2UIActionMessage, metadata: A2UIMetadata) => void",
+        "required": true,
+        "defaultValue": null,
+        "description": "Called when the user presses a button that is for the agent."
+      },
+      {
+        "name": "onSurfacesChange",
+        "type": "(update: (surfaces: A2UISurfaces) => A2UISurfaces) => void",
+        "required": true,
+        "defaultValue": null,
+        "description": "Called with a function that returns the new surfaces when the user changes a field."
+      },
+      {
+        "name": "surfaces",
+        "type": "A2UISurfaces",
+        "required": true,
+        "defaultValue": null,
+        "description": "The surfaces to show, from `applyA2UIMessage`."
+      },
+      {
+        "name": "linkDomains",
+        "type": "readonly string[]",
+        "required": false,
+        "defaultValue": null,
+        "description": "Domains that links may lead to, with their subdomains. Other links show as text. `'self'`\nallows relative links. Default: none."
+      },
+      {
+        "name": "surfaceId",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Shows only this surface. Default: all of them, below each other."
+      }
+    ]
+  },
   "Accordion": {
     "name": "Accordion",
     "description": "",
@@ -1285,6 +1331,11 @@
         "description": "Show the dot pagination indicators."
       }
     ]
+  },
+  "catalogDocument": {
+    "name": "catalogDocument",
+    "description": "The catalog as a JSON Schema document, as `catalog.json` holds it.",
+    "props": []
   },
   "Chat": {
     "name": "Chat",

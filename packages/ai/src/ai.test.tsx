@@ -1,9 +1,9 @@
+import { isAllowedUrl } from '@officina/ui/internal';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
 
-import { isAllowedUrl } from './AIConversation/safe-url';
 import { AIConversation, AIMarkdown, ApprovalCard, type AIMessage, type Approval } from './index';
 
 const answer = (message: Partial<AIMessage>): AIMessage => ({

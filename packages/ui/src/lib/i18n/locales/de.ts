@@ -30,6 +30,25 @@ export const de: OfficinaMessages = {
     select: 'Auswählen …',
   },
   actionMenu: { label: 'Aktionen' },
+  a2ui: {
+    tooLarge: 'Diese Ansicht ist zu groß, um sie anzuzeigen.',
+    required: 'Fülle dieses Feld aus.',
+    email: 'Gib eine gültige E-Mail-Adresse ein.',
+    length: (min, max) =>
+      min === undefined
+        ? `Verwende höchstens ${max} Zeichen.`
+        : max === undefined
+          ? `Verwende mindestens ${min} Zeichen.`
+          : `Verwende ${min} bis ${max} Zeichen.`,
+    numeric: (min, max) =>
+      min === undefined && max === undefined
+        ? 'Gib eine Zahl ein.'
+        : min === undefined
+          ? `Gib höchstens ${max} ein.`
+          : max === undefined
+            ? `Gib mindestens ${min} ein.`
+            : `Gib eine Zahl von ${min} bis ${max} ein.`,
+  },
   aiConversation: {
     label: 'Unterhaltung mit einem KI-Assistenten',
     messages: 'Nachrichten',

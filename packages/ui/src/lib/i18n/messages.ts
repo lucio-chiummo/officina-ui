@@ -35,6 +35,25 @@ export const commonText = {
 
 export const actionMenuText = { label: 'Actions' };
 
+export const a2uiText = {
+  tooLarge: 'This view is too large to show.',
+  required: 'Fill in this field.',
+  email: 'Enter a valid email address.',
+  length: (min: number | undefined, max: number | undefined) =>
+    min === undefined
+      ? `Use at most ${max} characters.`
+      : max === undefined
+        ? `Use at least ${min} characters.`
+        : `Use ${min} to ${max} characters.`,
+  numeric: (min: number | undefined, max: number | undefined) =>
+    min === undefined && max === undefined
+      ? 'Enter a number.'
+      : min === undefined
+        ? `Enter at most ${max}.`
+        : max === undefined
+          ? `Enter at least ${min}.`
+          : `Enter a number from ${min} to ${max}.`,
+};
 export const aiConversationText = {
   label: 'Conversation with an AI assistant',
   messages: 'Messages',
@@ -345,6 +364,7 @@ export const wizardText = { next: 'Next', back: 'Back', finish: 'Finish' };
 export const en = {
   common: commonText,
   actionMenu: actionMenuText,
+  a2ui: a2uiText,
   aiConversation: aiConversationText,
   aiPrompt: aiPromptText,
   barcode: barcodeText,

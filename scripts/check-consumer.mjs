@@ -49,6 +49,7 @@ function write(path, content) {
 }
 
 const EXAMPLE = `import { Button } from '@officina/ui/button';
+import { A2UIRenderer, A2UI_CATALOG_ID, applyA2UIMessage } from '@officina/a2ui';
 import { AIConversation } from '@officina/ai';
 import { LineChart } from '@officina/charts';
 import { DataTable, ExportToolbar } from '@officina/data-grid';
@@ -78,6 +79,7 @@ export function Example() {
         {editors && <Editor value="<p>Rich text</p>" onChange={() => {}} />}
         {editors && <CodeEditor value="const answer = 42;" />}
         <ImageCropper src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" onCrop={() => {}} cropLabel="Crop photo" />
+        <A2UIRenderer surfaces={applyA2UIMessage({}, { version: '1.0', createSurface: { surfaceId: 's', catalogId: A2UI_CATALOG_ID, components: [{ id: 'root', component: 'Text', text: 'From an agent' }] } })} onSurfacesChange={() => {}} onAction={() => {}} />
         <AIConversation messages={[{ id: '1', role: 'assistant', parts: [{ type: 'text', text: '**Hello** from the assistant' }] }]} onSend={() => {}} />
         <LineChart data={[{ month: 'Jan', sales: 1 }, { month: 'Feb', sales: 2 }]} xKey="month" series={[{ dataKey: 'sales' }]} />
         <Scheduler events={[]} onEventsChange={() => {}} />

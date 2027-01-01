@@ -1,9 +1,7 @@
-import { aiConversationText, cn, useMessages } from '@officina/ui/internal';
+import { aiConversationText, cn, hostOf, isAllowedUrl, useMessages } from '@officina/ui/internal';
 import { memo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-
-import { hostOf, isAllowedUrl } from './safe-url';
 
 export type AIMarkdownProps = {
   /** Markdown written by the model. HTML in it is shown as text. */

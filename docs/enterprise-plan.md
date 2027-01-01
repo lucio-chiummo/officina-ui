@@ -222,7 +222,9 @@ accessibility review.
 
 ### Phase 4: AI interfaces and protocols
 
-**Status:** 4.1 and 4.2 are done as a first beta, not yet released.
+**Status:** 4.1, 4.2 and 4.4 are done as a first beta, not yet released. 4.3 is done in
+`examples/mcp-app`, tested with a host of our own. Still open: trying it in two real hosts,
+which needs accounts there, and the functions an agent runs for an A2UI screen.
 
 | #   | Work                                                                                                                                                                                                                  | Size |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |

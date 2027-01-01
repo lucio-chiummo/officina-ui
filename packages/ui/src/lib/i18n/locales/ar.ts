@@ -34,6 +34,25 @@ export const ar: OfficinaMessages = {
     select: 'اختر…',
   },
   actionMenu: { label: 'الإجراءات' },
+  a2ui: {
+    tooLarge: 'هذا العرض أكبر من أن يُعرض.',
+    required: 'املأ هذا الحقل.',
+    email: 'أدخل بريدًا إلكترونيًا صالحًا.',
+    length: (min, max) =>
+      min === undefined
+        ? `الحد الأقصى لعدد الأحرف: ${max}.`
+        : max === undefined
+          ? `الحد الأدنى لعدد الأحرف: ${min}.`
+          : `عدد الأحرف المسموح به: من ${min} إلى ${max}.`,
+    numeric: (min, max) =>
+      min === undefined && max === undefined
+        ? 'أدخل رقمًا.'
+        : min === undefined
+          ? `أدخل رقمًا لا يزيد على ${max}.`
+          : max === undefined
+            ? `أدخل رقمًا لا يقل عن ${min}.`
+            : `أدخل رقمًا من ${min} إلى ${max}.`,
+  },
   aiConversation: {
     label: 'محادثة مع مساعد ذكاء اصطناعي',
     messages: 'الرسائل',
