@@ -3,6 +3,10 @@
  * and dark themes and in right-to-left text, and overlays also while open, and
  * compares each picture with the one in visual-baseline/.
  *
+ * The pictures must not depend on the machine, so the script brings its own fonts, turns the
+ * system's font smoothing off, and uses the Chromium that belongs to our version of Playwright:
+ * pnpm exec playwright-core install chromium
+ *
  * Run: pnpm build:ui && pnpm build:docs && node scripts/check-visual.mjs
  *      [--update] [--url http://localhost:3000] [--only button,modal]
  *
@@ -11,7 +15,16 @@
  * picture and one with the differences marked.
  */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -36,6 +49,46 @@ const REPORT = join(root, 'visual-report');
  */
 const TOLERANCE = 48;
 const MAX_DIFFERENT = 40;
+
+/**
+ * The CSS of a font package with the files inside, under the first name our styles ask for. No
+ * machine has a font called that, so what is installed makes no difference.
+ */
+function embedFont(pkg, family) {
+  const dir = join(root, 'node_modules/@fontsource-variable', pkg);
+  return readFileSync(join(dir, 'index.css'), 'utf8')
+    .replace(/font-family:[^;]+;/g, `font-family: '${family}';`)
+    .replace(
+      /url\(\.\/([^)]+)\)/g,
+      (_, file) => `url(data:font/woff2;base64,${readFileSync(join(dir, file), 'base64')})`,
+    );
+}
+const FONTS = embedFont('inter', 'Geist') + embedFont('jetbrains-mono', 'SFMono-Regular');
+
+/** Linux takes the smoothing and shaping of letters from fontconfig, whatever Chromium's flags say. */
+function fontSettings() {
+  const file = join(mkdtempSync(join(tmpdir(), 'officina-fonts-')), 'fonts.conf');
+  const edits = [
+    ['antialias', '<bool>true</bool>'],
+    ['hinting', '<bool>false</bool>'],
+    ['autohint', '<bool>false</bool>'],
+    ['hintstyle', '<const>hintnone</const>'],
+    ['rgba', '<const>none</const>'],
+  ]
+    .map(([name, value]) => `<edit name="${name}" mode="assign">${value}</edit>`)
+    .join('');
+  writeFileSync(
+    file,
+    `<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+  <include ignore_missing="yes">${process.env.FONTCONFIG_FILE ?? '/etc/fonts/fonts.conf'}</include>
+  <match target="pattern">${edits}</match>
+  <match target="font">${edits}</match>
+</fontconfig>`,
+  );
+  return file;
+}
 
 /** Components to photograph open too, and the key that opens them. */
 const OPEN = {
@@ -100,9 +153,11 @@ async function photograph(browser, url, slug) {
     });
     await page.addStyleTag({
       content:
+        FONTS +
         '*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }',
     });
-    await page.evaluate(() => document.fonts.ready);
+    // Load every weight and alphabet now, or a picture could catch the font still on its way.
+    await page.evaluate(() => Promise.all([...document.fonts].map((font) => font.load())));
 
     const preview = page.locator('.officina-ui.rounded-b-lg').first();
     const pictures = [];
@@ -193,9 +248,13 @@ async function compare(page, before, after) {
 }
 
 const { url, stop } = await startDocs();
-const browser = await chromium.launch(
-  process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : { channel: 'chrome' },
-);
+const browser = await chromium.launch({
+  ...(process.env.CHROMIUM_PATH
+    ? { executablePath: process.env.CHROMIUM_PATH }
+    : { channel: 'chromium' }),
+  env: { ...process.env, FONTCONFIG_FILE: fontSettings() },
+  args: ['--font-render-hinting=none', '--disable-lcd-text', '--force-color-profile=srgb'],
+});
 const failures = [];
 const seen = new Set();
 rmSync(REPORT, { recursive: true, force: true });
