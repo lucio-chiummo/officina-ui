@@ -275,6 +275,7 @@ export const de: OfficinaMessages = {
     seeAllCount: (count) => `Alle ${count} Benachrichtigungen anzeigen`,
     empty: 'Alles gelesen',
     unread: (count) => `${count} ungelesen`,
+    isUnread: 'Ungelesen',
     justNow: 'gerade eben',
     minutesAgo: (minutes) => `vor ${minutes} Min.`,
     hoursAgo: (hours) => `vor ${hours} Std.`,
@@ -334,5 +335,11 @@ export const de: OfficinaMessages = {
     maximize: 'Fenster maximieren',
     restore: 'Fenster wiederherstellen',
   },
-  wizard: { next: 'Weiter', back: 'Zurück', finish: 'Fertigstellen', wait: 'Bitte warten …' },
+  wizard: {
+    next: 'Weiter',
+    back: 'Zurück',
+    finish: 'Fertigstellen',
+    wait: 'Bitte warten …',
+    step: (step, total, label) => `Schritt ${step} von ${total}: ${label}`,
+  },
 };

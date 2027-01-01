@@ -319,7 +319,10 @@ describe('built-in text in another language', () => {
       />,
     );
     await userEvent.click(screen.getByRole('button', { name: 'Weiter' }));
-    expect(screen.getByRole('button', { name: 'Bitte warten …' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Bitte warten …' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   it('InfiniteScroll', () => {

@@ -277,6 +277,7 @@ export const ar: OfficinaMessages = {
     seeAllCount: (count) => `عرض كل الإشعارات (${count})`,
     empty: 'لا توجد إشعارات جديدة',
     unread: (count) => `غير مقروء: ${count}`,
+    isUnread: 'غير مقروء',
     justNow: 'الآن',
     minutesAgo: (minutes) => `قبل ${minutes} د`,
     hoursAgo: (hours) => `قبل ${hours} س`,
@@ -336,5 +337,11 @@ export const ar: OfficinaMessages = {
     maximize: 'تكبير النافذة',
     restore: 'استعادة النافذة',
   },
-  wizard: { next: 'التالي', back: 'رجوع', finish: 'إنهاء', wait: 'يرجى الانتظار…' },
+  wizard: {
+    next: 'التالي',
+    back: 'رجوع',
+    finish: 'إنهاء',
+    wait: 'يرجى الانتظار…',
+    step: (step, total, label) => `الخطوة ${step} من ${total}: ${label}`,
+  },
 };

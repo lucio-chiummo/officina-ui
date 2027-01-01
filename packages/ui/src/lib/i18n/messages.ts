@@ -321,6 +321,7 @@ export const notificationCenterText = {
   seeAllCount: (count: number) => `See all ${count} notifications`,
   empty: 'All caught up!',
   unread: (count: number) => `${count} unread`,
+  isUnread: 'Unread',
   justNow: 'just now',
   minutesAgo: (minutes: number) => `${minutes}m ago`,
   hoursAgo: (hours: number) => `${hours}h ago`,
@@ -401,7 +402,13 @@ export const windowText = {
   restore: 'Restore window',
 };
 
-export const wizardText = { next: 'Next', back: 'Back', finish: 'Finish', wait: 'Please wait…' };
+export const wizardText = {
+  next: 'Next',
+  back: 'Back',
+  finish: 'Finish',
+  wait: 'Please wait…',
+  step: (step: number, total: number, label: string) => `Step ${step} of ${total}: ${label}`,
+};
 
 /** All the English text, by group. */
 export const en = {

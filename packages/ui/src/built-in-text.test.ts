@@ -29,9 +29,9 @@ const PATTERNS = [
 
 /** Attributes and calls whose strings are never read out or shown. */
 const CODE_ATTRIBUTES =
-  /^(className|class|style|rel|d|transform|transformOrigin|points|viewBox)$|ClassName$/;
+  /^(id|aria-labelledby|className|class|style|rel|d|transform|transformOrigin|points|viewBox)$|ClassName$/;
 const CODE_CALLS =
-  /^(cn|cva|querySelector|querySelectorAll|closest|matchMedia|Error|TypeError|RangeError|warn|error|format)$/;
+  /^(cn|cva|querySelector|querySelectorAll|closest|matchMedia|Error|TypeError|RangeError|warn|error|format|failedCallMessage)$/;
 
 /** Words the patterns above miss: lower case, in a template, split by values, or passed to a function. */
 function looseText(file: string, source: string): { at: number; text: string }[] {

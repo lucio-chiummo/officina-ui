@@ -1,8 +1,12 @@
 import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
+import { useActiveOption } from '@lib/useActiveOption';
+import { useEscape } from '@lib/useEscape';
 import { cn } from '@lib/utils/cn';
 import { X } from 'lucide-react';
-import { forwardRef, useState, type FocusEventHandler } from 'react';
+import { forwardRef, useId, useRef, useState, type FocusEventHandler } from 'react';
+
+import { composeRefs } from '../_internal/floating';
 
 export type TagInputProps = {
   /** Current list of tags. */
@@ -61,6 +65,22 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
   const t = useMessages('common', commonText);
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const errorId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [isDismissed, setIsDismissed] = useState(false);
+  const matches =
+    input && !isDismissed && !disabled
+      ? suggestions
+          .filter(
+            (item) => item.toLowerCase().includes(input.toLowerCase()) && !value.includes(item),
+          )
+          .slice(0, 5)
+      : [];
+  const active = useActiveOption(
+    matches.map((label) => ({ label })),
+    matches.length > 0,
+  );
+  useEscape(matches.length > 0, () => setIsDismissed(true));
   const add = (raw: string) => {
     const tag = raw.trim();
     if (!tag || value.includes(tag) || (maxTags && value.length >= maxTags)) return;
@@ -69,6 +89,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
     if (!nextError) {
       onChange([...value, tag]);
       setInput('');
+      active.setIndex(-1);
     }
   };
   /** The tags in a text with delimiters in it, or null when it has none. */
@@ -115,7 +136,11 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
               type="button"
               aria-label={t.removeItem(tag)}
               disabled={disabled}
-              onClick={() => onChange(value.filter((item) => item !== tag))}
+              onClick={() => {
+                onChange(value.filter((item) => item !== tag));
+                // The button goes away.
+                inputRef.current?.focus();
+              }}
               className="oui:inline-flex oui:size-5 oui:items-center oui:justify-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:hover:text-[var(--color-fg-base)] oui:disabled:cursor-not-allowed"
             >
               <X className="oui:size-3.5" />
@@ -123,19 +148,28 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
           </span>
         ))}
         <input
-          ref={ref}
+          ref={composeRefs(ref, inputRef)}
+          {...(suggestions.length > 0 && {
+            role: 'combobox',
+            'aria-autocomplete': 'list',
+            'aria-expanded': matches.length > 0,
+            'aria-controls': active.controls,
+            'aria-activedescendant': active.activeId,
+          })}
           id={id}
           name={name}
           value={input}
           disabled={disabled}
           required={required}
           aria-required={required ? true : undefined}
-          aria-invalid={invalid ? true : undefined}
-          aria-describedby={ariaDescribedBy}
+          aria-invalid={invalid || error ? true : undefined}
+          aria-describedby={cn(ariaDescribedBy, error && errorId) || undefined}
           aria-label={ariaLabel}
           placeholder={value.length ? undefined : placeholder}
           onChange={(event) => {
             const next = event.target.value;
+            setIsDismissed(false);
+            active.setIndex(-1);
             const parts = split(next);
             if (parts) addSplit(parts);
             else setInput(next);
@@ -157,7 +191,11 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
           onKeyDown={(event) => {
             if (event.key === 'Enter') {
               event.preventDefault();
-              add(input);
+              add(matches[active.index] ?? input);
+            }
+            if (matches.length > 0 && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+              event.preventDefault();
+              active.move(event.key === 'ArrowDown' ? 1 : -1);
             }
             if (event.key === 'Backspace' && !input) onChange(value.slice(0, -1));
           }}
@@ -166,26 +204,39 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
           className="oui:min-w-24 oui:flex-1 oui:bg-transparent oui:text-sm oui:outline-none oui:placeholder:text-[var(--color-fg-subtle)] oui:disabled:cursor-not-allowed"
         />
       </div>
-      {suggestions.length > 0 && input ? (
-        <div className="oui:mt-1 oui:flex oui:flex-wrap oui:gap-1">
-          {suggestions
-            .filter((item) => item.toLowerCase().includes(input.toLowerCase()))
-            .slice(0, 5)
-            .map((item) => (
-              <button
-                key={item}
-                type="button"
-                disabled={disabled}
-                onClick={() => add(item)}
-                className="oui:inline-flex oui:h-6 oui:cursor-pointer oui:items-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:px-2 oui:text-xs oui:font-medium oui:text-[var(--color-fg-base)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-accent-subtle)] oui:hover:text-[var(--color-accent)] oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
-              >
-                {item}
-              </button>
-            ))}
+      {matches.length > 0 ? (
+        <div
+          id={active.listId}
+          role="listbox"
+          aria-label={t.options}
+          className="oui:mt-1 oui:flex oui:flex-wrap oui:gap-1"
+        >
+          {matches.map((item, index) => (
+            <button
+              key={item}
+              type="button"
+              id={active.optionId(index)}
+              role="option"
+              aria-selected={index === active.index}
+              tabIndex={-1}
+              // Focus stays in the field.
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => add(item)}
+              className="oui:inline-flex oui:h-6 oui:cursor-pointer oui:items-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:px-2 oui:text-xs oui:font-medium oui:text-[var(--color-fg-base)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-accent-subtle)] oui:hover:text-[var(--color-accent)] oui:aria-selected:bg-[var(--color-accent-subtle)] oui:aria-selected:text-[var(--color-accent)]"
+            >
+              {item}
+            </button>
+          ))}
         </div>
       ) : null}
       {error ? (
-        <p className="oui:mt-1 oui:text-xs oui:text-[var(--color-danger-fg)]">{error}</p>
+        <p
+          id={errorId}
+          role="alert"
+          className="oui:mt-1 oui:text-xs oui:text-[var(--color-danger-fg)]"
+        >
+          {error}
+        </p>
       ) : null}
     </div>
   );

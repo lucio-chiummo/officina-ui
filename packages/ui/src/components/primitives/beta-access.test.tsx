@@ -6,8 +6,11 @@ import { expect, it, vi } from 'vitest';
 import { AIPrompt } from './AIPrompt';
 import { FileItem } from './FileUpload';
 import { HoverCard } from './HoverCard';
+import { NotificationCenter } from './NotificationCenter';
 import { Spotlight } from './Spotlight';
+import { TagInput } from './TagInput';
 import { TreeList } from './TreeList';
+import { Wizard } from './Wizard';
 
 it('Spotlight keeps focus, has a name, and gives focus back', async () => {
   function Example() {
@@ -113,4 +116,79 @@ it('FileItem says its progress, and removing one moves focus to the next', async
   expect(screen.getByRole('progressbar', { name: 'a.pdf' })).toHaveAttribute('aria-valuenow', '62');
   await userEvent.click(screen.getByRole('button', { name: 'Remove a.pdf' }));
   await waitFor(() => expect(screen.getByRole('button', { name: 'Remove b.pdf' })).toHaveFocus());
+});
+
+it('Wizard keeps focus while a step is checked, then moves it to the next step', async () => {
+  let finish: (ok: boolean) => void = () => undefined;
+  const onNext = vi.fn(() => new Promise<boolean>((resolve) => (finish = resolve)));
+  const steps = [
+    { id: 'a', label: 'Account', content: 'One', onNext },
+    { id: 'b', label: 'Team', content: 'Two' },
+  ];
+  render(<Wizard steps={steps} />);
+  await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+  const waiting = screen.getByRole('button', { name: 'Please wait…' });
+  expect(waiting).toHaveFocus();
+  await userEvent.keyboard('{Enter}');
+  expect(onNext).toHaveBeenCalledOnce();
+  finish(true);
+  await waitFor(() =>
+    expect(screen.getByRole('group', { name: 'Step 2 of 2: Team' })).toHaveFocus(),
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'Back' }));
+  expect(screen.getByRole('group', { name: 'Step 1 of 2: Account' })).toHaveFocus();
+  expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled();
+});
+
+it('NotificationCenter says what is unread, and keeps focus when its buttons go away', async () => {
+  function Example() {
+    const [unread, setUnread] = useState(true);
+    return (
+      <NotificationCenter
+        notifications={[{ id: '1', title: 'Build failed', unread }]}
+        onMarkAllRead={() => setUnread(false)}
+      />
+    );
+  }
+  render(<Example />);
+  await userEvent.click(screen.getByRole('button', { name: 'Notifications, 1 unread' }));
+  const panel = await screen.findByRole('dialog', { name: 'Notifications' });
+  expect(within(panel).getByRole('button', { name: /Build failed Unread/ })).toBeInTheDocument();
+  await userEvent.click(within(panel).getByRole('button', { name: 'Mark all read' }));
+  expect(panel).toHaveFocus();
+  expect(within(panel).queryByText(/Unread/)).not.toBeInTheDocument();
+});
+
+it('TagInput keeps focus in the field, and its suggestions work with the arrow keys', async () => {
+  function Example() {
+    const [tags, setTags] = useState(['old']);
+    return (
+      <TagInput
+        aria-label="Tags"
+        value={tags}
+        onChange={setTags}
+        suggestions={['react', 'redux', 'vue']}
+        validate={(tag) => (tag === 'bad' ? 'Not allowed' : null)}
+      />
+    );
+  }
+  render(<Example />);
+  const field = screen.getByRole('combobox', { name: 'Tags' });
+  await userEvent.click(screen.getByRole('button', { name: 'Remove old' }));
+  expect(field).toHaveFocus();
+
+  await userEvent.keyboard('re');
+  expect(screen.getAllByRole('option')).toHaveLength(2);
+  await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+  expect(field).toHaveAttribute('aria-activedescendant', screen.getByText('redux').id);
+  await userEvent.keyboard('{Enter}');
+  expect(screen.getByRole('button', { name: 'Remove redux' })).toBeInTheDocument();
+  expect(field).toHaveFocus();
+
+  await userEvent.keyboard('re{Escape}');
+  expect(screen.queryByRole('option')).not.toBeInTheDocument();
+  await userEvent.clear(field);
+  await userEvent.keyboard('bad{Enter}');
+  expect(field).toBeInvalid();
+  expect(field).toHaveAccessibleDescription('Not allowed');
 });

@@ -1,7 +1,15 @@
 import { useMessages } from '@lib/i18n/context';
 import { wizardText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
-import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 
 import { Stepper } from '../Stepper';
 
@@ -63,6 +71,20 @@ export function Wizard({
   const completeLabel = completeLabelProp ?? t.finish;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [busy, setBusy] = useState(false);
+  const isBusy = useRef(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const shownIndex = useRef(currentIndex);
+
+  useEffect(() => {
+    if (shownIndex.current === currentIndex) return;
+    shownIndex.current = currentIndex;
+    const { activeElement } = document;
+    // Focus is on the body when the pressed button was in the step that is gone.
+    const isHere = activeElement === document.body || rootRef.current?.contains(activeElement);
+    // The step may have focused a field of its own.
+    if (isHere && !contentRef.current?.contains(activeElement)) contentRef.current?.focus();
+  }, [currentIndex]);
 
   const isFirst = currentIndex === 0;
   const isLast = currentIndex === steps.length - 1;
@@ -75,18 +97,23 @@ export function Wizard({
   );
 
   const back = useCallback(() => {
+    if (isBusy.current) return;
     steps[currentIndex]?.onBack?.();
     setCurrentIndex((i) => Math.max(0, i - 1));
   }, [currentIndex, steps]);
 
   const next = useCallback(async () => {
+    // A second press while the first one is checked would skip a step.
+    if (isBusy.current) return;
     const step = steps[currentIndex];
     if (step?.onNext) {
+      isBusy.current = true;
       setBusy(true);
       try {
         const ok = await step.onNext();
         if (!ok) return;
       } finally {
+        isBusy.current = false;
         setBusy(false);
       }
     }
@@ -120,6 +147,7 @@ export function Wizard({
   return (
     <WizardContext.Provider value={api}>
       <div
+        ref={rootRef}
         className={cn(
           'oui:flex oui:gap-6',
           orientation === 'vertical' ? 'oui:flex-row' : 'oui:flex-col',
@@ -129,14 +157,23 @@ export function Wizard({
         <Stepper steps={stepperSteps} current={currentIndex} orientation={orientation} />
 
         <div className="oui:flex oui:flex-1 oui:flex-col oui:gap-4">
-          <div className="oui:flex-1">{content}</div>
+          <div
+            ref={contentRef}
+            role="group"
+            aria-label={t.step(currentIndex + 1, steps.length, currentStep?.label ?? '')}
+            tabIndex={-1}
+            className="oui:flex-1 oui:rounded-[var(--radius-md)] oui:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]"
+          >
+            {content}
+          </div>
 
           <div className="oui:flex oui:items-center oui:justify-between oui:border-t oui:border-[var(--color-border)] oui:pt-4">
             <button
               type="button"
               onClick={back}
-              disabled={isFirst || busy}
-              className="oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)] oui:px-4 oui:py-2 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
+              disabled={isFirst}
+              aria-disabled={busy || undefined}
+              className="oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border)] oui:px-4 oui:py-2 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40 oui:aria-disabled:cursor-not-allowed oui:aria-disabled:opacity-40"
             >
               {backLabel}
             </button>
@@ -150,8 +187,9 @@ export function Wizard({
               onClick={() => {
                 void next();
               }}
-              disabled={busy}
-              className="oui:rounded-[var(--radius-md)] oui:bg-[var(--color-accent)] oui:px-4 oui:py-2 oui:text-sm oui:font-medium oui:text-[var(--color-accent-contrast)] oui:transition-opacity oui:hover:opacity-90 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
+              // Not `disabled`, which would drop the focus.
+              aria-disabled={busy || undefined}
+              className="oui:rounded-[var(--radius-md)] oui:bg-[var(--color-accent)] oui:px-4 oui:py-2 oui:text-sm oui:font-medium oui:text-[var(--color-accent-contrast)] oui:transition-opacity oui:hover:opacity-90 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:aria-disabled:cursor-not-allowed oui:aria-disabled:opacity-40"
             >
               {busy ? t.wait : isLast ? completeLabel : nextLabel}
             </button>
