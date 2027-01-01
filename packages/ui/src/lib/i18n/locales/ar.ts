@@ -81,7 +81,14 @@ export const ar: OfficinaMessages = {
     pick: (color) => `اختيار ${color}`,
   },
   combobox: { toggle: 'فتح القائمة أو إغلاقها', clearSelection: 'إلغاء الاختيار' },
-  commandPalette: { label: 'لوحة الأوامر', placeholder: 'البحث في الأوامر' },
+  commandPalette: {
+    label: 'لوحة الأوامر',
+    placeholder: 'البحث في الأوامر',
+    empty: 'لا توجد أوامر مطابقة',
+    actions: 'الإجراءات',
+    navigation: 'التنقل',
+    recent: 'الأخيرة',
+  },
   confirmDialog: {
     confirm: 'تأكيد',
     typeToConfirm: (word: ReactNode): ReactNode =>

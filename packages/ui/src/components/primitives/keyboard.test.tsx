@@ -1,12 +1,14 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { DatePicker } from './DatePicker';
+import { CommandPalette, registerCommands, useCommandStore } from './CommandPalette';
+import { DatePicker, MultiViewCalendar } from './DatePicker';
 import { ConfirmDialog } from './Dialog';
 import { FileUpload } from './FileUpload';
 import { SearchInput } from './SearchInput';
+import { RangeSlider, Slider } from './Slider';
 import { ToggleGroup } from './ToggleGroup';
 
 describe('ToggleGroup', () => {
@@ -22,6 +24,7 @@ describe('ToggleGroup', () => {
           { value: 'day', label: 'Day' },
           { value: 'week', label: 'Week', disabled: true },
           { value: 'month', label: 'Month' },
+          { value: 'year', label: 'Year' },
         ]}
       />
     );
@@ -36,7 +39,8 @@ describe('ToggleGroup', () => {
     // Skips the disabled option.
     expect(screen.getByRole('radio', { name: 'Month' })).toHaveFocus();
     expect(screen.getByRole('radio', { name: 'Month' })).toBeChecked();
-    await user.keyboard('{ArrowDown}');
+    await user.keyboard('{ArrowDown}{ArrowDown}');
+    // And goes around.
     expect(screen.getByRole('radio', { name: 'Day' })).toBeChecked();
     await user.tab();
     expect(document.body).toHaveFocus();
@@ -45,7 +49,7 @@ describe('ToggleGroup', () => {
   it('follows the reading direction', async () => {
     const user = userEvent.setup();
     render(
-      <div style={{ direction: 'rtl' }}>
+      <div dir="rtl">
         <Example />
       </div>,
     );
@@ -113,4 +117,63 @@ describe('ConfirmDialog', () => {
     render(<ConfirmDialog {...props} typeToConfirm="acme" />);
     await waitFor(() => expect(screen.getByRole('textbox')).toHaveFocus());
   });
+});
+
+it('sliders run the other way in right-to-left text', async () => {
+  const onSlider = vi.fn();
+  const onRange = vi.fn();
+  render(
+    <div dir="rtl">
+      <Slider label="Volume" value={[50]} onValueChange={onSlider} />
+      <RangeSlider label="Price" value={[20, 80]} onValueChange={onRange} />
+    </div>,
+  );
+  const [volume, price] = screen.getAllByRole('slider');
+  volume?.focus();
+  await userEvent.keyboard('{ArrowLeft}');
+  expect(onSlider).toHaveBeenCalledWith([51]);
+  price?.focus();
+  await userEvent.keyboard('{ArrowLeft}');
+  expect(onRange).toHaveBeenCalledWith([21, 80]);
+});
+
+it('DatePicker follows the reading direction', async () => {
+  render(
+    <div dir="rtl">
+      <MultiViewCalendar value={new Date(2026, 4, 12)} onChange={() => {}} months={1} />
+    </div>,
+  );
+  const day = () => document.activeElement?.closest('[role="gridcell"]')?.getAttribute('data-day');
+  const grid = screen.getByRole('grid');
+  grid.querySelector<HTMLElement>('button[tabindex="0"]')?.focus();
+  const before = day() ?? '';
+  await userEvent.keyboard('{ArrowLeft}');
+  expect(new Date(day() ?? '').getTime() - new Date(before).getTime()).toBe(86_400_000);
+});
+
+it('CommandPalette names its sections, runs a command and says when nothing matches', async () => {
+  // jsdom lays nothing out: it has no scrollIntoView, and Headless UI closes a dialog without a size.
+  Element.prototype.scrollIntoView = vi.fn();
+  const layout = vi
+    .spyOn(Element.prototype, 'getBoundingClientRect')
+    .mockReturnValue(new DOMRect(0, 0, 100, 100));
+  const perform = vi.fn();
+  render(<CommandPalette />);
+  let unregister = () => {};
+  act(() => {
+    unregister = registerCommands([
+      { id: 'invoices', label: 'Go to invoices', section: 'navigation', perform },
+    ]);
+    useCommandStore.getState().setOpen(true);
+  });
+  expect(await screen.findByText('Navigation')).toBeInTheDocument();
+  const input = screen.getByRole('combobox');
+  await waitFor(() => expect(input).toHaveFocus());
+  await userEvent.type(input, 'zzz');
+  expect(screen.getByText('No matching commands')).toBeInTheDocument();
+  await userEvent.clear(input);
+  await userEvent.type(input, 'inv{Enter}');
+  expect(perform).toHaveBeenCalledOnce();
+  act(() => unregister());
+  layout.mockRestore();
 });

@@ -35,11 +35,18 @@ jobs:
         run: pnpm check:a11y
       - name: Drive core components with the keyboard in Chrome
         run: pnpm check:keyboard
+      # Another version of Chrome can draw the same page differently.
+      - name: Install the Chromium that made the pictures
+        run: pnpm exec playwright-core install --no-shell chromium
+      - name: Compare stable components with their pictures
+        run: pnpm check:visual
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: a11y-report
-          path: a11y-report
+          name: browser-reports
+          path: |
+            a11y-report
+            visual-report
           if-no-files-found: ignore
       - run: pnpm check:size
       - name: Check drift manifest is up to date

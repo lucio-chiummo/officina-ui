@@ -531,14 +531,15 @@ const SCENARIOS = {
     await eventually(async () =>
       assert.ok((await focused(page)).inDialog, 'the shortcut opens it with focus inside'),
     );
-    const beforeEscape = await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80));
+    const active = () => page.locator('[cmdk-item][aria-selected="true"]').textContent();
+    const first = await eventually(active);
+    await page.keyboard.press('ArrowDown');
+    await eventually(async () =>
+      assert.notEqual(await active(), first, 'ArrowDown moves to the next command'),
+    );
     await page.keyboard.press('Escape');
     await eventually(async () =>
-      assert.equal(
-        await page.getByRole('dialog').count(),
-        0,
-        `Escape closes it (focus was on ${beforeEscape})`,
-      ),
+      assert.equal(await page.getByRole('dialog').count(), 0, 'Escape closes it'),
     );
   },
 

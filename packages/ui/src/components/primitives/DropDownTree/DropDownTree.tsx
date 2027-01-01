@@ -74,7 +74,7 @@ function Branch({
             onClick={() => {
               toggle(node.id);
             }}
-            className="oui:rounded oui:p-0.5 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
+            className="oui:rounded oui:p-0.5 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
             {isOpen ? (
               <ChevronDown className="oui:size-3.5" />
@@ -93,7 +93,7 @@ function Branch({
           }}
           className={cn(
             'oui:flex oui:grow oui:items-center oui:justify-between oui:gap-2 oui:rounded-md oui:px-2 oui:py-1.5 oui:text-start oui:text-sm oui:transition-colors oui:duration-[var(--motion-fast)]',
-            'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none',
+            'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
             selectable
               ? 'oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-subtle)]'
               : 'oui:cursor-default oui:text-[var(--color-fg-muted)]',

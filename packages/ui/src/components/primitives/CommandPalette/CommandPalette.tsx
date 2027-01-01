@@ -64,10 +64,10 @@ export function CommandPalette({
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
   }, [setOpen]);
-  const sections = actions.reduce<Record<string, CommandAction[]>>((acc, action) => {
-    (acc[action.section] ??= []).push(action);
-    return acc;
-  }, {});
+  const sections = new Map<CommandAction['section'], CommandAction[]>();
+  for (const action of actions) {
+    sections.set(action.section, [...(sections.get(action.section) ?? []), action]);
+  }
   return (
     <HeadlessDialog
       open={open}
@@ -83,15 +83,20 @@ export function CommandPalette({
           <DialogTitle className="oui:sr-only">{label}</DialogTitle>
           <Command label={label}>
             <Command.Input
+              // eslint-disable-next-line jsx-a11y/no-autofocus -- people open it to type
+              autoFocus
               placeholder={placeholder}
-              className="oui:w-full oui:border-b oui:border-[var(--color-border)] oui:bg-transparent oui:px-3 oui:py-3 oui:text-sm oui:outline-none"
+              className="oui:w-full oui:border-b oui:border-[var(--color-border)] oui:bg-transparent oui:px-3 oui:py-3 oui:text-sm oui:text-[var(--color-fg-base)] oui:outline-none oui:placeholder:text-[var(--color-fg-subtle)]"
             />
             <Command.List className="oui:max-h-80 oui:overflow-y-auto oui:p-2">
-              {Object.entries(sections).map(([section, items]) => (
+              <Command.Empty className="oui:px-3 oui:py-6 oui:text-center oui:text-sm oui:text-[var(--color-fg-muted)]">
+                {t.empty}
+              </Command.Empty>
+              {[...sections].map(([section, items]) => (
                 <Command.Group
                   key={section}
-                  heading={section}
-                  className="oui:px-2 oui:pb-2 oui:text-xs oui:text-[var(--color-fg-subtle)] oui:uppercase"
+                  heading={t[section]}
+                  className="oui:pb-2 oui:[&_[cmdk-group-heading]]:px-3 oui:[&_[cmdk-group-heading]]:py-1.5 oui:[&_[cmdk-group-heading]]:text-xs oui:[&_[cmdk-group-heading]]:text-[var(--color-fg-subtle)]"
                 >
                   {items.map((item) => (
                     <Command.Item
@@ -101,7 +106,7 @@ export function CommandPalette({
                         item.perform();
                         setOpen(false);
                       }}
-                      className="oui:flex oui:cursor-pointer oui:items-center oui:gap-2 oui:rounded-md oui:px-3 oui:py-2 oui:text-sm oui:aria-selected:bg-[var(--color-bg-muted)]"
+                      className="oui:flex oui:cursor-pointer oui:items-center oui:gap-2 oui:rounded-md oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:aria-selected:bg-[var(--color-bg-muted)]"
                     >
                       {item.icon}
                       {item.label}

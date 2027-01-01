@@ -20,10 +20,11 @@ import {
   Stepper,
   TreeView,
   Wizard,
+  registerCommands,
   useCommandStore,
 } from '@officina/ui';
 import { Bell, Home, Mail, Plus, Settings } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export function AccordionDemo() {
   return (
@@ -206,6 +207,21 @@ export function OnboardingTourDemo() {
 }
 
 export function CommandPaletteDemo() {
+  useEffect(
+    () =>
+      registerCommands([
+        { id: 'invoices', label: 'Go to invoices', section: 'navigation', perform: () => {} },
+        { id: 'team', label: 'Go to team', section: 'navigation', perform: () => {} },
+        {
+          id: 'new-invoice',
+          label: 'Create invoice',
+          section: 'actions',
+          keywords: ['new', 'bill'],
+          perform: () => {},
+        },
+      ]),
+    [],
+  );
   return (
     <div className="space-y-2">
       {/* Cmd/Ctrl+K also opens the docs' own search here, so the button opens the palette directly. */}

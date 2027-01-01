@@ -76,7 +76,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
       {...switchProps}
       className={cn(
         'oui:group oui:relative oui:inline-flex oui:h-6 oui:w-11 oui:shrink-0 oui:cursor-pointer oui:items-center oui:rounded-full',
-        'oui:border-2 oui:border-transparent oui:bg-[var(--color-bg-muted)]',
+        'oui:border-2 oui:border-transparent oui:bg-[var(--color-border-input)]',
         'oui:transition-colors oui:duration-[var(--duration-base)] oui:ease-[var(--ease-standard)]',
         'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-offset-2',
         'oui:data-[checked]:bg-[var(--color-accent)]',
@@ -91,6 +91,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
           'oui:pointer-events-none oui:inline-block oui:size-4 oui:rounded-full oui:bg-[var(--color-bg-base)] oui:shadow-sm',
           'oui:ring-0 oui:transition-transform oui:duration-[var(--duration-base)] oui:ease-[var(--ease-standard)]',
           'oui:translate-x-0.5 oui:group-data-[checked]:translate-x-5',
+          'oui:rtl:-translate-x-0.5 oui:rtl:group-data-[checked]:-translate-x-5',
         )}
       />
     </HuiSwitch>

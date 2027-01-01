@@ -1,9 +1,10 @@
 import type { Locale } from 'date-fns';
+import type { DateRange } from 'react-day-picker';
 
+import { DayPicker } from '@lib/DayPicker';
+import 'react-day-picker/style.css';
 import { useOfficina } from '@lib/i18n/context';
 import { cn } from '@lib/utils/cn';
-import 'react-day-picker/style.css';
-import { DayPicker, type DateRange } from 'react-day-picker';
 
 import { dayPickerClassNames } from './dayPickerStyles';
 

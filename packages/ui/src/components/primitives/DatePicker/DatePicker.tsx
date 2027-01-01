@@ -1,12 +1,13 @@
 import type { Locale } from 'date-fns';
+import type { DateRange } from 'react-day-picker';
 
+import { DayPicker } from '@lib/DayPicker';
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { datePickerText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
+import 'react-day-picker/style.css';
 import { format } from 'date-fns';
 import { forwardRef, useId, type FocusEventHandler } from 'react';
-import 'react-day-picker/style.css';
-import { DayPicker, type DateRange } from 'react-day-picker';
 
 import { Popover } from '../Popover';
 import { dayPickerClassNames } from './dayPickerStyles';
@@ -104,7 +105,9 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               {display || (props.placeholder ?? t.placeholder)}
             </button>
           }
-          className="oui:w-[min(360px,94vw)] oui:p-3"
+          className={
+            props.mode === 'range' ? 'oui:max-w-[96vw] oui:p-3' : 'oui:w-[min(360px,94vw)] oui:p-3'
+          }
         >
           {({ close }) =>
             props.mode === 'range' ? (

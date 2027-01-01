@@ -43,7 +43,7 @@ export function TimePicker({
       trigger={
         <Button
           variant="secondary"
-          className="oui:min-w-40 oui:justify-start oui:font-normal"
+          className="oui:min-w-40 oui:justify-start oui:border-[var(--color-border-input)] oui:font-normal"
           {...(disabled !== undefined ? { disabled } : {})}
         >
           <Clock className="oui:size-4" />
@@ -54,7 +54,9 @@ export function TimePicker({
     >
       <div className="oui:space-y-3">
         <p className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">{label}</p>
+        {/* Hours come first in every language. */}
         <div
+          dir="ltr"
           className={
             showSeconds
               ? 'oui:grid oui:grid-cols-3 oui:gap-2'

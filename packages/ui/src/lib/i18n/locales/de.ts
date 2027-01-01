@@ -77,7 +77,14 @@ export const de: OfficinaMessages = {
     pick: (color) => `${color} auswählen`,
   },
   combobox: { toggle: 'Liste öffnen oder schließen', clearSelection: 'Auswahl aufheben' },
-  commandPalette: { label: 'Befehlspalette', placeholder: 'Befehle suchen' },
+  commandPalette: {
+    label: 'Befehlspalette',
+    placeholder: 'Befehle suchen',
+    empty: 'Keine passenden Befehle',
+    actions: 'Aktionen',
+    navigation: 'Gehe zu',
+    recent: 'Zuletzt verwendet',
+  },
   confirmDialog: {
     confirm: 'Bestätigen',
     typeToConfirm: (word: ReactNode): ReactNode =>

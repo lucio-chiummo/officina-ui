@@ -10,4 +10,5 @@ apps/docs/.source
 .turbo
 coverage
 a11y-report
+visual-report
 sbom

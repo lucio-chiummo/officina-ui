@@ -24,6 +24,7 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:keyboard": "node scripts/check-keyboard.mjs",
+    "check:visual": "node scripts/check-visual.mjs",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -34,6 +35,8 @@
   "devDependencies": {
     "@changesets/cli": "^2.27.0",
     "@eslint/js": "^9.16.0",
+    "@fontsource-variable/inter": "^6.0.3",
+    "@fontsource-variable/jetbrains-mono": "^6.0.3",
     "eslint": "^9.16.0",
     "eslint-plugin-jsx-a11y": "^6.10.0",
     "eslint-plugin-perfectionist": "^4.2.0",

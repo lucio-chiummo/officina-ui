@@ -36,7 +36,7 @@ export function PanelHandle(props: ComponentProps<typeof PanelResizeHandle>) {
         'oui:group oui:relative oui:flex oui:shrink-0 oui:items-center oui:justify-center oui:rounded-sm oui:bg-[var(--color-bg-muted)] oui:select-none',
         'oui:touch-none oui:transition-[background-color,box-shadow,opacity] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
         'oui:hover:bg-[var(--color-accent-muted)] oui:hover:shadow-[var(--shadow-sm)]',
-        'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/25',
+        'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]',
         'oui:data-[separator=active]:bg-[var(--color-accent-muted)] oui:data-[separator=focus]:bg-[var(--color-accent-muted)]',
         'oui:aria-[orientation=vertical]:w-3 oui:aria-[orientation=vertical]:cursor-col-resize',
         'oui:aria-[orientation=horizontal]:h-3 oui:aria-[orientation=horizontal]:w-full oui:aria-[orientation=horizontal]:cursor-row-resize',

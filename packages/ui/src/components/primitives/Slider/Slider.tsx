@@ -1,8 +1,9 @@
 import { useMessages } from '@lib/i18n/context';
 import { sliderText } from '@lib/i18n/messages';
+import { useDirection } from '@lib/useDirection';
 import { cn } from '@lib/utils/cn';
 import * as RadixSlider from '@radix-ui/react-slider';
-import { forwardRef, useId, type FocusEventHandler } from 'react';
+import { forwardRef, useId, useRef, type FocusEventHandler } from 'react';
 
 type SliderValueChange = {
   bivarianceHack(value: number[]): void;
@@ -58,13 +59,15 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
   ref,
 ) {
   const t = useMessages('slider', sliderText);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const direction = useDirection(wrapperRef);
   const generatedId = useId();
   const sliderId = id ?? generatedId;
   const fmt = formatValue ?? ((n: number) => String(n));
   return (
-    <div className={cn('oui:flex oui:flex-col oui:gap-2', className)}>
+    <div ref={wrapperRef} className={cn('oui:flex oui:flex-col oui:gap-2', className)}>
       {label ? (
-        <div className="oui:flex oui:items-baseline oui:justify-between">
+        <div className="oui:flex oui:items-baseline oui:justify-between oui:gap-3">
           <label
             htmlFor={sliderId}
             className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
@@ -80,6 +83,7 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
         ref={ref}
         {...(name !== undefined ? { name } : {})}
         {...(disabled !== undefined ? { disabled } : {})}
+        dir={direction}
         value={value}
         onValueChange={(next) => onValueChange(next)}
         min={min}
@@ -101,7 +105,7 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
             onBlur={onBlur}
             onFocus={onFocus}
             className={cn(
-              'oui:block oui:size-4 oui:rounded-full oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20 oui:focus-visible:outline-none',
+              'oui:block oui:size-4 oui:rounded-full oui:border-2 oui:border-[var(--color-accent)] oui:bg-[var(--color-bg-base)] oui:shadow oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-offset-2 oui:focus-visible:ring-offset-[var(--color-bg-base)] oui:focus-visible:outline-none',
               'oui:aria-[invalid=true]:border-[var(--color-danger)]',
             )}
           />
