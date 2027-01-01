@@ -5,15 +5,16 @@
  * with an app's own Tailwind or Bootstrap. The layer names match Tailwind's:
  * component styles outrank any preflight, and sit below `utilities` so that a
  * class an app passes through `className` always wins. Compact density
- * (density.css) sits between the two.
+ * (density.css) and system preferences (preferences.css) sit between the two.
  */
-@layer theme, base, components.officina-base, components.officina, components.officina-density, utilities;
+@layer theme, base, components.officina-base, components.officina, components.officina-density, components.officina-preferences, utilities;
 
 @import './tokens.css';
 @import 'overlayscrollbars/styles/overlayscrollbars.css';
 @import 'tailwindcss/theme.css' layer(theme) prefix(oui);
 @import './reset.css' layer(base);
 @import './density.css';
+@import './preferences.css';
 @import '../../scheduler/src/big-calendar-theme.css';
 @import 'tailwindcss/utilities.css' layer(components.officina) source(none);
 

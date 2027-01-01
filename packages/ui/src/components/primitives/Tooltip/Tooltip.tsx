@@ -5,6 +5,7 @@ import {
   autoUpdate,
   flip,
   offset,
+  safePolygon,
   shift,
   useDismiss,
   useFloating,
@@ -69,6 +70,8 @@ export function Tooltip({
   const hover = useHover(floating.context, {
     delay: { open: delayMs, close: 60 },
     enabled: !disabled,
+    // Lets the pointer cross the gap to the tooltip at any speed (WCAG 1.4.13).
+    handleClose: safePolygon(),
   });
   const focus = useFocus(floating.context, { enabled: !disabled });
   const dismiss = useDismiss(floating.context);

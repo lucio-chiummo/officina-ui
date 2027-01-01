@@ -71,7 +71,7 @@ export function Tabs({
                       'oui:-mb-px oui:border-b-2',
                       selected
                         ? 'oui:border-[var(--color-accent)] oui:text-[var(--color-accent)]'
-                        : 'oui:border-transparent oui:text-[var(--color-fg-muted)] oui:hover:text-[var(--color-fg-base)]',
+                        : 'oui:border-transparent oui:text-[var(--color-fg-muted)] oui:hover:text-[var(--color-fg-base)] oui:forced-colors:border-[Canvas]',
                     )
                   : cn(
                       'oui:rounded-md',
@@ -98,7 +98,10 @@ export function Tabs({
       </TabList>
       <TabPanels className="oui:mt-4">
         {items.map((item, index) => (
-          <TabPanel key={keys[index]} className="oui:focus:outline-none">
+          <TabPanel
+            key={keys[index]}
+            className="oui:rounded-[var(--radius-sm)] oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-offset-4 oui:focus-visible:ring-offset-[var(--color-bg-base)]"
+          >
             {item.content}
           </TabPanel>
         ))}

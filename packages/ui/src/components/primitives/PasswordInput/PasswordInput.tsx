@@ -55,7 +55,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             className={cn(
               'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:pe-10 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15',
               invalid &&
-                'oui:border-[var(--color-danger)] oui:focus:border-[var(--color-danger)] oui:focus:ring-[var(--color-danger)]/15',
+                'oui:border-[var(--color-danger)] oui:focus:border-[var(--color-danger)] oui:focus:ring-2 oui:focus:ring-[var(--color-danger)]',
             )}
             {...props}
           />

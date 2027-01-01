@@ -4,7 +4,7 @@ import { cn } from '@lib/utils/cn';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 const trackVariants = cva(
-  'oui:w-full oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:overflow-hidden',
+  'oui:w-full oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:overflow-hidden oui:forced-colors:outline-1 oui:forced-colors:outline-[CanvasText]',
   {
     variants: {
       size: {
@@ -19,7 +19,7 @@ const trackVariants = cva(
 );
 
 const fillVariants = cva(
-  'oui:h-full oui:rounded-full oui:transition-[width] oui:duration-[var(--duration-slow)]',
+  'oui:h-full oui:rounded-full oui:transition-[width] oui:duration-[var(--duration-slow)] oui:forced-colors:bg-[Highlight]',
   {
     variants: {
       variant: {

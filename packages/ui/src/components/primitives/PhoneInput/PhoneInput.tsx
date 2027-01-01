@@ -43,10 +43,10 @@ export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(functio
         'aria-invalid': invalid ? true : undefined,
         'aria-describedby': ariaDescribedby,
       }}
-      inputClassName="oui:!h-9 oui:!w-full oui:!border-0 oui:!bg-transparent oui:!text-sm oui:!text-[var(--color-fg-base)] oui:!outline-none"
+      inputClassName="oui:!h-9 oui:!w-full oui:!border-0 oui:!bg-transparent oui:!text-sm oui:!text-[var(--color-fg-base)] oui:not-forced-colors:!outline-none"
       className={
         invalid
-          ? 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-danger)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!ring-3 oui:focus-within:!ring-[var(--color-danger)]/15'
+          ? 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-danger)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!ring-2 oui:focus-within:!ring-[var(--color-danger)]'
           : 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-border-strong)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!border-[var(--color-accent)] oui:focus-within:!ring-3 oui:focus-within:!ring-[var(--color-accent)]/15'
       }
       countrySelectorStyleProps={{

@@ -19,6 +19,7 @@ pnpm check:a11y             # after build:ui and build:docs; axe-core on every d
 pnpm check:docs-examples    # after build:ui; type-checks every example in the docs and READMEs
 pnpm check:mcp-app          # after build:ui; shows examples/mcp-app in a test host
 pnpm check:keyboard         # after build:ui and build:docs; keyboard scenarios for core components
+pnpm check:forced-colors    # after build:ui and build:docs; focus and selected states in Windows contrast themes
 pnpm check:visual           # after build:ui and build:docs; pictures of stable components, --update after an intended change
 ```
 
@@ -51,6 +52,10 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
 - Tailwind classes in `packages/ui` start with `oui:`, before any variant:
   `oui:hover:bg-[…]`. An unprefixed class gets no styles. The docs site uses its
   own, unprefixed Tailwind.
+- `src/preferences.css` draws focus and selected states in Windows contrast themes,
+  which drop shadows and background colors, and stops transitions for people who ask
+  for less motion. A state that is only a background and has no `aria-selected`,
+  `aria-pressed` or `aria-current` needs its own `oui:forced-colors:` class.
 - Use direction-aware utilities (`ms-2`, `ps-3`, `start-0`, `border-s`,
   `rounded-e`, `text-start`), not left/right ones, so components work in
   right-to-left text. A test fails on physical ones. Mirror arrows and chevrons

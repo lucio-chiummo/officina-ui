@@ -91,8 +91,8 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
         step={step}
         className="oui:relative oui:flex oui:h-5 oui:w-full oui:touch-none oui:items-center oui:select-none"
       >
-        <RadixSlider.Track className="oui:relative oui:h-1 oui:grow oui:rounded-full oui:bg-[var(--color-bg-muted)]">
-          <RadixSlider.Range className="oui:absolute oui:h-full oui:rounded-full oui:bg-[var(--color-accent)]" />
+        <RadixSlider.Track className="oui:relative oui:h-1 oui:grow oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:forced-colors:bg-[GrayText]">
+          <RadixSlider.Range className="oui:absolute oui:h-full oui:rounded-full oui:bg-[var(--color-accent)] oui:forced-colors:bg-[Highlight]" />
         </RadixSlider.Track>
         {value.map((_, i) => (
           <RadixSlider.Thumb

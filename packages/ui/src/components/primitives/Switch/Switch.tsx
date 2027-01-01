@@ -86,7 +86,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
         'oui:border-2 oui:border-transparent oui:bg-[var(--color-border-input)]',
         'oui:transition-colors oui:duration-[var(--duration-base)] oui:ease-[var(--ease-standard)]',
         'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-offset-2',
-        'oui:data-[checked]:bg-[var(--color-accent)]',
+        'oui:data-[checked]:bg-[var(--color-accent)] oui:forced-colors:data-[checked]:bg-[Highlight]',
         'oui:aria-[invalid=true]:outline oui:aria-[invalid=true]:outline-[var(--color-danger)]',
         'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
         className,
@@ -95,7 +95,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
       <span
         aria-hidden="true"
         className={cn(
-          'oui:pointer-events-none oui:inline-block oui:size-4 oui:rounded-full oui:bg-[var(--color-bg-base)] oui:shadow-sm',
+          'oui:pointer-events-none oui:inline-block oui:size-4 oui:rounded-full oui:bg-[var(--color-bg-base)] oui:shadow-sm oui:forced-colors:bg-[ButtonText] oui:forced-colors:group-data-[checked]:bg-[HighlightText]',
           'oui:ring-0 oui:transition-transform oui:duration-[var(--duration-base)] oui:ease-[var(--ease-standard)]',
           'oui:translate-x-0.5 oui:group-data-[checked]:translate-x-5',
           'oui:rtl:-translate-x-0.5 oui:rtl:group-data-[checked]:-translate-x-5',

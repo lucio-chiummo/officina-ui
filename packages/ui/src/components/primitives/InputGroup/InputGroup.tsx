@@ -26,7 +26,7 @@ export const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(function I
           {prefix}
         </span>
       ) : null}
-      <div className="oui:min-w-0 oui:flex-1 oui:[&_input]:h-full oui:[&_input]:w-full oui:[&_input]:border-0 oui:[&_input]:bg-transparent oui:[&_input]:px-3 oui:[&_input]:outline-none">
+      <div className="oui:min-w-0 oui:flex-1 oui:[&_input]:h-full oui:[&_input]:w-full oui:[&_input]:border-0 oui:[&_input]:bg-transparent oui:[&_input]:px-3 oui:[&_input]:-outline-offset-2 oui:[&_input]:outline-none oui:forced-colors:[&_input:focus-visible]:outline-2 oui:forced-colors:[&_input:focus-visible]:outline-[Highlight] oui:forced-colors:[&_input:focus-visible]:outline-solid">
         {children}
       </div>
       {suffix ? (

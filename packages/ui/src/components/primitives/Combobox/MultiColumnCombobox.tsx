@@ -1,3 +1,4 @@
+import { activeOptionClass } from '@lib/activeOption';
 import { useMessages } from '@lib/i18n/context';
 import { comboboxText, commonText } from '@lib/i18n/messages';
 import { keepKey } from '@lib/keyboard';
@@ -225,7 +226,7 @@ export function MultiColumnCombobox({
                     }}
                     className={cn(
                       'oui:cursor-pointer oui:transition-colors oui:duration-[var(--motion-fast)]',
-                      index === active.index && 'oui:bg-[var(--color-bg-subtle)]',
+                      index === active.index && activeOptionClass,
                       item.id === value && 'oui:bg-[var(--color-accent)]/8',
                     )}
                   >

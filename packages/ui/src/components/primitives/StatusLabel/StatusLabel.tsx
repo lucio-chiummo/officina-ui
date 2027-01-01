@@ -25,7 +25,7 @@ const softTone: Record<StatusTone, string> = {
 export type StatusDotProps = ComponentPropsWithoutRef<'span'> & {
   /** Semantic colour of the dot. */
   tone?: StatusTone;
-  /** Animate a pulsing ring to signal a live/active state. */
+  /** Pulse a ring four times to signal a live/active state; it stays still for people who ask for less motion. */
   pulse?: boolean;
 };
 
@@ -39,7 +39,7 @@ export function StatusDot({ tone = 'neutral', pulse, className, ...props }: Stat
         <span
           aria-hidden="true"
           className={cn(
-            'oui:absolute oui:inline-flex oui:size-full oui:animate-ping oui:rounded-full oui:opacity-60',
+            'oui:absolute oui:inline-flex oui:size-full oui:animate-ping oui:rounded-full oui:opacity-60 oui:[animation-iteration-count:4] oui:motion-reduce:animate-none',
             dotTone[tone],
           )}
         />
@@ -58,7 +58,7 @@ export type StatusLabelProps = ComponentPropsWithoutRef<'span'> & {
   icon?: ReactNode;
   /** Show a leading status dot. Ignored when `icon` is provided. */
   dot?: boolean;
-  /** Animate a pulsing ring on the dot. */
+  /** Pulse a ring on the dot four times; it stays still for people who ask for less motion. */
   pulse?: boolean;
   /** `plain` is dot + text on the surface; `soft` wraps it in a tinted pill. */
   variant?: 'plain' | 'soft';

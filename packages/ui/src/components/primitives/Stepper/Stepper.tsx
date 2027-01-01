@@ -86,7 +86,7 @@ export function Stepper({
   }
 
   return (
-    <ol className={cn('oui:flex oui:flex-row oui:items-center oui:gap-3', className)}>
+    <ol className={cn('oui:flex oui:flex-row oui:flex-wrap oui:items-center oui:gap-3', className)}>
       {steps.map((step, i) => {
         const state = i < current ? 'done' : i === current ? 'active' : 'todo';
         const clickable = onStepClick !== undefined;

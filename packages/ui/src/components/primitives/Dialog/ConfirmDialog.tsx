@@ -101,7 +101,7 @@ export function ConfirmDialog({
             leaveFrom="oui:opacity-100 oui:scale-100"
             leaveTo="oui:opacity-0 oui:scale-95"
           >
-            <DialogPanel className="oui:w-full oui:max-w-md oui:rounded-lg oui:bg-[var(--color-bg-base)] oui:p-6 oui:shadow-xl">
+            <DialogPanel className="oui:w-full oui:max-w-md oui:rounded-lg oui:bg-[var(--color-bg-base)] oui:p-6 oui:shadow-xl oui:forced-colors:border">
               <DialogTitle className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
                 {title}
               </DialogTitle>
