@@ -9,6 +9,8 @@ import { cn, useMessages, useOfficina, codeEditorText } from '@officina/ui/inter
 import ReactCodeMirror, { EditorView, type Extension } from '@uiw/react-codemirror';
 import { useMemo } from 'react';
 
+import { tokenTheme } from './tokenTheme';
+
 export type CodeEditorLanguage =
   | 'javascript'
   | 'typescript'
@@ -67,18 +69,17 @@ export function CodeEditor({
   const langExtension = useMemo(() => LANG_MAP[language](), [language]);
   // CodeMirror inserts <style> tags: a strict content security policy needs their nonce.
   const extensions = useMemo(
-    () => (nonce ? [langExtension, EditorView.cspNonce.of(nonce)] : [langExtension]),
-    [langExtension, nonce],
+    () => [
+      langExtension,
+      // The editable area is the textbox assistive technology lands on: name it.
+      EditorView.contentAttributes.of({ 'aria-label': t.label }),
+      ...(nonce ? [EditorView.cspNonce.of(nonce)] : []),
+    ],
+    [langExtension, nonce, t.label],
   );
 
-  const resolvedTheme =
-    theme === 'auto'
-      ? typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? oneDark
-        : 'light'
-      : theme === 'dark'
-        ? oneDark
-        : 'light';
+  // auto follows the Officina theme of the page or container, through the tokens.
+  const resolvedTheme = theme === 'auto' ? tokenTheme : theme === 'dark' ? oneDark : 'light';
 
   return (
     <div

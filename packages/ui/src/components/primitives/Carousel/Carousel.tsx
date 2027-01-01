@@ -74,21 +74,28 @@ export function Carousel({
       ) : null}
 
       {showDots ? (
-        <div className="oui:mt-3 oui:flex oui:justify-center oui:gap-1">
+        <div className="oui:mt-2 oui:flex oui:justify-center">
           {children.map((_, i) => (
             <button
               // eslint-disable-next-line react/no-array-index-key -- dot index matches slide index
               key={i}
               type="button"
               aria-label={t.goTo(i + 1)}
+              aria-current={i === selected ? 'true' : undefined}
               onClick={() => emblaApi?.scrollTo(i)}
-              className={cn(
-                'oui:size-2 oui:rounded-full oui:transition-colors',
-                i === selected
-                  ? 'oui:bg-[var(--color-accent)]'
-                  : 'oui:bg-[var(--color-border-strong)]',
-              )}
-            />
+              // A 24px target around the 8px dot (WCAG 2.5.8).
+              className="oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded-full oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'oui:size-2 oui:rounded-full oui:transition-colors',
+                  i === selected
+                    ? 'oui:bg-[var(--color-accent)]'
+                    : 'oui:bg-[var(--color-border-strong)]',
+                )}
+              />
+            </button>
           ))}
         </div>
       ) : null}

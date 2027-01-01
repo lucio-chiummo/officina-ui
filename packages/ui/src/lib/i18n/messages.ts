@@ -105,7 +105,7 @@ export const dataTableText = {
   selectRow: 'Select row',
 };
 
-export const datePickerText = { placeholder: 'Select a date' };
+export const datePickerText = { placeholder: 'Select a date', rangePlaceholder: 'Select dates' };
 
 export const dateTimeRangeText = { start: 'Start time', end: 'End time' };
 
@@ -256,6 +256,8 @@ export const sliderText = {
   maximumOf: (label: string) => `${label} maximum`,
 };
 
+export const sortableListText = { handle: 'Drag to reorder' };
+
 export const speedDialText = { open: 'Open actions' };
 
 export const spotlightText = { close: 'Close search' };
@@ -331,6 +333,7 @@ export const en = {
   savedViews: savedViewsText,
   scrollSpy: scrollSpyText,
   slider: sliderText,
+  sortableList: sortableListText,
   speedDial: speedDialText,
   spotlight: spotlightText,
   swatchPicker: swatchPickerText,

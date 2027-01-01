@@ -27,6 +27,17 @@ const { values } = parseArgs({
   },
 });
 
+/**
+ * Violations we know of and cannot fix here. Each needs a reason. They are
+ * listed in the report but do not fail the run.
+ */
+const KNOWN = {
+  // react-big-calendar's drag-and-drop addon wraps rows and headers in its own
+  // elements, which breaks the grid/row/cell structure it declares.
+  'scheduler:aria-required-children': 'react-big-calendar drag-and-drop markup',
+  'scheduler:aria-required-parent': 'react-big-calendar drag-and-drop markup',
+};
+
 const axeSource = readFileSync(
   createRequire(join(root, 'packages/ui/package.json')).resolve('axe-core/axe.min.js'),
   'utf8',
@@ -66,8 +77,8 @@ async function scan(page) {
     const previews = [...document.querySelectorAll('.officina-ui.rounded-b-lg')];
     if (previews.length === 0) return { previews: 0, violations: [] };
     const { violations } = await window.axe.run(
-      // Code samples are the docs' own, highlighted by the docs site.
-      { include: previews.map((preview) => [preview]), exclude: [['pre']] },
+      // Code samples are the docs' own, highlighted by the docs site with Shiki.
+      { include: previews.map((preview) => [preview]), exclude: [['pre:has([style*="--shiki"])']] },
       {
         resultTypes: ['violations'],
         runOnly: {
@@ -179,6 +190,10 @@ writeFileSync(
       ...[...r.pages.entries()].map(([key, n]) => `- ${key}: ${n}`),
       '',
     ]),
+    '## Known and not fixed here',
+    '',
+    ...Object.entries(KNOWN).map(([key, reason]) => `- ${key}: ${reason}`),
+    '',
     ...(results.some((r) => r.error)
       ? [
           '## Pages that failed to load',
@@ -190,8 +205,22 @@ writeFileSync(
   ].join('\n'),
 );
 
-const serious = rules.filter(([, r]) => r.impact === 'serious' || r.impact === 'critical');
-console.log(
-  `\n${rules.length} rules violated, ${serious.length} serious or critical. Report: ${values.out}/report.md`,
+const failing = results.flatMap((result) =>
+  ['light', 'dark'].flatMap((theme) =>
+    (result[theme] ?? [])
+      .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+      .filter((v) => !KNOWN[`${result.slug}:${v.id}`])
+      .map((v) => `${result.slug} (${theme}): ${v.id}`),
+  ),
 );
-process.exit(serious.length > 0 ? 1 : 0);
+const broken = results.filter((r) => r.error).map((r) => `${r.slug}: ${r.error}`);
+console.log(`\n${rules.length} rules violated. Report: ${values.out}/report.md`);
+if (failing.length > 0 || broken.length > 0) {
+  console.error(
+    `Serious or critical, and not known:\n  ${[...new Set(failing), ...broken].join('\n  ')}`,
+  );
+  process.exit(1);
+}
+console.log(
+  `No serious or critical violations besides the ${Object.keys(KNOWN).length} known ones.`,
+);

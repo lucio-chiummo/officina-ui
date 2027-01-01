@@ -24,10 +24,12 @@ export type PhoneInputProps = Pick<
   invalid?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Accessible name of the number field, when no `<label>` points at it through `id`. */
+  'aria-label'?: string;
 };
 
 export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(function PhoneInput(
-  { id, invalid, 'aria-describedby': ariaDescribedby, ...props },
+  { id, invalid, 'aria-describedby': ariaDescribedby, 'aria-label': ariaLabel, ...props },
   ref,
 ) {
   return (
@@ -36,6 +38,8 @@ export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(functio
       {...props}
       inputProps={{
         id,
+        // On the input itself: the wrapper is not what assistive technology focuses.
+        'aria-label': ariaLabel,
         'aria-invalid': invalid ? true : undefined,
         'aria-describedby': ariaDescribedby,
       }}

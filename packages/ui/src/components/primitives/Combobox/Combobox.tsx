@@ -54,6 +54,8 @@ export type ComboboxProps<T = string> = {
   invalid?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Accessible name, when no `<label>` points at the input through `id`. */
+  'aria-label'?: string;
   onBlur?: FocusEventHandler<HTMLInputElement>;
   onFocus?: FocusEventHandler<HTMLInputElement>;
   /** Extra classes for the combobox container. */
@@ -81,6 +83,7 @@ export function Combobox<T = string>({
   required,
   invalid,
   'aria-describedby': ariaDescribedBy,
+  'aria-label': ariaLabel,
   onBlur,
   onFocus,
   className,
@@ -130,6 +133,7 @@ export function Combobox<T = string>({
           aria-required={required ? true : undefined}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={ariaDescribedBy}
+          aria-label={ariaLabel}
           placeholder={placeholder}
           role="combobox"
           aria-expanded={open}
@@ -191,7 +195,7 @@ export function Combobox<T = string>({
                 onChange(null);
                 setQuery('');
               }}
-              className="oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]"
+              className="oui:rounded oui:p-1.5 oui:text-[var(--color-fg-subtle)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
             >
               <X className="oui:size-3.5" />
             </button>
@@ -204,7 +208,7 @@ export function Combobox<T = string>({
               setOpen((next) => !next);
               setActiveIndex(-1);
             }}
-            className="oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)]"
+            className="oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
             <ChevronDown className="oui:size-4" />
           </button>

@@ -70,7 +70,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "Actions",
+     "defaultValue": null,
      "description": "Accessible label for the default trigger."
     },
     {
@@ -130,7 +130,7 @@
      "name": "cancelLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Cancel",
+     "defaultValue": null,
      "description": "Label for the cancel button. Defaults to \"Cancel\"."
     },
     {
@@ -213,7 +213,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "AI prompt",
+     "defaultValue": null,
      "description": "Accessible label for the input (visually hidden). Defaults to `'AI prompt'`."
     },
     {
@@ -234,7 +234,7 @@
      "name": "placeholder",
      "type": "string",
      "required": false,
-     "defaultValue": "Ask anything…",
+     "defaultValue": null,
      "description": "Placeholder text for the input. Defaults to `'Ask anything…'`."
     },
     {
@@ -345,7 +345,7 @@
      "name": "format",
      "type": "(value: number) => string",
      "required": false,
-     "defaultValue": "(n) => Math.round(n).toLocaleString()",
+     "defaultValue": null,
      "description": "Format the displayed number. Defaults to locale integer formatting."
     }
    ],
@@ -570,6 +570,7 @@
    ],
    "otherProps": [
     "aria-describedby",
+    "aria-label",
     "className",
     "id",
     "onBlur",
@@ -778,7 +779,7 @@
      "name": "dismissLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Dismiss",
+     "defaultValue": null,
      "description": "Accessible label for the dismiss button."
     },
     {
@@ -1024,7 +1025,7 @@
      "name": "separator",
      "type": "ReactNode",
      "required": false,
-     "defaultValue": "<ChevronRight className=\"oui:size-3\" />",
+     "defaultValue": "<ChevronRight className=\"oui:size-3 oui:rtl:-scale-x-100\" />",
      "description": "Custom separator between items. Defaults to a chevron."
     }
    ],
@@ -1099,7 +1100,15 @@
    "import": "@officina/scheduler",
    "description": "Full month/week/day event calendar built on react-big-calendar, for scheduling UIs.",
    "page": "components/calendar",
-   "props": [],
+   "props": [
+    {
+     "name": "locale",
+     "type": "Locale",
+     "required": false,
+     "defaultValue": null,
+     "description": "date-fns locale for dates, weekdays and the first day of the week. Defaults to US English."
+    }
+   ],
    "forwardsInherited": true,
    "otherProps": [
     "className"
@@ -1288,7 +1297,7 @@
      "name": "placeholder",
      "type": "string",
      "required": false,
-     "defaultValue": "Type a message…",
+     "defaultValue": null,
      "description": "Placeholder for the composer input."
     },
     {
@@ -1481,7 +1490,7 @@
      "name": "removeLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Remove",
+     "defaultValue": null,
      "description": "Accessible label for the remove button."
     },
     {
@@ -1793,7 +1802,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "Columns",
+     "defaultValue": null,
      "description": ""
     }
    ]
@@ -1843,7 +1852,7 @@
      "name": "emptyMessage",
      "type": "string",
      "required": false,
-     "defaultValue": "No results",
+     "defaultValue": null,
      "description": "Message shown when no options match the query."
     },
     {
@@ -1912,6 +1921,7 @@
    ],
    "otherProps": [
     "aria-describedby",
+    "aria-label",
     "className",
     "id",
     "onBlur",
@@ -1928,14 +1938,14 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "Command palette",
+     "defaultValue": null,
      "description": ""
     },
     {
      "name": "placeholder",
      "type": "string",
      "required": false,
-     "defaultValue": "Search commands",
+     "defaultValue": null,
      "description": ""
     }
    ]
@@ -2007,14 +2017,14 @@
      "name": "cancelLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Cancel",
+     "defaultValue": null,
      "description": "Label for the cancel button. Defaults to `'Cancel'`."
     },
     {
      "name": "confirmLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Confirm",
+     "defaultValue": null,
      "description": "Label for the confirm button. Defaults to `'Confirm'`."
     },
     {
@@ -2087,14 +2097,14 @@
      "name": "copiedLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Copied",
+     "defaultValue": null,
      "description": "Label shown briefly after a successful copy."
     },
     {
      "name": "copyLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Copy",
+     "defaultValue": null,
      "description": "Default button label."
     },
     {
@@ -2141,14 +2151,14 @@
      "name": "copiedLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Copied",
+     "defaultValue": null,
      "description": "Accessible label/feedback shown right after copying."
     },
     {
      "name": "copyLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Copy",
+     "defaultValue": null,
      "description": "Accessible label for the copy button before copying."
     },
     {
@@ -2208,7 +2218,7 @@
      "name": "doneLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Done",
+     "defaultValue": null,
      "description": ""
     }
    ]
@@ -2265,8 +2275,8 @@
      "name": "locale",
      "type": "string",
      "required": false,
-     "defaultValue": "en-US",
-     "description": "BCP 47 locale for formatting. Defaults to `'en-US'`."
+     "defaultValue": null,
+     "description": "BCP 47 locale for the currency symbol, such as `'de-DE'`. Defaults to the user's locale."
     },
     {
      "name": "max",
@@ -2558,6 +2568,13 @@
      "description": "Field label shown above the input."
     },
     {
+     "name": "locale",
+     "type": "Locale",
+     "required": false,
+     "defaultValue": null,
+     "description": "date-fns locale for the shown date and the calendar. Defaults to US English."
+    },
+    {
      "name": "mode",
      "type": "\"single\" | \"range\"",
      "required": false,
@@ -2592,6 +2609,7 @@
       "id",
       "invalid",
       "label",
+      "locale",
       "mode",
       "name",
       "onBlur",
@@ -2612,6 +2630,7 @@
       "id",
       "invalid",
       "label",
+      "locale",
       "name",
       "onBlur",
       "onFocus",
@@ -2797,7 +2816,7 @@
      "name": "endLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "End time",
+     "defaultValue": null,
      "description": "Label for the end date-time field."
     },
     {
@@ -2811,7 +2830,7 @@
      "name": "startLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Start time",
+     "defaultValue": null,
      "description": "Label for the start date-time field."
     }
    ],
@@ -3037,7 +3056,7 @@
      "name": "placeholder",
      "type": "string",
      "required": false,
-     "defaultValue": "Select…",
+     "defaultValue": null,
      "description": "Placeholder text when nothing is selected."
     }
    ],
@@ -3404,14 +3423,14 @@
      "name": "activeLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Drop files here...",
+     "defaultValue": null,
      "description": ""
     },
     {
      "name": "ariaLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "File upload area",
+     "defaultValue": null,
      "description": ""
     },
     {
@@ -3446,7 +3465,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "Click or drag files to upload",
+     "defaultValue": null,
      "description": ""
     },
     {
@@ -3588,7 +3607,7 @@
      "name": "addLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Add filter",
+     "defaultValue": null,
      "description": "Label for the add-filter control."
     },
     {
@@ -3663,7 +3682,7 @@
      "name": "clearAllLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Clear all",
+     "defaultValue": null,
      "description": "Label for the clear-all control."
     },
     {
@@ -3728,14 +3747,14 @@
      "name": "applyLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Apply",
+     "defaultValue": null,
      "description": "Label for the apply button."
     },
     {
      "name": "clearLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Clear",
+     "defaultValue": null,
      "description": "Label for the clear button."
     },
     {
@@ -4363,7 +4382,7 @@
      "name": "cropLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Crop",
+     "defaultValue": null,
      "description": "Label for the confirm/crop button."
     }
    ]
@@ -4909,7 +4928,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "Loading…",
+     "defaultValue": null,
      "description": ""
     }
    ],
@@ -5150,6 +5169,11 @@
      "defaultValue": null,
      "description": "Placeholder text when empty."
     }
+   ],
+   "otherProps": [
+    "aria-describedby",
+    "aria-label",
+    "id"
    ]
   },
   "Menu": {
@@ -5666,7 +5690,7 @@
      "name": "emptyMessage",
      "type": "string",
      "required": false,
-     "defaultValue": "No results",
+     "defaultValue": null,
      "description": "Message shown when no items match the query."
     },
     {
@@ -5680,7 +5704,7 @@
      "name": "placeholder",
      "type": "string",
      "required": false,
-     "defaultValue": "Search…",
+     "defaultValue": null,
      "description": "Placeholder when nothing is selected."
     }
    ],
@@ -5822,6 +5846,13 @@
      "description": "Selected date, or `undefined` when empty (controlled).\nSelected start/end range, or `undefined` when empty (controlled)."
     },
     {
+     "name": "locale",
+     "type": "Locale",
+     "required": false,
+     "defaultValue": null,
+     "description": "date-fns locale for month names, weekdays and the first day of the week."
+    },
+    {
      "name": "mode",
      "type": "\"single\" | \"range\"",
      "required": false,
@@ -5844,6 +5875,7 @@
      ],
      "optional": [
       "className",
+      "locale",
       "mode",
       "months"
      ]
@@ -5856,6 +5888,7 @@
      ],
      "optional": [
       "className",
+      "locale",
       "months"
      ]
     }
@@ -5971,7 +6004,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "Notifications",
+     "defaultValue": null,
      "description": "Accessible label for the panel/trigger."
     },
     {
@@ -6133,6 +6166,37 @@
     "onBlur",
     "onFocus",
     "prefix"
+   ]
+  },
+  "OfficinaProvider": {
+   "name": "OfficinaProvider",
+   "import": "@officina/ui/officina-provider",
+   "description": "Sets the language, number and date formats, and CSP nonce for every Officina\ncomponent inside it. Optional: without it, components use English. Nested\nproviders change only what they set.",
+   "props": [
+    {
+     "name": "dateLocale",
+     "type": "Locale",
+     "required": false,
+     "defaultValue": null,
+     "description": "date-fns locale for date pickers and calendars, such as `de` from `date-fns/locale/de`. Defaults to US English."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "BCP 47 language tag for numbers, currencies and times, such as `'de-DE'`. Defaults to the user's."
+    },
+    {
+     "name": "messages",
+     "type": "PartialMessages",
+     "required": false,
+     "defaultValue": null,
+     "description": "Translations of the built-in text, such as `{ pagination: { next: 'Weiter' } }`. What you leave out stays as it was."
+    }
+   ],
+   "otherProps": [
+    "nonce"
    ]
   },
   "OnboardingTour": {
@@ -6450,7 +6514,7 @@
      "name": "hideLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Hide password",
+     "defaultValue": null,
      "description": "Accessible label for the reveal toggle (hide state)."
     },
     {
@@ -6464,7 +6528,7 @@
      "name": "revealLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Show password",
+     "defaultValue": null,
      "description": "Accessible label for the reveal toggle (show state)."
     },
     {
@@ -6494,6 +6558,7 @@
    "forwardsInherited": true,
    "otherProps": [
     "aria-describedby",
+    "aria-label",
     "id"
    ]
   },
@@ -6585,7 +6650,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "Security code",
+     "defaultValue": null,
      "description": "Visible label above the inputs."
     },
     {
@@ -6975,7 +7040,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "QR code",
+     "defaultValue": null,
      "description": "Accessible label describing the code."
     },
     {
@@ -7337,7 +7402,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "Rating",
+     "defaultValue": null,
      "description": "Accessible label for the rating group."
     },
     {
@@ -7458,7 +7523,7 @@
      "name": "menuLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "More actions",
+     "defaultValue": null,
      "description": "Accessible label for the overflow menu trigger."
     },
     {
@@ -7702,6 +7767,20 @@
      "description": "Calendar view shown on first render."
     },
     {
+     "name": "locale",
+     "type": "Locale",
+     "required": false,
+     "defaultValue": null,
+     "description": "date-fns locale for dates, weekdays and the first day of the week. Defaults to US English."
+    },
+    {
+     "name": "messages",
+     "type": "Messages<Event>",
+     "required": false,
+     "defaultValue": null,
+     "description": "Toolbar and view labels, such as `{ today: 'Heute', next: 'Weiter' }`."
+    },
+    {
      "name": "minHeight",
      "type": "number",
      "required": false,
@@ -7897,7 +7976,7 @@
      "name": "clearLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Clear",
+     "defaultValue": null,
      "description": "Accessible label for the clear button."
     },
     {
@@ -8030,7 +8109,7 @@
      "name": "clearLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Clear",
+     "defaultValue": null,
      "description": "Label for the clear button."
     }
    ]
@@ -8269,7 +8348,7 @@
      "name": "ariaLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Open actions",
+     "defaultValue": null,
      "description": "Accessible name for the trigger button."
     },
     {
@@ -8294,7 +8373,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "Loading…",
+     "defaultValue": null,
      "description": "Accessible status label announced to screen readers. Defaults to \"Loading…\"."
     },
     {
@@ -8396,7 +8475,7 @@
      "name": "placeholder",
      "type": "string",
      "required": false,
-     "defaultValue": "Search",
+     "defaultValue": null,
      "description": "Placeholder text for the search input."
     }
    ]
@@ -9130,6 +9209,7 @@
    ],
    "otherProps": [
     "aria-describedby",
+    "aria-label",
     "className",
     "id",
     "onBlur",
@@ -9254,7 +9334,7 @@
      "name": "label",
      "type": "string",
      "required": false,
-     "defaultValue": "Time",
+     "defaultValue": null,
      "description": "Visible field label."
     },
     {
@@ -9462,7 +9542,7 @@
      "name": "availableLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Available",
+     "defaultValue": null,
      "description": "Heading for the available (left) pane."
     },
     {
@@ -9476,7 +9556,7 @@
      "name": "selectedLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Selected",
+     "defaultValue": null,
      "description": "Heading for the selected (right) pane."
     }
    ]
@@ -9519,7 +9599,7 @@
      "name": "emptyMessage",
      "type": "string",
      "required": false,
-     "defaultValue": "No data",
+     "defaultValue": null,
      "description": "Text shown when there are no rows."
     },
     {
@@ -9871,21 +9951,21 @@
      "name": "backLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Back",
+     "defaultValue": null,
      "description": "Label for the back button."
     },
     {
      "name": "completeLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Finish",
+     "defaultValue": null,
      "description": "Label for the final/complete button."
     },
     {
      "name": "nextLabel",
      "type": "string",
      "required": false,
-     "defaultValue": "Next",
+     "defaultValue": null,
      "description": "Label for the next button."
     },
     {
@@ -10036,6 +10116,7 @@
     "NotificationCard",
     "NotificationCenter",
     "NumberInput",
+    "OfficinaProvider",
     "OnboardingTour",
     "OrgChart",
     "PageBody",
@@ -10118,6 +10199,7 @@
     "Window",
     "Wizard",
     "applyMask",
+    "englishMessages",
     "registerCommands",
     "toast",
     "useAsync",
@@ -10300,11 +10382,14 @@
     "NotificationCardProps",
     "NotificationCenterProps",
     "NumberInputProps",
+    "OfficinaMessages",
+    "OfficinaProviderProps",
     "OnboardingTourProps",
     "OrgChartNode",
     "OrgChartProps",
     "PaginationProps",
     "PaperProps",
+    "PartialMessages",
     "PasswordInputProps",
     "PhoneInputProps",
     "PinInputProps",
@@ -11213,6 +11298,17 @@
     "NumberInputProps"
    ]
   },
+  "@officina/ui/officina-provider": {
+   "values": [
+    "OfficinaProvider",
+    "englishMessages"
+   ],
+   "types": [
+    "OfficinaMessages",
+    "OfficinaProviderProps",
+    "PartialMessages"
+   ]
+  },
   "@officina/ui/onboarding-tour": {
    "values": [
     "OnboardingTour"
@@ -11863,9 +11959,9 @@
   }
  },
  "inheritedProps": [
-  "__@hasInstance@15050",
-  "__@iterator@15062",
-  "__@unscopables@15064",
+  "__@hasInstance@15087",
+  "__@iterator@15099",
+  "__@unscopables@15101",
   "_dragX",
   "_dragY",
   "abbr",
@@ -11960,7 +12056,6 @@
   "contentEditable",
   "contextMenu",
   "copyWithin",
-  "culture",
   "custom",
   "dangerouslySetInnerHTML",
   "data-framer-appear-id",
@@ -12795,7 +12890,13 @@
    "title": "Installation",
    "description": "Add @officina/ui to a React app, import its two stylesheets in the right order, and render your first component.",
    "url": "https://officina-ui-docs.vercel.app/docs/installation",
-   "markdown": "## 1. Install\n\n```bash\npnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router\n```\n\n`@officina/ui` ships ESM with bundled TypeScript types. React 18.3 or 19 is a required\npeer dependency, and so are two TanStack libraries. [Peer\ndependencies](https://officina-ui-docs.vercel.app/docs/peer-dependencies) explains why.\n\n### Packages for larger components\n\nComponents with large dependencies have their own packages, so you only download\nand audit what you use:\n\n| Package               | Components                                                     |\n| --------------------- | -------------------------------------------------------------- |\n| `@officina/charts`    | `LineChart`, `BarChart`, `PieChart` and the other charts       |\n| `@officina/data-grid` | `DataTable`, `DataGrid`, filters, saved views, `ExportToolbar` |\n| `@officina/editor`    | `Editor`, `CodeEditor`                                         |\n| `@officina/media`     | `Player`, `ImageLightbox`, `ImageCropper`                      |\n| `@officina/scheduler` | `Scheduler`, `Calendar`                                        |\n\nInstall them at the same version as `@officina/ui`, and upgrade them together:\n\n```bash\npnpm add @officina/data-grid @tanstack/react-table\n```\n\nTheir styles are already part of `@officina/ui/styles.css`.\n\n### Upgrading from 0.3\n\nUntil 0.3 these components were part of `@officina/ui`. This command rewrites the\nimports in a folder and lists the packages to install:\n\n```bash\nnpx @officina/ui@latest src\n```\n\nAdd `--dry` to see which files would change. Run your formatter afterwards.\n\n## 2. Import the stylesheets\n\nComponents carry no hardcoded colors or spacing — they read CSS custom\nproperties. Import both stylesheets once, at your app entry:\n\n```ts\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\n```\n\n`styles.css` is compiled: it holds every rule the components need, and you do\nnot need Tailwind. Load `tokens.css` first and your own overrides last.\n\nThen add the `officina-ui` class to the element that contains your app, usually\n`<body>`:\n\n```html\n<body class=\"officina-ui\"></body>\n```\n\nThe class sets the base font and text color, and resets browser defaults such\nas button borders and heading margins inside that element only. To add Officina\nto an existing page without touching the rest of it, put the class on a smaller\ncontainer. Overlays carry the reset with them.\n\n## 3. Render a component\n\n```tsx\nimport { Button } from '@officina/ui';\n\nexport function Example() {\n  return <Button variant=\"primary\">Get started</Button>;\n}\n```\n\n## Import single components\n\nEvery component also has its own entry point, named after it in kebab-case:\n\n```tsx\nimport { Button } from '@officina/ui/button';\nimport { DatePicker } from '@officina/ui/date-picker';\nimport { useDisclosure } from '@officina/ui/hooks';\n```\n\nPrefer these. The app downloads the same styles either way, but the main\n`@officina/ui` entry loads the whole library in development and makes builds\ndepend on your bundler to remove what you do not use.\n\n## Framework notes\n\n### Next.js (App Router)\n\nThe package is compiled as a single client module — every entry ships a\n`\"use client\"` directive — so you can import it directly from a Server\nComponent without wrapping it yourself.\n\nAdd it to `transpilePackages` so Next compiles the shipped JSX:\n\n```js\n// next.config.mjs\nexport default {\n  // Add the other @officina packages you use.\n  transpilePackages: ['@officina/ui'],\n};\n```\n\nImport the stylesheets in your root layout:\n\n```tsx\n// app/layout.tsx\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\n```\n\n### Vite\n\nNo configuration needed. Import the stylesheets in `main.tsx` before your own\nCSS so your overrides win:\n\n```tsx\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\nimport './index.css';\n```\n\n### Strict content security policies\n\nThe components work without `unsafe-inline`, except `Editor` and `CodeEditor`.\nTiptap and CodeMirror insert `<style>` tags, so a strict `style-src` blocks part\nof the editors' styling.\n\n### Tailwind CSS\n\nTailwind is optional. If your app uses Tailwind v4, import both. The order does\nnot matter:\n\n```css title=\"app/globals.css\"\n@import 'tailwindcss';\n@import '@officina/ui/tokens.css';\n@import '@officina/ui/styles.css';\n```\n\nOfficina's own classes carry an `oui:` prefix, so they cannot clash with yours.\nThey also sit below your utilities, so any class you pass wins:\n\n```tsx\n<Card className=\"p-10\" />\n```\n\nThe same goes for Tailwind Typography: inside a `prose` container, its rules for\nparagraphs, lists and headings also reach into components. Wrap those components\nin `not-prose`:\n\n```tsx\n<article className=\"prose\">\n  <div className=\"not-prose\">\n    <DataTable />\n  </div>\n</article>\n```\n\nDo not use the `oui:` classes in your own code. The stylesheet only contains the\nones the components need, and they can change in any release.\n\nTailwind already resets browser defaults, so you can leave out the\n`officina-ui` class.\n\n### Apps with their own global CSS\n\nOfficina's styles sit in CSS cascade layers, and any CSS outside a layer beats\nthem. A global rule such as `button { background: grey }` therefore changes\nOfficina buttons too. Move broad element rules into a layer to avoid this:\n\n```css\n@layer base {\n  button {\n    background: grey;\n  }\n}\n```\n\nFor a stylesheet you do not control, import it into a layer:\n\n```css\n@import 'bootstrap/dist/css/bootstrap.css' layer(base);\n```\n\n## Next steps\n\n- [Theming](https://officina-ui-docs.vercel.app/docs/theming) — override tokens to match your brand.\n- [Components](https://officina-ui-docs.vercel.app/docs/components/button) — live demos and API tables."
+   "markdown": "## 1. Install\n\n```bash\npnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router\n```\n\n`@officina/ui` ships ESM with bundled TypeScript types. React 18.3 or 19 is a required\npeer dependency, and so are two TanStack libraries. [Peer\ndependencies](https://officina-ui-docs.vercel.app/docs/peer-dependencies) explains why.\n\n### Packages for larger components\n\nComponents with large dependencies have their own packages, so you only download\nand audit what you use:\n\n| Package               | Components                                                     |\n| --------------------- | -------------------------------------------------------------- |\n| `@officina/charts`    | `LineChart`, `BarChart`, `PieChart` and the other charts       |\n| `@officina/data-grid` | `DataTable`, `DataGrid`, filters, saved views, `ExportToolbar` |\n| `@officina/editor`    | `Editor`, `CodeEditor`                                         |\n| `@officina/media`     | `Player`, `ImageLightbox`, `ImageCropper`                      |\n| `@officina/scheduler` | `Scheduler`, `Calendar`                                        |\n\nInstall them at the same version as `@officina/ui`, and upgrade them together:\n\n```bash\npnpm add @officina/data-grid @tanstack/react-table\n```\n\nTheir styles are already part of `@officina/ui/styles.css`.\n\n### Upgrading from 0.3\n\nUntil 0.3 these components were part of `@officina/ui`. This command rewrites the\nimports in a folder and lists the packages to install:\n\n```bash\nnpx @officina/ui@latest src\n```\n\nAdd `--dry` to see which files would change. Run your formatter afterwards.\n\n## 2. Import the stylesheets\n\nComponents carry no hardcoded colors or spacing — they read CSS custom\nproperties. Import both stylesheets once, at your app entry:\n\n```ts\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\n```\n\n`styles.css` is compiled: it holds every rule the components need, and you do\nnot need Tailwind. Load `tokens.css` first and your own overrides last.\n\nThen add the `officina-ui` class to the element that contains your app, usually\n`<body>`:\n\n```html\n<body class=\"officina-ui\"></body>\n```\n\nThe class sets the base font and text color, and resets browser defaults such\nas button borders and heading margins inside that element only. To add Officina\nto an existing page without touching the rest of it, put the class on a smaller\ncontainer. Overlays carry the reset with them.\n\n## 3. Render a component\n\n```tsx\nimport { Button } from '@officina/ui';\n\nexport function Example() {\n  return <Button variant=\"primary\">Get started</Button>;\n}\n```\n\n## Import single components\n\nEvery component also has its own entry point, named after it in kebab-case:\n\n```tsx\nimport { Button } from '@officina/ui/button';\nimport { DatePicker } from '@officina/ui/date-picker';\nimport { useDisclosure } from '@officina/ui/hooks';\n```\n\nPrefer these. The app downloads the same styles either way, but the main\n`@officina/ui` entry loads the whole library in development and makes builds\ndepend on your bundler to remove what you do not use.\n\n## Framework notes\n\n### Next.js (App Router)\n\nThe package is compiled as a single client module — every entry ships a\n`\"use client\"` directive — so you can import it directly from a Server\nComponent without wrapping it yourself.\n\nAdd it to `transpilePackages` so Next compiles the shipped JSX:\n\n```js\n// next.config.mjs\nexport default {\n  // Add the other @officina packages you use.\n  transpilePackages: ['@officina/ui'],\n};\n```\n\nImport the stylesheets in your root layout:\n\n```tsx\n// app/layout.tsx\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\n```\n\n### Vite\n\nNo configuration needed. Import the stylesheets in `main.tsx` before your own\nCSS so your overrides win:\n\n```tsx\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\nimport './index.css';\n```\n\n### Strict content security policies\n\nThe components work without `unsafe-inline`, except `Editor` and `CodeEditor`:\nTiptap and CodeMirror insert `<style>` tags. Pass your policy's nonce to\n[`OfficinaProvider`](https://officina-ui-docs.vercel.app/docs/languages), and they put it on those tags:\n\n```tsx\n<OfficinaProvider nonce={nonce}>\n  <App />\n</OfficinaProvider>\n```\n\n### Tailwind CSS\n\nTailwind is optional. If your app uses Tailwind v4, import both. The order does\nnot matter:\n\n```css title=\"app/globals.css\"\n@import 'tailwindcss';\n@import '@officina/ui/tokens.css';\n@import '@officina/ui/styles.css';\n```\n\nOfficina's own classes carry an `oui:` prefix, so they cannot clash with yours.\nThey also sit below your utilities, so any class you pass wins:\n\n```tsx\n<Card className=\"p-10\" />\n```\n\nThe same goes for Tailwind Typography: inside a `prose` container, its rules for\nparagraphs, lists and headings also reach into components. Wrap those components\nin `not-prose`:\n\n```tsx\n<article className=\"prose\">\n  <div className=\"not-prose\">\n    <DataTable />\n  </div>\n</article>\n```\n\nDo not use the `oui:` classes in your own code. The stylesheet only contains the\nones the components need, and they can change in any release.\n\nTailwind already resets browser defaults, so you can leave out the\n`officina-ui` class.\n\n### Apps with their own global CSS\n\nOfficina's styles sit in CSS cascade layers, and any CSS outside a layer beats\nthem. A global rule such as `button { background: grey }` therefore changes\nOfficina buttons too. Move broad element rules into a layer to avoid this:\n\n```css\n@layer base {\n  button {\n    background: grey;\n  }\n}\n```\n\nFor a stylesheet you do not control, import it into a layer:\n\n```css\n@import 'bootstrap/dist/css/bootstrap.css' layer(base);\n```\n\n## Next steps\n\n- [Theming](https://officina-ui-docs.vercel.app/docs/theming) — override tokens to match your brand.\n- [Components](https://officina-ui-docs.vercel.app/docs/components/button) — live demos and API tables."
+  },
+  "languages": {
+   "title": "Languages",
+   "description": "Translate the text components show by themselves, and set number and date formats, with one OfficinaProvider.",
+   "url": "https://officina-ui-docs.vercel.app/docs/languages",
+   "markdown": "Components show some text by themselves: \"Next page\" on `Pagination`, \"No results\"\nin an empty `DataTable`, \"Close modal\" for screen readers. It is in English until\nyou translate it. Wrap your app in `OfficinaProvider` once:\n\n```tsx\nimport { OfficinaProvider } from '@officina/ui/officina-provider';\nimport { de } from 'date-fns/locale/de';\n\nexport function App() {\n  return (\n    <OfficinaProvider\n      locale=\"de-DE\"\n      dateLocale={de}\n      messages={{\n        common: { cancel: 'Abbrechen', close: 'Schließen', noResults: 'Keine Ergebnisse' },\n        pagination: { label: 'Seiten', previous: 'Vorherige Seite', next: 'Nächste Seite' },\n        carousel: { goTo: (slide) => `Zu Folie ${slide}` },\n      }}\n    >\n      <Routes />\n    </OfficinaProvider>\n  );\n}\n```\n\nIt covers every package: `@officina/data-grid`, `@officina/editor` and the others\nread the same provider.\n\n| Prop         | What it sets                                                                                              |\n| ------------ | --------------------------------------------------------------------------------------------------------- |\n| `messages`   | Translations of the built-in text, by group. What you leave out stays in English.                         |\n| `locale`     | Language tag for numbers, currencies and times, such as `de-DE`. Defaults to the user's.                  |\n| `dateLocale` | [date-fns locale](https://date-fns.org/docs/I18n) for date pickers and calendars. Defaults to US English. |\n| `nonce`      | Nonce for the `<style>` tags of `Editor` and `CodeEditor`, for a strict content security policy.          |\n\n## What to translate\n\n`englishMessages` holds every piece of text, by group, with its English value.\nCopy it as the starting point of a translation:\n\n```ts\nimport { englishMessages } from '@officina/ui/officina-provider';\n```\n\nText with a value in it, such as \"Go to slide 3\", is a function, so you can put\nthe value where your language needs it. A prop on a component still wins over\nthe provider: `<Spinner label=\"Saving\" />` says \"Saving\" in any language.\n\n## Nested providers\n\nA provider inside another changes only what it sets. Use one to give part of a\npage another language, or to change a single label:\n\n```tsx\n<OfficinaProvider messages={{ dataTable: { empty: 'Noch keine Rechnungen' } }}>\n  <DataTable columns={columns} data={invoices} />\n</OfficinaProvider>\n```\n\n## Right-to-left languages\n\nSet `dir=\"rtl\"` on `<html>` for Arabic, Hebrew and other right-to-left languages.\nSee [Theming](https://officina-ui-docs.vercel.app/docs/theming#right-to-left-languages)."
   },
   "peer-dependencies": {
    "title": "Peer dependencies",
@@ -12807,7 +12908,7 @@
    "title": "Theming",
    "description": "Officina UI is driven by CSS custom properties — override a few tokens to rebrand the entire system.",
    "url": "https://officina-ui-docs.vercel.app/docs/theming",
-   "markdown": "Every Officina component reads its colors, radii, and motion from CSS custom\nproperties defined in `tokens.css`, so theming is a matter of overriding\nvariables. The exceptions are the default swatches in `ColorPicker` and the\ncolors in `Confetti`.\n\n## Override tokens\n\nSet the variables you want to change on `:root` (or any scope) after importing\nthe defaults:\n\n```css\n:root {\n  --color-accent: #6d28d9;\n  --color-accent-hover: #7c3aed;\n  --radius-lg: 0.75rem;\n}\n```\n\n## Common token groups\n\n| Group  | Examples                                                                 |\n| ------ | ------------------------------------------------------------------------ |\n| Color  | `--color-bg-base`, `--color-fg-base`, `--color-accent`, `--color-danger` |\n| Border | `--color-border`, `--color-border-strong`, `--color-border-input`        |\n| Radius | `--radius-sm`, `--radius-md`, `--radius-lg`                              |\n| Motion | `--motion-fast`, `--ease-standard`                                       |\n\n## Dark mode\n\n`tokens.css` includes a light and a dark set of values. Light is the default.\nTurn on dark with either of these on the `<html>` element:\n\n```html\n<html data-theme=\"dark\"></html>\n<html class=\"dark\"></html>\n```\n\nOfficina does not read the operating system's preference by itself. To follow\nit, set the attribute from your app:\n\n```ts\nconst dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\ndocument.documentElement.dataset.theme = dark ? 'dark' : 'light';\n```\n\n## More contrast\n\nFor people who need stronger contrast, set `data-contrast=\"more\"` on `<html>`.\nText then meets WCAG AAA (7:1) and borders get darker, in the light and the dark\ntheme. To follow the operating system's setting:\n\n```ts\nconst more = window.matchMedia('(prefers-contrast: more)').matches;\ndocument.documentElement.dataset.contrast = more ? 'more' : 'normal';\n```\n\n## Compact density\n\nFor dense screens, such as back offices, set `data-density=\"compact\"` on `<html>`\nor a container. Buttons, inputs and textareas become one size smaller.\n\n## Design tokens for other tools\n\nThe tokens ship as [Design Tokens Format](https://www.designtokens.org/) 2025.10\nfiles, which Figma variables, Tokens Studio and Style Dictionary can import:\n\n| File                                                 | Contents                                |\n| ---------------------------------------------------- | --------------------------------------- |\n| `@officina/ui/tokens/officina.tokens.json`           | Every token, light theme                |\n| `@officina/ui/tokens/dark.tokens.json`               | What the dark theme changes             |\n| `@officina/ui/tokens/high-contrast.tokens.json`      | What more contrast changes, light theme |\n| `@officina/ui/tokens/high-contrast-dark.tokens.json` | What more contrast changes, dark theme  |\n\nIn TypeScript, `@officina/ui/tokens` gives each token as a CSS variable\nreference, and its value in each theme for places that cannot read CSS\nvariables, such as a canvas:\n\n```ts\nimport { tokens, tokenValues } from '@officina/ui/tokens';\n\nelement.style.color = tokens['color-accent']; // 'var(--color-accent)'\ncontext.fillStyle = tokenValues.dark['color-accent'];\n```"
+   "markdown": "Every Officina component reads its colors, radii, and motion from CSS custom\nproperties defined in `tokens.css`, so theming is a matter of overriding\nvariables. The exceptions are the default swatches in `ColorPicker` and the\ncolors in `Confetti`.\n\n## Override tokens\n\nSet the variables you want to change on `:root` (or any scope) after importing\nthe defaults:\n\n```css\n:root {\n  --color-accent: #6d28d9;\n  --color-accent-hover: #7c3aed;\n  --radius-lg: 0.75rem;\n}\n```\n\n## Common token groups\n\n| Group  | Examples                                                                 |\n| ------ | ------------------------------------------------------------------------ |\n| Color  | `--color-bg-base`, `--color-fg-base`, `--color-accent`, `--color-danger` |\n| Border | `--color-border`, `--color-border-strong`, `--color-border-input`        |\n| Radius | `--radius-sm`, `--radius-md`, `--radius-lg`                              |\n| Motion | `--motion-fast`, `--ease-standard`                                       |\n\n## Dark mode\n\n`tokens.css` includes a light and a dark set of values. Light is the default.\nTurn on dark with either of these on the `<html>` element:\n\n```html\n<html data-theme=\"dark\"></html>\n<html class=\"dark\"></html>\n```\n\nOfficina does not read the operating system's preference by itself. To follow\nit, set the attribute from your app:\n\n```ts\nconst dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\ndocument.documentElement.dataset.theme = dark ? 'dark' : 'light';\n```\n\n## More contrast\n\nFor people who need stronger contrast, set `data-contrast=\"more\"` on `<html>`.\nText then meets WCAG AAA (7:1) and borders get darker, in the light and the dark\ntheme. To follow the operating system's setting:\n\n```ts\nconst more = window.matchMedia('(prefers-contrast: more)').matches;\ndocument.documentElement.dataset.contrast = more ? 'more' : 'normal';\n```\n\n## Compact density\n\nFor dense screens, such as back offices, set `data-density=\"compact\"` on `<html>`\nor a container. Buttons, inputs and textareas become one size smaller.\n\n## Design tokens for other tools\n\nThe tokens ship as [Design Tokens Format](https://www.designtokens.org/) 2025.10\nfiles, which Figma variables, Tokens Studio and Style Dictionary can import:\n\n| File                                                 | Contents                                |\n| ---------------------------------------------------- | --------------------------------------- |\n| `@officina/ui/tokens/officina.tokens.json`           | Every token, light theme                |\n| `@officina/ui/tokens/dark.tokens.json`               | What the dark theme changes             |\n| `@officina/ui/tokens/high-contrast.tokens.json`      | What more contrast changes, light theme |\n| `@officina/ui/tokens/high-contrast-dark.tokens.json` | What more contrast changes, dark theme  |\n\nIn TypeScript, `@officina/ui/tokens` gives each token as a CSS variable\nreference, and its value in each theme for places that cannot read CSS\nvariables, such as a canvas:\n\n```ts\nimport { tokens, tokenValues } from '@officina/ui/tokens';\n\nelement.style.color = tokens['color-accent']; // 'var(--color-accent)'\ncontext.fillStyle = tokenValues.dark['color-accent'];\n```\n## Right-to-left languages\n\nComponents follow the reading direction. Set `dir=\"rtl\"` on the `<html>` element,\nor on any container, for languages such as Arabic and Hebrew:\n\n```html\n<html dir=\"rtl\" lang=\"ar\"></html>\n```\n\nSpacing, borders, rounded corners, text alignment and positions flip, and\nchevrons and arrows point the other way. In your own styles, use the same\ndirection-aware properties: `margin-inline-start` instead of `margin-left`, or\n`ms-2` instead of `ml-2` in Tailwind."
   },
   "components/accordion": {
    "title": "Accordion",
@@ -12981,7 +13082,7 @@
    "title": "Calendar",
    "description": "Full month/week/day event calendar built on react-big-calendar, for scheduling UIs.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/calendar",
-   "markdown": "`Calendar` renders events on a month, week, day, or agenda grid. It wraps\n`react-big-calendar`, so most of its props (views, accessors, selection\nhandlers) pass straight through. Reach for it when you need a full scheduling\nsurface rather than a single date picker — bookings, shift planning, content\ncalendars.\n\nPass `events` as plain objects, plus `startAccessor`/`endAccessor` telling the\ncalendar which fields hold the start and end `Date`. Enable `selectable` to let\nusers drag across empty slots and create new events via `onSelectSlot`.\n\n## Example\n\n```tsx\nimport { Calendar } from '@officina/scheduler';\nimport { useState } from 'react';\n\nfunction TeamCalendar() {\n  const [events, setEvents] = useState([\n    { title: 'Standup', start: new Date(2026, 5, 16, 9), end: new Date(2026, 5, 16, 10) },\n  ]);\n  return (\n    <Calendar\n      events={events}\n      startAccessor=\"start\"\n      endAccessor=\"end\"\n      selectable\n      onSelectSlot={(slot) => {\n        const title = window.prompt('Event title');\n        if (title) setEvents((prev) => [...prev, { title, start: slot.start, end: slot.end }]);\n      }}\n    />\n  );\n}\n```"
+   "markdown": "`Calendar` renders events on a month, week, day, or agenda grid. It wraps\n`react-big-calendar`, so most of its props (views, accessors, selection\nhandlers) pass straight through. Reach for it when you need a full scheduling\nsurface rather than a single date picker — bookings, shift planning, content\ncalendars.\n\nPass `events` as plain objects, plus `startAccessor`/`endAccessor` telling the\ncalendar which fields hold the start and end `Date`. Enable `selectable` to let\nusers drag across empty slots and create new events via `onSelectSlot`.\n\n## Example\n\n```tsx\nimport { Calendar } from '@officina/scheduler';\nimport { useState } from 'react';\n\nfunction TeamCalendar() {\n  const [events, setEvents] = useState([\n    { title: 'Standup', start: new Date(2026, 5, 16, 9), end: new Date(2026, 5, 16, 10) },\n  ]);\n  return (\n    <Calendar\n      events={events}\n      startAccessor=\"start\"\n      endAccessor=\"end\"\n      selectable\n      onSelectSlot={(slot) => {\n        const title = window.prompt('Event title');\n        if (title) setEvents((prev) => [...prev, { title, start: slot.start, end: slot.end }]);\n      }}\n    />\n  );\n}\n```\n\n## Other languages\n\nPass a [date-fns locale](https://date-fns.org/docs/I18n) for dates, weekdays and\nthe first day of the week, and `messages` for the toolbar labels:\n\n```tsx\nimport { Calendar } from '@officina/scheduler';\nimport { de } from 'date-fns/locale/de';\n\n<Calendar\n  events={events}\n  locale={de}\n  messages={{ today: 'Heute', previous: 'Zurück', next: 'Weiter' }}\n/>;\n```"
   },
   "components/candlestickchart": {
    "title": "CandlestickChart",
@@ -13143,7 +13244,7 @@
    "title": "DatePicker",
    "description": "Field that opens a calendar popover to pick a single date or a date range.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/datepicker",
-   "markdown": "`DatePicker` is a field that opens a calendar popover (built on\nreact-day-picker) for choosing a date. It is controlled, and the `mode` prop\nswitches behavior: in the default `'single'` mode `value` is a `Date | undefined`\nand `onChange` returns the selected date; in `'range'` mode `value` is a\n`DateRange` (`{ from, to }`). Add a `label` and `placeholder` for the field.\n\n## Example\n\n```tsx\nimport { DatePicker } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction DueDate() {\n  const [date, setDate] = useState<Date | undefined>();\n  return <DatePicker label=\"Due date\" value={date} onChange={setDate} placeholder=\"Pick a date\" />;\n}\n```"
+   "markdown": "`DatePicker` is a field that opens a calendar popover (built on\nreact-day-picker) for choosing a date. It is controlled, and the `mode` prop\nswitches behavior: in the default `'single'` mode `value` is a `Date | undefined`\nand `onChange` returns the selected date; in `'range'` mode `value` is a\n`DateRange` (`{ from, to }`). Add a `label` and `placeholder` for the field.\n\n## Example\n\n```tsx\nimport { DatePicker } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction DueDate() {\n  const [date, setDate] = useState<Date | undefined>();\n  return <DatePicker label=\"Due date\" value={date} onChange={setDate} placeholder=\"Pick a date\" />;\n}\n```\n\n## Other languages\n\nPass a [date-fns locale](https://date-fns.org/docs/I18n) to show the date and the\ncalendar in another language. It also sets the first day of the week.\n\n```tsx\nimport { DatePicker } from '@officina/ui/date-picker';\nimport { de } from 'date-fns/locale/de';\n\n<DatePicker value={date} onChange={setDate} locale={de} />;\n```"
   },
   "components/daterangefilter": {
    "title": "DateRangeFilter",
@@ -13545,7 +13646,7 @@
    "title": "MultiViewCalendar",
    "description": "Inline calendar showing multiple months side by side for single-date or range selection.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/multiviewcalendar",
-   "markdown": "`MultiViewCalendar` renders several months side by side directly in the page —\nunlike [`DatePicker`](https://officina-ui-docs.vercel.app/docs/components/datepicker), there is no popover. Reach\nfor it in range dashboards, booking flows, and availability views. It is\ncontrolled, and `mode` switches between `'single'` (`value` is a `Date`) and\n`'range'` (`value` is a `DateRange`); set `months` for how many months to show\n(defaults to `2`).\n\n## Example\n\n```tsx\nimport { MultiViewCalendar } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction AvailabilityCalendar() {\n  const [date, setDate] = useState<Date | undefined>(new Date());\n  return <MultiViewCalendar months={2} value={date} onChange={setDate} />;\n}\n```"
+   "markdown": "`MultiViewCalendar` renders several months side by side directly in the page —\nunlike [`DatePicker`](https://officina-ui-docs.vercel.app/docs/components/datepicker), there is no popover. Reach\nfor it in range dashboards, booking flows, and availability views. It is\ncontrolled, and `mode` switches between `'single'` (`value` is a `Date`) and\n`'range'` (`value` is a `DateRange`); set `months` for how many months to show\n(defaults to `2`).\n\n## Example\n\n```tsx\nimport { MultiViewCalendar } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction AvailabilityCalendar() {\n  const [date, setDate] = useState<Date | undefined>(new Date());\n  return <MultiViewCalendar months={2} value={date} onChange={setDate} />;\n}\n```\n\n## Other languages\n\nPass a [date-fns locale](https://date-fns.org/docs/I18n) for month names, weekdays\nand the first day of the week:\n\n```tsx\nimport { MultiViewCalendar } from '@officina/ui/date-picker';\nimport { fr } from 'date-fns/locale/fr';\n\n<MultiViewCalendar value={date} onChange={setDate} locale={fr} />;\n```"
   },
   "components/navigationmenu": {
    "title": "NavigationMenu",
@@ -13767,7 +13868,7 @@
    "title": "Scheduler",
    "description": "'Full event scheduler: day/week/month/agenda views, drag to move, drag edges'",
    "url": "https://officina-ui-docs.vercel.app/docs/components/scheduler",
-   "markdown": "`Scheduler` is a full calendar with day, week, month, and agenda views. Users can\ndrag events to move them and drag their edges to resize, while clicking an empty\nslot fires `onSlotSelect` for quick creation. State is controlled: pass `events`\nand an `onEventsChange` handler that persists edits. Set `defaultView`, restrict\nthe available `views`, supply `resources` for lane-based scheduling, or set\n`readOnly` to disable editing.\n\n## Example\n\n```tsx\nimport { Scheduler } from '@officina/scheduler';\nimport { useState } from 'react';\n\nfunction Calendar() {\n  const [events, setEvents] = useState([\n    { id: 'evt-1', title: 'Design review', start: new Date(), end: new Date() },\n  ]);\n  return (\n    <Scheduler\n      events={events}\n      onEventsChange={setEvents}\n      defaultView=\"week\"\n      onSlotSelect={({ start, end }) =>\n        setEvents((prev) => [...prev, { id: `evt-${Date.now()}`, title: 'New event', start, end }])\n      }\n    />\n  );\n}\n```"
+   "markdown": "`Scheduler` is a full calendar with day, week, month, and agenda views. Users can\ndrag events to move them and drag their edges to resize, while clicking an empty\nslot fires `onSlotSelect` for quick creation. State is controlled: pass `events`\nand an `onEventsChange` handler that persists edits. Set `defaultView`, restrict\nthe available `views`, supply `resources` for lane-based scheduling, or set\n`readOnly` to disable editing.\n\n## Example\n\n```tsx\nimport { Scheduler } from '@officina/scheduler';\nimport { useState } from 'react';\n\nfunction Calendar() {\n  const [events, setEvents] = useState([\n    { id: 'evt-1', title: 'Design review', start: new Date(), end: new Date() },\n  ]);\n  return (\n    <Scheduler\n      events={events}\n      onEventsChange={setEvents}\n      defaultView=\"week\"\n      onSlotSelect={({ start, end }) =>\n        setEvents((prev) => [...prev, { id: `evt-${Date.now()}`, title: 'New event', start, end }])\n      }\n    />\n  );\n}\n```\n\n## Other languages\n\nPass a [date-fns locale](https://date-fns.org/docs/I18n) for dates, weekdays and\nthe first day of the week, and `messages` for the toolbar and view labels:\n\n```tsx\nimport { Scheduler } from '@officina/scheduler';\nimport { de } from 'date-fns/locale/de';\n\n<Scheduler\n  events={events}\n  onEventsChange={setEvents}\n  locale={de}\n  messages={{ today: 'Heute', week: 'Woche', month: 'Monat' }}\n/>;\n```"
   },
   "components/scrollbar": {
    "title": "Scrollbar",

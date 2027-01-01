@@ -1,6 +1,7 @@
 import type { Locale } from 'date-fns';
 
-import { useOfficina } from '@lib/i18n/context';
+import { useMessages, useOfficina } from '@lib/i18n/context';
+import { datePickerText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { format } from 'date-fns';
 import { Calendar } from 'lucide-react';
@@ -52,6 +53,7 @@ export function DateRangePicker({
   inline = false,
 }: DateRangePickerProps) {
   const { dateLocale } = useOfficina();
+  const t = useMessages('datePicker', datePickerText);
   const locale = localeProp ?? dateLocale;
   const [open, setOpen] = useState(false);
   const disabled = [
@@ -108,7 +110,9 @@ export function DateRangePicker({
           className={cn('oui:w-full oui:justify-start oui:font-normal', className)}
         >
           <Calendar className="oui:size-4" />
-          <span className="oui:truncate">{formatRange(value, placeholder, locale)}</span>
+          <span className="oui:truncate">
+            {formatRange(value, placeholder ?? t.rangePlaceholder, locale)}
+          </span>
         </Button>
       }
       className="oui:w-[min(720px,96vw)] oui:p-0"

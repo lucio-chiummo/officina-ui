@@ -1,7 +1,7 @@
 [
-  "__@hasInstance@15050",
-  "__@iterator@15062",
-  "__@unscopables@15064",
+  "__@hasInstance@15087",
+  "__@iterator@15099",
+  "__@unscopables@15101",
   "_dragX",
   "_dragY",
   "abbr",
@@ -96,7 +96,6 @@
   "contentEditable",
   "contextMenu",
   "copyWithin",
-  "culture",
   "custom",
   "dangerouslySetInnerHTML",
   "data-framer-appear-id",

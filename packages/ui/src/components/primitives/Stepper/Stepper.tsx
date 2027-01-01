@@ -1,5 +1,6 @@
 import { cn } from '@lib/utils/cn';
 import { Check } from 'lucide-react';
+import { useId } from 'react';
 
 type Step = { id: string; label: string; description?: string };
 
@@ -23,6 +24,9 @@ export function Stepper({
   orientation = 'horizontal',
   className,
 }: StepperProps) {
+  const id = useId();
+  /** Each step button is named by its label, which a done step's check icon does not give it. */
+  const labelId = (index: number) => `${id}-step-${String(index)}`;
   const vertical = orientation === 'vertical';
 
   if (vertical) {
@@ -42,6 +46,7 @@ export function Stepper({
                 disabled={!clickable}
                 onClick={() => onStepClick?.(i)}
                 aria-current={state === 'active' ? 'step' : undefined}
+                aria-labelledby={labelId(i)}
                 className={cn(
                   'oui:absolute oui:-start-7 oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:border oui:text-xs oui:font-medium oui:ring-4 oui:ring-[var(--color-bg-base)] oui:transition-colors oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
                   state === 'done' &&
@@ -57,6 +62,7 @@ export function Stepper({
               </button>
               <div className="oui:min-h-8 oui:ps-3">
                 <span
+                  id={labelId(i)}
                   className={cn(
                     'oui:text-sm oui:font-medium',
                     state === 'todo'
@@ -91,6 +97,7 @@ export function Stepper({
               disabled={!clickable}
               onClick={() => onStepClick?.(i)}
               aria-current={state === 'active' ? 'step' : undefined}
+              aria-labelledby={labelId(i)}
               className={cn(
                 'oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:border oui:text-xs oui:font-medium oui:transition-colors oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
                 state === 'done' &&
@@ -106,6 +113,7 @@ export function Stepper({
             </button>
             <div className="oui:flex oui:flex-col">
               <span
+                id={labelId(i)}
                 className={cn(
                   'oui:text-sm oui:font-medium',
                   state === 'todo'

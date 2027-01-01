@@ -231,6 +231,9 @@ export function ScrollSpyDemo() {
       <ScrollSpy items={items} containerId="scrollspy-demo-viewport" />
       <div
         id="scrollspy-demo-viewport"
+        tabIndex={0}
+        role="region"
+        aria-label="Sections"
         className="border-fd-border text-fd-muted-foreground h-40 space-y-16 overflow-y-auto rounded-md border p-3 text-sm"
       >
         <p id="scrollspy-atoms">Primitive Basics — buttons, inputs, badges.</p>

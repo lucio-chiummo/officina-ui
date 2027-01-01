@@ -464,7 +464,9 @@ export function EditorDemo() {
 
 export function PhoneInputDemo() {
   const [value, setValue] = useState('');
-  return <PhoneInput value={value} onChange={setValue} defaultCountry="us" />;
+  return (
+    <PhoneInput value={value} onChange={setValue} defaultCountry="us" aria-label="Phone number" />
+  );
 }
 
 const sampleImage =
