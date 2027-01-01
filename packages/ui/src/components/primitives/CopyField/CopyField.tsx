@@ -6,6 +6,7 @@ import { Check, Copy } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 
 import { IconButton } from '../Button';
+import { toast } from '../Toast';
 
 export type CopyFieldProps = {
   /** The exact string written to the clipboard. */
@@ -85,7 +86,11 @@ export function CopyField({
           }
           aria-label={copied ? copiedLabel : copyLabel}
           tooltip={copied ? copiedLabel : copyLabel}
-          onClick={() => void copy(value)}
+          onClick={() => {
+            void copy(value).then((ok) => {
+              if (!ok) toast.error(t.copyFailed);
+            });
+          }}
           icon={copied ? <Check className="oui:text-[var(--color-success-fg)]" /> : <Copy />}
         />
       </div>

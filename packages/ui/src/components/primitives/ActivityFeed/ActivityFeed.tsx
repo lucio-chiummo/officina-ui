@@ -22,7 +22,12 @@ export interface ActivityFeedProps {
 export function ActivityFeed({ items, empty = null, className }: ActivityFeedProps) {
   if (items.length === 0)
     return (
-      <div className="oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:p-4 oui:text-sm oui:text-[var(--color-fg-muted)]">
+      <div
+        className={cn(
+          'oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:p-4 oui:text-sm oui:text-[var(--color-fg-muted)]',
+          className,
+        )}
+      >
         {empty}
       </div>
     );

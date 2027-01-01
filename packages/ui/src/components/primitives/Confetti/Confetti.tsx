@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 export interface ConfettiProps {
-  /** Fire the confetti burst when true. */
+  /** Fire the confetti burst when true. Nothing falls for people who ask for less motion. */
   run?: boolean;
   /** Number of confetti pieces. */
   pieces?: number;
@@ -15,9 +15,10 @@ export function Confetti({ run = true, pieces = 80, height = 240 }: ConfettiProp
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !run) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const context = canvas.getContext('2d');
     if (!context) return;
-    const width = canvas.offsetWidth;
+    const width = Math.max(1, canvas.offsetWidth);
     canvas.width = width;
     canvas.height = height;
     const flakes = Array.from({ length: pieces }, (_, index) => ({
@@ -41,7 +42,9 @@ export function Confetti({ run = true, pieces = 80, height = 240 }: ConfettiProp
         );
       });
       frame += 1;
+      // The burst ends with an empty canvas, not with pieces hanging in the air.
       if (frame < 180) raf = requestAnimationFrame(draw);
+      else context.clearRect(0, 0, width, height);
     }
     draw();
     return () => cancelAnimationFrame(raf);

@@ -11,6 +11,11 @@ duplicates the content so the strip never shows a gap as it wraps. Control the
 pace with `speedSeconds` (seconds for one full pass; higher is slower). Use it
 for logo walls, testimonial tickers, and announcement strips.
 
+It stops while the pointer is on it or a link in it has focus, and stands still for
+people who ask their system for less motion. Movement that goes on for more than five
+seconds also needs a control that stops it (WCAG 2.2.2): put a pause button next to the
+strip and pass its state to `paused`. Screen readers and the Tab key meet the content once.
+
 ## Example
 
 <Demo>

@@ -12,6 +12,8 @@ export const commonText = {
   close: 'Close',
   copied: 'Copied',
   copy: 'Copy',
+  /** The browser did not allow it. */
+  copyFailed: 'Could not copy',
   customColor: 'Custom color',
   collapse: 'Collapse',
   dismiss: 'Dismiss',
@@ -244,7 +246,13 @@ export const datePickerText = { placeholder: 'Select a date', rangePlaceholder: 
 
 export const dateTimeRangeText = { start: 'Start time', end: 'End time' };
 
-export const diffViewerText = { before: 'Before', after: 'After' };
+export const diffViewerText = {
+  before: 'Before',
+  after: 'After',
+  /** Read before a line that only one side has. */
+  removed: 'Removed',
+  added: 'Added',
+};
 
 export const editorText = {
   label: 'Rich text editor',
@@ -357,6 +365,9 @@ export const imageCropperText = {
 
 export const imagePreviewText = { remove: 'Remove image' };
 
+/** In place of an object that contains itself. */
+export const jsonViewerText = { circular: 'Circular reference' };
+
 export const mapText = { label: 'Map' };
 
 export const mentionInputText = { empty: 'No matches', label: 'Mentions' };
@@ -391,7 +402,11 @@ export const numberInputText = { increment: 'Increment', decrement: 'Decrement' 
 
 export const paginationText = { label: 'Pagination', previous: 'Previous page', next: 'Next page' };
 
-export const passwordInputText = { show: 'Show password', hide: 'Hide password' };
+export const passwordInputText = {
+  show: 'Show password',
+  hide: 'Hide password',
+  strength: 'Password strength',
+};
 
 export const phoneInputText = { country: 'Country' };
 
@@ -521,6 +536,7 @@ export const en = {
   gauge: gaugeText,
   imageCropper: imageCropperText,
   imagePreview: imagePreviewText,
+  jsonViewer: jsonViewerText,
   map: mapText,
   mentionInput: mentionInputText,
   modal: modalText,

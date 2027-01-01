@@ -2219,7 +2219,7 @@
         "type": "boolean",
         "required": false,
         "defaultValue": "true",
-        "description": "Fire the confetti burst when true."
+        "description": "Fire the confetti burst when true. Nothing falls for people who ask for less motion."
       }
     ]
   },
@@ -3103,14 +3103,14 @@
         "type": "string",
         "required": true,
         "defaultValue": null,
-        "description": ""
+        "description": "The text after the change."
       },
       {
         "name": "oldValue",
         "type": "string",
         "required": true,
         "defaultValue": null,
-        "description": ""
+        "description": "The text before the change."
       }
     ]
   },
@@ -5222,11 +5222,32 @@
     "description": "",
     "props": [
       {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "defaultValue": null,
+        "description": "The items that scroll past."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Extra classes for the strip."
+      },
+      {
+        "name": "paused",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Stop the movement, for example from a pause button next to the strip."
+      },
+      {
         "name": "speedSeconds",
         "type": "number",
         "required": false,
         "defaultValue": "24",
-        "description": ""
+        "description": "Seconds for one full pass. Higher is slower. Defaults to 24."
       }
     ]
   },
@@ -5322,14 +5343,14 @@
         "type": "number",
         "required": false,
         "defaultValue": "3",
-        "description": ""
+        "description": "Number of columns. Defaults to 3."
       },
       {
         "name": "gap",
         "type": "number",
         "required": false,
         "defaultValue": "12",
-        "description": ""
+        "description": "Space between columns and between items, in pixels. Defaults to 12."
       }
     ]
   },

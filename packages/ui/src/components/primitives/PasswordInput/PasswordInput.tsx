@@ -75,6 +75,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             size="sm"
             variant={score > 70 ? 'success' : score > 40 ? 'warning' : 'danger'}
             showValue
+            ariaLabel={t.strength}
           />
         ) : null}
       </div>

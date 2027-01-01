@@ -34,6 +34,7 @@ export function Breadcrumb({
             {item.href ? (
               <a
                 href={item.href}
+                aria-current={index === items.length - 1 ? 'page' : undefined}
                 className={cn(
                   'oui:hover:text-[var(--color-fg-base)]',
                   index === items.length - 1 && 'oui:font-medium oui:text-[var(--color-fg-base)]',

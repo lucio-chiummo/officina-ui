@@ -28,12 +28,14 @@ export function Map({ markers = [], height = 320, className }: MapProps) {
         className,
       )}
       style={{ height }}
-      role="img"
+      // A list, so that screen readers get the names of the markers.
+      role={markers.length > 0 ? 'list' : 'img'}
       aria-label={t.label}
     >
       {markers.map((marker) => (
         <span
           key={marker.id}
+          role="listitem"
           className="oui:absolute oui:flex oui:-translate-x-1/2 oui:-translate-y-full oui:items-center oui:gap-1 oui:rounded-full oui:bg-[var(--color-accent)] oui:px-2 oui:py-1 oui:text-xs oui:font-medium oui:text-[var(--color-accent-contrast)] oui:shadow-[var(--shadow-md)]"
           style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
         >

@@ -8,7 +8,9 @@ import { DiffViewerDemo } from '@/components/demos/data-display-demo';
 
 `DiffViewer` compares `oldValue` and `newValue` line by line and renders them in
 two columns — "Before" and "After" — highlighting removed lines in red and added
-lines in green. Use it to show config changes, edit history, or revision
+lines in green. Lines that both texts share stay next to each other, also when lines
+are added or removed above them. Each changed line has a − or + sign, and screen
+readers read "Removed" or "Added" before it. Use it to show config changes, edit history, or revision
 previews.
 
 ## Example

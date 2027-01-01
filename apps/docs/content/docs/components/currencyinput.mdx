@@ -1,6 +1,6 @@
 ---
 title: CurrencyInput
-description: NumberInput preset for money — shows the locale currency symbol and fixes 2-decimal precision.
+description: NumberInput preset for money — shows the currency symbol and keeps the decimals that the currency has.
 status: stable
 ---
 
@@ -8,8 +8,8 @@ import { CurrencyInputDemo } from '@/components/demos/inputs-demo';
 
 `CurrencyInput` is a `NumberInput` preset for monetary amounts. Give it a
 `currency` (ISO 4217 code like `"USD"`) and it derives the symbol with
-`Intl.NumberFormat`, displays it as a prefix, and locks precision to 2 decimals
-with a `0.01` step. The controlled `value` is the amount in major units (or
+`Intl.NumberFormat`, displays it as a prefix, and sets the decimals and the step that
+the currency has: two for US dollars, none for Japanese yen, three for Kuwaiti dinars. The controlled `value` is the amount in major units (or
 `null` when empty); pass `locale` to format the symbol for a specific region.
 
 ## Example
