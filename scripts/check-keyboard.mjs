@@ -587,6 +587,127 @@ const SCENARIOS = {
 
   spotlight: dialogScenario('Open search overlay'),
 
+  speeddial: async (page) => {
+    const trigger = preview(page).getByRole('button', { name: 'Open actions' });
+    await trigger.focus();
+    await page.keyboard.press('Shift+Tab');
+    assert.notEqual((await focused(page)).role, 'menuitem', 'hidden actions are no tab stops');
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () => assert.equal((await focused(page)).name, 'Create'));
+    await page.keyboard.press('ArrowDown');
+    assert.equal((await focused(page)).name, 'Settings', 'ArrowDown moves');
+    await page.keyboard.press('Escape');
+    assert.equal((await focused(page)).name, 'Open actions', 'Escape gives focus back');
+  },
+
+  window: async (page) => {
+    await preview(page).getByRole('button', { name: 'Open window' }).focus();
+    await page.keyboard.press('Enter');
+    const frame = page.getByRole('dialog');
+    await eventually(async () => assert.equal((await focused(page)).role, 'dialog'));
+    const before = await frame.boundingBox();
+    await frame.getByRole('button', { name: 'Move window with the arrow keys' }).focus();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Shift+ArrowDown');
+    await frame.getByRole('button', { name: 'Resize window with the arrow keys' }).focus();
+    await page.keyboard.press('Shift+ArrowRight');
+    await eventually(async () => {
+      const after = await frame.boundingBox();
+      assert.equal(after.x, before.x + 10, 'moves right');
+      assert.equal(after.y, before.y + 50, 'moves down');
+      assert.equal(after.width, before.width + 50, 'gets wider');
+    });
+    await page.keyboard.press('Escape');
+    await eventually(async () => assert.equal((await focused(page)).name, 'Open window'));
+  },
+
+  kanbanboard: async (page) => {
+    const board = preview(page);
+    const handle = board.getByRole('button', { name: /Polish primitive lab/ });
+    const said = (text) =>
+      eventually(async () =>
+        assert.ok(
+          (await page.locator('[id^="DndLiveRegion"]').allTextContents()).includes(text),
+          text,
+        ),
+      );
+    await handle.focus();
+    await page.keyboard.press('Enter');
+    await said('Picked up from Todo.');
+    await page.keyboard.press('ArrowRight');
+    await said('Over Done.');
+    await page.keyboard.press('Enter');
+    await said('Dropped in Done.');
+    await eventually(async () => {
+      const column = board.locator('h3', { hasText: 'Done' }).locator('..');
+      assert.equal(await column.getByRole('button', { name: /Polish/ }).count(), 1, 'it moved');
+    });
+    await eventually(async () =>
+      assert.match(
+        (await page.evaluate(() => document.activeElement.parentElement.textContent)) ?? '',
+        /Polish/,
+      ),
+    );
+  },
+
+  sortablelist: async (page) => {
+    const rows = preview(page).getByRole('button', { name: /Drag to reorder/ });
+    await rows.first().focus();
+    await page.keyboard.press('Space');
+    // The list measures its items after it picks one up.
+    await page.waitForTimeout(100);
+    await page.keyboard.press('ArrowDown');
+    await eventually(async () =>
+      assert.ok(
+        (await page.locator('[id^="DndLiveRegion"]').allTextContents()).includes(
+          'Moved to position 2 of 3.',
+        ),
+      ),
+    );
+    await page.keyboard.press('Space');
+    await eventually(async () =>
+      assert.match((await rows.nth(1).locator('..').textContent()) ?? '', /Inbox/, 'it moved'),
+    );
+  },
+
+  signaturepad: async (page) => {
+    await preview(page).getByRole('textbox', { name: 'Or type your name' }).focus();
+    await page.keyboard.type('Ada');
+    await eventually(async () =>
+      assert.equal(await preview(page).getByRole('img', { name: 'Signature: Ada' }).count(), 1),
+    );
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.equal(await preview(page).getByRole('textbox').inputValue(), '', 'clears'),
+    );
+  },
+
+  onboardingtour: async (page) => {
+    await preview(page).getByRole('button', { name: 'Show me around' }).focus();
+    await page.keyboard.press('Enter');
+    await eventually(async () =>
+      assert.ok((await focused(page)).inDialog, 'focus moves into the step'),
+    );
+    await page.keyboard.press('ArrowRight');
+    await eventually(async () =>
+      assert.equal(await page.getByRole('dialog', { name: 'All set' }).count(), 1),
+    );
+    await page.waitForTimeout(500);
+    await page.keyboard.press('Escape');
+    await eventually(async () => assert.equal(await page.getByRole('dialog').count(), 0));
+    assert.equal((await focused(page)).name, 'Show me around', 'focus goes back');
+  },
+
+  resizablepanels: async (page) => {
+    const handle = preview(page).getByRole('separator', { name: 'Resize panels' });
+    await handle.focus();
+    const before = await attr(handle, 'aria-valuenow');
+    await page.keyboard.press('ArrowRight');
+    await eventually(async () => assert.notEqual(await attr(handle, 'aria-valuenow'), before));
+  },
+
   carousel: async (page) => {
     await preview(page).getByRole('button', { name: 'Next slide' }).focus();
     await page.keyboard.press('Enter');

@@ -184,6 +184,20 @@ export const colorPickerText = {
   pick: (color: string) => `Select ${color}`,
 };
 
+export const kanbanBoardText = {
+  handle: 'Move',
+  instructions:
+    'To move a card to another column, press Space or Enter, then the left and right arrow keys. Press Space or Enter again to drop it, or Escape to cancel.',
+  pickedUp: (column: string) => `Picked up from ${column}.`,
+  movedTo: (column: string) => `Over ${column}.`,
+  droppedIn: (column: string) => `Dropped in ${column}.`,
+  cancelled: 'Cancelled. The card is back where it was.',
+  /** For a column whose title is not text. */
+  column: (position: number, total: number) => `column ${position} of ${total}`,
+};
+
+export const resizablePanelsText = { handle: 'Resize panels' };
+
 export const comboboxText = {
   toggle: 'Toggle',
   clearSelection: 'Clear selection',
@@ -361,6 +375,14 @@ export const notificationCenterText = {
   daysAgo: (days: number) => `${days}d ago`,
 };
 
+export const onboardingTourText = {
+  next: 'Next',
+  previous: 'Previous',
+  done: 'Done',
+  close: 'Close',
+  progress: (step: string, total: string) => `${step} of ${total}`,
+};
+
 export const numberInputText = { increment: 'Increment', decrement: 'Decrement' };
 
 export const paginationText = { label: 'Pagination', previous: 'Previous page', next: 'Next page' };
@@ -405,7 +427,21 @@ export const sliderText = {
 
 export const sparklineText = { label: 'Trend' };
 
-export const sortableListText = { handle: 'Drag to reorder' };
+export const sortableListText = {
+  handle: 'Drag to reorder',
+  instructions:
+    'To move an item, press Space or Enter, then the arrow keys. Press Space or Enter again to drop it, or Escape to cancel.',
+  pickedUp: (position: number, total: number) => `Picked up item ${position} of ${total}.`,
+  movedTo: (position: number, total: number) => `Moved to position ${position} of ${total}.`,
+  droppedAt: (position: number, total: number) => `Dropped at position ${position} of ${total}.`,
+  cancelled: 'Cancelled. The item is back where it was.',
+};
+
+export const signaturePadText = {
+  label: 'Signature',
+  labelOf: (name: string) => `Signature: ${name}`,
+  type: 'Or type your name',
+};
 
 export const speedDialText = { open: 'Open actions' };
 
@@ -431,6 +467,8 @@ export const transferListText = {
 export const treeListText = { empty: 'No data', expand: 'Expand row', collapse: 'Collapse row' };
 
 export const windowText = {
+  move: 'Move window with the arrow keys',
+  resize: 'Resize window with the arrow keys',
   label: 'Window',
   close: 'Close window',
   maximize: 'Maximize window',
@@ -463,6 +501,8 @@ export const en = {
   colorPicker: colorPickerText,
   combobox: comboboxText,
   commandPalette: commandPaletteText,
+  kanbanBoard: kanbanBoardText,
+  resizablePanels: resizablePanelsText,
   confirmDialog: confirmDialogText,
   countdown: countdownText,
   dataTable: dataTableText,
@@ -483,6 +523,7 @@ export const en = {
   multiSelect: multiSelectText,
   notificationCenter: notificationCenterText,
   numberInput: numberInputText,
+  onboardingTour: onboardingTourText,
   pagination: paginationText,
   passwordInput: passwordInputText,
   phoneInput: phoneInputText,
@@ -496,6 +537,7 @@ export const en = {
   slider: sliderText,
   sortableList: sortableListText,
   sparkline: sparklineText,
+  signaturePad: signaturePadText,
   speedDial: speedDialText,
   spotlight: spotlightText,
   swatchPicker: swatchPickerText,

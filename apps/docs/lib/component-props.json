@@ -6143,21 +6143,21 @@
         "type": "DriveStep[]",
         "required": true,
         "defaultValue": null,
-        "description": "Ordered tour steps, each targeting an element with content."
+        "description": "Ordered tour steps, each targeting an element with content. Read when the tour starts."
       },
       {
         "name": "onClose",
         "type": "() => void",
         "required": false,
         "defaultValue": null,
-        "description": "Called when the tour is closed or completed."
+        "description": "Called when the user closes or completes the tour."
       },
       {
         "name": "options",
         "type": "Config",
         "required": false,
         "defaultValue": null,
-        "description": "Driver.js config overrides (animation, labels, behavior)."
+        "description": "Driver.js config overrides (animation, labels, behavior). Read when the tour starts."
       },
       {
         "name": "run",
@@ -8048,6 +8048,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Called with a PNG data URL whenever the signature changes."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible name of the drawing area."
       },
       {
         "name": "clearLabel",

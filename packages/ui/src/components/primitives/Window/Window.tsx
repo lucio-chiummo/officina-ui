@@ -1,12 +1,14 @@
 import { useMessages } from '@lib/i18n/context';
 import { windowText } from '@lib/i18n/messages';
+import { useEscape } from '@lib/useEscape';
 import { cn } from '@lib/utils/cn';
-import { Maximize2, Minimize2, X } from 'lucide-react';
+import { Maximize2, Minimize2, Move, X } from 'lucide-react';
 import {
   useCallback,
   useEffect,
   useRef,
   useState,
+  type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
@@ -118,16 +120,40 @@ export function Window({
     document.addEventListener('pointerup', endDrag, { once: true });
   };
 
+  useEscape(open, onClose);
+
+  const [frameElement, setFrameElement] = useState<HTMLDivElement | null>(null);
   useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
+    if (!frameElement) return undefined;
+    const previous = document.activeElement as HTMLElement | null;
+    // The content may have focused a field of its own.
+    if (!frameElement.contains(previous)) frameElement.focus();
     return () => {
-      document.removeEventListener('keydown', onKey);
+      // Only when focus went with the window: the page behind it can be used too.
+      if (document.activeElement === document.body) previous?.focus();
     };
-  }, [open, onClose]);
+  }, [frameElement]);
+
+  const onArrowKey = (mode: 'move' | 'resize') => (event: ReactKeyboardEvent) => {
+    const step = event.shiftKey ? 50 : 10;
+    const delta = {
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, -step],
+      ArrowDown: [0, step],
+    }[event.key];
+    const [dx = 0, dy = 0] = delta ?? [];
+    if (!delta) return;
+    event.preventDefault();
+    if (mode === 'move') {
+      setPosition(({ x, y }) => ({ x: Math.max(x + dx, 0), y: Math.max(y + dy, 0) }));
+    } else {
+      setSize(({ width, height }) => ({
+        width: Math.max(width + dx, minWidth),
+        height: Math.max(height + dy, minHeight),
+      }));
+    }
+  };
 
   if (!open) return null;
 
@@ -138,15 +164,20 @@ export function Window({
   return (
     <Portal>
       <div
+        ref={setFrameElement}
         role="dialog"
+        tabIndex={-1}
         aria-modal="false"
         aria-label={typeof title === 'string' ? title : t.label}
         className={cn(
-          'oui:fixed oui:flex oui:flex-col oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)]',
+          'oui:fixed oui:flex oui:flex-col oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)] oui:outline-none',
           className,
         )}
         style={{ ...frame, zIndex }}
         onPointerDown={onFocus}
+        onFocus={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) onFocus?.();
+        }}
       >
         <div
           className={cn(
@@ -162,6 +193,17 @@ export function Window({
             {title}
           </span>
           <div className="oui:flex oui:items-center oui:gap-1">
+            {maximized ? null : (
+              // Also drags: the pointer passes through to the title bar.
+              <button
+                type="button"
+                aria-label={t.move}
+                onKeyDown={onArrowKey('move')}
+                className="oui:cursor-move oui:rounded oui:p-1 oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+              >
+                <Move className="oui:size-3.5" />
+              </button>
+            )}
             {maximizable ? (
               <button
                 type="button"
@@ -196,11 +238,15 @@ export function Window({
         </div>
         <div className="oui:grow oui:overflow-auto oui:p-4">{children}</div>
         {resizable && !maximized ? (
-          <div
-            aria-hidden="true"
+          <button
+            type="button"
+            aria-label={t.resize}
             onPointerDown={startDrag('resize')}
-            className="oui:absolute oui:end-0 oui:bottom-0 oui:h-4 oui:w-4 oui:cursor-nwse-resize"
+            onKeyDown={onArrowKey('resize')}
+            className="oui:absolute oui:bottom-0 oui:size-6 oui:cursor-nwse-resize oui:outline-none oui:focus-visible:!bg-[var(--color-accent)]"
             style={{
+              // On the right in right-to-left text too: the window hangs from its left corner.
+              right: 0,
               background:
                 'linear-gradient(135deg, transparent 50%, var(--color-border-strong) 50%)',
               clipPath: 'polygon(100% 0, 100% 100%, 0 100%)',

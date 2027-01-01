@@ -196,12 +196,24 @@ export function WizardDemo() {
 }
 
 export function OnboardingTourDemo() {
+  const [run, setRun] = useState(false);
   return (
-    <div className="w-full space-y-2">
-      <OnboardingTour run={false} steps={[]} />
-      <div className="border-fd-border text-fd-muted-foreground rounded-md border border-dashed p-4 text-sm">
-        Tour primitive configured. Enable <Kbd>run</Kbd> in product flows.
-      </div>
+    <div className="flex w-full gap-2">
+      <Button onClick={() => setRun(true)}>Show me around</Button>
+      <Button id="tour-demo-export" variant="secondary">
+        Export
+      </Button>
+      <OnboardingTour
+        run={run}
+        onClose={() => setRun(false)}
+        steps={[
+          {
+            element: '#tour-demo-export',
+            popover: { title: 'Export', description: 'Download your data here.' },
+          },
+          { popover: { title: 'All set', description: 'You can start this tour again.' } },
+        ]}
+      />
     </div>
   );
 }
