@@ -22,7 +22,7 @@ const names = readdirSync(packagesDir)
 
 /** Whether npm knows the package. Anything but a clear yes or no is an error. */
 async function exists(name) {
-  const url = `https://registry.npmjs.org/${name.replace('/', '%2f')}`;
+  const url = `https://registry.npmjs.org/${encodeURIComponent(name)}`;
   for (let attempt = 1; ; attempt++) {
     try {
       const { status } = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(15_000) });
