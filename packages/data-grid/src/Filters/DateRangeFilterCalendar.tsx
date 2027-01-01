@@ -13,6 +13,7 @@ export function DateRangeFilterCalendar({ value, onChange }: DateRangeFilterCale
     <div className="oui:w-full">
       <DayPicker
         mode="range"
+        defaultMonth={value.from}
         resetOnSelect
         selected={value}
         onSelect={(range) => onChange(range ?? { from: undefined, to: undefined })}

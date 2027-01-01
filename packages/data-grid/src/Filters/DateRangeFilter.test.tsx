@@ -35,6 +35,6 @@ it('shows the calendar in the language of the provider', async () => {
       <DateRangeFilter inline label="Created" value={march} onChange={() => {}} />
     </OfficinaProvider>,
   );
-  // A weekday, because the months shown depend on today's date. "Mi" is "We" in English.
-  expect(await screen.findAllByText('Mi')).not.toHaveLength(0);
+  // It opens on the month of the value.
+  expect(await screen.findByText('März 2026')).toBeInTheDocument();
 });

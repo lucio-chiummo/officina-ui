@@ -2786,6 +2786,13 @@
         "description": "Id(s) of element(s) describing the field (helper/error text)."
       },
       {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Name for screen readers, which also read the chosen date. Use it when the label on the page is\nnot the `label` of this component."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,

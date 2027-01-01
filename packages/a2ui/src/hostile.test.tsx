@@ -148,7 +148,7 @@ it('names choices and links them to their errors', async () => {
     '@checks': [{ condition: { '@call': 'required', args: { value: { '@path': path } } } }],
   });
   show([
-    root('size', 'terms', 'news', 'field'),
+    root('size', 'terms', 'news', 'field', 'day'),
     {
       id: 'size',
       component: 'RadioGroup',
@@ -166,6 +166,13 @@ it('names choices and links them to their errors', async () => {
       ...checks('/news'),
     },
     { ...field(), '@accessibility': { label: 'Name of the company' } },
+    {
+      id: 'day',
+      component: 'DateInput',
+      label: 'Day',
+      value: '2027-01-31',
+      '@accessibility': { label: 'Day of delivery' },
+    },
   ]);
   const size = screen.getByRole('radiogroup', { name: 'Size' });
   expect(size).toHaveAccessibleDescription('In cm');
@@ -179,6 +186,7 @@ it('names choices and links them to their errors', async () => {
     error,
   );
   expect(screen.getByRole('textbox', { name: 'Name of the company' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /^Day of delivery .*2027/ })).toBeInTheDocument();
 });
 
 it.each([

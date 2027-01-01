@@ -601,6 +601,7 @@ export const components: Record<string, Definition> = {
         {(attributes) => (
           <DatePicker
             id={attributes.id}
+            aria-label={field.label ?? props.label}
             aria-describedby={attributes['aria-describedby']}
             invalid={field.error !== undefined}
             value={fromDay(props.value.value)}
