@@ -1024,7 +1024,7 @@
      "name": "separator",
      "type": "ReactNode",
      "required": false,
-     "defaultValue": "<ChevronRight className=\"oui:size-3\" />",
+     "defaultValue": "<ChevronRight className=\"oui:size-3 oui:rtl:-scale-x-100\" />",
      "description": "Custom separator between items. Defaults to a chevron."
     }
    ],
@@ -12389,7 +12389,7 @@
    "name": "--color-fg-subtle",
    "group": "Neutrals (Zinc)",
    "light": "#626a76",
-   "dark": "#71717a"
+   "dark": "#8e8e97"
   },
   {
    "name": "--color-border",
@@ -12410,80 +12410,86 @@
    "dark": "#303038"
   },
   {
+   "name": "--color-border-input",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
+   "light": "#8f8f96",
+   "dark": "#66666e"
+  },
+  {
    "name": "--color-tooltip-bg",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#111827",
    "dark": "#09090b"
   },
   {
    "name": "--color-tooltip-fg",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#f9fafb",
    "dark": "#f4f4f5"
   },
   {
    "name": "--color-accent-contrast",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#ffffff",
    "dark": "#0a0a0a"
   },
   {
    "name": "--color-success-contrast",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#ffffff",
    "dark": "#0a0a0a"
   },
   {
    "name": "--color-warning-contrast",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#0a0a0a",
    "dark": "#0a0a0a"
   },
   {
    "name": "--color-danger-contrast",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#ffffff",
    "dark": "#0a0a0a"
   },
   {
    "name": "--color-info-contrast",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#ffffff",
    "dark": "#0a0a0a"
   },
   {
    "name": "--color-success-bg",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#f0fdf4",
    "dark": "rgb(16 185 129 / 0.1)"
   },
   {
    "name": "--color-success-border",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#bbf7d0",
    "dark": "rgb(16 185 129 / 0.28)"
   },
   {
    "name": "--color-warning-bg",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#fffbeb",
    "dark": "rgb(245 158 11 / 0.1)"
   },
   {
    "name": "--color-warning-border",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#fde68a",
    "dark": "rgb(245 158 11 / 0.28)"
   },
   {
    "name": "--color-danger-bg",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#fef2f2",
    "dark": "rgb(239 68 68 / 0.1)"
   },
   {
    "name": "--color-danger-border",
-   "group": "Neutrals (Zinc)",
+   "group": "Borders of form controls: at least 3:1 against the surfaces they sit on.",
    "light": "#fecaca",
    "dark": "rgb(239 68 68 / 0.28)"
   },
@@ -12491,13 +12497,13 @@
    "name": "--color-accent",
    "group": "Brand (Indigo)",
    "light": "#4f46e5",
-   "dark": "#6366f1"
+   "dark": "#818cf8"
   },
   {
    "name": "--color-accent-hover",
    "group": "Brand (Indigo)",
    "light": "#4338ca",
-   "dark": "#818cf8"
+   "dark": "#a5b4fc"
   },
   {
    "name": "--color-accent-subtle",
@@ -12610,13 +12616,13 @@
   {
    "name": "--color-info",
    "group": "Semantic: Info (Blue)",
-   "light": "#3b82f6",
+   "light": "#2563eb",
    "dark": "#3b82f6"
   },
   {
    "name": "--color-info-hover",
    "group": "Semantic: Info (Blue)",
-   "light": "#2563eb",
+   "light": "#1d4ed8",
    "dark": "#60a5fa"
   },
   {
@@ -12792,7 +12798,7 @@
    "title": "Theming",
    "description": "Officina UI is driven by CSS custom properties — override a few tokens to rebrand the entire system.",
    "url": "https://officina-ui-docs.vercel.app/docs/theming",
-   "markdown": "Every Officina component reads its colors, radii, and motion from CSS custom\nproperties defined in `tokens.css`, so theming is a matter of overriding\nvariables. The exceptions are the default swatches in `ColorPicker` and the\ncolors in `Confetti`.\n\n## Override tokens\n\nSet the variables you want to change on `:root` (or any scope) after importing\nthe defaults:\n\n```css\n:root {\n  --color-accent: #6d28d9;\n  --color-accent-hover: #7c3aed;\n  --radius-lg: 0.75rem;\n}\n```\n\n## Common token groups\n\n| Group  | Examples                                                                 |\n| ------ | ------------------------------------------------------------------------ |\n| Color  | `--color-bg-base`, `--color-fg-base`, `--color-accent`, `--color-danger` |\n| Border | `--color-border`, `--color-border-strong`                                |\n| Radius | `--radius-sm`, `--radius-md`, `--radius-lg`                              |\n| Motion | `--motion-fast`, `--ease-standard`                                       |\n\n## Dark mode\n\n`tokens.css` includes a light and a dark set of values. Light is the default.\nTurn on dark with either of these on the `<html>` element:\n\n```html\n<html data-theme=\"dark\"></html>\n<html class=\"dark\"></html>\n```\n\nOfficina does not read the operating system's preference by itself. To follow\nit, set the attribute from your app:\n\n```ts\nconst dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\ndocument.documentElement.dataset.theme = dark ? 'dark' : 'light';\n```"
+   "markdown": "Every Officina component reads its colors, radii, and motion from CSS custom\nproperties defined in `tokens.css`, so theming is a matter of overriding\nvariables. The exceptions are the default swatches in `ColorPicker` and the\ncolors in `Confetti`.\n\n## Override tokens\n\nSet the variables you want to change on `:root` (or any scope) after importing\nthe defaults:\n\n```css\n:root {\n  --color-accent: #6d28d9;\n  --color-accent-hover: #7c3aed;\n  --radius-lg: 0.75rem;\n}\n```\n\n## Common token groups\n\n| Group  | Examples                                                                 |\n| ------ | ------------------------------------------------------------------------ |\n| Color  | `--color-bg-base`, `--color-fg-base`, `--color-accent`, `--color-danger` |\n| Border | `--color-border`, `--color-border-strong`, `--color-border-input`        |\n| Radius | `--radius-sm`, `--radius-md`, `--radius-lg`                              |\n| Motion | `--motion-fast`, `--ease-standard`                                       |\n\n## Dark mode\n\n`tokens.css` includes a light and a dark set of values. Light is the default.\nTurn on dark with either of these on the `<html>` element:\n\n```html\n<html data-theme=\"dark\"></html>\n<html class=\"dark\"></html>\n```\n\nOfficina does not read the operating system's preference by itself. To follow\nit, set the attribute from your app:\n\n```ts\nconst dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\ndocument.documentElement.dataset.theme = dark ? 'dark' : 'light';\n```\n\n## Right-to-left languages\n\nComponents follow the reading direction. Set `dir=\"rtl\"` on the `<html>` element,\nor on any container, for languages such as Arabic and Hebrew:\n\n```html\n<html dir=\"rtl\" lang=\"ar\"></html>\n```\n\nSpacing, borders, rounded corners, text alignment and positions flip, and\nchevrons and arrows point the other way. In your own styles, use the same\ndirection-aware properties: `margin-inline-start` instead of `margin-left`, or\n`ms-2` instead of `ml-2` in Tailwind."
   },
   "components/accordion": {
    "title": "Accordion",
