@@ -29,7 +29,7 @@
     "format:check": "prettier --check .",
     "changeset": "changeset",
     "version:packages": "changeset version",
-    "release": "pnpm build:ui && changeset publish"
+    "release": "node scripts/check-npm-packages.mjs && pnpm build:ui && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.0",

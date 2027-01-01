@@ -74,5 +74,6 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
   return the whole module.
 - GitHub Actions are pinned to commit hashes, with the version in a comment.
   Dependabot updates them; do not add an action by tag.
+- Releases, and what a new package needs before its first one: `docs/releasing.md`.
 - A change to a package that users will notice needs a changeset
   (`pnpm changeset`) and a test.

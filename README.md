@@ -1,7 +1,7 @@
 # Officina UI
 
-The complete Officina React component library — 250+ primitives, token-driven
-theming, and composable components.
+An open-source React library of more than 200 components, themed with design
+tokens.
 
 - **Package:** `@officina/ui` (Apache-2.0)
 - **Docs:** [officina-ui-docs.vercel.app](https://officina-ui-docs.vercel.app/) —

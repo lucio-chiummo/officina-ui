@@ -134,7 +134,7 @@ function Hero() {
     <section className="relative isolate flex flex-col items-center overflow-hidden px-4 pt-24 pb-16 text-center">
       <HeroGlow />
       <Badge variant="accent" dot>
-        Open source · 250+ components
+        Open source · 200+ components
       </Badge>
       <h1 className="mt-6 max-w-4xl text-5xl font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl">
         The most complete{' '}
@@ -211,8 +211,8 @@ function StatsRow() {
   return (
     <section className="border-fd-border border-t border-b">
       <div className="mx-auto grid max-w-2xl grid-cols-3 gap-6 px-4 py-10">
-        <LiveStat value={250} suffix="+" label="Components" />
-        <LiveStat value={34} label="Hooks" />
+        <LiveStat value={200} suffix="+" label="Components" />
+        <LiveStat value={48} label="Hooks" />
         <LiveStat value={100} suffix="%" label="TypeScript" />
       </div>
     </section>
@@ -227,7 +227,7 @@ function Showcase() {
           Everything your product needs, already built
         </h2>
         <p className="text-fd-muted-foreground mx-auto mt-2 max-w-xl text-center text-sm">
-          A sample of the 250+ primitives — forms, data, feedback, navigation, and AI surfaces, all
+          A sample of the 200+ components — forms, data, feedback, navigation, and AI surfaces, all
           sharing the same design tokens.
         </p>
 
