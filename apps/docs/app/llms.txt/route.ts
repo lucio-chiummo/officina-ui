@@ -16,7 +16,7 @@ export function GET() {
       '',
       '> React 18.3+ and 19 component library, published on npm as `@officina/ui`. Typed, themed with CSS variables, Apache-2.0.',
       '',
-      `Import each component from its own entry point, such as \`import { Button } from '@officina/ui/button'\`. Charts, data grids, editors, media and schedulers have their own packages, such as \`@officina/charts\`; each page shows the import. Read the installation page first. Every page in one file: ${SITE_URL}/llms-full.txt`,
+      `Import each component from its own entry point, such as \`import { Button } from '@officina/ui/button'\`. AI conversations, charts, data grids, editors, media and schedulers have their own packages, such as \`@officina/charts\`; each page shows the import. Read the installation page first. Every page in one file: ${SITE_URL}/llms-full.txt`,
       '',
       '## Guides',
       '',

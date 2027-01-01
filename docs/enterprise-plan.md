@@ -222,6 +222,8 @@ accessibility review.
 
 ### Phase 4: AI interfaces and protocols
 
+**Status:** 4.1 and 4.2 are done as a first beta, not yet released.
+
 | #   | Work                                                                                                                                                                                                                  | Size |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
 | 4.1 | `@officina/ai`: messages with text, sources, tool calls and results; approval cards for agent actions; progress steps; AI labels; feedback; stop, retry and error states; screen reader announcements while streaming | L    |

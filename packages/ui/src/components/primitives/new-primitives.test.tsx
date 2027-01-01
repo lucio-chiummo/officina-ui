@@ -13,6 +13,20 @@ import { Wizard } from './Wizard';
 // ── Chat ──────────────────────────────────────────────────────────────────────
 
 describe('Chat', () => {
+  it('announces new messages and translates a failed one', () => {
+    render(
+      <Chat
+        messages={[
+          { id: '1', content: 'Hi', sender: 'user', status: 'error', timestamp: new Date() },
+        ]}
+        onSend={vi.fn()}
+      />,
+    );
+    const log = screen.getByRole('log', { name: 'Messages' });
+    expect(log).toHaveTextContent('Hi');
+    expect(log).toHaveTextContent('Not sent');
+  });
+
   const messages: ChatMessage[] = [
     { id: '1', sender: 'other', senderName: 'Support', content: 'Hello!' },
     { id: '2', sender: 'user', senderName: 'You', content: 'Hi there.' },

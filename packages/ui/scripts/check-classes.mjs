@@ -29,6 +29,12 @@ for (const file of globSync('*/src/**/*.{ts,tsx}', { cwd: packages })) {
   }
 }
 
+// Apps wrap Officina in `not-prose` to keep their own text styles out. Ours must not react to it.
+if (css.includes('not-prose')) {
+  console.error('The typography plugin has its default class name again: see styles.css.');
+  process.exit(1);
+}
+
 if (missing.size > 0) {
   console.error(`No styles for:\n${[...missing].join('\n')}`);
   process.exit(1);

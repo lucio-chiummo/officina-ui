@@ -13,6 +13,7 @@
     "@officina/charts": "workspace:*",
     "@officina/data-grid": "workspace:*",
     "@officina/editor": "workspace:*",
+    "@officina/ai": "workspace:*",
     "@officina/media": "workspace:*",
     "@officina/scheduler": "workspace:*",
     "@officina/ui": "workspace:*",

@@ -31,6 +31,7 @@ use next to `@officina/ui`, at the same version. They need no extra stylesheet.
 
 | Package               | Components                                                     |
 | --------------------- | -------------------------------------------------------------- |
+| `@officina/ai`        | `AIConversation` and its parts                                 |
 | `@officina/charts`    | `LineChart`, `BarChart`, `PieChart` and the other charts       |
 | `@officina/data-grid` | `DataTable`, `DataGrid`, filters, saved views, `ExportToolbar` |
 | `@officina/editor`    | `Editor`, `CodeEditor`                                         |

@@ -2,12 +2,12 @@ import { useMessages } from '@lib/i18n/context';
 import { aiPromptText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Loader2, Send, Sparkles, Square } from 'lucide-react';
-import { useId, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 
 export type AIPromptProps = {
   /** Called with the prompt text on submit. Wire your model call here. */
   onSubmit: (prompt: string) => void;
-  /** Streaming/working state — shows stop affordance and disables input. */
+  /** An answer is on its way: shows the stop button. The user can already type the next prompt. */
   busy?: boolean;
   /** Called when the user clicks stop during a busy/streaming response. */
   onStop?: () => void;
@@ -48,12 +48,14 @@ export function AIPrompt({
   const label = labelProp ?? t.label;
   const id = useId();
   const [value, setValue] = useState('');
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const submit = () => {
     const prompt = value.trim();
     if (!prompt || busy || disabled) return;
     onSubmit(prompt);
     setValue('');
+    inputRef.current?.focus();
   };
 
   const handleSubmit = (event: FormEvent) => {
@@ -90,6 +92,7 @@ export function AIPrompt({
               disabled={busy || disabled}
               onClick={() => {
                 setValue(suggestion);
+                inputRef.current?.focus();
               }}
               className="oui:inline-flex oui:items-center oui:gap-1 oui:rounded-full oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)] oui:px-2.5 oui:py-1 oui:text-xs oui:text-[var(--color-fg-muted)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:border-[var(--color-accent)]/40 oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-50"
             >
@@ -106,6 +109,7 @@ export function AIPrompt({
         </label>
         <div className="oui:flex oui:items-end oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:p-2 oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus-within:border-[var(--color-accent)] oui:focus-within:ring-2 oui:focus-within:ring-[var(--color-accent)]/20">
           <textarea
+            ref={inputRef}
             id={id}
             rows={2}
             value={value}
@@ -114,13 +118,17 @@ export function AIPrompt({
             }}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            disabled={busy || disabled}
+            disabled={disabled}
             className="oui:max-h-40 oui:min-h-9 oui:grow oui:resize-none oui:bg-transparent oui:text-sm oui:text-[var(--color-fg-base)] oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:outline-none oui:disabled:opacity-60"
           />
           {busy ? (
             <button
               type="button"
-              onClick={onStop}
+              onClick={() => {
+                // This button is about to go.
+                inputRef.current?.focus();
+                onStop?.();
+              }}
               aria-label={t.stop}
               className="oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-md oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:bg-[var(--color-danger)]/10 oui:hover:text-[var(--color-danger)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
             >

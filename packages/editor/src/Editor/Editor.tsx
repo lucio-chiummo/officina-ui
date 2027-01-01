@@ -31,7 +31,7 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
       attributes: {
         'aria-label': t.label,
         class:
-          'oui:prose oui:prose-sm oui:dark:prose-invert oui:max-w-none oui:min-h-32 oui:px-3 oui:py-2 oui:focus:outline-none',
+          'oui:richtext oui:richtext-sm oui:dark:richtext-invert oui:max-w-none oui:min-h-32 oui:px-3 oui:py-2 oui:focus:outline-none',
       },
     },
     onUpdate: ({ editor: ed }) => onChange(ed.getHTML()),
