@@ -21,7 +21,11 @@ export function OrgChart({ node, className }: OrgChartProps) {
         className,
       )}
     >
-      <OrgNode node={node} />
+      <ul className="oui:flex oui:w-max oui:min-w-full oui:list-none oui:justify-center">
+        <li>
+          <OrgNode node={node} />
+        </li>
+      </ul>
     </div>
   );
 }
@@ -41,12 +45,18 @@ function OrgNode({ node }: { node: OrgChartNode }) {
       </div>
       {node.children?.length ? (
         <>
-          <div className="oui:h-5 oui:w-px oui:bg-[var(--color-border)]" />
-          <div className="oui:flex oui:gap-4">
+          <div className="oui:h-5 oui:w-px oui:bg-[var(--color-border-strong)]" />
+          <ul className="oui:flex oui:list-none">
             {node.children.map((child) => (
-              <OrgNode key={child.id} node={child} />
+              // `before` is the line down to this card, `after` the one that joins it to its siblings.
+              <li
+                key={child.id}
+                className="oui:relative oui:px-2 oui:pt-5 oui:before:absolute oui:before:start-1/2 oui:before:top-0 oui:before:h-5 oui:before:w-px oui:before:bg-[var(--color-border-strong)] oui:after:absolute oui:after:start-0 oui:after:end-0 oui:after:top-0 oui:after:h-px oui:after:bg-[var(--color-border-strong)] oui:first:after:start-1/2 oui:last:after:end-1/2 oui:only:after:hidden"
+              >
+                <OrgNode node={child} />
+              </li>
             ))}
-          </div>
+          </ul>
         </>
       ) : null}
     </div>

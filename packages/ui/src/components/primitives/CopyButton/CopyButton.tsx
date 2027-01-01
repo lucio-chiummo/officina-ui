@@ -33,7 +33,7 @@ export function CopyButton({
       {...props}
       onClick={() => {
         void copy(value).then((ok) => {
-          if (!ok) toast.error(copyLabel);
+          if (!ok) toast.error(t.copyFailed);
         });
       }}
     >

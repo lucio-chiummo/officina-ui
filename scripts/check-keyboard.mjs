@@ -162,8 +162,13 @@ async function spinButtonScenario(page) {
   await input.focus();
   const value = async () => Number((await input.inputValue()).replace(/[^\d.-]/g, ''));
   const before = await value();
+  const step = Number(await attr(input, 'step'));
   await page.keyboard.press('ArrowUp');
-  await eventually(async () => assert.ok((await value()) > before, 'ArrowUp adds a step'));
+  // The browser steps the field too, unless the component stops it: wait for both.
+  await page.waitForTimeout(100);
+  await eventually(async () =>
+    assert.equal(await value(), Number((before + step).toFixed(4)), 'ArrowUp adds one step'),
+  );
   await page.keyboard.press('ArrowDown');
   await eventually(async () => assert.equal(await value(), before, 'ArrowDown takes it back'));
 }

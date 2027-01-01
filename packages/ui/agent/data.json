@@ -2456,7 +2456,7 @@
      "type": "boolean",
      "required": false,
      "defaultValue": "true",
-     "description": "Fire the confetti burst when true."
+     "description": "Fire the confetti burst when true. Nothing falls for people who ask for less motion."
     }
    ]
   },
@@ -2732,7 +2732,7 @@
   "CurrencyInput": {
    "name": "CurrencyInput",
    "import": "@officina/ui/currency-input",
-   "description": "NumberInput preset for money — shows the locale currency symbol and fixes 2-decimal precision.",
+   "description": "NumberInput preset for money — shows the currency symbol and keeps the decimals that the currency has.",
    "status": "stable",
    "page": "components/currencyinput",
    "props": [
@@ -3431,14 +3431,14 @@
      "type": "string",
      "required": true,
      "defaultValue": null,
-     "description": ""
+     "description": "The text after the change."
     },
     {
      "name": "oldValue",
      "type": "string",
      "required": true,
      "defaultValue": null,
-     "description": ""
+     "description": "The text before the change."
     }
    ]
   },
@@ -5731,15 +5731,33 @@
    "page": "components/marquee",
    "props": [
     {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "defaultValue": null,
+     "description": "The items that scroll past."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Extra classes for the strip."
+    },
+    {
+     "name": "paused",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Stop the movement, for example from a pause button next to the strip."
+    },
+    {
      "name": "speedSeconds",
      "type": "number",
      "required": false,
      "defaultValue": "24",
-     "description": ""
+     "description": "Seconds for one full pass. Higher is slower. Defaults to 24."
     }
-   ],
-   "otherProps": [
-    "className"
    ]
   },
   "MaskedInput": {
@@ -5846,14 +5864,14 @@
      "type": "number",
      "required": false,
      "defaultValue": "3",
-     "description": ""
+     "description": "Number of columns. Defaults to 3."
     },
     {
      "name": "gap",
      "type": "number",
      "required": false,
      "defaultValue": "12",
-     "description": ""
+     "description": "Space between columns and between items, in pixels. Defaults to 12."
     }
    ],
    "forwardsInherited": true
@@ -14638,7 +14656,7 @@
    "title": "Confetti",
    "description": "Canvas confetti burst you trigger on success moments like checkout or onboarding.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/confetti",
-   "markdown": "`Confetti` renders a decorative canvas burst of falling pieces to celebrate a\nmoment — a completed checkout, a finished onboarding step, a goal hit. Toggle it\nwith the `run` prop, and tune the effect with `pieces` (count) and `height` (the\ncanvas height in pixels). The canvas is `pointer-events-none` and marked\n`aria-hidden`, so it never interferes with the UI beneath it.\n\n## Example\n\n```tsx\nimport { Confetti } from '@officina/ui';\n\nfunction SuccessScreen({ done }: { done: boolean }) {\n  return (\n    <div className=\"relative\">\n      <Confetti run={done} pieces={120} />\n      <h2>Payment complete</h2>\n    </div>\n  );\n}\n```"
+   "markdown": "`Confetti` renders a decorative canvas burst of falling pieces to celebrate a\nmoment — a completed checkout, a finished onboarding step, a goal hit. Toggle it\nwith the `run` prop, and tune the effect with `pieces` (count) and `height` (the\ncanvas height in pixels). The canvas is `pointer-events-none` and marked\n`aria-hidden`, so it never interferes with the UI beneath it.\nNothing falls for people who ask their system for less motion.\n\n## Example\n\n```tsx\nimport { Confetti } from '@officina/ui';\n\nfunction SuccessScreen({ done }: { done: boolean }) {\n  return (\n    <div className=\"relative\">\n      <Confetti run={done} pieces={120} />\n      <h2>Payment complete</h2>\n    </div>\n  );\n}\n```"
   },
   "components/confirmdialog": {
    "title": "ConfirmDialog",
@@ -14678,9 +14696,9 @@
   },
   "components/currencyinput": {
    "title": "CurrencyInput",
-   "description": "NumberInput preset for money — shows the locale currency symbol and fixes 2-decimal precision.",
+   "description": "NumberInput preset for money — shows the currency symbol and keeps the decimals that the currency has.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/currencyinput",
-   "markdown": "`CurrencyInput` is a `NumberInput` preset for monetary amounts. Give it a\n`currency` (ISO 4217 code like `\"USD\"`) and it derives the symbol with\n`Intl.NumberFormat`, displays it as a prefix, and locks precision to 2 decimals\nwith a `0.01` step. The controlled `value` is the amount in major units (or\n`null` when empty); pass `locale` to format the symbol for a specific region.\n\n## Example\n\n```tsx\nimport { CurrencyInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [amount, setAmount] = useState<number | null>(19.99);\n  return <CurrencyInput value={amount} onChange={setAmount} currency=\"USD\" />;\n}\n```\n\n## Keyboard\n\n| Key                    | What it does                           |\n| ---------------------- | -------------------------------------- |\n| `↑`, `↓`               | Change the amount by one step.         |\n| `Page Up`, `Page Down` | Change it by ten steps.                |\n| `Home`, `End`          | Go to `min` or `max`, if they are set. |"
+   "markdown": "`CurrencyInput` is a `NumberInput` preset for monetary amounts. Give it a\n`currency` (ISO 4217 code like `\"USD\"`) and it derives the symbol with\n`Intl.NumberFormat`, displays it as a prefix, and sets the decimals and the step that\nthe currency has: two for US dollars, none for Japanese yen, three for Kuwaiti dinars. The controlled `value` is the amount in major units (or\n`null` when empty); pass `locale` to format the symbol for a specific region.\n\n## Example\n\n```tsx\nimport { CurrencyInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [amount, setAmount] = useState<number | null>(19.99);\n  return <CurrencyInput value={amount} onChange={setAmount} currency=\"USD\" />;\n}\n```\n\n## Keyboard\n\n| Key                    | What it does                           |\n| ---------------------- | -------------------------------------- |\n| `↑`, `↓`               | Change the amount by one step.         |\n| `Page Up`, `Page Down` | Change it by ten steps.                |\n| `Home`, `End`          | Go to `min` or `max`, if they are set. |"
   },
   "components/datagrid": {
    "title": "DataGrid",
@@ -14734,7 +14752,7 @@
    "title": "DiffViewer",
    "description": "Side-by-side before/after text diff with added and removed lines highlighted.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/diffviewer",
-   "markdown": "`DiffViewer` compares `oldValue` and `newValue` line by line and renders them in\ntwo columns — \"Before\" and \"After\" — highlighting removed lines in red and added\nlines in green. Use it to show config changes, edit history, or revision\npreviews.\n\n## Example\n\n```tsx\nimport { DiffViewer } from '@officina/ui';\n\nfunction ConfigDiff() {\n  return <DiffViewer oldValue={'status: draft\\nprice: 99'} newValue={'status: live\\nprice: 129'} />;\n}\n```"
+   "markdown": "`DiffViewer` compares `oldValue` and `newValue` line by line and renders them in\ntwo columns — \"Before\" and \"After\" — highlighting removed lines in red and added\nlines in green. Lines that both texts share stay next to each other, also when lines\nare added or removed above them. Each changed line has a − or + sign, and screen\nreaders read \"Removed\" or \"Added\" before it. Use it to show config changes, edit history, or revision\npreviews.\n\n## Example\n\n```tsx\nimport { DiffViewer } from '@officina/ui';\n\nfunction ConfigDiff() {\n  return <DiffViewer oldValue={'status: draft\\nprice: 99'} newValue={'status: live\\nprice: 129'} />;\n}\n```"
   },
   "components/donutchart": {
    "title": "DonutChart",
@@ -15028,7 +15046,7 @@
    "title": "Marquee",
    "description": "Continuously scrolls its children horizontally in a seamless loop.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/marquee",
-   "markdown": "`Marquee` scrolls its children horizontally in a seamless, infinite loop — it\nduplicates the content so the strip never shows a gap as it wraps. Control the\npace with `speedSeconds` (seconds for one full pass; higher is slower). Use it\nfor logo walls, testimonial tickers, and announcement strips.\n\n## Example\n\n```tsx\nimport { Marquee } from '@officina/ui';\n\n<Marquee speedSeconds={20}>\n  {logos.map((logo) => (\n    <img key={logo.name} src={logo.src} alt={logo.name} className=\"h-8\" />\n  ))}\n</Marquee>;\n```"
+   "markdown": "`Marquee` scrolls its children horizontally in a seamless, infinite loop — it\nduplicates the content so the strip never shows a gap as it wraps. Control the\npace with `speedSeconds` (seconds for one full pass; higher is slower). Use it\nfor logo walls, testimonial tickers, and announcement strips.\n\nIt stops while the pointer is on it or a link in it has focus, and stands still for\npeople who ask their system for less motion. Movement that goes on for more than five\nseconds also needs a control that stops it (WCAG 2.2.2): put a pause button next to the\nstrip and pass its state to `paused`. Screen readers and the Tab key meet the content once.\n\n## Example\n\n```tsx\nimport { Marquee } from '@officina/ui';\n\n<Marquee speedSeconds={20}>\n  {logos.map((logo) => (\n    <img key={logo.name} src={logo.src} alt={logo.name} className=\"h-8\" />\n  ))}\n</Marquee>;\n```"
   },
   "components/maskedinput": {
    "title": "MaskedInput",
@@ -15544,7 +15562,7 @@
    "title": "Timeline",
    "description": "Render a chronological sequence of events as a vertical or horizontal timeline.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/timeline",
-   "markdown": "`Timeline` lays out an ordered list of events with connecting lines and status\ndots — use it for audit logs, release histories, order tracking, or any \"what\nhappened when\" view. Pass an array of `items`, each with a `title` and optional\n`description`, `timestamp`, and `tone` (which colors the dot). Switch between a\nstacked vertical layout and a scrollable horizontal strip with `orientation`.\n\n## Example\n\n```tsx\nimport { Timeline } from '@officina/ui';\n\nfunction ReleaseHistory() {\n  return (\n    <Timeline\n      items={[\n        { id: 'planned', title: 'Planned', description: 'Spec approved', timestamp: 'Mon' },\n        { id: 'built', title: 'Built', description: 'Merged to main', tone: 'success' },\n      ]}\n    />\n  );\n}\n```"
+   "markdown": "`Timeline` lays out an ordered list of events with connecting lines and status\ndots — use it for audit logs, release histories, order tracking, or any \"what\nhappened when\" view. Pass an array of `items`, each with a `title` and optional\n`description`, `timestamp`, `tone` (which colors the dot), and `icon` (which takes the\nplace of the dot). Say in the text what a color or an icon means. Switch between a\nstacked vertical layout and a scrollable horizontal strip with `orientation`.\n\n## Example\n\n```tsx\nimport { Timeline } from '@officina/ui';\n\nfunction ReleaseHistory() {\n  return (\n    <Timeline\n      items={[\n        { id: 'planned', title: 'Planned', description: 'Spec approved', timestamp: 'Mon' },\n        { id: 'built', title: 'Built', description: 'Merged to main', tone: 'success' },\n      ]}\n    />\n  );\n}\n```"
   },
   "components/timepicker": {
    "title": "TimePicker",

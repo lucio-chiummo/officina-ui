@@ -19,10 +19,19 @@ export const CurrencyInput = forwardRef<HTMLInputElement, CurrencyInputProps>(
   function CurrencyInput({ currency, locale: localeProp, ...props }, ref) {
     const settings = useOfficina();
     const locale = localeProp ?? settings.locale;
+    const format = new Intl.NumberFormat(locale, { style: 'currency', currency });
     const symbol =
-      new Intl.NumberFormat(locale, { style: 'currency', currency })
-        .formatToParts(0)
-        .find((part) => part.type === 'currency')?.value ?? currency;
-    return <NumberInput ref={ref} {...props} prefix={symbol} precision={2} step={0.01} />;
+      format.formatToParts(0).find((part) => part.type === 'currency')?.value ?? currency;
+    // Two decimals for most currencies, none for the yen, three for the Kuwaiti dinar.
+    const decimals = format.resolvedOptions().maximumFractionDigits ?? 2;
+    return (
+      <NumberInput
+        ref={ref}
+        {...props}
+        prefix={symbol}
+        precision={decimals}
+        step={Number((10 ** -decimals).toFixed(decimals))}
+      />
+    );
   },
 );

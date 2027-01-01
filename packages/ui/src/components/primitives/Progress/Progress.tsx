@@ -79,7 +79,7 @@ export function Progress({
       )}
       <div
         role="progressbar"
-        aria-valuenow={value}
+        aria-valuenow={Math.min(max, Math.max(0, value))}
         aria-valuemin={0}
         aria-valuemax={max}
         aria-label={ariaLabel ?? label ?? t.label}

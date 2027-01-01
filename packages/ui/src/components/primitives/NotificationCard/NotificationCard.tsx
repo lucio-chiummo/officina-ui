@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { useMessages } from '@lib/i18n/context';
+import { notificationCenterText } from '@lib/i18n/messages';
 import { Bell } from 'lucide-react';
 
 export type NotificationCardProps = {
@@ -25,6 +27,7 @@ export function NotificationCard({
   unread,
   actions,
 }: NotificationCardProps) {
+  const t = useMessages('notificationCenter', notificationCenterText);
   return (
     <article className="oui:flex oui:gap-3 oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:border-[var(--color-border-strong)] oui:hover:shadow-[var(--shadow-xs)]">
       <div className="oui:flex oui:size-9 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-[var(--radius-full)] oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]">
@@ -37,6 +40,7 @@ export function NotificationCard({
           ) : null}
           <h3 className="oui:truncate oui:text-sm oui:font-semibold oui:tracking-tight oui:text-[var(--color-fg-base)]">
             {title}
+            {unread ? <span className="oui:sr-only"> {t.isUnread}</span> : null}
           </h3>
         </div>
         {description ? (

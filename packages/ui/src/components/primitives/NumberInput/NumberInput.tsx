@@ -47,6 +47,9 @@ export type NumberInputProps = {
   onFocus?: FocusEventHandler<HTMLInputElement>;
 };
 
+/** Space in rem for a prefix or suffix of several characters that starts `offset` from the edge. */
+const textRoom = (text: string, offset: number) => offset + 0.5 + text.length * 0.65;
+
 export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function NumberInput(
   {
     value,
@@ -92,12 +95,22 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   const bump = (factor: number) => commit((shown ?? 0) + step * factor);
   const keyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') settle();
-    if (event.key === 'ArrowUp') bump(1);
-    if (event.key === 'ArrowDown') bump(-1);
-    if (event.key === 'PageUp') bump(10);
-    if (event.key === 'PageDown') bump(-10);
-    if (event.key === 'Home' && min !== undefined) commit(min);
-    if (event.key === 'End' && max !== undefined) commit(max);
+    const steps = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[event.key];
+    const edge = { Home: min, End: max }[event.key];
+    if (steps === undefined && edge === undefined) return;
+    // The browser steps a number field on the arrow keys too, which would count each press twice.
+    event.preventDefault();
+    if (steps !== undefined) bump(steps);
+    else if (edge !== undefined) commit(edge);
+  };
+  // The classes leave room for one character, such as "$" or "%". "CHF" and "hours" need more.
+  const room = {
+    ...(prefix &&
+      prefix.length > 1 && { paddingInlineStart: `calc(${textRoom(prefix, 0.75)}rem)` }),
+    ...(suffix &&
+      suffix.length > 1 && {
+        paddingInlineEnd: `calc(${textRoom(suffix, showSteppers ? 2.5 : 0.75)}rem)`,
+      }),
   };
   return (
     <div className={cn('oui:relative', className)}>
@@ -128,6 +141,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         placeholder={placeholder}
         data-density-control="input"
         data-density-size={size}
+        style={room}
         onKeyDown={keyDown}
         onChange={(event) => type(event.target.value)}
         onBlur={(event) => {

@@ -93,7 +93,28 @@
 .officina-ripple-dot {
   animation: officina-ripple 280ms ease forwards;
 }
+@keyframes officina-marquee {
+  to {
+    transform: translateX(var(--officina-marquee-to, -100%));
+  }
+}
+.officina-marquee {
+  animation: officina-marquee var(--officina-marquee-speed, 24s) linear infinite;
+}
+.officina-marquee-strip:is(:hover, :focus-within, [data-paused]) > .officina-marquee {
+  animation-play-state: paused;
+}
 @media (prefers-reduced-motion: reduce) {
+  /* It stands still, without the copy, and scrolls by hand if it does not fit. */
+  .officina-marquee-strip {
+    overflow-x: auto;
+  }
+  .officina-marquee {
+    animation: none;
+  }
+  .officina-marquee[aria-hidden] {
+    display: none;
+  }
   .officina-border-beam,
   .officina-gradient-x {
     animation: none;
