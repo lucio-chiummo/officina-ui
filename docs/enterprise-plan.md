@@ -222,7 +222,7 @@ accessibility review.
 
 ### Phase 4: AI interfaces and protocols
 
-**Status:** 4.1 is done as a first beta, not yet released.
+**Status:** 4.1 and 4.2 are done as a first beta, not yet released.
 
 | #   | Work                                                                                                                                                                                                                  | Size |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |

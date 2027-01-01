@@ -64,6 +64,71 @@ Each part is also a component, for use elsewhere: `AIMarkdown`, `ProgressSteps`,
 `ToolCall`, `ApprovalCard` and `SourceList`. `AILabel` marks any other content as
 made by AI.
 
+## AG-UI agents
+
+[AG-UI](https://docs.ag-ui.com/introduction) is an open protocol that many agent
+frameworks can stream. `applyAGUIEvent` adds one of its events to your messages:
+
+```tsx
+import { HttpAgent, type ResumeEntry } from '@ag-ui/client';
+import {
+  AIConversation,
+  applyAGUIEvent,
+  setApprovalStatus,
+  type AGUIEvent,
+  type AIMessage,
+} from '@officina/ai';
+import { useState } from 'react';
+
+const agent = new HttpAgent({ url: '/api/agent' });
+
+function Assistant() {
+  const [messages, setMessages] = useState<AIMessage[]>([]);
+
+  const run = async (resume?: ResumeEntry[]) => {
+    const add = (event: AGUIEvent) => setMessages((list) => applyAGUIEvent(list, event));
+    try {
+      await agent.runAgent(resume ? { resume } : {}, { onEvent: ({ event }) => add(event) });
+    } catch {
+      // No connection, or it broke: the agent cannot say so itself.
+      add({ type: 'RUN_ERROR' });
+    }
+  };
+
+  const send = (text: string) => {
+    const id = crypto.randomUUID();
+    setMessages((list) => [...list, { id, role: 'user', parts: [{ type: 'text', id, text }] }]);
+    agent.addMessage({ id, role: 'user', content: text });
+    void run();
+  };
+
+  const decide = (interruptId: string, approved: boolean) => {
+    setMessages((list) => setApprovalStatus(list, interruptId, approved ? 'approved' : 'denied'));
+    void run([{ interruptId, status: 'resolved', payload: { approved } }]);
+  };
+
+  return (
+    <AIConversation
+      messages={messages}
+      onSend={send}
+      onStop={() => agent.abortRun()}
+      onApprove={(id) => decide(id, true)}
+      onDeny={(id) => decide(id, false)}
+    />
+  );
+}
+```
+
+- A run becomes one answer, with its steps, subagents, tool calls and text.
+- A run that stops to have a tool call approved ends with an approval card. It
+  shows the arguments of the call, and the agent's own words only below the title.
+  The `payload` to send back is up to your agent.
+- Tools and steps are shown by name, `search_orders` as "Search orders". Pass
+  `{ toolTitle, stepTitle }` as the third argument for better ones.
+- When a run fails, the user sees a general message. Read the details from the
+  `RUN_ERROR` event if you need them.
+- Reasoning, state and activity events change nothing in the conversation.
+
 ## Keep agents in check
 
 What a model writes can be influenced by anyone whose text it reads, such as the

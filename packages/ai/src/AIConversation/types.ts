@@ -5,7 +5,7 @@ import type { ToolCallData } from './ToolCall';
 
 /** One piece of a message. A message shows its parts in order. */
 export type AIPart =
-  | { type: 'text'; text: string }
+  | { type: 'text'; text: string; id?: string }
   | { type: 'steps'; steps: ProgressStep[] }
   | { type: 'tool'; tool: ToolCallData }
   | { type: 'approval'; approval: Approval }
