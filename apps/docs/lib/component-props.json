@@ -62,7 +62,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "Actions",
+        "defaultValue": null,
         "description": "Accessible label for the default trigger."
       },
       {
@@ -117,7 +117,7 @@
         "name": "cancelLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Cancel",
+        "defaultValue": null,
         "description": "Label for the cancel button. Defaults to \"Cancel\"."
       },
       {
@@ -192,7 +192,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "AI prompt",
+        "defaultValue": null,
         "description": "Accessible label for the input (visually hidden). Defaults to `'AI prompt'`."
       },
       {
@@ -213,7 +213,7 @@
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "defaultValue": "Ask anything…",
+        "defaultValue": null,
         "description": "Placeholder text for the input. Defaults to `'Ask anything…'`."
       },
       {
@@ -308,7 +308,7 @@
         "name": "format",
         "type": "(value: number) => string",
         "required": false,
-        "defaultValue": "(n) => Math.round(n).toLocaleString()",
+        "defaultValue": null,
         "description": "Format the displayed number. Defaults to locale integer formatting."
       }
     ]
@@ -700,7 +700,7 @@
         "name": "dismissLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Dismiss",
+        "defaultValue": null,
         "description": "Accessible label for the dismiss button."
       },
       {
@@ -1144,7 +1144,7 @@
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "defaultValue": "Type a message…",
+        "defaultValue": null,
         "description": "Placeholder for the composer input."
       },
       {
@@ -1316,7 +1316,7 @@
         "name": "removeLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Remove",
+        "defaultValue": null,
         "description": "Accessible label for the remove button."
       },
       {
@@ -1596,7 +1596,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "Columns",
+        "defaultValue": null,
         "description": ""
       }
     ]
@@ -1644,7 +1644,7 @@
         "name": "emptyMessage",
         "type": "string",
         "required": false,
-        "defaultValue": "No results",
+        "defaultValue": null,
         "description": "Message shown when no options match the query."
       },
       {
@@ -1720,14 +1720,14 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "Command palette",
+        "defaultValue": null,
         "description": ""
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "defaultValue": "Search commands",
+        "defaultValue": null,
         "description": ""
       }
     ]
@@ -1795,14 +1795,14 @@
         "name": "cancelLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Cancel",
+        "defaultValue": null,
         "description": "Label for the cancel button. Defaults to `'Cancel'`."
       },
       {
         "name": "confirmLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Confirm",
+        "defaultValue": null,
         "description": "Label for the confirm button. Defaults to `'Confirm'`."
       },
       {
@@ -1862,14 +1862,14 @@
         "name": "copiedLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Copied",
+        "defaultValue": null,
         "description": "Label shown briefly after a successful copy."
       },
       {
         "name": "copyLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Copy",
+        "defaultValue": null,
         "description": "Default button label."
       },
       {
@@ -1910,14 +1910,14 @@
         "name": "copiedLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Copied",
+        "defaultValue": null,
         "description": "Accessible label/feedback shown right after copying."
       },
       {
         "name": "copyLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Copy",
+        "defaultValue": null,
         "description": "Accessible label for the copy button before copying."
       },
       {
@@ -1972,7 +1972,7 @@
         "name": "doneLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Done",
+        "defaultValue": null,
         "description": ""
       }
     ]
@@ -2514,7 +2514,7 @@
         "name": "endLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "End time",
+        "defaultValue": null,
         "description": "Label for the end date-time field."
       },
       {
@@ -2528,7 +2528,7 @@
         "name": "startLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Start time",
+        "defaultValue": null,
         "description": "Label for the start date-time field."
       }
     ]
@@ -2732,7 +2732,7 @@
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "defaultValue": "Select…",
+        "defaultValue": null,
         "description": "Placeholder text when nothing is selected."
       }
     ]
@@ -3059,14 +3059,14 @@
         "name": "activeLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Drop files here...",
+        "defaultValue": null,
         "description": ""
       },
       {
         "name": "ariaLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "File upload area",
+        "defaultValue": null,
         "description": ""
       },
       {
@@ -3101,7 +3101,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "Click or drag files to upload",
+        "defaultValue": null,
         "description": ""
       },
       {
@@ -3233,7 +3233,7 @@
         "name": "addLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Add filter",
+        "defaultValue": null,
         "description": "Label for the add-filter control."
       },
       {
@@ -3301,7 +3301,7 @@
         "name": "clearAllLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Clear all",
+        "defaultValue": null,
         "description": "Label for the clear-all control."
       },
       {
@@ -3382,14 +3382,14 @@
         "name": "applyLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Apply",
+        "defaultValue": null,
         "description": "Label for the apply button."
       },
       {
         "name": "clearLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Clear",
+        "defaultValue": null,
         "description": "Label for the clear button."
       },
       {
@@ -3958,7 +3958,7 @@
         "name": "cropLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Crop",
+        "defaultValue": null,
         "description": "Label for the confirm/crop button."
       }
     ]
@@ -4437,7 +4437,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "Loading…",
+        "defaultValue": null,
         "description": ""
       }
     ]
@@ -4855,7 +4855,7 @@
         "name": "emptyMessage",
         "type": "string",
         "required": false,
-        "defaultValue": "No results",
+        "defaultValue": null,
         "description": "Message shown when no items match the query."
       },
       {
@@ -4869,7 +4869,7 @@
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "defaultValue": "Search…",
+        "defaultValue": null,
         "description": "Placeholder when nothing is selected."
       }
     ]
@@ -5115,7 +5115,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "Notifications",
+        "defaultValue": null,
         "description": "Accessible label for the panel/trigger."
       },
       {
@@ -5263,6 +5263,33 @@
         "required": false,
         "defaultValue": null,
         "description": "Unit suffix shown inside the field (e.g. \"%\")."
+      }
+    ]
+  },
+  "OfficinaProvider": {
+    "name": "OfficinaProvider",
+    "description": "Sets the language, number and date formats, and CSP nonce for every Officina\ncomponent inside it. Optional: without it, components use English. Nested\nproviders change only what they set.",
+    "props": [
+      {
+        "name": "dateLocale",
+        "type": "Locale",
+        "required": false,
+        "defaultValue": null,
+        "description": "date-fns locale for date pickers and calendars, such as `de` from `date-fns/locale/de`. Defaults to US English."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "BCP 47 language tag for numbers, currencies and times, such as `'de-DE'`. Defaults to the user's."
+      },
+      {
+        "name": "messages",
+        "type": "PartialMessages",
+        "required": false,
+        "defaultValue": null,
+        "description": "Translations of the built-in text, such as `{ pagination: { next: 'Weiter' } }`. What you leave out stays as it was."
       }
     ]
   },
@@ -5544,7 +5571,7 @@
         "name": "hideLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Hide password",
+        "defaultValue": null,
         "description": "Accessible label for the reveal toggle (hide state)."
       },
       {
@@ -5558,7 +5585,7 @@
         "name": "revealLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Show password",
+        "defaultValue": null,
         "description": "Accessible label for the reveal toggle (show state)."
       },
       {
@@ -5667,7 +5694,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "Security code",
+        "defaultValue": null,
         "description": "Visible label above the inputs."
       },
       {
@@ -6015,7 +6042,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "QR code",
+        "defaultValue": null,
         "description": "Accessible label describing the code."
       },
       {
@@ -6345,7 +6372,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "Rating",
+        "defaultValue": null,
         "description": "Accessible label for the rating group."
       },
       {
@@ -6445,7 +6472,7 @@
         "name": "menuLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "More actions",
+        "defaultValue": null,
         "description": "Accessible label for the overflow menu trigger."
       },
       {
@@ -6836,7 +6863,7 @@
         "name": "clearLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Clear",
+        "defaultValue": null,
         "description": "Accessible label for the clear button."
       },
       {
@@ -6950,7 +6977,7 @@
         "name": "clearLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Clear",
+        "defaultValue": null,
         "description": "Label for the clear button."
       }
     ]
@@ -7161,7 +7188,7 @@
         "name": "ariaLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Open actions",
+        "defaultValue": null,
         "description": "Accessible name for the trigger button."
       },
       {
@@ -7181,7 +7208,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "Loading…",
+        "defaultValue": null,
         "description": "Accessible status label announced to screen readers. Defaults to \"Loading…\"."
       },
       {
@@ -7277,7 +7304,7 @@
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "defaultValue": "Search",
+        "defaultValue": null,
         "description": "Placeholder text for the search input."
       }
     ]
@@ -8026,7 +8053,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "defaultValue": "Time",
+        "defaultValue": null,
         "description": "Visible field label."
       },
       {
@@ -8217,7 +8244,7 @@
         "name": "availableLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Available",
+        "defaultValue": null,
         "description": "Heading for the available (left) pane."
       },
       {
@@ -8231,7 +8258,7 @@
         "name": "selectedLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Selected",
+        "defaultValue": null,
         "description": "Heading for the selected (right) pane."
       }
     ]
@@ -8272,7 +8299,7 @@
         "name": "emptyMessage",
         "type": "string",
         "required": false,
-        "defaultValue": "No data",
+        "defaultValue": null,
         "description": "Text shown when there are no rows."
       },
       {
@@ -8597,21 +8624,21 @@
         "name": "backLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Back",
+        "defaultValue": null,
         "description": "Label for the back button."
       },
       {
         "name": "completeLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Finish",
+        "defaultValue": null,
         "description": "Label for the final/complete button."
       },
       {
         "name": "nextLabel",
         "type": "string",
         "required": false,
-        "defaultValue": "Next",
+        "defaultValue": null,
         "description": "Label for the next button."
       },
       {

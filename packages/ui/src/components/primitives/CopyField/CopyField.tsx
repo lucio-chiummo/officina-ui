@@ -1,4 +1,6 @@
 import { useCopyToClipboard } from '@hooks/useCopyToClipboard';
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Check, Copy } from 'lucide-react';
 import { type ReactNode } from 'react';
@@ -37,10 +39,13 @@ export function CopyField({
   truncate = true,
   monospace = true,
   size = 'md',
-  copyLabel = 'Copy',
-  copiedLabel = 'Copied',
+  copyLabel: copyLabelProp,
+  copiedLabel: copiedLabelProp,
   className,
 }: CopyFieldProps) {
+  const t = useMessages('common', commonText);
+  const copyLabel = copyLabelProp ?? t.copy;
+  const copiedLabel = copiedLabelProp ?? t.copied;
   const { copied, copy } = useCopyToClipboard(1500);
 
   return (

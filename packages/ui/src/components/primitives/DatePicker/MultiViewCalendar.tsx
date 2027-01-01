@@ -1,5 +1,6 @@
 import type { Locale } from 'date-fns';
 
+import { useOfficina } from '@lib/i18n/context';
 import { cn } from '@lib/utils/cn';
 import 'react-day-picker/style.css';
 import { DayPicker, type DateRange } from 'react-day-picker';
@@ -44,6 +45,8 @@ export type MultiViewCalendarProps = SingleProps | RangeProps;
  * flows, and availability views.
  */
 export function MultiViewCalendar(props: MultiViewCalendarProps) {
+  const { dateLocale } = useOfficina();
+  const locale = props.locale ?? dateLocale;
   const months = props.months ?? 2;
   return (
     <div
@@ -54,7 +57,7 @@ export function MultiViewCalendar(props: MultiViewCalendarProps) {
     >
       {props.mode === 'range' ? (
         <DayPicker
-          {...(props.locale ? { locale: props.locale } : {})}
+          {...(locale ? { locale } : {})}
           mode="range"
           selected={props.value}
           onSelect={props.onChange}
@@ -63,7 +66,7 @@ export function MultiViewCalendar(props: MultiViewCalendarProps) {
         />
       ) : (
         <DayPicker
-          {...(props.locale ? { locale: props.locale } : {})}
+          {...(locale ? { locale } : {})}
           mode="single"
           selected={props.value}
           onSelect={props.onChange}

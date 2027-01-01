@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { carouselText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
@@ -22,6 +24,7 @@ export function Carousel({
   showDots = true,
   showArrows = true,
 }: CarouselProps) {
+  const t = useMessages('carousel', carouselText);
   const [emblaRef, emblaApi]: UseEmblaCarouselType = useEmblaCarousel({ loop: true, ...options });
   const [selected, setSelected] = useState(0);
 
@@ -53,7 +56,7 @@ export function Carousel({
         <>
           <button
             type="button"
-            aria-label="Previous slide"
+            aria-label={t.previous}
             onClick={() => emblaApi?.scrollPrev()}
             className="oui:absolute oui:start-2 oui:top-1/2 oui:-translate-y-1/2 oui:rounded-full oui:bg-[var(--color-bg-base)]/80 oui:p-2 oui:text-[var(--color-fg-muted)] oui:shadow oui:hover:bg-[var(--color-bg-base)]/80 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
@@ -61,7 +64,7 @@ export function Carousel({
           </button>
           <button
             type="button"
-            aria-label="Next slide"
+            aria-label={t.next}
             onClick={() => emblaApi?.scrollNext()}
             className="oui:absolute oui:end-2 oui:top-1/2 oui:-translate-y-1/2 oui:rounded-full oui:bg-[var(--color-bg-base)]/80 oui:p-2 oui:text-[var(--color-fg-muted)] oui:shadow oui:hover:bg-[var(--color-bg-base)]/80 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
@@ -77,7 +80,7 @@ export function Carousel({
               // eslint-disable-next-line react/no-array-index-key -- dot index matches slide index
               key={i}
               type="button"
-              aria-label={`Go to slide ${String(i + 1)}`}
+              aria-label={t.goTo(i + 1)}
               onClick={() => emblaApi?.scrollTo(i)}
               className={cn(
                 'oui:size-2 oui:rounded-full oui:transition-colors',

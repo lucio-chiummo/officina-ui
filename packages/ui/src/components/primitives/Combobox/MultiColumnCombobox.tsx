@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { comboboxText, commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, X } from 'lucide-react';
 import { matchSorter } from 'match-sorter';
@@ -47,12 +49,16 @@ export function MultiColumnCombobox({
   onChange,
   displayKey,
   label,
-  placeholder = 'Search…',
-  emptyMessage = 'No results',
+  placeholder: placeholderProp,
+  emptyMessage: emptyMessageProp,
   disabled = false,
   clearable = true,
   className,
 }: MultiColumnComboboxProps) {
+  const t = useMessages('common', commonText);
+  const combobox = useMessages('combobox', comboboxText);
+  const placeholder = placeholderProp ?? t.searchPlaceholder;
+  const emptyMessage = emptyMessageProp ?? t.noResults;
   const id = useId();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -139,7 +145,7 @@ export function MultiColumnCombobox({
           {clearable && selected && !disabled ? (
             <button
               type="button"
-              aria-label="Clear selection"
+              aria-label={combobox.clearSelection}
               onClick={() => {
                 onChange(null);
                 setQuery('');

@@ -1,6 +1,6 @@
 import type { Locale } from 'date-fns';
 
-import { cn, interopDefault } from '@officina/ui/internal';
+import { cn, interopDefault, useMessages, useOfficina, calendarText } from '@officina/ui/internal';
 import { useCallback, useMemo, useState } from 'react';
 import { Calendar as BigCalendar, type Messages, type View, type Event } from 'react-big-calendar';
 import withDragAndDropModule, {
@@ -78,7 +78,9 @@ export function Scheduler({
   locale,
   messages,
 }: SchedulerProps) {
-  const { localizer, culture } = localizerFor(locale);
+  const t = useMessages('calendar', calendarText);
+  const { dateLocale } = useOfficina();
+  const { localizer, culture } = localizerFor(locale ?? dateLocale);
   const [view, setView] = useState<View>(defaultView);
   const [date, setDate] = useState<Date>(defaultDate ?? new Date());
 
@@ -132,7 +134,7 @@ export function Scheduler({
       <DnDCalendar
         localizer={localizer}
         culture={culture}
-        {...(messages ? { messages } : {})}
+        messages={{ ...t, ...messages }}
         events={events}
         view={view}
         onView={setView}

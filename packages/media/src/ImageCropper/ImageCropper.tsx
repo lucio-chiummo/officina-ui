@@ -1,4 +1,5 @@
 import { Button } from '@officina/ui/button';
+import { useMessages, imageCropperText } from '@officina/ui/internal';
 import { useState } from 'react';
 import 'react-image-crop/dist/ReactCrop.css';
 import ReactCrop, { type Crop } from 'react-image-crop';
@@ -14,7 +15,9 @@ export type ImageCropperProps = {
   cropLabel?: string;
 };
 
-export function ImageCropper({ src, aspect, onCrop, cropLabel = 'Crop' }: ImageCropperProps) {
+export function ImageCropper({ src, aspect, onCrop, cropLabel: cropLabelProp }: ImageCropperProps) {
+  const t = useMessages('imageCropper', imageCropperText);
+  const cropLabel = cropLabelProp ?? t.crop;
   const [crop, setCrop] = useState<Crop>({ unit: '%', x: 10, y: 10, width: 80, height: 80 });
   return (
     <div className="oui:space-y-3">

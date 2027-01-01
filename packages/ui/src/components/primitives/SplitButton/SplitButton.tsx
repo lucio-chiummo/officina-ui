@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { Button, type ButtonProps } from '@primitives/Button';
 import { ChevronDown } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -23,6 +25,7 @@ export function SplitButton({
   size = 'md',
   ...props
 }: SplitButtonProps) {
+  const t = useMessages('common', commonText);
   const [open, setOpen] = useState(false);
   return (
     <div className="oui:relative oui:inline-flex">
@@ -38,7 +41,7 @@ export function SplitButton({
       <Button
         variant={variant}
         size={size === 'lg' ? 'lg' : 'md'}
-        aria-label="More actions"
+        aria-label={t.moreActions}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         className="oui:rounded-s-none oui:border-s-white/20 oui:px-2"

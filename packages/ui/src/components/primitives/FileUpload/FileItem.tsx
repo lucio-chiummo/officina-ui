@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { useMessages } from '@lib/i18n/context';
+import { commonText, fileUploadText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { AlertCircle, CheckCircle2, File as FileIcon, RotateCw, X } from 'lucide-react';
 
@@ -55,6 +57,8 @@ export function FileItem({
   onRetry,
   className,
 }: FileItemProps) {
+  const t = useMessages('common', commonText);
+  const upload = useMessages('fileUpload', fileUploadText);
   return (
     <div
       className={cn(
@@ -100,20 +104,20 @@ export function FileItem({
         {status === 'uploading' ? <Spinner size="xs" /> : null}
         {status === 'success' ? (
           <CheckCircle2
-            aria-label="Uploaded"
+            aria-label={upload.uploaded}
             className="oui:size-4 oui:text-[var(--color-success-fg)]"
           />
         ) : null}
         {status === 'error' ? (
           <AlertCircle
-            aria-label="Failed"
+            aria-label={upload.failed}
             className="oui:size-4 oui:text-[var(--color-danger-fg)]"
           />
         ) : null}
         {status === 'error' && onRetry ? (
           <button
             type="button"
-            aria-label="Retry"
+            aria-label={t.retry}
             onClick={onRetry}
             className="oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded oui:text-[var(--color-fg-muted)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >
@@ -123,7 +127,7 @@ export function FileItem({
         {onRemove ? (
           <button
             type="button"
-            aria-label="Remove"
+            aria-label={t.remove}
             onClick={onRemove}
             className="oui:inline-flex oui:size-6 oui:items-center oui:justify-center oui:rounded oui:text-[var(--color-fg-muted)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
           >

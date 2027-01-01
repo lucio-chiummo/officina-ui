@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { ganttText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { differenceInCalendarDays, format, min } from 'date-fns';
 
@@ -15,10 +17,11 @@ export interface GanttChartProps {
 }
 
 export function GanttChart({ items, className }: GanttChartProps) {
+  const t = useMessages('gantt', ganttText);
   if (items.length === 0)
     return (
       <div className="oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:p-4 oui:text-sm oui:text-[var(--color-fg-muted)]">
-        No tasks
+        {t.empty}
       </div>
     );
   const start = min(items.map((item) => item.start));

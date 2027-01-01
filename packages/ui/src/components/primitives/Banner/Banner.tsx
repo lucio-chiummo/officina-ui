@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { AlertCircle, CheckCircle2, Info, TriangleAlert, X } from 'lucide-react';
 
@@ -45,12 +47,13 @@ export function Banner({
   title,
   children,
   onDismiss,
-  dismissLabel = 'Dismiss',
+  dismissLabel,
   icon,
   actions,
   full,
   className,
 }: BannerProps) {
+  const t = useMessages('common', commonText);
   return (
     <div
       className={cn(
@@ -69,7 +72,7 @@ export function Banner({
       {onDismiss ? (
         <button
           type="button"
-          aria-label={dismissLabel}
+          aria-label={dismissLabel ?? t.dismiss}
           onClick={onDismiss}
           className="oui:rounded oui:p-1 oui:hover:bg-black/10 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         >

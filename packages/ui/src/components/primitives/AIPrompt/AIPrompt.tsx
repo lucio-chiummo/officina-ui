@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { aiPromptText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Loader2, Send, Sparkles, Square } from 'lucide-react';
 import { useId, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
@@ -34,13 +36,16 @@ export function AIPrompt({
   busy = false,
   onStop,
   suggestions,
-  placeholder = 'Ask anything…',
-  label = 'AI prompt',
+  placeholder: placeholderProp,
+  label: labelProp,
   output,
   hint,
   disabled = false,
   className,
 }: AIPromptProps) {
+  const t = useMessages('aiPrompt', aiPromptText);
+  const placeholder = placeholderProp ?? t.placeholder;
+  const label = labelProp ?? t.label;
   const id = useId();
   const [value, setValue] = useState('');
 
@@ -116,7 +121,7 @@ export function AIPrompt({
             <button
               type="button"
               onClick={onStop}
-              aria-label="Stop generating"
+              aria-label={t.stop}
               className="oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-md oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)] oui:transition-colors oui:duration-[var(--motion-fast)] oui:hover:bg-[var(--color-danger)]/10 oui:hover:text-[var(--color-danger)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none"
             >
               {onStop ? (
@@ -129,7 +134,7 @@ export function AIPrompt({
             <button
               type="submit"
               disabled={!value.trim() || disabled}
-              aria-label="Send prompt"
+              aria-label={t.send}
               className="oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-md oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/40 oui:focus-visible:outline-none oui:disabled:opacity-40"
             >
               <Send className="oui:size-3.5" />

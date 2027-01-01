@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { scrollSpyText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
@@ -72,6 +74,7 @@ export function ScrollSpy({
   onActiveChange,
   className,
 }: ScrollSpyProps) {
+  const t = useMessages('scrollSpy', scrollSpyText);
   const activeId = useScrollSpy(
     items.map((i) => i.id),
     {
@@ -89,7 +92,7 @@ export function ScrollSpy({
   }, [activeId, onActiveChange]);
 
   return (
-    <nav aria-label="Page sections" className={cn('oui:text-sm', className)}>
+    <nav aria-label={t.label} className={cn('oui:text-sm', className)}>
       <ul className="oui:space-y-0.5 oui:border-s oui:border-[var(--color-border)]">
         {items.map((item) => {
           const isActive = item.id === activeId;

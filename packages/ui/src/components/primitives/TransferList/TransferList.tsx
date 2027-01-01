@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { transferListText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Button } from '@primitives/Button';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -28,10 +30,13 @@ export function TransferList({
   items,
   value,
   onChange,
-  availableLabel = 'Available',
-  selectedLabel = 'Selected',
+  availableLabel: availableLabelProp,
+  selectedLabel: selectedLabelProp,
   className,
 }: TransferListProps) {
+  const t = useMessages('transferList', transferListText);
+  const availableLabel = availableLabelProp ?? t.available;
+  const selectedLabel = selectedLabelProp ?? t.selected;
   const [pickedAvailable, setPickedAvailable] = useState<string[]>([]);
   const [pickedSelected, setPickedSelected] = useState<string[]>([]);
   const selectedSet = useMemo(() => new Set(value), [value]);
@@ -50,7 +55,7 @@ export function TransferList({
         <Button
           size="icon-sm"
           variant="secondary"
-          aria-label="Move selected right"
+          aria-label={t.moveRight}
           onClick={() => {
             onChange([...value, ...pickedAvailable]);
             setPickedAvailable([]);
@@ -61,7 +66,7 @@ export function TransferList({
         <Button
           size="icon-sm"
           variant="secondary"
-          aria-label="Move selected left"
+          aria-label={t.moveLeft}
           onClick={() => {
             onChange(value.filter((item) => !pickedSelected.includes(item)));
             setPickedSelected([]);

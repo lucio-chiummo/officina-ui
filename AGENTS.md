@@ -61,6 +61,11 @@ workspace. It uses Chrome, or the browser in `CHROMIUM_PATH`.
   are generated from them.
 - Code examples in the docs must pass `check_usage`: the `@officina/mcp` tests
   run it on every one.
+- No English written into a component. Put the text in
+  `src/lib/i18n/messages.ts` and read it with
+  `useMessages('<group>', <group>Text)`, from `@lib/i18n/context` in the core or
+  `@officina/ui/internal` in the other packages. Text with a value in it is a
+  function. A test fails on hard-coded text.
 - Wrap default imports from CommonJS packages in `interopDefault`: some bundlers
   return the whole module.
 - GitHub Actions are pinned to commit hashes, with the version in a comment.

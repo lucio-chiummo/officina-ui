@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Search, X } from 'lucide-react';
 import { forwardRef, useEffect, type InputHTMLAttributes } from 'react';
@@ -27,13 +29,15 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
     onDebouncedChange,
     debounceMs = 200,
     showClear = true,
-    clearLabel = 'Clear',
+    clearLabel: clearLabelProp,
     className,
     invalid,
     ...props
   },
   ref,
 ) {
+  const t = useMessages('common', commonText);
+  const clearLabel = clearLabelProp ?? t.clear;
   const debounced = useDebouncedCallback((next: string) => onDebouncedChange?.(next), debounceMs);
   useEffect(() => {
     debounced(value);

@@ -1,5 +1,7 @@
 import type { FocusEventHandler } from 'react';
 
+import { useMessages } from '@lib/i18n/context';
+import { fileUploadText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { useDropzone, type DropzoneOptions } from 'react-dropzone';
 
@@ -26,10 +28,10 @@ export type FileUploadProps = Omit<DropzoneOptions, 'onDrop'> & {
 
 export function FileUpload({
   onFiles,
-  activeLabel = 'Drop files here...',
-  ariaLabel = 'File upload area',
+  activeLabel: activeLabelProp,
+  ariaLabel: ariaLabelProp,
   hint,
-  label = 'Click or drag files to upload',
+  label: labelProp,
   className,
   id,
   name,
@@ -40,6 +42,10 @@ export function FileUpload({
   onFocus,
   ...dropzone
 }: FileUploadProps) {
+  const t = useMessages('fileUpload', fileUploadText);
+  const activeLabel = activeLabelProp ?? t.drop;
+  const ariaLabel = ariaLabelProp ?? t.label;
+  const label = labelProp ?? t.prompt;
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     ...dropzone,
     onDrop: onFiles,

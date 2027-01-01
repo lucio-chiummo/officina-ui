@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { X } from 'lucide-react';
 import { forwardRef, useState, type FocusEventHandler } from 'react';
@@ -53,6 +55,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
   },
   ref,
 ) {
+  const t = useMessages('common', commonText);
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | null>(null);
   const add = (raw: string) => {
@@ -82,7 +85,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
             <span className="oui:truncate">{tag}</span>
             <button
               type="button"
-              aria-label={`Remove ${tag}`}
+              aria-label={t.removeItem(tag)}
               disabled={disabled}
               onClick={() => onChange(value.filter((item) => item !== tag))}
               className="oui:inline-flex oui:size-5 oui:items-center oui:justify-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:hover:text-[var(--color-fg-base)] oui:disabled:cursor-not-allowed"

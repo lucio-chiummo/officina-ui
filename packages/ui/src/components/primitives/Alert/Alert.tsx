@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { AlertCircle, AlertTriangle, CheckCircle, Info, X } from 'lucide-react';
@@ -44,6 +46,7 @@ export function Alert({
   children,
   ...props
 }: AlertProps) {
+  const t = useMessages('common', commonText);
   const [dismissed, setDismissed] = useState(false);
   if (dismissed) return null;
 
@@ -60,7 +63,7 @@ export function Alert({
         <button
           type="button"
           onClick={() => setDismissed(true)}
-          aria-label="Dismiss"
+          aria-label={t.dismiss}
           className="oui:shrink-0 oui:opacity-70 oui:transition-opacity oui:hover:opacity-100 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         >
           <X className="oui:size-3.5" />

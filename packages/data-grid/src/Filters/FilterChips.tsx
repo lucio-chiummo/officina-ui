@@ -1,5 +1,6 @@
 import { Button } from '@officina/ui/button';
 import { Chip } from '@officina/ui/chip';
+import { useMessages, commonText, filtersText } from '@officina/ui/internal';
 
 import type { FilterChip } from './useFilters';
 
@@ -12,12 +13,19 @@ export type FilterChipsProps = {
   clearAllLabel?: string;
 };
 
-export function FilterChips({ chips, onClearAll, clearAllLabel = 'Clear all' }: FilterChipsProps) {
+export function FilterChips({
+  chips,
+  onClearAll,
+  clearAllLabel: clearAllLabelProp,
+}: FilterChipsProps) {
+  const t = useMessages('filters', filtersText);
+  const common = useMessages('common', commonText);
+  const clearAllLabel = clearAllLabelProp ?? common.clearAll;
   if (!chips.length) return null;
   return (
     <div className="oui:flex oui:flex-wrap oui:items-center oui:gap-2">
       {chips.map((chip) => (
-        <Chip key={chip.id} onRemove={chip.onRemove} removeLabel={`Remove filter: ${chip.label}`}>
+        <Chip key={chip.id} onRemove={chip.onRemove} removeLabel={t.removeFilter(chip.label)}>
           {chip.label}
         </Chip>
       ))}

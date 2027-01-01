@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { wizardText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
 
@@ -50,11 +52,15 @@ export function Wizard({
   steps,
   onComplete,
   orientation = 'horizontal',
-  nextLabel = 'Next',
-  backLabel = 'Back',
-  completeLabel = 'Finish',
+  nextLabel: nextLabelProp,
+  backLabel: backLabelProp,
+  completeLabel: completeLabelProp,
   className,
 }: WizardProps) {
+  const t = useMessages('wizard', wizardText);
+  const nextLabel = nextLabelProp ?? t.next;
+  const backLabel = backLabelProp ?? t.back;
+  const completeLabel = completeLabelProp ?? t.finish;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [busy, setBusy] = useState(false);
 

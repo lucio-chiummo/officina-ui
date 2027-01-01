@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { treeListText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
@@ -82,9 +84,11 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
   defaultExpandAll = false,
   onRowClick,
   selectedId,
-  emptyMessage = 'No data',
+  emptyMessage: emptyMessageProp,
   className,
 }: TreeListProps<R>) {
+  const t = useMessages('treeList', treeListText);
+  const emptyMessage = emptyMessageProp ?? t.empty;
   const [expanded, setExpanded] = useState<Set<string>>(
     () => new Set(defaultExpandAll ? collectIds(rows) : (defaultExpandedIds ?? [])),
   );
@@ -178,7 +182,7 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                             {hasChildren ? (
                               <button
                                 type="button"
-                                aria-label={isOpen ? 'Collapse row' : 'Expand row'}
+                                aria-label={isOpen ? t.collapse : t.expand}
                                 onClick={(event) => {
                                   event.stopPropagation();
                                   toggle(row.id);

@@ -1,5 +1,6 @@
 import type { Locale } from 'date-fns';
 
+import { useOfficina } from '@lib/i18n/context';
 import { cn } from '@lib/utils/cn';
 import { format } from 'date-fns';
 import { Calendar } from 'lucide-react';
@@ -46,10 +47,12 @@ export function DateRangePicker({
   minDate,
   maxDate,
   placeholder,
-  locale,
+  locale: localeProp,
   className,
   inline = false,
 }: DateRangePickerProps) {
+  const { dateLocale } = useOfficina();
+  const locale = localeProp ?? dateLocale;
   const [open, setOpen] = useState(false);
   const disabled = [
     minDate ? { before: minDate } : false,

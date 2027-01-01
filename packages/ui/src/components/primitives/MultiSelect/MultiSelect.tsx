@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { commonText, multiSelectText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Check, ChevronDown } from 'lucide-react';
 import { matchSorter } from 'match-sorter';
@@ -57,12 +59,12 @@ function MultiSelectInner<T = string>(
     value,
     onChange,
     placeholder,
-    emptyMessage = 'No results',
+    emptyMessage: emptyMessageProp,
     maxBadgeCount = 3,
     chipsClassName,
     showSelectAll,
-    selectAllLabel = 'Select all',
-    clearAllLabel = 'Clear all',
+    selectAllLabel: selectAllLabelProp,
+    clearAllLabel: clearAllLabelProp,
     size = 'md',
     disabled,
     className,
@@ -75,6 +77,11 @@ function MultiSelectInner<T = string>(
   }: MultiSelectProps<T>,
   ref: Ref<HTMLButtonElement>,
 ) {
+  const t = useMessages('common', commonText);
+  const multi = useMessages('multiSelect', multiSelectText);
+  const emptyMessage = emptyMessageProp ?? t.noResults;
+  const selectAllLabel = selectAllLabelProp ?? multi.selectAll;
+  const clearAllLabel = clearAllLabelProp ?? t.clearAll;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(-1);

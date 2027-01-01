@@ -1,4 +1,6 @@
 import { useCopyToClipboard } from '@hooks/useCopyToClipboard';
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Check, Copy } from 'lucide-react';
 import { type ReactNode } from 'react';
@@ -57,11 +59,12 @@ export function MetadataList({ items, columns = 1, className }: MetadataListProp
 }
 
 function CopyInline({ value }: { value: string }) {
+  const t = useMessages('common', commonText);
   const { copied, copy } = useCopyToClipboard(1500);
   return (
     <button
       type="button"
-      aria-label={copied ? 'Copied' : 'Copy'}
+      aria-label={copied ? t.copied : t.copy}
       onClick={() => void copy(value)}
       className="oui:inline-flex oui:size-5 oui:shrink-0 oui:items-center oui:justify-center oui:rounded oui:text-[var(--color-fg-subtle)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
     >

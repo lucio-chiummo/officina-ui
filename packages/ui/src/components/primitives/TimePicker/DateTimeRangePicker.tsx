@@ -1,5 +1,7 @@
 import type { DateRange } from 'react-day-picker';
 
+import { useMessages } from '@lib/i18n/context';
+import { dateTimeRangeText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { useMemo } from 'react';
 
@@ -35,10 +37,13 @@ export function DateTimeRangePicker({
   value,
   onChange,
   placeholder,
-  startLabel = 'Start time',
-  endLabel = 'End time',
+  startLabel: startLabelProp,
+  endLabel: endLabelProp,
   className,
 }: DateTimeRangePickerProps) {
+  const t = useMessages('dateTimeRange', dateTimeRangeText);
+  const startLabel = startLabelProp ?? t.start;
+  const endLabel = endLabelProp ?? t.end;
   const start = useMemo(() => toTime(value.from), [value.from]);
   const end = useMemo(() => toTime(value.to), [value.to]);
 

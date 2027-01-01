@@ -1,4 +1,6 @@
 import { useCopyToClipboard } from '@hooks/useCopyToClipboard';
+import { useMessages } from '@lib/i18n/context';
+import { commonText } from '@lib/i18n/messages';
 import { Check, Copy } from 'lucide-react';
 
 import { Button, type ButtonProps } from '../Button';
@@ -15,11 +17,14 @@ export type CopyButtonProps = Omit<ButtonProps, 'onClick'> & {
 
 export function CopyButton({
   value,
-  copiedLabel = 'Copied',
-  copyLabel = 'Copy',
+  copiedLabel: copiedLabelProp,
+  copyLabel: copyLabelProp,
   children,
   ...props
 }: CopyButtonProps) {
+  const t = useMessages('common', commonText);
+  const copiedLabel = copiedLabelProp ?? t.copied;
+  const copyLabel = copyLabelProp ?? t.copy;
   const { copied, copy } = useCopyToClipboard(1500);
   return (
     <Button

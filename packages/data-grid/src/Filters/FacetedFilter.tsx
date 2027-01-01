@@ -1,4 +1,4 @@
-import { cn } from '@officina/ui/internal';
+import { cn, useMessages, filtersText } from '@officina/ui/internal';
 import { SearchInput } from '@officina/ui/search-input';
 import { Check } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -33,6 +33,7 @@ export function FacetedFilter<T = string>({
   showSearch,
   searchPlaceholder,
 }: FacetedFilterProps<T>) {
+  const t = useMessages('filters', filtersText);
   const [query, setQuery] = useState('');
   const filtered = useMemo(
     () => options.filter((option) => option.label.toLowerCase().includes(query.toLowerCase())),
@@ -74,7 +75,7 @@ export function FacetedFilter<T = string>({
           );
         })}
         {filtered.length === 0 ? (
-          <span className="oui:text-xs oui:text-[var(--color-fg-subtle)]">No options</span>
+          <span className="oui:text-xs oui:text-[var(--color-fg-subtle)]">{t.noOptions}</span>
         ) : null}
       </div>
     </div>

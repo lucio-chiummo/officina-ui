@@ -1,3 +1,4 @@
+import { useOfficina } from '@lib/i18n/context';
 import { forwardRef } from 'react';
 
 import { NumberInput, type NumberInputProps } from '../NumberInput';
@@ -15,7 +16,9 @@ export type CurrencyInputProps = Omit<
 };
 
 export const CurrencyInput = forwardRef<HTMLInputElement, CurrencyInputProps>(
-  function CurrencyInput({ currency, locale, ...props }, ref) {
+  function CurrencyInput({ currency, locale: localeProp, ...props }, ref) {
+    const settings = useOfficina();
+    const locale = localeProp ?? settings.locale;
     const symbol =
       new Intl.NumberFormat(locale, { style: 'currency', currency })
         .formatToParts(0)
