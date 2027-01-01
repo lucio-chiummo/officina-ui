@@ -1,0 +1,62 @@
+---
+title: Security and data
+description: How Officina UI is built and released, what it stores or sends, and the licences you take on with it.
+---
+
+## Reporting a vulnerability
+
+See [`SECURITY.md`](https://github.com/lucio-chiummo/officina-ui/blob/main/SECURITY.md):
+report it privately through GitHub. We confirm receipt within 3 working days and
+release fixes for critical and high severity issues within 30 days.
+
+## How releases are built
+
+- **Provenance.** Every package is published from GitHub Actions with npm
+  trusted publishing, so npm shows which commit and workflow built it. No
+  long-lived npm token exists.
+- **Software bill of materials.** Each GitHub Release has a CycloneDX file per
+  package, listing every dependency as users install it.
+- **Pinned build tools.** The workflows use GitHub Actions pinned to commit
+  hashes, updated by Dependabot.
+- **Code scanning.** CodeQL scans the source on every pull request and weekly.
+- **No known vulnerabilities.** CI installs the packed packages in new apps and
+  fails on any high-severity advisory from `npm audit`.
+- **No install scripts** in any Officina package.
+
+## Data handling
+
+The components make no network requests of their own and collect no telemetry.
+They send nothing anywhere unless your code asks them to:
+
+| Component or hook                                 | What it does                                                           |
+| ------------------------------------------------- | ---------------------------------------------------------------------- |
+| `SavedViews`                                      | Stores saved filter views in `localStorage`, unless you pass `storage` |
+| `useLocalStorage`, `useSessionStorage`            | Store what you give them, under the key you give                       |
+| `ImageCropper`                                    | Fetches the `src` you pass, to crop it                                 |
+| Data grid server filters (TanStack Query adapter) | Calls the `endpoint` you configure                                     |
+| `Player`                                          | Loads the media URL you pass, such as a YouTube video                  |
+| `CopyButton`, `CopyField`                         | Write to the clipboard when the user clicks                            |
+
+`@officina/mcp` runs on your machine, reads the installed `@officina/ui` and
+answers the agent over stdio. It opens no network connection and writes no
+files.
+
+The components work under a strict content security policy. `Editor` and
+`CodeEditor` insert `<style>` tags: pass your nonce to
+[`OfficinaProvider`](/docs/languages).
+
+## Licences
+
+Officina UI is Apache-2.0. As of the 0.4 release, the dependencies users install
+are all under permissive licences:
+
+| Licence      | Packages |
+| ------------ | -------- |
+| MIT          | 296      |
+| Apache-2.0   | 18       |
+| ISC          | 6        |
+| BSD-3-Clause | 2        |
+| BSD-2-Clause | 1        |
+
+The bill of materials attached to each release lists the licence of every
+package, so you can check a specific version.

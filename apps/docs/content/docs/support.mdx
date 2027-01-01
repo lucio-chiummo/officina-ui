@@ -1,0 +1,51 @@
+---
+title: Support
+description: Which versions get fixes, how breaking changes are announced, and which browsers and frameworks Officina UI supports.
+---
+
+## Versions
+
+Officina UI follows [semantic versioning](https://semver.org). All `@officina`
+packages share one version: install and upgrade them together.
+
+- **Until 1.0**, minor versions (0.4, 0.5) may contain breaking changes. Each one
+  is listed in the changelog with what to do, and a codemod when one helps. Fixes,
+  security fixes included, go into the latest minor version.
+- **From 1.0**, breaking changes only come in major versions. A feature is
+  deprecated, with a warning in development, for at least one minor version
+  before it is removed. Security fixes also go into the previous major version
+  for 12 months after the next one is released.
+
+## Browsers
+
+The compiled styles use cascade layers, `@property` and `color-mix()`, so the
+library needs:
+
+| Browser         | Version |
+| --------------- | ------- |
+| Chrome and Edge | 111+    |
+| Firefox         | 128+    |
+| Safari          | 16.4+   |
+
+Older browsers show components without part of their styling.
+
+## Frameworks
+
+React 18.3 and 19. CI installs the packed packages in new Vite 6, 7 and 8 apps,
+a React 18 app and a Next.js app, and checks them in a browser in development
+and production.
+
+## Upgrading to 0.4
+
+- Charts, data grids, editors, media and schedulers moved into their own
+  packages. Run `npx @officina/ui@latest src` to rewrite the imports; it lists
+  the packages to install.
+- All CSS classes carry the `oui:` prefix. If you used Tailwind to style
+  Officina components through its classes, pass your own `className` instead.
+- `DatePicker` shows dates as "Jan 1, 2026" (or your `locale`), not "2026-01-01".
+- `NumberInput`'s up and down buttons leave the tab order: the field takes the
+  arrow keys, as a native number field does.
+- Form controls have darker borders, from the new `--color-border-input` token.
+
+See the [changelog](https://github.com/lucio-chiummo/officina-ui/blob/main/packages/ui/CHANGELOG.md)
+for every change.
