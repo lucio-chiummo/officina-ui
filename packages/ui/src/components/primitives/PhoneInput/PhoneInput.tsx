@@ -1,4 +1,7 @@
-import { forwardRef } from 'react';
+import { useMessages } from '@lib/i18n/context';
+import { phoneInputText } from '@lib/i18n/messages';
+import { keepKey } from '@lib/keyboard';
+import { forwardRef, useEffect, useRef, type KeyboardEvent } from 'react';
 import {
   PhoneInput as InternationalPhoneInput,
   type PhoneInputProps as BasePhoneInputProps,
@@ -32,27 +35,43 @@ export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(functio
   { id, invalid, 'aria-describedby': ariaDescribedby, 'aria-label': ariaLabel, ...props },
   ref,
 ) {
+  const t = useMessages('phoneInput', phoneInputText);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const countryButton = () => rootRef.current?.querySelector('button');
+
+  // The library has no property for it.
+  useEffect(() => countryButton()?.setAttribute('aria-label', t.country), [t.country]);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key !== 'Escape' || !(event.target as Element).closest('[role="listbox"]')) return;
+    // The list closes when focus leaves it. Closed by the library, it would take the focus along.
+    countryButton()?.focus();
+    keepKey(event);
+  };
+
   return (
-    <InternationalPhoneInput
-      ref={ref}
-      {...props}
-      inputProps={{
-        id,
-        // On the input itself: the wrapper is not what assistive technology focuses.
-        'aria-label': ariaLabel,
-        'aria-invalid': invalid ? true : undefined,
-        'aria-describedby': ariaDescribedby,
-      }}
-      inputClassName="oui:!h-9 oui:!w-full oui:!border-0 oui:!bg-transparent oui:!text-sm oui:!text-[var(--color-fg-base)] oui:!outline-none"
-      className={
-        invalid
-          ? 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-danger)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!ring-3 oui:focus-within:!ring-[var(--color-danger)]/15'
-          : 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-border-strong)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!border-[var(--color-accent)] oui:focus-within:!ring-3 oui:focus-within:!ring-[var(--color-accent)]/15'
-      }
-      countrySelectorStyleProps={{
-        buttonClassName:
-          'oui:!h-9 oui:!border-0 oui:!bg-transparent oui:hover:!bg-[var(--color-bg-muted)]',
-      }}
-    />
+    <div ref={rootRef} role="presentation" onKeyDownCapture={onKeyDown}>
+      <InternationalPhoneInput
+        ref={ref}
+        {...props}
+        inputProps={{
+          id,
+          // On the input itself: the wrapper is not what assistive technology focuses.
+          'aria-label': ariaLabel,
+          'aria-invalid': invalid ? true : undefined,
+          'aria-describedby': ariaDescribedby,
+        }}
+        inputClassName="oui:!h-9 oui:!w-full oui:!border-0 oui:!bg-transparent oui:!text-sm oui:!text-[var(--color-fg-base)] oui:not-forced-colors:!outline-none"
+        className={
+          invalid
+            ? 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-danger)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!ring-2 oui:focus-within:!ring-[var(--color-danger)]'
+            : 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-border-strong)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!border-[var(--color-accent)] oui:focus-within:!ring-3 oui:focus-within:!ring-[var(--color-accent)]/15'
+        }
+        countrySelectorStyleProps={{
+          buttonClassName:
+            'oui:!h-9 oui:!border-0 oui:!bg-transparent oui:hover:!bg-[var(--color-bg-muted)]',
+        }}
+      />
+    </div>
   );
 });

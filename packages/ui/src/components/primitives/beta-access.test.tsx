@@ -7,6 +7,7 @@ import { AIPrompt } from './AIPrompt';
 import { FileItem } from './FileUpload';
 import { HoverCard } from './HoverCard';
 import { NotificationCenter } from './NotificationCenter';
+import { PhoneInput } from './PhoneInput';
 import { Spotlight } from './Spotlight';
 import { TagInput } from './TagInput';
 import { TreeList } from './TreeList';
@@ -192,4 +193,19 @@ it('TagInput keeps focus in the field, and its suggestions work with the arrow k
   await userEvent.keyboard('bad{Enter}');
   expect(field).toBeInvalid();
   expect(field).toHaveAccessibleDescription('Not allowed');
+});
+
+it('PhoneInput gives focus back from its list of countries', async () => {
+  const onEscape = vi.fn();
+  document.addEventListener('keydown', onEscape);
+  render(<PhoneInput aria-label="Phone" defaultCountry="it" />);
+  const country = screen.getByRole('combobox', { name: 'Country' });
+  await userEvent.click(country);
+  onEscape.mockClear();
+  await userEvent.keyboard('{Escape}');
+  expect(country).toHaveAttribute('aria-expanded', 'false');
+  expect(country).toHaveFocus();
+  // A dialog around it would close too.
+  expect(onEscape).not.toHaveBeenCalled();
+  document.removeEventListener('keydown', onEscape);
 });

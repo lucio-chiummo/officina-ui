@@ -1,3 +1,4 @@
+import { activeOptionClass } from '@lib/activeOption';
 import { useMessages } from '@lib/i18n/context';
 import { commonText, multiSelectText } from '@lib/i18n/messages';
 import { keepKey } from '@lib/keyboard';
@@ -179,7 +180,8 @@ function MultiSelectInner<T = string>(
           'oui:flex oui:min-h-9 oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:text-start',
           'oui:transition-[border-color,box-shadow,background-color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
           'oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15 oui:focus:outline-none oui:disabled:opacity-50',
-          invalid && 'oui:border-[var(--color-danger)]',
+          invalid &&
+            'oui:border-[var(--color-danger)] oui:focus:border-[var(--color-danger)] oui:focus:ring-2 oui:focus:ring-[var(--color-danger)]',
           size === 'sm' && 'oui:min-h-8 oui:text-xs',
         )}
       >
@@ -275,7 +277,7 @@ function MultiSelectInner<T = string>(
                   className={cn(
                     'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-2 oui:text-start oui:text-sm oui:hover:bg-[var(--color-bg-muted)] oui:disabled:opacity-45',
                     isSelected && 'oui:bg-[var(--color-accent)]/10',
-                    index === active.index && 'oui:bg-[var(--color-bg-muted)]',
+                    index === active.index && activeOptionClass,
                   )}
                   onMouseEnter={() => setActiveIndex(index)}
                 >

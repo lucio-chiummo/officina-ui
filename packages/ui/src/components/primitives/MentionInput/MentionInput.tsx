@@ -1,3 +1,4 @@
+import { activeOptionClass } from '@lib/activeOption';
 import { useMessages } from '@lib/i18n/context';
 import { mentionInputText } from '@lib/i18n/messages';
 import { keepKey } from '@lib/keyboard';
@@ -112,7 +113,7 @@ export function MentionInput({
                 tabIndex={-1}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => commitMention(index)}
-                className={`oui:block oui:w-full oui:rounded-md oui:px-2 oui:py-1.5 oui:text-start oui:text-sm oui:hover:bg-[var(--color-bg-muted)] ${index === activeIndex ? 'oui:bg-[var(--color-bg-muted)]' : ''}`}
+                className={`oui:block oui:w-full oui:rounded-md oui:px-2 oui:py-1.5 oui:text-start oui:text-sm oui:hover:bg-[var(--color-bg-muted)] ${index === activeIndex ? activeOptionClass : ''}`}
               >
                 <Chip size="sm">@{option.label}</Chip>
               </button>

@@ -106,7 +106,7 @@ export function CommandPalette({
                         item.perform();
                         setOpen(false);
                       }}
-                      className="oui:flex oui:cursor-pointer oui:items-center oui:gap-2 oui:rounded-md oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:aria-selected:bg-[var(--color-bg-muted)]"
+                      className="oui:flex oui:cursor-pointer oui:items-center oui:gap-2 oui:rounded-md oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:aria-selected:bg-[var(--color-bg-muted)] oui:aria-selected:outline-1 oui:aria-selected:-outline-offset-1 oui:aria-selected:outline-[var(--color-accent)]"
                     >
                       {item.icon}
                       {item.label}

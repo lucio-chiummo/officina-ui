@@ -75,9 +75,9 @@ export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T
           onClick={() => toggle(option.value)}
           className={cn(
             'oui:inline-flex oui:h-9 oui:items-center oui:gap-2 oui:border-e oui:border-[var(--color-border)] oui:px-3 oui:text-sm oui:font-medium oui:text-[var(--color-fg-muted)] oui:last:border-e-0',
-            'oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-45',
+            'oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:-outline-offset-3 oui:focus-visible:outline-none oui:focus-visible:ring-inset oui:disabled:opacity-45',
             active(option.value) &&
-              'oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)] oui:hover:bg-[var(--color-accent-hover)] oui:hover:text-[var(--color-accent-contrast)]',
+              'oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)] oui:hover:bg-[var(--color-accent-hover)] oui:hover:text-[var(--color-accent-contrast)] oui:focus-visible:ring-[var(--color-accent-contrast)] oui:forced-colors:focus-visible:outline-[HighlightText]!',
           )}
         >
           {option.icon}

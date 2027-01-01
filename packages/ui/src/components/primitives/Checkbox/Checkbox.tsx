@@ -82,8 +82,8 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
         'oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)]',
         'oui:transition-colors oui:duration-[var(--duration-fast)]',
         'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-offset-2',
-        'oui:data-[checked]:border-[var(--color-accent)] oui:data-[checked]:bg-[var(--color-accent)]',
-        'oui:data-[indeterminate]:border-[var(--color-accent)] oui:data-[indeterminate]:bg-[var(--color-accent)]',
+        'oui:data-[checked]:border-[var(--color-accent)] oui:data-[checked]:bg-[var(--color-accent)] oui:forced-colors:data-[checked]:bg-[Highlight]',
+        'oui:data-[indeterminate]:border-[var(--color-accent)] oui:data-[indeterminate]:bg-[var(--color-accent)] oui:forced-colors:data-[indeterminate]:bg-[Highlight]',
         'oui:aria-[invalid=true]:border-[var(--color-danger)]',
         'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
         className,
@@ -91,10 +91,14 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
       {...(indeterminate ? { 'data-indeterminate': true } : {})}
     >
       {indeterminate ? (
-        <Minus className="oui:size-2.5 oui:text-white" strokeWidth={3} aria-hidden="true" />
+        <Minus
+          className="oui:size-2.5 oui:text-white oui:forced-colors:text-[HighlightText]"
+          strokeWidth={3}
+          aria-hidden="true"
+        />
       ) : (
         <Check
-          className="oui:hidden oui:size-2.5 oui:text-white oui:group-data-[checked]:block"
+          className="oui:hidden oui:size-2.5 oui:text-white oui:group-data-[checked]:block oui:forced-colors:text-[HighlightText]"
           strokeWidth={3}
           aria-hidden="true"
         />

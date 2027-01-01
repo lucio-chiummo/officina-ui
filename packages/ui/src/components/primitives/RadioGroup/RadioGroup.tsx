@@ -98,8 +98,8 @@ function RadioGroupInner<T = string>(
               : 'oui:p-1',
           )}
         >
-          <span className="oui:mt-0.5 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:border oui:border-[var(--color-border-input)] oui:group-data-[checked]:border-[var(--color-accent)] oui:group-data-[checked]:bg-[var(--color-accent)]">
-            <span className="oui:hidden oui:size-1.5 oui:rounded-full oui:bg-[var(--color-bg-base)] oui:group-data-[checked]:block" />
+          <span className="oui:mt-0.5 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:border oui:border-[var(--color-border-input)] oui:group-data-[checked]:border-[var(--color-accent)] oui:group-data-[checked]:bg-[var(--color-accent)] oui:forced-colors:group-data-[checked]:bg-[Highlight]">
+            <span className="oui:hidden oui:size-1.5 oui:rounded-full oui:bg-[var(--color-bg-base)] oui:group-data-[checked]:block oui:forced-colors:bg-[HighlightText]" />
           </span>
           {option.icon ? (
             <span className="oui:inline-flex oui:size-4 oui:shrink-0 oui:items-center oui:justify-center oui:[&>svg]:size-4">

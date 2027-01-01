@@ -1,0 +1,54 @@
+/*
+ * What people ask of every site through their system: a contrast theme (Windows high contrast) and
+ * less motion. One place for all components, because the classes that say it per component are
+ * easily forgotten.
+ *
+ * Every Officina element, in any package and in popups, has a class with the `oui:` prefix, and
+ * nothing of the host app has one. So these rules need no boundary and leave the app alone. The
+ * layer beats the components' own classes, such as `outline-none`, without `!important`.
+ */
+@layer components.officina-preferences {
+  /* A contrast theme drops shadows, which draw our focus rings, and replaces background colors,
+     which show what is selected. System colors stay. */
+  @media (forced-colors: active) {
+    /* A dialog that has focus itself is not something to operate. */
+    :where([class*='oui:']):focus-visible:not([role='dialog'], [role='alertdialog']) {
+      outline: 2px solid Highlight;
+    }
+    /* These keep focus, whose outline must not fade with them. Contrast themes have a color for it. */
+    :where([class*='oui:'])[aria-disabled='true'] {
+      opacity: 1;
+      border-color: GrayText;
+      color: GrayText;
+    }
+    /* Not `aria-checked` in general: a checkbox, switch or radio button marks a part of itself. */
+    :where([class*='oui:']):is(
+      [aria-selected='true'],
+      [aria-pressed='true'],
+      button[role='radio'][aria-checked='true'],
+      :is(a, button)[aria-current]:not([aria-current='false']),
+      [role^='menuitem'][data-focus]
+    ) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+      &:not(:focus-visible) {
+        outline-color: HighlightText;
+      }
+      :where(*:not([role='switch'], [role='switch'] *)) {
+        background-color: transparent;
+        border-color: currentColor;
+        color: inherit;
+        outline-color: HighlightText;
+      }
+    }
+  }
+
+  /* Things appear in their place instead of moving there. Animations that say something is busy,
+     such as Spinner, go on. */
+  @media (prefers-reduced-motion: reduce) {
+    :where([class*='oui:']) {
+      transition-duration: 0s;
+    }
+  }
+}

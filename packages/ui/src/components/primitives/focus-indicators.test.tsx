@@ -6,14 +6,17 @@
  * component that forgets is invisible to keyboard navigation without any test
  * or type error failing.
  */
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { Alert } from './Alert';
 import { Banner } from './Banner';
 import { Chip } from './Chip';
+import { Combobox } from './Combobox';
 import { Pagination } from './Pagination';
+import { StatusLabel } from './StatusLabel';
 import { Stepper } from './Stepper';
+import { Tabs } from './Tabs';
 import { TreeView } from './TreeView';
 import { Wizard } from './Wizard';
 
@@ -80,5 +83,40 @@ describe('keyboard focus indicators', () => {
   it('TreeView nodes', () => {
     render(<TreeView nodes={[{ id: 'root', label: 'Root', children: [] }]} />);
     for (const button of screen.getAllByRole('treeitem')) expectFocusIndicator(button);
+  });
+
+  it('Tabs panel, which Tab reaches too', () => {
+    render(<Tabs items={[{ label: 'Overview', content: <p>Text</p> }]} />);
+    expectFocusIndicator(screen.getByRole('tabpanel'));
+  });
+
+  it('Combobox option that the arrow keys point at', () => {
+    render(
+      <Combobox
+        aria-label="Status"
+        options={[
+          { value: 'draft', label: 'Draft' },
+          { value: 'live', label: 'Live' },
+        ]}
+        value={null}
+        onChange={() => undefined}
+      />,
+    );
+    const field = screen.getByRole('combobox');
+    fireEvent.focus(field);
+    fireEvent.keyDown(field, { key: 'ArrowDown' });
+    const active = document.getElementById(field.getAttribute('aria-activedescendant')!)!;
+    // A background alone is too faint, and contrast themes remove it.
+    expect(active.className).toMatch(/outline-\[var\(--color-accent\)\]/);
+    expect(screen.getByRole('option', { name: 'Live' }).className).not.toMatch(/outline-\[/);
+  });
+});
+
+describe('moving status', () => {
+  it('StatusLabel stops pulsing, and does not start for people who ask for less motion', () => {
+    const { container } = render(<StatusLabel pulse>Live</StatusLabel>);
+    const ring = container.querySelector('[class*="animate-ping"]')!;
+    expect(ring.className).toContain('oui:[animation-iteration-count:4]');
+    expect(ring.className).toContain('oui:motion-reduce:animate-none');
   });
 });

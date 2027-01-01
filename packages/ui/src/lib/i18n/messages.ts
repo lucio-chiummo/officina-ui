@@ -367,6 +367,8 @@ export const paginationText = { label: 'Pagination', previous: 'Previous page', 
 
 export const passwordInputText = { show: 'Show password', hide: 'Hide password' };
 
+export const phoneInputText = { country: 'Country' };
+
 export const pinInputText = { label: 'Security code' };
 
 export const progressText = { label: 'Progress' };
@@ -483,6 +485,7 @@ export const en = {
   numberInput: numberInputText,
   pagination: paginationText,
   passwordInput: passwordInputText,
+  phoneInput: phoneInputText,
   pinInput: pinInputText,
   progress: progressText,
   progressBar: progressBarText,
