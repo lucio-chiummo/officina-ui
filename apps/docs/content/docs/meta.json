@@ -1,4 +1,12 @@
 {
   "title": "Documentation",
-  "pages": ["index", "installation", "theming", "languages", "peer-dependencies", "ai-agents", "components"]
+  "pages": [
+    "index",
+    "installation",
+    "theming",
+    "languages",
+    "peer-dependencies",
+    "ai-agents",
+    "components"
+  ]
 }
