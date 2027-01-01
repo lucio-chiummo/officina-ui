@@ -57,7 +57,7 @@ function SortableRow<T extends { id: string }>({
         id={`${id}-handle`}
         aria-label={t.handle}
         aria-labelledby={`${id}-handle ${id}-item`}
-        className="oui:cursor-grab oui:text-[var(--color-fg-subtle)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+        className="oui:cursor-grab oui:touch-none oui:text-[var(--color-fg-subtle)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
       >
         <GripVertical className="oui:size-4" />
       </button>

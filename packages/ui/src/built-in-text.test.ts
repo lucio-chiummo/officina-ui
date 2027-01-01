@@ -97,6 +97,8 @@ it('keeps every piece of built-in text translatable', () => {
     for (const { at, text } of forAgents ? [] : looseText(file, source)) {
       // The value in JSON.
       if (text === 'null') continue;
+      // The name of a text in the lightbox library, which gets its translation there.
+      if (text === 'Photo gallery' && file.endsWith('Lightbox/Lightbox.tsx')) continue;
       found.push(`${file}:${source.slice(0, at).split('\n').length} ${text}`);
     }
   }

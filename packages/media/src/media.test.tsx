@@ -95,3 +95,22 @@ it('ImageCropper names its handles in the language of the app', () => {
   expect(screen.getByLabelText(/^Obere linke Ecke/)).toBeInTheDocument();
   expect(screen.getByLabelText(/^Selected part/)).toBeInTheDocument();
 });
+
+it('ImageLightbox speaks the language of the provider', async () => {
+  render(
+    <OfficinaProvider
+      messages={{
+        lightbox: {
+          close: 'Schließen',
+          next: 'Weiter',
+          position: (index, total) => `${index} von ${total}`,
+        },
+      }}
+    >
+      <ImageLightbox open onClose={vi.fn()} slides={[{ src: 'a.png' }, { src: 'b.png' }]} />
+    </OfficinaProvider>,
+  );
+  expect(await screen.findByRole('button', { name: 'Schließen' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Weiter' })).toBeInTheDocument();
+  expect(screen.getByRole('group', { name: '1 von 2' })).toBeInTheDocument();
+});

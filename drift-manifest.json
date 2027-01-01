@@ -1059,6 +1059,7 @@
       "placement"
     ],
     "Portal": [
+      "children",
       "container",
       "disabled"
     ],

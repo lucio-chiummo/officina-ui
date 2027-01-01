@@ -56,8 +56,10 @@ export function Tooltip({
   align = 'center',
   delayMs = 200,
   sideOffset = 6,
-  disabled,
+  disabled: disabledProp,
 }: TooltipProps) {
+  // Nothing to say is no reason for an empty bubble.
+  const disabled = disabledProp || content === undefined || content === null || content === '';
   const [open, setOpen] = useState(false);
   const arrowRef = useRef(null);
   const floating = useFloating({
@@ -80,10 +82,18 @@ export function Tooltip({
   const trigger = isValidElement(children)
     ? (() => {
         const childProps = children.props as Record<string, unknown>;
+        // The trigger keeps its own description, such as an error, and gets the tooltip after it.
+        const describedBy = [
+          childProps['aria-describedby'],
+          open && !disabled ? floating.context.floatingId : undefined,
+        ]
+          .filter(Boolean)
+          .join(' ');
         return cloneElement(
           children,
           getReferenceProps({
             ...childProps,
+            'aria-describedby': describedBy || undefined,
             ref: composeRefs(getElementRef<HTMLElement>(children), floating.refs.setReference),
           }),
         );

@@ -27,7 +27,14 @@ export const QRCode = forwardRef<HTMLDivElement, QRCodeProps>(function QRCode(
         className,
       )}
     >
-      <QRCodeSVG value={value} size={size} role="img" aria-label={label ?? t.label} />
+      {/* Scanners need a light margin of four modules, also on a dark page. */}
+      <QRCodeSVG
+        value={value}
+        size={size}
+        marginSize={4}
+        role="img"
+        aria-label={label ?? t.label}
+      />
     </div>
   );
 });

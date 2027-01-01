@@ -1,4 +1,5 @@
 import { cn } from '@lib/utils/cn';
+import { forwardRef } from 'react';
 
 import { Button, type ButtonProps } from '../Button';
 
@@ -9,16 +10,14 @@ export type ToggleButtonProps = Omit<ButtonProps, 'onClick'> & {
   onPressedChange: (pressed: boolean) => void;
 };
 
-export function ToggleButton({
-  pressed,
-  onPressedChange,
-  className,
-  variant = 'ghost',
-  ...props
-}: ToggleButtonProps) {
+export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(function ToggleButton(
+  { pressed, onPressedChange, className, variant = 'ghost', ...props },
+  ref,
+) {
   return (
     <Button
       {...props}
+      ref={ref}
       variant={variant}
       aria-pressed={pressed}
       onClick={() => onPressedChange(!pressed)}
@@ -29,4 +28,4 @@ export function ToggleButton({
       )}
     />
   );
-}
+});

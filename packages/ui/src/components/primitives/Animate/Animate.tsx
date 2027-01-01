@@ -1,10 +1,8 @@
 /**
  * Animate — framer-motion wrappers for common page/element transitions.
- * Why: PLAN-MINIMAL §1.6. Respects prefers-reduced-motion via the
- * MotionConfig consumer; consumers should wrap the app in
- * <MotionConfig reducedMotion="user"> at the root.
+ * People who ask for less motion get the fade without the movement.
  */
-import { motion, type HTMLMotionProps } from 'framer-motion';
+import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion';
 
 const PRESETS = {
   fadeIn: { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } },
@@ -28,7 +26,7 @@ const PRESETS = {
 export type MotionPresetName = keyof typeof PRESETS;
 
 type MotionPresetProps = HTMLMotionProps<'div'> & {
-  /** Named animation preset (fadeIn, slideUp, …). Defaults to "fadeIn". */
+  /** Named animation preset. Defaults to "fadeIn". */
   preset?: MotionPresetName;
   /** Animation duration in seconds. Defaults to 0.25. */
   duration?: number;
@@ -36,12 +34,19 @@ type MotionPresetProps = HTMLMotionProps<'div'> & {
 
 export function MotionPreset({ preset = 'fadeIn', duration = 0.25, ...rest }: MotionPresetProps) {
   const variant = PRESETS[preset];
+  const still = { duration: 0 };
+  // The start stays the same, because the server does not know what the person asked for.
+  const isReduced = useReducedMotion();
   return (
     <motion.div
       initial={variant.initial}
       animate={variant.animate}
-      exit={variant.exit}
-      transition={{ duration, ease: 'easeOut' }}
+      exit={isReduced ? PRESETS.fadeIn.exit : variant.exit}
+      transition={{
+        duration,
+        ease: 'easeOut',
+        ...(isReduced ? { x: still, y: still, scale: still } : {}),
+      }}
       {...rest}
     />
   );

@@ -350,6 +350,17 @@ export const ganttText = {
 
 export const gaugeText = { label: 'Gauge' };
 
+export const lightboxText = {
+  label: 'Lightbox',
+  gallery: 'Photo gallery',
+  carousel: 'Carousel',
+  slide: 'Slide',
+  previous: 'Previous',
+  next: 'Next',
+  close: 'Close',
+  position: (index: string, total: string) => `${index} of ${total}`,
+};
+
 export const imageCropperText = {
   crop: 'Crop',
   area: 'Selected part. Move it with the arrow keys.',
@@ -537,6 +548,7 @@ export const en = {
   imageCropper: imageCropperText,
   imagePreview: imagePreviewText,
   jsonViewer: jsonViewerText,
+  lightbox: lightboxText,
   map: mapText,
   mentionInput: mentionInputText,
   modal: modalText,

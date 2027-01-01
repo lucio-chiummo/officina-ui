@@ -10,6 +10,8 @@ import {
 import { cn } from '@lib/utils/cn';
 import { useEffect, type ReactNode } from 'react';
 
+import { portalRoot } from '../_internal/floating';
+
 export type PopperProps = {
   /** Element to position the floating content against. */
   anchor: HTMLElement | null;
@@ -43,7 +45,7 @@ export function Popper({
   if (!open || !anchor) return null;
 
   return (
-    <FloatingPortal>
+    <FloatingPortal {...portalRoot(anchor)}>
       <div
         ref={refs.setFloating}
         style={floatingStyles}

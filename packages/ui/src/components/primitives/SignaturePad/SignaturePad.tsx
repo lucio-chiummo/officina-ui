@@ -6,7 +6,10 @@ import { Button } from '../Button';
 import { Input } from '../Form';
 
 export type SignaturePadProps = {
-  /** Called with a PNG data URL whenever the signature changes. */
+  /**
+   * Called after each stroke with a PNG data URL: dark ink on a transparent background, in every
+   * theme. Called with an empty string when the signature is cleared.
+   */
   onChange: (dataUrl: string) => void;
   /** Label for the clear button. */
   clearLabel?: string;
@@ -40,12 +43,29 @@ export function SignaturePad({
     canvas?.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
   };
   const report = () => {
-    if (canvasRef.current) onChange(canvasRef.current.toDataURL('image/png'));
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    // The ink on the screen is light in the dark theme, and would be lost on white paper.
+    const picture = document.createElement('canvas');
+    picture.width = canvas.width;
+    picture.height = canvas.height;
+    const ctx = picture.getContext('2d');
+    if (ctx) {
+      ctx.drawImage(canvas, 0, 0);
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.fillStyle = 'black';
+      ctx.fillRect(0, 0, picture.width, picture.height);
+    }
+    onChange(picture.toDataURL('image/png'));
   };
 
   const write = (next: string) => {
     setName(next);
     erase();
+    if (!next.trim()) {
+      onChange('');
+      return;
+    }
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (canvas && ctx) {
@@ -59,7 +79,9 @@ export function SignaturePad({
   };
 
   const stop = () => {
+    if (!isDrawing.current) return;
     isDrawing.current = false;
+    report();
   };
 
   return (
@@ -72,27 +94,33 @@ export function SignaturePad({
         height={180}
         className="oui:h-44 oui:w-full oui:touch-none oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:text-[var(--color-fg-base)]"
         onPointerDown={(event) => {
+          if (event.button !== 0 || !event.isPrimary) return;
+          // The stroke goes on when the pointer leaves the area and comes back.
+          event.currentTarget.setPointerCapture(event.pointerId);
           if (name) {
             setName('');
             erase();
           }
           isDrawing.current = true;
           const ctx = canvasRef.current?.getContext('2d');
-          ctx?.beginPath();
-          ctx?.moveTo(...pointOf(event));
+          if (!ctx) return;
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = 'currentColor';
+          ctx.beginPath();
+          ctx.moveTo(...pointOf(event));
+          // A tap leaves a dot, as on an "i".
+          ctx.lineTo(...pointOf(event));
+          ctx.stroke();
         }}
         onPointerMove={(event) => {
           const ctx = canvasRef.current?.getContext('2d');
-          if (!ctx || !isDrawing.current) return;
-          ctx.lineWidth = 2;
-          ctx.lineCap = 'round';
-          ctx.strokeStyle = 'currentColor';
+          if (!ctx || !isDrawing.current || !event.isPrimary) return;
           ctx.lineTo(...pointOf(event));
           ctx.stroke();
-          report();
         }}
         onPointerUp={stop}
-        onPointerLeave={stop}
         onPointerCancel={stop}
       />
       <div className="oui:flex oui:items-center oui:gap-2">
@@ -110,7 +138,7 @@ export function SignaturePad({
           onClick={() => {
             setName('');
             erase();
-            report();
+            onChange('');
           }}
         >
           {clearLabel}

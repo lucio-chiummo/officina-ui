@@ -2,6 +2,7 @@ import { useCopyToClipboard } from '@hooks/useCopyToClipboard';
 import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
 import { Check, Copy } from 'lucide-react';
+import { forwardRef } from 'react';
 
 import { Button, type ButtonProps } from '../Button';
 import { toast } from '../Toast';
@@ -15,13 +16,10 @@ export type CopyButtonProps = Omit<ButtonProps, 'onClick'> & {
   copyLabel?: string;
 };
 
-export function CopyButton({
-  value,
-  copiedLabel: copiedLabelProp,
-  copyLabel: copyLabelProp,
-  children,
-  ...props
-}: CopyButtonProps) {
+export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(function CopyButton(
+  { value, copiedLabel: copiedLabelProp, copyLabel: copyLabelProp, children, ...props },
+  ref,
+) {
   const t = useMessages('common', commonText);
   const copiedLabel = copiedLabelProp ?? t.copied;
   const copyLabel = copyLabelProp ?? t.copy;
@@ -31,6 +29,7 @@ export function CopyButton({
       variant="secondary"
       size="sm"
       {...props}
+      ref={ref}
       onClick={() => {
         void copy(value).then((ok) => {
           if (!ok) toast.error(t.copyFailed);
@@ -41,4 +40,4 @@ export function CopyButton({
       {children ?? (copied ? copiedLabel : copyLabel)}
     </Button>
   );
-}
+});

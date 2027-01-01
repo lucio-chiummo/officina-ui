@@ -180,7 +180,7 @@ function KanbanCard({ card }: { card: KanbanCardItem }) {
         id={`${id}-handle`}
         aria-label={t.handle}
         aria-labelledby={`${id}-handle ${id}-card`}
-        className="oui:mt-0.5 oui:cursor-grab oui:rounded oui:text-[var(--color-fg-subtle)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+        className="oui:mt-0.5 oui:cursor-grab oui:touch-none oui:rounded oui:text-[var(--color-fg-subtle)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
       >
         <GripVertical className="oui:size-4" aria-hidden />
       </button>
