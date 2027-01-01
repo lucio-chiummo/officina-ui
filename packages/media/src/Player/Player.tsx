@@ -19,6 +19,8 @@ export function Player({ src, poster, controls = true, className }: PlayerProps)
     <div
       className={cn(
         'oui:aspect-video oui:w-full oui:overflow-hidden oui:rounded-lg oui:bg-black',
+        // Around the player: an outline of the video itself is cut off here.
+        'oui:has-focus-visible:outline-2 oui:has-focus-visible:outline-offset-2 oui:has-focus-visible:outline-[var(--color-accent)]',
         className,
       )}
     >

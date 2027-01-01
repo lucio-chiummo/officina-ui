@@ -16,7 +16,7 @@ export function Scrollbar({ className, events, ...rest }: ScrollbarProps) {
     <OverlayScrollbarsComponent
       defer
       options={{ scrollbars: { autoHide: 'leave', theme: osTheme } }}
-      className={cn(className)}
+      className={cn('officina-scrollbar', className)}
       events={{
         ...events,
         initialized: (instance) => {

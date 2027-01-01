@@ -61,7 +61,7 @@ export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(functio
           'aria-invalid': invalid ? true : undefined,
           'aria-describedby': ariaDescribedby,
         }}
-        inputClassName="oui:!h-9 oui:!w-full oui:!border-0 oui:!bg-transparent oui:!text-sm oui:!text-[var(--color-fg-base)] oui:not-forced-colors:!outline-none"
+        inputClassName="oui:!h-9 oui:!w-full oui:!border-0 oui:!bg-transparent oui:!text-sm oui:!text-[var(--color-fg-base)] oui:not-forced-colors:!outline-none oui:forced-colors:focus-visible:![outline:2px_solid_Highlight]"
         className={
           invalid
             ? 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-danger)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!ring-2 oui:focus-within:!ring-[var(--color-danger)]'

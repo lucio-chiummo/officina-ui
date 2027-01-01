@@ -77,7 +77,7 @@ export function SwatchPicker({
             className={cn(
               dot,
               'oui:relative oui:inline-flex oui:items-center oui:justify-center oui:rounded-full oui:transition-transform',
-              'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-offset-2 oui:focus-visible:ring-offset-[var(--color-bg-base)] oui:focus-visible:outline-none',
+              'oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-offset-4 oui:focus-visible:ring-offset-[var(--color-bg-base)] oui:focus-visible:outline-none',
               selected
                 ? 'oui:ring-2 oui:ring-[var(--color-fg-base)] oui:ring-offset-2 oui:ring-offset-[var(--color-bg-base)]'
                 : 'oui:hover:scale-110',
@@ -94,6 +94,8 @@ export function SwatchPicker({
           className={cn(
             dot,
             'oui:relative oui:inline-flex oui:cursor-pointer oui:items-center oui:justify-center oui:overflow-hidden oui:rounded-full oui:border oui:border-[var(--color-border-strong)]',
+            // The input itself is invisible.
+            'oui:has-focus-visible:outline-2 oui:has-focus-visible:outline-offset-2 oui:has-focus-visible:outline-[var(--color-accent)]',
             'oui:bg-[conic-gradient(from_0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)]',
           )}
           title={common.customColor}
