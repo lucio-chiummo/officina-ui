@@ -100,15 +100,7 @@ The package is compiled as a single client module — every entry ships a
 `"use client"` directive — so you can import it directly from a Server
 Component without wrapping it yourself.
 
-Add it to `transpilePackages` so Next compiles the shipped JSX:
-
-```js
-// next.config.mjs
-export default {
-  // Add the other @officina packages you use.
-  transpilePackages: ['@officina/ui'],
-};
-```
+The package ships compiled JavaScript, so you do not need `transpilePackages`.
 
 Import the stylesheets in your root layout:
 
@@ -136,9 +128,11 @@ Tiptap and CodeMirror insert `<style>` tags. Pass your policy's nonce to
 [`OfficinaProvider`](/docs/languages), and they put it on those tags:
 
 ```tsx
+import { OfficinaProvider } from '@officina/ui/officina-provider';
+
 <OfficinaProvider nonce={nonce}>
   <App />
-</OfficinaProvider>
+</OfficinaProvider>;
 ```
 
 ### Tailwind CSS
@@ -156,7 +150,9 @@ Officina's own classes carry an `oui:` prefix, so they cannot clash with yours.
 They also sit below your utilities, so any class you pass wins:
 
 ```tsx
-<Card className="p-10" />
+import { Card } from '@officina/ui/card';
+
+<Card className="p-10" />;
 ```
 
 The same goes for Tailwind Typography: inside a `prose` container, its rules for
@@ -164,11 +160,13 @@ paragraphs, lists and headings also reach into components. Wrap those components
 in `not-prose`:
 
 ```tsx
+import { DataTable } from '@officina/data-grid';
+
 <article className="prose">
   <div className="not-prose">
-    <DataTable />
+    <DataTable columns={columns} data={invoices} />
   </div>
-</article>
+</article>;
 ```
 
 Do not use the `oui:` classes in your own code. The stylesheet only contains the

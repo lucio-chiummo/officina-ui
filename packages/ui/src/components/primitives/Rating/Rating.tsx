@@ -3,7 +3,7 @@ import { ratingText } from '@lib/i18n/messages';
 import { directionOf } from '@lib/useDirection';
 import { cn } from '@lib/utils/cn';
 import { Star } from 'lucide-react';
-import { forwardRef, type FocusEventHandler } from 'react';
+import { forwardRef, type FocusEventHandler, type MouseEvent } from 'react';
 
 export type RatingProps = {
   /** Current rating value. */
@@ -36,6 +36,13 @@ const starSize = {
   md: 'oui:size-5',
   lg: 'oui:size-6',
 } as const;
+
+/** Whether a click is on the half of the star that fills first. */
+function inFirstHalf(event: MouseEvent<HTMLElement>): boolean {
+  const { left, width } = event.currentTarget.getBoundingClientRect();
+  const fromLeft = event.clientX - left;
+  return directionOf(event.currentTarget) === 'rtl' ? fromLeft > width / 2 : fromLeft < width / 2;
+}
 
 export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   {
@@ -94,7 +101,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       )}
     >
       {Array.from({ length: max }, (_, index) => index + 1).map((star) => {
-        const active = value >= star;
+        const fill = value >= star ? 'full' : value >= star - 0.5 ? 'half' : 'empty';
         return (
           // The slider takes the keyboard and announces the value, so the stars are for
           // the mouse only: hidden from assistive technology and out of the tab order.
@@ -103,17 +110,24 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
             type="button"
             aria-hidden="true"
             disabled={!interactive}
-            onClick={() => {
+            data-fill={fill}
+            onClick={(event) => {
               if (!interactive) return;
-              onChange?.(value === star ? 0 : star);
+              const next = precision === 0.5 && inFirstHalf(event) ? star - 0.5 : star;
+              onChange?.(value === next ? 0 : next);
             }}
             className={cn(
-              'oui:text-[var(--color-warning)]',
+              'oui:relative oui:text-[var(--color-warning)]',
               interactive ? 'oui:cursor-pointer' : 'oui:cursor-default',
             )}
             tabIndex={-1}
           >
-            <Star className={starSize[size]} fill={active ? 'currentColor' : 'none'} />
+            <Star className={starSize[size]} fill={fill === 'full' ? 'currentColor' : 'none'} />
+            {fill === 'half' ? (
+              <span className="oui:absolute oui:inset-y-0 oui:start-0 oui:flex oui:w-1/2 oui:items-center oui:overflow-hidden">
+                <Star className={cn(starSize[size], 'oui:shrink-0')} fill="currentColor" />
+              </span>
+            ) : null}
           </button>
         );
       })}

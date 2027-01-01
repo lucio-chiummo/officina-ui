@@ -20,11 +20,11 @@ Shift+Enter adds a line, and `typingIndicator` shows an animated "typing" state.
 </Demo>
 
 ```tsx
-import { Chat } from '@officina/ui';
+import { Chat, type ChatMessage } from '@officina/ui';
 import { useState } from 'react';
 
 function Conversation() {
-  const [messages, setMessages] = useState([
+  const [messages, setMessages] = useState<ChatMessage[]>([
     { id: '1', content: 'Hey there!', sender: 'other', senderName: 'Bot', timestamp: new Date() },
   ]);
   return (

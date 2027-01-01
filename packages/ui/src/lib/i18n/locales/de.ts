@@ -135,7 +135,11 @@ export const de: OfficinaMessages = {
     hex: 'Hex-Wert',
     pick: (color) => `${color} auswählen`,
   },
-  combobox: { toggle: 'Liste öffnen oder schließen', clearSelection: 'Auswahl aufheben' },
+  combobox: {
+    toggle: 'Liste öffnen oder schließen',
+    clearSelection: 'Auswahl aufheben',
+    minChars: (count) => `Mindestens ${count} Zeichen eingeben`,
+  },
   commandPalette: {
     label: 'Befehlspalette',
     placeholder: 'Befehle suchen',
@@ -149,7 +153,11 @@ export const de: OfficinaMessages = {
     typeToConfirm: (word: ReactNode): ReactNode =>
       createElement(Fragment, null, 'Zum Bestätigen ', word, ' eingeben'),
   },
-  countdown: { done: 'Abgelaufen' },
+  countdown: {
+    done: 'Abgelaufen',
+    left: (days, hours, minutes, seconds) =>
+      `${days} T. ${hours} Std. ${minutes} Min. ${seconds} Sek.`,
+  },
   dataTable: {
     empty: 'Keine Ergebnisse',
     selectAll: 'Alle Zeilen auswählen',
@@ -166,6 +174,7 @@ export const de: OfficinaMessages = {
     italic: 'Kursiv',
     bulletList: 'Aufzählung',
     numberedList: 'Nummerierte Liste',
+    list: 'Liste',
     quote: 'Zitat',
     link: 'Link',
   },
@@ -240,7 +249,7 @@ export const de: OfficinaMessages = {
     valueOf: (field) => `Wert für ${field}`,
     yes: 'Ja',
   },
-  gantt: { empty: 'Keine Aufgaben' },
+  gantt: { empty: 'Keine Aufgaben', days: (count) => (count === 1 ? '1 Tag' : `${count} Tage`) },
   gauge: { label: 'Anzeige' },
   imageCropper: {
     crop: 'Zuschneiden',
@@ -264,6 +273,12 @@ export const de: OfficinaMessages = {
     markAllRead: 'Alle als gelesen markieren',
     seeAll: 'Alle Benachrichtigungen anzeigen',
     seeAllCount: (count) => `Alle ${count} Benachrichtigungen anzeigen`,
+    empty: 'Alles gelesen',
+    unread: (count) => `${count} ungelesen`,
+    justNow: 'gerade eben',
+    minutesAgo: (minutes) => `vor ${minutes} Min.`,
+    hoursAgo: (hours) => `vor ${hours} Std.`,
+    daysAgo: (days) => (days === 1 ? 'vor 1 Tag' : `vor ${days} Tagen`),
   },
   numberInput: { increment: 'Erhöhen', decrement: 'Verringern' },
   pagination: { label: 'Seitennavigation', previous: 'Vorherige Seite', next: 'Nächste Seite' },
@@ -278,6 +293,7 @@ export const de: OfficinaMessages = {
     pinned: 'Angeheftete Filteransichten',
     save: 'Speichern',
     saveAs: 'Speichern unter …',
+    saveAsPrompt: 'Ansicht speichern unter',
     update: 'Ansicht aktualisieren',
     share: 'Ansicht teilen',
     pin: 'Ansicht anheften',
@@ -318,5 +334,5 @@ export const de: OfficinaMessages = {
     maximize: 'Fenster maximieren',
     restore: 'Fenster wiederherstellen',
   },
-  wizard: { next: 'Weiter', back: 'Zurück', finish: 'Fertigstellen' },
+  wizard: { next: 'Weiter', back: 'Zurück', finish: 'Fertigstellen', wait: 'Bitte warten …' },
 };

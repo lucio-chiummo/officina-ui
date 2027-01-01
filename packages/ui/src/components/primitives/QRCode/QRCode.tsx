@@ -7,7 +7,7 @@ import { type ComponentPropsWithoutRef, forwardRef } from 'react';
 export type QRCodeProps = ComponentPropsWithoutRef<'div'> & {
   /** Data encoded into the QR code. */
   value: string;
-  /** Module size in pixels. */
+  /** Width and height of the code in pixels. */
   size?: number;
   /** Accessible label describing the code. */
   label?: string;

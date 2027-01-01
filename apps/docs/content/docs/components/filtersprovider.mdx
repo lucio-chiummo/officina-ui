@@ -1,6 +1,6 @@
 ---
 title: FiltersProvider
-description: Context provider that shares one useFilters store with FilterBar, FilterChips, and SavedViews.
+description: Context provider that shares one useFilters store with FilterBar, FilterGroupEditor, and SavedViews.
 status: beta
 ---
 
@@ -9,7 +9,7 @@ import { FiltersProviderDemo } from '@/components/demos/composed-demo';
 `FiltersProvider` is the context that ties the filter components together. You
 build a filter store with the `useFilters` hook (passing your `fields` and
 `mode`) and hand its return value to the provider's `value` prop; everything
-rendered inside — `FilterBar`, `FilterChips`, `SavedViews` — then reads and
+rendered inside — `FilterBar`, `FilterGroupEditor`, `SavedViews` — then reads and
 mutates that same shared state without prop drilling. Wrap your filtering UI in
 it once near the top of the feature.
 

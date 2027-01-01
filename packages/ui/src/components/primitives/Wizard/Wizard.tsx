@@ -153,7 +153,7 @@ export function Wizard({
               disabled={busy}
               className="oui:rounded-[var(--radius-md)] oui:bg-[var(--color-accent)] oui:px-4 oui:py-2 oui:text-sm oui:font-medium oui:text-[var(--color-accent-contrast)] oui:transition-opacity oui:hover:opacity-90 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:disabled:opacity-40"
             >
-              {busy ? 'Please wait…' : isLast ? completeLabel : nextLabel}
+              {busy ? t.wait : isLast ? completeLabel : nextLabel}
             </button>
           </div>
         </div>

@@ -27,8 +27,6 @@ export function CountdownTimer({ target, doneLabel: doneLabelProp }: CountdownTi
   const minutes = Math.floor((diff / 60_000) % 60);
   const seconds = Math.floor((diff / 1000) % 60);
   return (
-    <span className="oui:font-mono oui:tabular-nums">
-      {days}d {hours}h {minutes}m {seconds}s
-    </span>
+    <span className="oui:font-mono oui:tabular-nums">{t.left(days, hours, minutes, seconds)}</span>
   );
 }

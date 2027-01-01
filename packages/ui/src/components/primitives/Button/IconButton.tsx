@@ -8,7 +8,7 @@ export type IconButtonProps = Omit<ButtonProps, 'children' | 'size'> & {
   icon: ReactNode;
   /** Visual + control size. Maps to the Button `icon` / `icon-sm` sizes. */
   size?: 'sm' | 'md';
-  /** Optional tooltip; falls back to `aria-label` when omitted. */
+  /** Text shown on hover and focus. Without it there is no tooltip. */
   tooltip?: ReactNode;
   tooltipSide?: 'top' | 'right' | 'bottom' | 'left';
   /** Accessible label is mandatory for icon-only buttons. */

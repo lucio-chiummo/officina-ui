@@ -71,6 +71,31 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
       setInput('');
     }
   };
+  /** The tags in a text with delimiters in it, or null when it has none. */
+  const split = (text: string) => {
+    // Not String.split, which also returns the groups of the pattern.
+    const every = new RegExp(delimiter.source, `${delimiter.flags.replace(/[gy]/g, '')}g`);
+    const separator = every.exec(text)?.[0];
+    if (separator === undefined) return null;
+    const tags = text.replace(every, '\0').split('\0');
+    return { separator, tags: tags.map((tag) => tag.trim()).filter(Boolean) };
+  };
+  const addSplit = ({ separator, tags }: NonNullable<ReturnType<typeof split>>) => {
+    const next = [...value];
+    const left: string[] = [];
+    let firstError: string | null = null;
+    for (const tag of tags) {
+      if (next.includes(tag)) continue;
+      const tagError = validate?.(tag) ?? null;
+      firstError ??= tagError;
+      if (tagError || (maxTags && next.length >= maxTags)) left.push(tag);
+      else next.push(tag);
+    }
+    setError(firstError);
+    if (next.length > value.length) onChange(next);
+    // What could not be added stays in the field, to correct.
+    setInput(left.join(separator));
+  };
   return (
     <div className={className}>
       <div
@@ -111,8 +136,23 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
           placeholder={value.length ? undefined : placeholder}
           onChange={(event) => {
             const next = event.target.value;
-            if (delimiter.test(next)) add(next.replace(delimiter, ''));
+            const parts = split(next);
+            if (parts) addSplit(parts);
             else setInput(next);
+          }}
+          onPaste={(event) => {
+            const text = event.clipboardData.getData('text').replace(/\r\n?/g, '\n');
+            // A text field drops line breaks, which would join the tags on each side.
+            if (!text.includes('\n')) return;
+            const { selectionStart, selectionEnd } = event.currentTarget;
+            const parts = split(
+              input.slice(0, selectionStart ?? input.length) +
+                text +
+                input.slice(selectionEnd ?? input.length),
+            );
+            if (!parts) return;
+            event.preventDefault();
+            addSplit(parts);
           }}
           onKeyDown={(event) => {
             if (event.key === 'Enter') {

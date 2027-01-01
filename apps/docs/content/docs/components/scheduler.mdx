@@ -20,11 +20,11 @@ the available `views`, supply `resources` for lane-based scheduling, or set
 </Demo>
 
 ```tsx
-import { Scheduler } from '@officina/scheduler';
+import { Scheduler, type SchedulerEvent } from '@officina/scheduler';
 import { useState } from 'react';
 
 function Calendar() {
-  const [events, setEvents] = useState([
+  const [events, setEvents] = useState<SchedulerEvent[]>([
     { id: 'evt-1', title: 'Design review', start: new Date(), end: new Date() },
   ]);
   return (

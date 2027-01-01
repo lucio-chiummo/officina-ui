@@ -104,6 +104,10 @@ const parser = createDocgenParser(join(root, 'packages/ui/tsconfig.json'), {
     // Explicit, component-authored prop: keep even if its name collides with an
     // HTML global (e.g. InputGroup's own `prefix`).
     if (prop.parent && !fromNodeModules) return true;
+    // `parent` is only set for interfaces. In a type alias, a JSDoc comment tells
+    // such a prop from a forwarded `className`.
+    const ownDeclaration = prop.declarations?.some((d) => !d.fileName.includes('node_modules'));
+    if (ownDeclaration && prop.description) return true;
     // Parent-less or node_modules-inherited: strip DOM/ARIA globals and the
     // leaked React event-handler surface.
     const inherited =

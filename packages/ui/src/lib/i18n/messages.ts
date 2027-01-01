@@ -151,7 +151,12 @@ export const colorPickerText = {
   pick: (color: string) => `Select ${color}`,
 };
 
-export const comboboxText = { toggle: 'Toggle', clearSelection: 'Clear selection' };
+export const comboboxText = {
+  toggle: 'Toggle',
+  clearSelection: 'Clear selection',
+  /** In `AsyncSelect`, before it searches. */
+  minChars: (count: number) => `Type at least ${count} characters`,
+};
 
 export const commandPaletteText = {
   label: 'Command palette',
@@ -170,7 +175,11 @@ export const confirmDialogText = {
     createElement(Fragment, null, 'Type ', word, ' to confirm'),
 };
 
-export const countdownText = { done: 'Done' };
+export const countdownText = {
+  done: 'Done',
+  left: (days: number, hours: number, minutes: number, seconds: number) =>
+    `${days}d ${hours}h ${minutes}m ${seconds}s`,
+};
 
 export const dataTableText = {
   empty: 'No results',
@@ -193,6 +202,8 @@ export const editorText = {
   italic: 'Italic',
   bulletList: 'Bullet list',
   numberedList: 'Numbered list',
+  /** On the two list buttons, after a bullet or a number. */
+  list: 'List',
   quote: 'Quote',
   link: 'Link',
 };
@@ -273,7 +284,10 @@ export const filtersText = {
   yes: 'Yes',
 };
 
-export const ganttText = { empty: 'No tasks' };
+export const ganttText = {
+  empty: 'No tasks',
+  days: (count: number) => (count === 1 ? '1 day' : `${count} days`),
+};
 
 export const gaugeText = { label: 'Gauge' };
 
@@ -305,6 +319,12 @@ export const notificationCenterText = {
   markAllRead: 'Mark all read',
   seeAll: 'See all notifications',
   seeAllCount: (count: number) => `See all ${count} notifications`,
+  empty: 'All caught up!',
+  unread: (count: number) => `${count} unread`,
+  justNow: 'just now',
+  minutesAgo: (minutes: number) => `${minutes}m ago`,
+  hoursAgo: (hours: number) => `${hours}h ago`,
+  daysAgo: (days: number) => `${days}d ago`,
 };
 
 export const numberInputText = { increment: 'Increment', decrement: 'Decrement' };
@@ -328,6 +348,7 @@ export const savedViewsText = {
   pinned: 'Pinned filter views',
   save: 'Save',
   saveAs: 'Save as...',
+  saveAsPrompt: 'Save view as',
   update: 'Update view',
   share: 'Share view',
   pin: 'Pin view',
@@ -380,7 +401,7 @@ export const windowText = {
   restore: 'Restore window',
 };
 
-export const wizardText = { next: 'Next', back: 'Back', finish: 'Finish' };
+export const wizardText = { next: 'Next', back: 'Back', finish: 'Finish', wait: 'Please wait…' };
 
 /** All the English text, by group. */
 export const en = {

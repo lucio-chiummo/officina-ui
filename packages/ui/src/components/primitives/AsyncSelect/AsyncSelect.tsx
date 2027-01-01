@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { comboboxText } from '@lib/i18n/messages';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
@@ -20,6 +22,7 @@ export function AsyncSelect<T = string>({
   minCharsMessage,
   ...props
 }: AsyncSelectProps<T>) {
+  const t = useMessages('combobox', comboboxText);
   const [query, setQuery] = useState('');
   const belowMin = query.length > 0 && query.length < minChars;
   const result = useQuery({
@@ -28,7 +31,7 @@ export function AsyncSelect<T = string>({
     enabled: query.length >= minChars,
   });
   const nextEmptyMessage = belowMin
-    ? (minCharsMessage ?? `Type at least ${String(minChars)} characters`)
+    ? (minCharsMessage ?? t.minChars(minChars))
     : props.emptyMessage;
   return (
     <Combobox<T>

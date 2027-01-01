@@ -1,4 +1,4 @@
-import { useMessages } from '@lib/i18n/context';
+import { useMessages, useOfficina } from '@lib/i18n/context';
 import { ganttText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { differenceInCalendarDays, format, min } from 'date-fns';
@@ -18,6 +18,7 @@ export interface GanttChartProps {
 
 export function GanttChart({ items, className }: GanttChartProps) {
   const t = useMessages('gantt', ganttText);
+  const { dateLocale } = useOfficina();
   if (items.length === 0)
     return (
       <div className="oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:p-4 oui:text-sm oui:text-[var(--color-fg-muted)]">
@@ -35,7 +36,8 @@ export function GanttChart({ items, className }: GanttChartProps) {
       )}
     >
       <div className="oui:mb-3 oui:text-xs oui:text-[var(--color-fg-muted)]">
-        {format(start, 'MMM d')} - {totalDays} days
+        {format(start, 'MMM d', dateLocale ? { locale: dateLocale } : undefined)} -{' '}
+        {t.days(totalDays)}
       </div>
       <div className="oui:space-y-3">
         {items.map((item) => {
@@ -53,7 +55,11 @@ export function GanttChart({ items, className }: GanttChartProps) {
               <div className="oui:h-7 oui:rounded oui:bg-[var(--color-bg-muted)]">
                 <div
                   className="oui:h-7 oui:rounded oui:bg-[var(--color-accent)]"
-                  style={{ marginLeft: `${left}%`, width: `${width}%`, background: item.color }}
+                  style={{
+                    marginInlineStart: `${left}%`,
+                    width: `${width}%`,
+                    background: item.color,
+                  }}
                 />
               </div>
             </div>

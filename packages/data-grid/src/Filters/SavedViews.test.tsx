@@ -1,3 +1,5 @@
+import { de } from '@officina/ui/messages/de';
+import { OfficinaProvider } from '@officina/ui/officina-provider';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -48,6 +50,17 @@ describe('SavedViews', () => {
     localStorage.clear();
     window.history.replaceState(null, '', '/');
     vi.restoreAllMocks();
+  });
+
+  it('asks for the name in the language of the provider', async () => {
+    const prompt = vi.spyOn(window, 'prompt').mockReturnValue(null);
+    render(
+      <OfficinaProvider messages={de}>
+        <SavedViewsHarness />
+      </OfficinaProvider>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Speichern unter …' }));
+    expect(prompt).toHaveBeenCalledWith('Ansicht speichern unter', 'Ansicht 1');
   });
 
   it('saves pinned views to scoped localStorage and restores them from tabs', async () => {

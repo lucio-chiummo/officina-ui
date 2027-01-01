@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { cn } from '@lib/utils/cn';
 
 type PageSectionProps = {
+  /** Heading of the section. */
   title?: string;
   description?: string;
   actions?: ReactNode;

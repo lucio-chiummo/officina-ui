@@ -77,9 +77,12 @@ A provider inside another changes only what it sets. Use one to give part of a
 page another language, or to change a single label:
 
 ```tsx
+import { DataTable } from '@officina/data-grid';
+import { OfficinaProvider } from '@officina/ui/officina-provider';
+
 <OfficinaProvider messages={{ dataTable: { empty: 'Noch keine Rechnungen' } }}>
   <DataTable columns={columns} data={invoices} />
-</OfficinaProvider>
+</OfficinaProvider>;
 ```
 
 ## Right-to-left languages

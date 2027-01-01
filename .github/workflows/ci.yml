@@ -27,6 +27,7 @@ jobs:
       - run: pnpm build:ui
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm check:docs-examples
       - run: pnpm test
       - run: pnpm docs:props
       - name: Check agent data is up to date

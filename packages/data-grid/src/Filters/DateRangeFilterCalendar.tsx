@@ -1,6 +1,6 @@
 import type { DateRange } from 'react-day-picker';
 
-import { DayPicker, dayPickerClassNames } from '@officina/ui/internal';
+import { DayPicker, dayPickerClassNames, useOfficina } from '@officina/ui/internal';
 
 export type DateRangeFilterCalendarProps = {
   value: DateRange;
@@ -8,6 +8,7 @@ export type DateRangeFilterCalendarProps = {
 };
 
 export function DateRangeFilterCalendar({ value, onChange }: DateRangeFilterCalendarProps) {
+  const { dateLocale } = useOfficina();
   return (
     <div className="oui:w-full">
       <DayPicker
@@ -17,6 +18,7 @@ export function DateRangeFilterCalendar({ value, onChange }: DateRangeFilterCale
         onSelect={(range) => onChange(range ?? { from: undefined, to: undefined })}
         numberOfMonths={2}
         classNames={dayPickerClassNames}
+        {...(dateLocale ? { locale: dateLocale } : {})}
       />
     </div>
   );

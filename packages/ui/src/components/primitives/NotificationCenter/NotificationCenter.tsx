@@ -51,13 +51,13 @@ export type NotificationCenterProps = {
   className?: string;
 };
 
-function relativeTime(ts: Date | string): string {
+function relativeTime(ts: Date | string, t: typeof notificationCenterText): string {
   const d = ts instanceof Date ? ts : new Date(ts);
   const diff = Math.floor((Date.now() - d.getTime()) / 1000);
-  if (diff < 60) return 'just now';
-  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-  return `${Math.floor(diff / 86400)}d ago`;
+  if (diff < 60) return t.justNow;
+  if (diff < 3600) return t.minutesAgo(Math.floor(diff / 60));
+  if (diff < 86400) return t.hoursAgo(Math.floor(diff / 3600));
+  return t.daysAgo(Math.floor(diff / 86400));
 }
 
 function sortByTimestamp(notifications: Notification[]): Notification[] {
@@ -110,7 +110,7 @@ export function NotificationCenter({
       <button
         ref={refs.setReference}
         type="button"
-        aria-label={`${label}${unreadCount > 0 ? `, ${unreadCount} unread` : ''}`}
+        aria-label={`${label}${unreadCount > 0 ? `, ${t.unread(unreadCount)}` : ''}`}
         className="oui:relative oui:flex oui:size-9 oui:items-center oui:justify-center oui:rounded-[var(--radius-md)] oui:text-[var(--color-fg-muted)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
         {...getReferenceProps()}
       >
@@ -173,9 +173,7 @@ export function NotificationCenter({
                     {emptyState ?? (
                       <>
                         <Bell className="oui:size-8 oui:text-[var(--color-fg-subtle)]" />
-                        <p className="oui:text-sm oui:text-[var(--color-fg-muted)]">
-                          All caught up!
-                        </p>
+                        <p className="oui:text-sm oui:text-[var(--color-fg-muted)]">{t.empty}</p>
                       </>
                     )}
                   </div>
@@ -210,7 +208,7 @@ export function NotificationCenter({
                               </p>
                               {n.timestamp && (
                                 <span className="oui:shrink-0 oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
-                                  {relativeTime(n.timestamp)}
+                                  {relativeTime(n.timestamp, t)}
                                 </span>
                               )}
                             </div>

@@ -20,9 +20,11 @@ column visibility state and calls `toggleVisibility` for you. Drop it into a
 
 ```tsx
 import { ColumnsToggle } from '@officina/data-grid';
-import { useReactTable, getCoreRowModel } from '@tanstack/react-table';
+import { useReactTable, getCoreRowModel, type ColumnDef } from '@tanstack/react-table';
 
-function Toolbar({ data, columns }) {
+type User = { name: string; role: string };
+
+function Toolbar({ data, columns }: { data: User[]; columns: ColumnDef<User>[] }) {
   const table = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() });
   return <ColumnsToggle table={table} label="Columns" />;
 }

@@ -9,8 +9,9 @@ import { CommandPaletteDemo } from '@/components/demos/navigation-demo';
 `CommandPalette` is a single, app-wide modal opened with `Cmd/Ctrl+K`. Render
 it once near the root of your app — it manages its own open state internally.
 Actions come from a shared store rather than props: call `registerCommands`
-from any component (typically in a `useEffect`) to add entries, and it cleans
-them up automatically when that component unmounts.
+from any component (typically in a `useEffect`) to add entries. It returns a
+function that removes them: return that from the effect, so they go when the
+component unmounts.
 
 Each action declares a `section` (`'navigation' | 'actions' | 'recent'`) used
 to group results, and a `perform` callback that runs when selected.

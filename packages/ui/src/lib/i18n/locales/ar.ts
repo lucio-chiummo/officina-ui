@@ -138,7 +138,11 @@ export const ar: OfficinaMessages = {
     hex: 'القيمة الست عشرية',
     pick: (color) => `اختيار ${color}`,
   },
-  combobox: { toggle: 'فتح القائمة أو إغلاقها', clearSelection: 'إلغاء الاختيار' },
+  combobox: {
+    toggle: 'فتح القائمة أو إغلاقها',
+    clearSelection: 'إلغاء الاختيار',
+    minChars: (count) => `الحد الأدنى لعدد الأحرف: ${count}`,
+  },
   commandPalette: {
     label: 'لوحة الأوامر',
     placeholder: 'البحث في الأوامر',
@@ -152,7 +156,10 @@ export const ar: OfficinaMessages = {
     typeToConfirm: (word: ReactNode): ReactNode =>
       createElement(Fragment, null, 'اكتب ', word, ' للتأكيد'),
   },
-  countdown: { done: 'انتهى' },
+  countdown: {
+    done: 'انتهى',
+    left: (days, hours, minutes, seconds) => `${days} ي ${hours} س ${minutes} د ${seconds} ث`,
+  },
   dataTable: {
     empty: 'لا توجد نتائج',
     selectAll: 'تحديد كل الصفوف',
@@ -169,6 +176,7 @@ export const ar: OfficinaMessages = {
     italic: 'مائل',
     bulletList: 'قائمة نقطية',
     numberedList: 'قائمة مرقمة',
+    list: 'قائمة',
     quote: 'اقتباس',
     link: 'رابط',
   },
@@ -243,7 +251,7 @@ export const ar: OfficinaMessages = {
     valueOf: (field) => `قيمة ${field}`,
     yes: 'نعم',
   },
-  gantt: { empty: 'لا توجد مهام' },
+  gantt: { empty: 'لا توجد مهام', days: (count) => `عدد الأيام: ${count}` },
   gauge: { label: 'مقياس' },
   imageCropper: {
     crop: 'قص',
@@ -267,6 +275,12 @@ export const ar: OfficinaMessages = {
     markAllRead: 'تعليم الكل كمقروء',
     seeAll: 'عرض كل الإشعارات',
     seeAllCount: (count) => `عرض كل الإشعارات (${count})`,
+    empty: 'لا توجد إشعارات جديدة',
+    unread: (count) => `غير مقروء: ${count}`,
+    justNow: 'الآن',
+    minutesAgo: (minutes) => `قبل ${minutes} د`,
+    hoursAgo: (hours) => `قبل ${hours} س`,
+    daysAgo: (days) => `قبل ${days} ي`,
   },
   numberInput: { increment: 'زيادة', decrement: 'إنقاص' },
   pagination: { label: 'ترقيم الصفحات', previous: 'الصفحة السابقة', next: 'الصفحة التالية' },
@@ -281,6 +295,7 @@ export const ar: OfficinaMessages = {
     pinned: 'طرق عرض التصفية المثبتة',
     save: 'حفظ',
     saveAs: 'حفظ باسم…',
+    saveAsPrompt: 'حفظ طريقة العرض باسم',
     update: 'تحديث طريقة العرض',
     share: 'مشاركة طريقة العرض',
     pin: 'تثبيت طريقة العرض',
@@ -321,5 +336,5 @@ export const ar: OfficinaMessages = {
     maximize: 'تكبير النافذة',
     restore: 'استعادة النافذة',
   },
-  wizard: { next: 'التالي', back: 'رجوع', finish: 'إنهاء' },
+  wizard: { next: 'التالي', back: 'رجوع', finish: 'إنهاء', wait: 'يرجى الانتظار…' },
 };

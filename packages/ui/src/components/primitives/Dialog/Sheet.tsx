@@ -13,6 +13,7 @@ import { Button } from '../Button';
 export type SheetProps = {
   open: boolean;
   onClose: () => void;
+  /** Heading shown at the top of the sheet. */
   title: string;
   children: ReactNode;
 };

@@ -10,7 +10,7 @@ export type CircularProgressProps = ComponentPropsWithoutRef<'div'> & {
   size?: number;
   /** Ring stroke width in pixels. */
   thickness?: number;
-  /** Accessible label / centre caption. */
+  /** Name for screen readers. The center shows the percentage. */
   label?: string;
 };
 

@@ -3,8 +3,8 @@ title: Overview
 description: Every Officina UI component by category — start here to find the right primitive.
 ---
 
-Most components ship in `@officina/ui`; charts, data grids, editors, media and
-schedulers have [their own packages](/docs/installation#packages-for-larger-components).
+Most components ship in `@officina/ui`; charts, data grids, editors, media,
+schedulers, AI conversations and A2UI have [their own packages](/docs/installation#packages-for-larger-components).
 Each page shows the import, a live demo, and a props table generated from the
 component source.
 
@@ -25,7 +25,7 @@ covers `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and
 | **Data Display**         | Lists, cards, avatars, timelines, boards, and code/text viewers                               | [Card](/docs/components/card), [List](/docs/components/list)                                      |
 | **Tables & Data Grids**  | Hand-composed `Table` plus the data-driven `DataTable` and `DataGrid`                         | [Table](/docs/components/table), [DataTable](/docs/components/datatable)                          |
 | **Filters**              | The filter model, builder UI, chips, and per-type filter controls                             | [FilterBar](/docs/components/filterbar)                                                           |
-| **Charts**               | 18 chart types built on ECharts                                                               | [LineChart](/docs/components/linechart), [BarChart](/docs/components/barchart)                    |
+| **Charts**               | 15 chart types built on ECharts                                                               | [LineChart](/docs/components/linechart), [BarChart](/docs/components/barchart)                    |
 | **Media**                | Images, lightbox, cropper, map, player, QR and barcodes                                       | [ImageList](/docs/components/imagelist)                                                           |
 | **Layout**               | Boxes, grids, stacks, panels, and the page layout parts                                       | [Stack](/docs/components/stack), [Page layout](/docs/components/page)                             |
 | **Content & Typography** | Text styling, links, animated numbers                                                         | [Typography](/docs/components/typography)                                                         |
@@ -47,9 +47,9 @@ common false start:
 - **[Table](/docs/components/table)** — you write the markup by hand. Right for
   small, static datasets where you want full control.
 - **[DataTable](/docs/components/datatable)** — sorting, filtering, pagination,
-  and selection, driven by a TanStack Table instance you own.
-- **[DataGrid](/docs/components/datagrid)** — virtualized, spreadsheet-style
-  grid for large datasets.
+  and selection, from the `data` and `columns` you pass.
+- **[DataGrid](/docs/components/datagrid)** — spreadsheet-style grid with
+  cells users can edit.
 
 `DataTable` and `DataGrid` need `@tanstack/react-table` installed; see
 [Peer dependencies](/docs/peer-dependencies).
