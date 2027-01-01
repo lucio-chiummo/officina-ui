@@ -110,7 +110,8 @@ const parser = withCustomConfig(join(root, 'packages/ui/tsconfig.json'), {
       isDomEventHandler(prop.name, prop.type?.name ?? '') ||
       fromNodeModules;
     if (inherited) {
-      inheritedNames.add(prop.name);
+      // Symbols, such as `__@iterator@15087`, carry an id that changes with the files compiled.
+      if (!prop.name.startsWith('__@')) inheritedNames.add(prop.name);
       return false;
     }
     // Parent-less, non-global, non-handler → keep (cva variant/size spreads).

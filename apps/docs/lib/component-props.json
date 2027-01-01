@@ -3938,14 +3938,14 @@
         "type": "(blob: Blob) => void",
         "required": true,
         "defaultValue": null,
-        "description": "Called with the cropped image as a `Blob` when the user confirms."
+        "description": "Called with the selected part of the image, at full resolution, when the user confirms."
       },
       {
         "name": "src",
         "type": "string",
         "required": true,
         "defaultValue": null,
-        "description": "Source image URL or object URL to crop."
+        "description": "Source image URL or object URL to crop. An image from another origin needs CORS headers that\nallow yours."
       },
       {
         "name": "aspect",
@@ -3960,6 +3960,20 @@
         "required": false,
         "defaultValue": null,
         "description": "Label for the confirm/crop button."
+      },
+      {
+        "name": "onError",
+        "type": "(error: Error) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when the image cannot be cropped, for example because its server sends no CORS headers."
+      },
+      {
+        "name": "outputType",
+        "type": "\"image/png\" | \"image/jpeg\" | \"image/webp\"",
+        "required": false,
+        "defaultValue": "image/png",
+        "description": "File format of the cropped image. JPEG and WebP make smaller files for photos."
       }
     ]
   },

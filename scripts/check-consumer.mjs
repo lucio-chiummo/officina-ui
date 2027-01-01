@@ -174,6 +174,9 @@ async function serve(args) {
     cwd: app,
     stdio: 'inherit',
     detached: true,
+    // When it stops, Next sends telemetry from a process outside this group, which
+    // writes to the app folder while it is being deleted.
+    env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' },
   });
   const url = `http://127.0.0.1:${port}/`;
   const signal = (name) => {
