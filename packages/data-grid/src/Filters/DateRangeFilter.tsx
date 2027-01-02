@@ -1,5 +1,6 @@
 import type { DateRange } from 'react-day-picker';
 
+import { validRange } from '@officina/ui/internal';
 import { useOfficina } from '@officina/ui/internal';
 import { lazy, Suspense } from 'react';
 
@@ -28,12 +29,13 @@ export type DateRangeFilterProps = {
 
 export function DateRangeFilter({
   label,
-  value,
+  value: valueProp,
   onChange,
   inline = false,
   onClear,
   placeholder,
 }: DateRangeFilterProps) {
+  const value = validRange(valueProp);
   const { locale, dateLocale } = useOfficina();
   const dateFormatter = new Intl.DateTimeFormat(locale ?? dateLocale?.code, {
     day: 'numeric',

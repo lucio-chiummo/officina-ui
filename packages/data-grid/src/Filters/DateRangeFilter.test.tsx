@@ -38,3 +38,11 @@ it('shows the calendar in the language of the provider', async () => {
   // It opens on the month of the value.
   expect(await screen.findByText('März 2026')).toBeInTheDocument();
 });
+
+it('takes an invalid date for no date', () => {
+  const invalid = new Date('');
+  render(
+    <DateRangeFilter label="Created" value={{ from: invalid, to: invalid }} onChange={() => {}} />,
+  );
+  expect(screen.getByRole('button', { name: /Created/ })).toBeInTheDocument();
+});

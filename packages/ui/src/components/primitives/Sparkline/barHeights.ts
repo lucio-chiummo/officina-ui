@@ -3,7 +3,10 @@
  * is negative, so that a higher value always has a higher bar.
  */
 export function barHeights(data: number[]): number[] {
-  const low = Math.min(0, ...data);
-  const span = Math.max(0, ...data) - low;
-  return data.map((value) => (span === 0 ? 0 : Math.round(((value - low) / span) * 100)));
+  const known = data.filter(Number.isFinite);
+  const low = Math.min(0, ...known);
+  const span = Math.max(0, ...known) - low;
+  return data.map((value) =>
+    span === 0 || !Number.isFinite(value) ? 0 : Math.round(((value - low) / span) * 100),
+  );
 }

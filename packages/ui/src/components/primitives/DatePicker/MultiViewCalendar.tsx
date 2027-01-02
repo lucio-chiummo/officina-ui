@@ -2,9 +2,10 @@ import type { Locale } from 'date-fns';
 import type { DateRange } from 'react-day-picker';
 
 import { DayPicker } from '@lib/DayPicker';
-import 'react-day-picker/style.css';
 import { useOfficina } from '@lib/i18n/context';
+import 'react-day-picker/style.css';
 import { cn } from '@lib/utils/cn';
+import { validDate, validRange } from '@lib/utils/valid-date';
 
 import { dayPickerClassNames } from './dayPickerStyles';
 
@@ -60,8 +61,8 @@ export function MultiViewCalendar(props: MultiViewCalendarProps) {
         <DayPicker
           {...(locale ? { locale } : {})}
           mode="range"
-          defaultMonth={props.value?.from}
-          selected={props.value}
+          defaultMonth={validDate(props.value?.from)}
+          selected={props.value && validRange(props.value)}
           onSelect={props.onChange}
           numberOfMonths={months}
           classNames={dayPickerClassNames}
@@ -70,8 +71,8 @@ export function MultiViewCalendar(props: MultiViewCalendarProps) {
         <DayPicker
           {...(locale ? { locale } : {})}
           mode="single"
-          defaultMonth={props.value}
-          selected={props.value}
+          defaultMonth={validDate(props.value)}
+          selected={validDate(props.value)}
           onSelect={props.onChange}
           numberOfMonths={months}
           classNames={dayPickerClassNames}

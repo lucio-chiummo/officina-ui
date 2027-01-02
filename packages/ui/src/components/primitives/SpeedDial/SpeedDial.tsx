@@ -3,6 +3,7 @@ import { speedDialText } from '@lib/i18n/messages';
 import { onMenuKeyDown } from '@lib/keyboard';
 import { useEscape } from '@lib/useEscape';
 import { cn } from '@lib/utils/cn';
+import { uniqueKeys } from '@lib/utils/unique-keys';
 import { Plus } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
@@ -25,6 +26,7 @@ export type SpeedDialProps = {
 };
 
 export function SpeedDial({ actions, ariaLabel: ariaLabelProp, className, icon }: SpeedDialProps) {
+  const keys = uniqueKeys(actions.map((action) => action.label));
   const t = useMessages('speedDial', speedDialText);
   const ariaLabel = ariaLabelProp ?? t.open;
   const [open, setOpen] = useState(false);
@@ -63,9 +65,9 @@ export function SpeedDial({ actions, ariaLabel: ariaLabelProp, className, icon }
               'oui:pointer-events-none oui:invisible oui:translate-y-2 oui:opacity-0 oui:transition-[opacity,transform,visibility]',
         )}
       >
-        {actions.map((action) => (
+        {actions.map((action, index) => (
           <button
-            key={action.label}
+            key={keys[index]}
             type="button"
             role="menuitem"
             tabIndex={-1}

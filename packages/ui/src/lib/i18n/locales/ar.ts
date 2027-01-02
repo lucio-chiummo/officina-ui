@@ -342,7 +342,7 @@ export const ar: OfficinaMessages = {
   pinInput: { label: 'رمز الأمان' },
   progress: { label: 'التقدم' },
   progressBar: { loading: 'جارٍ تحميل الصفحة' },
-  qrCode: { label: 'رمز QR' },
+  qrCode: { label: 'رمز QR', tooLong: 'النص أطول من أن يتسع له رمز QR' },
   rating: { label: 'التقييم' },
   savedViews: {
     label: 'طرق العرض المحفوظة',

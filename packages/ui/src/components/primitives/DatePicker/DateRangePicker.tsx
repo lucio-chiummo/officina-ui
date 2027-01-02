@@ -6,6 +6,8 @@ import { useMessages, useOfficina } from '@lib/i18n/context';
 import { datePickerText } from '@lib/i18n/messages';
 import { LocalText } from '@lib/LocalText';
 import { cn } from '@lib/utils/cn';
+import { uniqueKeys } from '@lib/utils/unique-keys';
+import { validRange } from '@lib/utils/valid-date';
 import { format } from 'date-fns';
 import { Calendar } from 'lucide-react';
 import { useState } from 'react';
@@ -44,7 +46,7 @@ function formatRange(value: DateRange, placeholder?: string, locale?: Locale) {
 }
 
 export function DateRangePicker({
-  value,
+  value: valueProp,
   onChange,
   presets = [],
   minDate,
@@ -54,6 +56,8 @@ export function DateRangePicker({
   className,
   inline = false,
 }: DateRangePickerProps) {
+  const value = validRange(valueProp);
+  const presetKeys = uniqueKeys(presets.map((preset) => preset.label));
   const { dateLocale } = useOfficina();
   const t = useMessages('datePicker', datePickerText);
   const locale = localeProp ?? dateLocale;
@@ -66,9 +70,9 @@ export function DateRangePicker({
     <div className="oui:flex oui:flex-col oui:gap-3 oui:p-4 oui:md:flex-row">
       {presets.length ? (
         <div className="oui:flex oui:min-w-36 oui:flex-col oui:gap-1 oui:border-e oui:border-[var(--color-border)] oui:pe-3">
-          {presets.map((preset) => (
+          {presets.map((preset, index) => (
             <button
-              key={preset.label}
+              key={presetKeys[index]}
               type="button"
               onClick={() => {
                 onChange(preset.range);

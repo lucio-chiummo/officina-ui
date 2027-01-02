@@ -42,7 +42,8 @@ export type CodeEditorProps = {
   className?: string;
 };
 
-const LANG_MAP: Record<CodeEditorLanguage, () => Extension> = {
+/** Not every language an app asks for at runtime is in here: others are plain text. */
+const LANG_MAP: Partial<Record<CodeEditorLanguage, () => Extension>> = {
   javascript: () => javascript(),
   typescript: () => javascript({ typescript: true }),
   python,
@@ -68,7 +69,7 @@ export function CodeEditor({
   const { nonce } = useOfficina();
   const hintId = useId();
   const [showHint, setShowHint] = useState(false);
-  const langExtension = useMemo(() => LANG_MAP[language](), [language]);
+  const langExtension = useMemo(() => LANG_MAP[language]?.() ?? [], [language]);
   // CodeMirror inserts <style> tags: a strict content security policy needs their nonce.
   const extensions = useMemo(
     () => [

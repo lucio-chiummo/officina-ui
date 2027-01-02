@@ -218,7 +218,7 @@ function ChartFrame({
                     </th>
                   ) : (
                     // eslint-disable-next-line react/no-array-index-key -- nor do cells
-                    <td key={j}>{cell}</td>
+                    <td key={j}>{Number.isNaN(cell) ? null : cell}</td>
                   ),
                 )}
               </tr>
@@ -671,6 +671,8 @@ export function GaugeChart({
   'aria-label': ariaLabel,
 }: GaugeChartProps) {
   const t = useChartTheme();
+  // 0 of 0 is NaN, as when nothing has loaded yet.
+  const shown = value || 0;
   const gaugeColor = color ?? t.accent;
   const option = {
     series: [
@@ -698,7 +700,7 @@ export function GaugeChart({
           fontWeight: 600,
           formatter: '{value}',
         },
-        data: [{ value, name: label ?? '' }],
+        data: [{ value: shown, name: label ?? '' }],
       },
     ],
   };
@@ -709,7 +711,7 @@ export function GaugeChart({
       height={height}
       className={className}
       option={option}
-      table={nameValueTable([[label ?? '', `${value} / ${max}`]])}
+      table={nameValueTable([[label ?? '', `${shown} / ${max}`]])}
     />
   );
 }
@@ -996,10 +998,28 @@ export function WaterfallChart({
   );
 }
 
+/**
+ * The flows that the chart can draw: between two nodes that are there, and never back to where a flow
+ * came from. ECharts throws on the others.
+ */
+function drawableLinks(nodes: SankeyChartProps['nodes'], links: SankeyChartProps['links']) {
+  const targets = new Map(nodes.map(({ name }) => [name, new Set<string>()]));
+  const leadsTo = (from: string, to: string): boolean =>
+    from === to || [...(targets.get(from) ?? [])].some((next) => leadsTo(next, to));
+  return links.filter(({ source, target }) => {
+    if (!targets.has(source) || !targets.has(target) || leadsTo(target, source)) return false;
+    targets.get(source)?.add(target);
+    return true;
+  });
+}
+
 export interface SankeyChartProps extends ChartNameProps {
   /** Named nodes referenced by links. */
   nodes: { name: string }[];
-  /** Flows between nodes, weighted by `value`. */
+  /**
+   * Flows between nodes, weighted by `value`. One that leads back to an earlier node, or to a name
+   * that is not in `nodes`, is only in the table for screen readers.
+   */
   links: { source: string; target: string; value: number }[];
   /** Chart height in pixels. */
   height?: number;
@@ -1019,11 +1039,13 @@ export function SankeyChart({
     series: [
       {
         type: 'sankey',
-        data: nodes.map((n, i) => ({
-          ...n,
-          itemStyle: { color: t.palette[i % t.palette.length] },
-        })),
-        links,
+        data: nodes
+          .filter((n, i) => nodes.findIndex(({ name }) => name === n.name) === i)
+          .map((n, i) => ({
+            ...n,
+            itemStyle: { color: t.palette[i % t.palette.length] },
+          })),
+        links: drawableLinks(nodes, links),
         emphasis: { focus: 'adjacency' },
         lineStyle: { color: 'gradient', curveness: 0.5, opacity: 0.35 },
         label: { color: t.fg, fontSize: 12 },

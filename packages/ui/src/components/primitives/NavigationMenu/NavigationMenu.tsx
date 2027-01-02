@@ -1,6 +1,7 @@
 import { useMessages } from '@lib/i18n/context';
 import { navigationMenuText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
+import { uniqueKeys } from '@lib/utils/unique-keys';
 import * as NavigationMenuPrimitive from '@radix-ui/react-navigation-menu';
 import { ChevronDown } from 'lucide-react';
 import { type ReactNode } from 'react';
@@ -20,6 +21,7 @@ export interface NavigationMenuProps {
 }
 
 export function NavigationMenu({ items, 'aria-label': ariaLabel, className }: NavigationMenuProps) {
+  const keys = uniqueKeys(items.map((item) => item.label));
   const t = useMessages('navigationMenu', navigationMenuText);
   return (
     <NavigationMenuPrimitive.Root
@@ -30,8 +32,8 @@ export function NavigationMenu({ items, 'aria-label': ariaLabel, className }: Na
       )}
     >
       <NavigationMenuPrimitive.List className="oui:flex oui:items-center oui:gap-1">
-        {items.map((item) => (
-          <NavigationMenuPrimitive.Item key={item.label}>
+        {items.map((item, index) => (
+          <NavigationMenuPrimitive.Item key={keys[index]}>
             {item.content ? (
               <>
                 <NavigationMenuPrimitive.Trigger className="oui:inline-flex oui:h-9 oui:items-center oui:gap-1 oui:rounded-md oui:px-3 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none">

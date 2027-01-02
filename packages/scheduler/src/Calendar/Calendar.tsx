@@ -1,6 +1,6 @@
 import type { Locale } from 'date-fns';
 
-import { cn, useMessages, useOfficina, calendarText } from '@officina/ui/internal';
+import { cn, validDate, useMessages, useOfficina, calendarText } from '@officina/ui/internal';
 import { useMemo } from 'react';
 import {
   Calendar as BigCalendar,
@@ -58,6 +58,9 @@ export function Calendar({
         messages={{ ...t, ...messages }}
         style={{ minHeight: 500 }}
         {...props}
+        {...(props.defaultDate
+          ? { defaultDate: validDate(new Date(props.defaultDate)) ?? new Date() }
+          : {})}
         components={allComponents}
         onKeyPressEvent={(event, e) => {
           onKeyPressEvent?.(event, e);

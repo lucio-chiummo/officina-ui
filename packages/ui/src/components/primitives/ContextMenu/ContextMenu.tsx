@@ -1,5 +1,6 @@
 import { keepKey, onMenuKeyDown } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
+import { uniqueKeys } from '@lib/utils/unique-keys';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 export type ContextMenuItem = {
@@ -29,6 +30,7 @@ export function ContextMenu({
   className,
   'aria-label': ariaLabel,
 }: ContextMenuProps) {
+  const keys = uniqueKeys(items.map((item) => item.label));
   const [point, setPoint] = useState<{ x: number; y: number } | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const returnFocusTo = useRef<Element | null>(null);
@@ -86,9 +88,9 @@ export function ContextMenu({
           className="oui:fixed oui:z-[9997] oui:min-w-44 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none"
           style={{ left: point.x, top: point.y }}
         >
-          {items.map((item) => (
+          {items.map((item, index) => (
             <button
-              key={item.label}
+              key={keys[index]}
               type="button"
               role="menuitem"
               tabIndex={-1}

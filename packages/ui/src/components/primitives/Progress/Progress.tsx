@@ -49,7 +49,7 @@ export type ProgressProps = VariantProps<typeof trackVariants> &
   };
 
 export function Progress({
-  value,
+  value: valueProp,
   max = 100,
   size,
   variant,
@@ -58,6 +58,8 @@ export function Progress({
   showValue,
   className,
 }: ProgressProps) {
+  // 0 of 0 is NaN, as when nothing has loaded yet.
+  const value = valueProp || 0;
   const t = useMessages('progress', progressText);
   const pct = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
 

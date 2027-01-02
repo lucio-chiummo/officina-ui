@@ -3443,7 +3443,7 @@
         "type": "ReactNode",
         "required": true,
         "defaultValue": null,
-        "description": "Element that opens the dropdown when activated."
+        "description": "Opens the menu: a button, or the text and icons for one."
       },
       {
         "name": "align",
@@ -7392,7 +7392,7 @@
         "type": "string",
         "required": true,
         "defaultValue": null,
-        "description": "Data encoded into the QR code."
+        "description": "Data encoded into the QR code: up to 2,953 bytes. A note takes the place of the code when it is\nlonger."
       },
       {
         "name": "label",
@@ -8017,7 +8017,7 @@
         "type": "{ source: string; target: string; value: number; }[]",
         "required": true,
         "defaultValue": null,
-        "description": "Flows between nodes, weighted by `value`."
+        "description": "Flows between nodes, weighted by `value`. One that leads back to an earlier node, or to a name\nthat is not in `nodes`, is only in the table for screen readers."
       },
       {
         "name": "nodes",
@@ -8775,7 +8775,7 @@
         "type": "number[]",
         "required": true,
         "defaultValue": null,
-        "description": "Series values to plot."
+        "description": "Series values to plot. The line goes on past `NaN`, for a missing value."
       },
       {
         "name": "aria-label",

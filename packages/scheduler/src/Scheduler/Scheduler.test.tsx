@@ -53,3 +53,15 @@ it('formats dates in the locale it is given', async () => {
   expect(screen.getByText('Mai 2026')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Heute' })).toBeInTheDocument();
 });
+
+it('opens on today when its date is invalid', () => {
+  render(
+    <Scheduler
+      events={[]}
+      onEventsChange={() => {}}
+      defaultView="month"
+      defaultDate={new Date('')}
+    />,
+  );
+  expect(screen.getByText(String(new Date().getFullYear()), { exact: false })).toBeInTheDocument();
+});

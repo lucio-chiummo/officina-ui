@@ -1,7 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
 
-import { HeatmapChart, LineChart, ScatterChart, WaterfallChart } from './Chart';
+import {
+  GaugeChart,
+  HeatmapChart,
+  LineChart,
+  SankeyChart,
+  ScatterChart,
+  WaterfallChart,
+} from './Chart';
 import { echarts } from './echarts-init';
 
 type Option = {
@@ -128,4 +135,30 @@ it('does not animate for people who ask for less motion', async () => {
   const chart = <LineChart data={data} xKey="month" series={[{ dataKey: 'a' }]} />;
   expect((await optionOf(chart)).animation).toBe(false);
   vi.unstubAllGlobals();
+});
+
+it('leaves out the flows that a Sankey chart cannot draw', async () => {
+  const link = (source: string, target: string) => ({ source, target, value: 1 });
+  const option = await optionOf(
+    <SankeyChart
+      nodes={['a', 'b', 'c', 'a'].map((name) => ({ name }))}
+      links={[link('a', 'b'), link('b', 'c'), link('c', 'a'), link('b', 'b'), link('b', 'gone')]}
+    />,
+  );
+  const instance = echarts.init(document.createElement('div'), null, { width: 300, height: 200 });
+  expect(() => instance.setOption(option)).not.toThrow();
+  const [series] = option.series as unknown as { data: unknown[]; links: unknown[] }[];
+  expect(series?.data).toHaveLength(3);
+  expect(series?.links).toEqual([link('a', 'b'), link('b', 'c')]);
+});
+
+it('does not read out NaN', () => {
+  const { container } = render(
+    <>
+      <GaugeChart value={NaN} />
+      <LineChart data={[{ month: 'Jan', a: NaN }]} xKey="month" series={[{ dataKey: 'a' }]} />
+    </>,
+  );
+  expect(container).toHaveTextContent('0 / 100');
+  expect(container).not.toHaveTextContent('NaN');
 });
