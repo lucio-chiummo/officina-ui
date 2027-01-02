@@ -1,6 +1,6 @@
 {
   "name": "@officina/mcp",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "MCP server that lets coding agents look up Officina UI components, props, examples and tokens, and check their code. Read-only, runs locally.",
   "license": "Apache-2.0",
   "type": "module",

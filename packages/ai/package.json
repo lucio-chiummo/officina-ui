@@ -1,6 +1,6 @@
 {
   "name": "@officina/ai",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Conversations with AI assistants for Officina UI: streamed answers, tool calls, approvals and sources.",
   "license": "Apache-2.0",
   "type": "module",

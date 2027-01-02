@@ -1,6 +1,6 @@
 {
   "name": "@officina/editor",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Rich text and code editors for Officina UI, built on Tiptap and CodeMirror.",
   "license": "Apache-2.0",
   "type": "module",

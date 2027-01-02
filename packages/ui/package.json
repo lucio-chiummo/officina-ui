@@ -1,6 +1,6 @@
 {
   "name": "@officina/ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Officina UI — the core of the Officina React component library. Accessible components and token CSS.",
   "license": "Apache-2.0",
   "type": "module",
