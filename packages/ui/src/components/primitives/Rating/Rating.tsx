@@ -3,9 +3,12 @@ import { FormValue } from '@lib/FormValue';
 import { useMessages } from '@lib/i18n/context';
 import { ratingText } from '@lib/i18n/messages';
 import { directionOf } from '@lib/useDirection';
+import { useFieldsetDisabled } from '@lib/useFieldsetDisabled';
 import { cn } from '@lib/utils/cn';
 import { Star } from 'lucide-react';
-import { forwardRef, type FocusEventHandler, type MouseEvent } from 'react';
+import { forwardRef, useMemo, useRef, type FocusEventHandler, type MouseEvent } from 'react';
+
+import { composeRefs } from '../_internal/floating';
 
 export type RatingProps = {
   /** Current rating value. */
@@ -76,11 +79,14 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('rating', ratingText);
   const label = labelProp ?? t.label;
-  const interactive = !readOnly && Boolean(onChange);
+  const ownRef = useRef<HTMLDivElement>(null);
+  const setRef = useMemo(() => composeRefs(ref, ownRef), [ref]);
+  const isDisabled = useFieldsetDisabled(ownRef);
+  const interactive = !readOnly && !isDisabled && Boolean(onChange);
 
   return (
     <div
-      ref={ref}
+      ref={setRef}
       id={id}
       role="slider"
       aria-label={label}
@@ -89,6 +95,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       aria-valuemax={max}
       aria-valuenow={value}
       aria-readonly={readOnly || undefined}
+      aria-disabled={isDisabled || undefined}
       aria-invalid={invalid ? true : undefined}
       aria-describedby={ariaDescribedBy}
       tabIndex={interactive ? 0 : -1}

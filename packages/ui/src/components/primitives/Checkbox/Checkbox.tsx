@@ -1,9 +1,12 @@
 import { Checkbox as HuiCheckbox, Field, Label, Description } from '@headlessui/react';
 import { useFieldLabel } from '@lib/fieldLabel';
+import { useFieldsetDisabled } from '@lib/useFieldsetDisabled';
 import { cn } from '@lib/utils/cn';
 import { AriaSpan } from '@lib/withAria';
 import { Check, Minus } from 'lucide-react';
-import { forwardRef, type FocusEventHandler } from 'react';
+import { forwardRef, useMemo, useRef, type FocusEventHandler } from 'react';
+
+import { composeRefs } from '../_internal/floating';
 
 export type CheckboxProps = {
   /** Controlled checked state. */
@@ -51,7 +54,7 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
     defaultChecked,
     onChange,
     indeterminate,
-    disabled,
+    disabled: disabledProp,
     'aria-required': ariaRequired,
     required = ariaRequired,
     'aria-invalid': ariaInvalid,
@@ -71,6 +74,10 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
   ref,
 ) {
   const ariaLabelledBy = useFieldLabel(id, labelledBy);
+  const ownRef = useRef<HTMLElement>(null);
+  const setRef = useMemo(() => composeRefs(ref, ownRef), [ref]);
+  const isFieldsetDisabled = useFieldsetDisabled(ownRef);
+  const disabled = isFieldsetDisabled || disabledProp;
   const checkboxProps = {
     ...(id !== undefined ? { id } : {}),
     ...(name !== undefined ? { name } : {}),
@@ -93,7 +100,7 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
       as={AriaSpan}
       describedBy={ariaDescribedBy}
       labelledBy={label || ariaLabel ? undefined : ariaLabelledBy}
-      ref={ref}
+      ref={setRef}
       {...checkboxProps}
       className={cn(
         'oui:group oui:relative oui:flex oui:size-4 oui:shrink-0 oui:items-center oui:justify-center oui:rounded',

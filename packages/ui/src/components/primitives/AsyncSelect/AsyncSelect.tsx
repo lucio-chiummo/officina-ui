@@ -1,7 +1,7 @@
 import { useMessages } from '@lib/i18n/context';
 import { comboboxText } from '@lib/i18n/messages';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useState, type ReactElement, type Ref } from 'react';
 
 import { Combobox, type ComboboxOption, type ComboboxProps } from '../Combobox';
 
@@ -25,17 +25,20 @@ export type AsyncSelectProps<T = string> = Omit<
   selectedOption?: ComboboxOption<T>;
 };
 
-export function AsyncSelect<T = string>({
-  queryKey,
-  queryFn,
-  minChars = 1,
-  minCharsMessage,
-  debounceMs = 200,
-  errorMessage,
-  selectedOption,
-  onChange,
-  ...props
-}: AsyncSelectProps<T>) {
+function AsyncSelectInner<T = string>(
+  {
+    queryKey,
+    queryFn,
+    minChars = 1,
+    minCharsMessage,
+    debounceMs = 200,
+    errorMessage,
+    selectedOption,
+    onChange,
+    ...props
+  }: AsyncSelectProps<T>,
+  ref: Ref<HTMLInputElement>,
+) {
   const t = useMessages('combobox', comboboxText);
   const [query, setQuery] = useState('');
   // Later answers do not have the chosen option, and its label would disappear.
@@ -46,6 +49,8 @@ export function AsyncSelect<T = string>({
     const timer = setTimeout(() => setSearch(query), debounceMs);
     return () => clearTimeout(timer);
   }, [query, debounceMs]);
+  // The field is empty when it opens again, and must not show the answers to the old text.
+  const resetQuery = useCallback(() => setQuery(''), []);
   const belowMin = query.length > 0 && query.length < minChars;
   const result = useQuery({
     queryKey: queryKey(search),
@@ -72,6 +77,16 @@ export function AsyncSelect<T = string>({
       loading={query.length >= minChars ? !isCurrent || result.isFetching : false}
       {...(nextEmptyMessage !== undefined ? { emptyMessage: nextEmptyMessage } : {})}
       onInputChange={setQuery}
+      onQueryReset={resetQuery}
+      ref={ref}
     />
   );
 }
+
+const ForwardedAsyncSelect = forwardRef(AsyncSelectInner);
+ForwardedAsyncSelect.displayName = 'AsyncSelect';
+
+/** The ref goes to the text field. */
+export const AsyncSelect = ForwardedAsyncSelect as <T = string>(
+  props: AsyncSelectProps<T> & { ref?: Ref<HTMLInputElement> },
+) => ReactElement;

@@ -2,6 +2,7 @@ import { useFieldLabel } from '@lib/fieldLabel';
 import { useMessages } from '@lib/i18n/context';
 import { sliderText } from '@lib/i18n/messages';
 import { useDirection } from '@lib/useDirection';
+import { useFieldsetDisabled } from '@lib/useFieldsetDisabled';
 import { cn } from '@lib/utils/cn';
 import * as RadixSlider from '@radix-ui/react-slider';
 import { forwardRef, useId, useRef, type FocusEventHandler } from 'react';
@@ -54,7 +55,7 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
     formatValue,
     id,
     name,
-    disabled,
+    disabled: disabledProp,
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
@@ -68,6 +69,8 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
   const t = useMessages('slider', sliderText);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const direction = useDirection(wrapperRef);
+  const isFieldsetDisabled = useFieldsetDisabled(wrapperRef);
+  const disabled = isFieldsetDisabled || disabledProp;
   const generatedId = useId();
   const sliderId = id ?? generatedId;
   const labelledBy = (thumbId: string) =>

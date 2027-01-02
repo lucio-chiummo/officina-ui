@@ -5,10 +5,10 @@ import { timePickerText } from '@lib/i18n/messages';
 import { LocalText } from '@lib/LocalText';
 import { cn } from '@lib/utils/cn';
 import { Clock } from 'lucide-react';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 
 import { Button } from '../Button';
-import { NumberInput } from '../NumberInput';
+import { NumberInput, type NumberInputProps } from '../NumberInput';
 import { Popover } from '../Popover';
 import { ToggleButton } from '../ToggleButton';
 
@@ -52,6 +52,30 @@ function periodName(hours: number, locale = 'en-US') {
     new Intl.DateTimeFormat(locale, { hour: 'numeric', hour12: true, timeZone: 'UTC' })
       .formatToParts(Date.UTC(2026, 0, 1, hours))
       .find((part) => part.type === 'dayPeriod')?.value ?? (hours < 12 ? 'AM' : 'PM')
+  );
+}
+
+/** Empty while the user replaces its number. The time keeps the old one until there is a new one. */
+function TimePart({
+  value,
+  onChange,
+  ...props
+}: Omit<NumberInputProps, 'value' | 'onChange'> & {
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  const [isEmpty, setIsEmpty] = useState(false);
+  return (
+    <NumberInput
+      {...props}
+      showSteppers={false}
+      value={isEmpty ? null : value}
+      onChange={(next) => {
+        setIsEmpty(next === null);
+        if (next !== null) onChange(next);
+      }}
+      onBlur={() => setIsEmpty(false)}
+    />
   );
 }
 
@@ -118,37 +142,34 @@ export function TimePicker({
               showSeconds ? 'oui:grid-cols-3' : 'oui:grid-cols-2',
             )}
           >
-            <NumberInput
+            <TimePart
               value={shownHours}
               onChange={(hours) =>
                 onChange({
                   ...value,
-                  hours: hour12 ? ((hours ?? 0) % 12) + (isAfternoon ? 12 : 0) : (hours ?? 0),
+                  hours: hour12 ? (hours % 12) + (isAfternoon ? 12 : 0) : hours,
                 })
               }
               min={hour12 ? 1 : 0}
               max={hour12 ? 12 : 23}
               ariaLabel={t.hours}
-              showSteppers={false}
               {...(disabled !== undefined ? { disabled } : {})}
             />
-            <NumberInput
+            <TimePart
               value={value.minutes}
-              onChange={(minutes) => onChange({ ...value, minutes: minutes ?? 0 })}
+              onChange={(minutes) => onChange({ ...value, minutes })}
               min={0}
               max={59}
               ariaLabel={t.minutes}
-              showSteppers={false}
               {...(disabled !== undefined ? { disabled } : {})}
             />
             {showSeconds ? (
-              <NumberInput
+              <TimePart
                 value={value.seconds ?? 0}
-                onChange={(seconds) => onChange({ ...value, seconds: seconds ?? 0 })}
+                onChange={(seconds) => onChange({ ...value, seconds })}
                 min={0}
                 max={59}
                 ariaLabel={t.seconds}
-                showSteppers={false}
                 {...(disabled !== undefined ? { disabled } : {})}
               />
             ) : null}

@@ -1,10 +1,9 @@
-import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-
 import { cn } from '@lib/utils/cn';
 /**
  * Form — RHF + Zod aware wrapper.
  * Why: PLAN.md §6.6. Every form goes through this primitive; never call register directly in features.
  */
+import { useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import {
   FormProvider,
   type FieldValues,
@@ -26,13 +25,35 @@ export function Form<T extends FieldValues>({
   onSubmit,
   children,
   className,
+  onClick,
+  onReset,
   ...rest
 }: FormProps<T>) {
+  // `form.reset()` resets the element too, so only the event after a click on the button counts.
+  const isButtonReset = useRef(false);
   return (
     <FormProvider {...form}>
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- only notices clicks on the reset button, also those of the keyboard */}
       <form
         noValidate
         {...rest}
+        onClick={(event) => {
+          onClick?.(event);
+          const button = (event.target as Element).closest('button, input');
+          if (button?.getAttribute('type') !== 'reset') return;
+          isButtonReset.current = true;
+          setTimeout(() => {
+            isButtonReset.current = false;
+          });
+        }}
+        onReset={(event) => {
+          onReset?.(event);
+          if (!isButtonReset.current || event.defaultPrevented) return;
+          isButtonReset.current = false;
+          // The browser only resets what is in the fields: the old values would still be sent.
+          event.preventDefault();
+          form.reset();
+        }}
         onSubmit={(e) => {
           void form.handleSubmit(onSubmit)(e);
         }}
