@@ -14,6 +14,23 @@ function focusables(container: HTMLElement): HTMLElement[] {
   );
 }
 
+const isRadio = (el: Element | null | undefined): el is HTMLInputElement =>
+  el instanceof HTMLInputElement && el.type === 'radio';
+
+/** Whether Tab treats two elements as one: it stops once at a group of radio buttons. */
+function isSameStop(a: Element | null, b: Element): boolean {
+  if (a === b) return true;
+  return isRadio(a) && isRadio(b) && a.name !== '' && a.name === b.name && a.form === b.form;
+}
+
+/** Focuses an element, or the chosen one of its radio buttons, as Tab does. */
+function focusStop(list: HTMLElement[], stop: HTMLElement) {
+  (list.find((el) => isSameStop(el, stop) && isRadio(el) && el.checked) ?? stop).focus();
+}
+
+/** The open dialogs, the last one on top. Only that one keeps the focus. */
+const openDialogs: HTMLElement[] = [];
+
 /**
  * Focus for a modal dialog (WCAG 2.4.3, WAI-ARIA dialog pattern): moves focus
  * into it when it opens, keeps Tab and Shift+Tab inside it, and gives focus back
@@ -27,10 +44,15 @@ export function useDialogFocus(container: HTMLElement | null, open: boolean): vo
   useEffect(() => {
     if (!open || !container) return undefined;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    (focusables(container)[0] ?? container).focus();
+    openDialogs.push(container);
+    const initial = focusables(container);
+    focusStop(initial, initial[0] ?? container);
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Tab') return;
+      if (event.key !== 'Tab' || openDialogs.at(-1) !== container) return;
+      // A dialog from a library, opened from this one, keeps the focus itself.
+      const modal = document.activeElement?.closest<HTMLElement>('[aria-modal="true"]');
+      if (modal && !openDialogs.includes(modal)) return;
       const list = focusables(container);
       const first = list[0];
       const last = list.at(-1);
@@ -38,17 +60,18 @@ export function useDialogFocus(container: HTMLElement | null, open: boolean): vo
       if (!first || !last) {
         event.preventDefault();
         container.focus();
-      } else if (event.shiftKey && (active === first || !container.contains(active))) {
+      } else if (event.shiftKey && (isSameStop(active, first) || !container.contains(active))) {
         event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (active === last || !container.contains(active))) {
+        focusStop(list, last);
+      } else if (!event.shiftKey && (isSameStop(active, last) || !container.contains(active))) {
         event.preventDefault();
-        first.focus();
+        focusStop(list, first);
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
+      openDialogs.splice(openDialogs.indexOf(container), 1);
       if (previous?.isConnected) previous.focus();
     };
   }, [open, container]);
