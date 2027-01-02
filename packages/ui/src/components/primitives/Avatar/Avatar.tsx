@@ -28,9 +28,10 @@ function getColorClass(name: string): string {
 
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/);
-  const first = parts[0] ?? '';
-  const last = parts.at(-1) ?? '';
-  if (parts.length === 1) return first.slice(0, 2).toUpperCase();
+  // Arrays of characters: half of an emoji or a rare letter shows as "�".
+  const first = Array.from(parts[0] ?? '');
+  const last = Array.from(parts.at(-1) ?? '');
+  if (parts.length === 1) return first.slice(0, 2).join('').toUpperCase();
   return `${first[0] ?? ''}${last[0] ?? ''}`.toUpperCase();
 }
 
@@ -106,7 +107,7 @@ export function Avatar({
           className="oui:size-full oui:object-cover"
         />
       ) : (
-        <span aria-label={label}>{fallback || '?'}</span>
+        <span {...(label ? { role: 'img', 'aria-label': label } : {})}>{fallback || '?'}</span>
       )}
     </span>
   );

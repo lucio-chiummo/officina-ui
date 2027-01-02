@@ -3,7 +3,7 @@ import { cn } from '@lib/utils/cn';
  * Field — labeled form-control wrapper. Reads errors from RHF context by name.
  */
 import { cloneElement, isValidElement, useId, type ReactElement, type ReactNode } from 'react';
-import { useFormContext } from 'react-hook-form';
+import { get, useFormContext, type FieldError } from 'react-hook-form';
 
 type FieldProps = {
   /** Explicit id for the control; auto-generated when omitted. */
@@ -22,7 +22,12 @@ type FieldProps = {
   className?: string;
   children:
     | ReactNode
-    | ((props: { id: string; 'aria-invalid': boolean; 'aria-describedby': string }) => ReactNode);
+    | ((props: {
+        id: string;
+        'aria-invalid': boolean;
+        'aria-describedby': string;
+        'aria-required'?: true;
+      }) => ReactNode);
 };
 
 export function Field({
@@ -40,13 +45,19 @@ export function Field({
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
   const ctx = useFormContext();
-  const error = name ? ctx?.formState.errors[name] : undefined;
+  // Not `errors[name]`: fields in objects and lists have names such as "address.city".
+  const error = (name && ctx ? get(ctx.formState.errors, name) : undefined) as
+    | FieldError
+    | undefined;
   const errorMessage =
     manualError ?? (typeof error?.message === 'string' ? error.message : undefined);
 
-  const describedBy = [hint ? hintId : null, errorMessage ? errorId : null]
-    .filter(Boolean)
-    .join(' ');
+  const describedBy = errorMessage ? errorId : hint ? hintId : '';
+  // The asterisk is hidden from screen readers.
+  const requiredProps = required ? { 'aria-required': true as const } : {};
+  const childDescribedBy = isValidElement<{ 'aria-describedby'?: string }>(children)
+    ? children.props['aria-describedby']
+    : undefined;
 
   return (
     <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
@@ -59,12 +70,18 @@ export function Field({
         ) : null}
       </label>
       {typeof children === 'function'
-        ? children({ id, 'aria-invalid': Boolean(errorMessage), 'aria-describedby': describedBy })
+        ? children({
+            id,
+            'aria-invalid': Boolean(errorMessage),
+            'aria-describedby': describedBy,
+            ...requiredProps,
+          })
         : isValidElement(children)
           ? cloneElement(children as ReactElement<Record<string, unknown>>, {
               id,
               'aria-invalid': Boolean(errorMessage),
-              'aria-describedby': describedBy || undefined,
+              'aria-describedby': cn(childDescribedBy, describedBy) || undefined,
+              ...requiredProps,
             })
           : children}
       {hint && !errorMessage ? (

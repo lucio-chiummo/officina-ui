@@ -3,6 +3,7 @@
  * Not a public API: it can change in any release.
  */
 export { useOptionalTranslation } from '@hooks/useOptionalTranslation';
+export { isComposing } from '@lib/keyboard';
 export { cn } from '@lib/utils/cn';
 export { interopDefault } from '@lib/utils/interop-default';
 export { uniqueKeys } from '@lib/utils/unique-keys';

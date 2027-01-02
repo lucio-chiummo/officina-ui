@@ -44,6 +44,12 @@ export type WindowProps = {
   className?: string;
 };
 
+/** Leaves a part of the title bar on the screen, to bring the window back by. */
+const keepInView = (x: number, y: number) => ({
+  x: Math.max(Math.min(x, window.innerWidth - 80), 0),
+  y: Math.max(Math.min(y, window.innerHeight - 40), 0),
+});
+
 /**
  * Draggable, resizable floating window. Non-modal — page behind stays
  * interactive. For multi-window dashboards, tool palettes, and pop-out panels.
@@ -81,10 +87,7 @@ export function Window({
       const dx = event.clientX - drag.startX;
       const dy = event.clientY - drag.startY;
       if (drag.mode === 'move') {
-        setPosition({
-          x: Math.max(drag.origin.x + dx, 0),
-          y: Math.max(drag.origin.y + dy, 0),
-        });
+        setPosition(keepInView(drag.origin.x + dx, drag.origin.y + dy));
       } else {
         setSize({
           width: Math.max(drag.origin.width + dx, minWidth),
@@ -98,17 +101,18 @@ export function Window({
   const endDrag = useCallback(() => {
     dragState.current = null;
     document.removeEventListener('pointermove', onPointerMove);
+    document.removeEventListener('pointerup', endDrag);
+    document.removeEventListener('pointercancel', endDrag);
   }, [onPointerMove]);
 
   useEffect(() => {
-    return () => {
-      document.removeEventListener('pointermove', onPointerMove);
-      document.removeEventListener('pointerup', endDrag);
-    };
-  }, [onPointerMove, endDrag]);
+    if (!open) endDrag();
+    return endDrag;
+  }, [open, endDrag]);
 
   const startDrag = (mode: 'move' | 'resize') => (event: ReactPointerEvent) => {
-    if (maximized) return;
+    // The other mouse buttons do not drag.
+    if (maximized || event.button > 0) return;
     event.preventDefault();
     dragState.current = {
       mode,
@@ -117,7 +121,9 @@ export function Window({
       origin: { ...position, ...size },
     };
     document.addEventListener('pointermove', onPointerMove);
-    document.addEventListener('pointerup', endDrag, { once: true });
+    document.addEventListener('pointerup', endDrag);
+    // When the browser or the system takes the touch over.
+    document.addEventListener('pointercancel', endDrag);
   };
 
   useEscape(open, onClose);
@@ -146,7 +152,7 @@ export function Window({
     if (!delta) return;
     event.preventDefault();
     if (mode === 'move') {
-      setPosition(({ x, y }) => ({ x: Math.max(x + dx, 0), y: Math.max(y + dy, 0) }));
+      setPosition(({ x, y }) => keepInView(x + dx, y + dy));
     } else {
       setSize(({ width, height }) => ({
         width: Math.max(width + dx, minWidth),
@@ -182,11 +188,13 @@ export function Window({
         <div
           className={cn(
             'oui:flex oui:h-10 oui:shrink-0 oui:items-center oui:justify-between oui:gap-2 oui:border-b oui:border-[var(--color-border)] oui:bg-[var(--color-bg-subtle)] oui:px-3 oui:select-none',
-            !maximized && 'oui:cursor-move',
+            !maximized && 'oui:cursor-move oui:touch-none',
           )}
           onPointerDown={startDrag('move')}
-          onDoubleClick={() => {
-            if (maximizable) setMaximized((m) => !m);
+          onDoubleClick={(event) => {
+            // Two quick clicks on a button of the bar are not one on the bar.
+            if (maximizable && !(event.target as Element).closest('button'))
+              setMaximized((m) => !m);
           }}
         >
           <span className="oui:truncate oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
@@ -243,7 +251,7 @@ export function Window({
             aria-label={t.resize}
             onPointerDown={startDrag('resize')}
             onKeyDown={onArrowKey('resize')}
-            className="oui:absolute oui:bottom-0 oui:size-6 oui:cursor-nwse-resize oui:outline-none oui:focus-visible:!bg-[var(--color-accent)]"
+            className="oui:absolute oui:bottom-0 oui:size-6 oui:cursor-nwse-resize oui:touch-none oui:outline-none oui:focus-visible:!bg-[var(--color-accent)]"
             style={{
               // On the right in right-to-left text too: the window hangs from its left corner.
               right: 0,

@@ -68,6 +68,7 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
         bulletList: ed.isActive('bulletList'),
         orderedList: ed.isActive('orderedList'),
         blockquote: ed.isActive('blockquote'),
+        link: ed.isActive('link'),
       },
   });
 
@@ -142,11 +143,16 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
         <Button
           type="button"
           size="sm"
-          variant="ghost"
+          variant={active?.link ? 'primary' : 'ghost'}
+          aria-pressed={active?.link ?? false}
           onClick={() => {
-            const url = window.prompt(t.linkPrompt) ?? '';
-            if (!url) return;
-            editor.chain().focus().setLink({ href: url }).run();
+            const { href = '' } = editor.getAttributes('link') as { href?: string };
+            const url = window.prompt(t.linkPrompt, href);
+            if (url === null) return;
+            // The whole link, wherever the cursor is in it. Without an address it is a link no more.
+            const chain = editor.chain().focus().extendMarkRange('link');
+            if (url.trim()) chain.setLink({ href: url.trim() }).run();
+            else chain.unsetLink().run();
           }}
         >
           {t.link}

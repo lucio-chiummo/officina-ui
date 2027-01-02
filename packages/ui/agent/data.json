@@ -810,6 +810,13 @@
      "description": "Id(s) of element(s) describing the field (helper/error text)."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
      "name": "aria-label",
      "type": "string",
      "required": false,
@@ -1731,6 +1738,13 @@
      "description": "Id(s) of element(s) describing the field (helper/error text)."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
      "name": "aria-label",
      "type": "string",
      "required": false,
@@ -1813,6 +1827,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Marks the field as required for validation styling and `aria-required`."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "What a form submits under `name` when checked. Defaults to \"on\"."
     }
    ],
    "otherProps": [
@@ -2198,6 +2219,13 @@
      "description": "Id(s) of element(s) describing the field (helper/error text)."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -2309,6 +2337,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
      "name": "aria-label",
@@ -2793,6 +2828,13 @@
      "description": "Id(s) of element(s) describing the field (helper/error text)."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
      "name": "ariaLabel",
      "type": "string",
      "required": false,
@@ -3104,6 +3146,13 @@
      "description": "Id(s) of element(s) describing the field (helper/error text)."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
      "name": "aria-label",
      "type": "string",
      "required": false,
@@ -3182,6 +3231,7 @@
      ],
      "optional": [
       "aria-describedby",
+      "aria-invalid",
       "aria-label",
       "className",
       "disabled",
@@ -3204,6 +3254,7 @@
      ],
      "optional": [
       "aria-describedby",
+      "aria-invalid",
       "aria-label",
       "className",
       "disabled",
@@ -4081,6 +4132,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
      "name": "ariaLabel",
@@ -5817,6 +5875,13 @@
      "description": "Current (masked) value."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
      "name": "aria-label",
      "type": "string",
      "required": false,
@@ -6598,6 +6663,13 @@
      "description": "Id(s) of element(s) describing the field (helper/error text)."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
      "name": "chipsClassName",
      "type": "string",
      "required": false,
@@ -6957,6 +7029,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
      "name": "ariaLabel",
@@ -7454,7 +7533,7 @@
      "name": "invalid",
      "type": "boolean",
      "required": false,
-     "defaultValue": null,
+     "defaultValue": "ariaInvalid === true || ariaInvalid === 'true'",
      "description": "Mark the field invalid for validation styling."
     },
     {
@@ -7487,6 +7566,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
      "name": "aria-label",
@@ -7590,6 +7676,13 @@
      "required": true,
      "defaultValue": null,
      "description": "Current code value."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
      "name": "className",
@@ -8143,6 +8236,13 @@
      "description": "Id(s) of element(s) describing the field (helper/error text)."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
      "name": "aria-label",
      "type": "string",
      "required": false,
@@ -8239,6 +8339,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
      "name": "aria-label",
@@ -8486,6 +8593,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
      "name": "id",
@@ -9136,7 +9250,7 @@
      "name": "invalid",
      "type": "boolean",
      "required": false,
-     "defaultValue": null,
+     "defaultValue": "ariaInvalid === true || ariaInvalid === 'true'",
      "description": "Mark the field invalid for validation styling."
     },
     {
@@ -9360,6 +9474,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
      "name": "disabled",
@@ -10089,6 +10210,13 @@
      "description": "Id(s) of element(s) describing the field (helper/error text)."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
      "name": "aria-label",
      "type": "string",
      "required": false,
@@ -10460,6 +10588,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
      "name": "aria-label",
@@ -11235,7 +11370,7 @@
      "type": "{ name: string; value: number; type?: \"increase\" | \"decrease\" | \"total\"; }[]",
      "required": true,
      "defaultValue": null,
-     "description": "Steps; `type` controls running-total vs delta rendering."
+     "description": "Steps; `type` `total` draws the whole amount from zero, `decrease` goes down even when the value has no minus sign."
     },
     {
      "name": "aria-label",

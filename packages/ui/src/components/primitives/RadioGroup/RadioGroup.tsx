@@ -33,6 +33,8 @@ export type RadioGroupProps<T = string> = {
   required?: boolean;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Accessible name when no visible label is present. */
   'aria-label'?: string;
   /** Id of the element that labels the group. */
@@ -54,7 +56,8 @@ function RadioGroupInner<T = string>(
     name,
     id,
     required,
-    invalid,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
     'aria-describedby': ariaDescribedBy,
@@ -88,7 +91,8 @@ function RadioGroupInner<T = string>(
     >
       {options.map((option) => (
         <Radio
-          key={String(option.value)}
+          // Not the value, which can be an object.
+          key={options.indexOf(option)}
           value={option.value}
           {...(option.disabled !== undefined ? { disabled: option.disabled } : {})}
           className={cn(

@@ -1,7 +1,7 @@
 import { activeOptionClass } from '@lib/activeOption';
 import { useMessages } from '@lib/i18n/context';
 import { commonText, multiSelectText } from '@lib/i18n/messages';
-import { keepKey } from '@lib/keyboard';
+import { isComposing, keepKey } from '@lib/keyboard';
 import { useActiveOption } from '@lib/useActiveOption';
 import { cn } from '@lib/utils/cn';
 import { Check, ChevronDown } from 'lucide-react';
@@ -53,6 +53,8 @@ export type MultiSelectProps<T = string> = {
   name?: string;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
   onBlur?: FocusEventHandler<HTMLButtonElement>;
@@ -76,7 +78,8 @@ function MultiSelectInner<T = string>(
     className,
     id,
     name,
-    invalid,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
     onBlur,
     onFocus,
@@ -97,6 +100,9 @@ function MultiSelectInner<T = string>(
   );
   const selected = options.filter((option) => value.some((item) => Object.is(item, option.value)));
   const visible = selected.slice(0, maxBadgeCount);
+  // "Select all" leaves disabled options as they are, and values that are not in the list.
+  const enabled = options.filter((option) => !option.disabled).map((option) => option.value);
+  const areAllSelected = enabled.every((item) => value.includes(item));
   const active = useActiveOption(filtered, open, id);
   const { setIndex: setActiveIndex } = active;
   const close = useCallback(() => {
@@ -129,6 +135,7 @@ function MultiSelectInner<T = string>(
 
   /** Of the button and the search field. */
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (isComposing(event)) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       setOpen(true);
@@ -195,7 +202,7 @@ function MultiSelectInner<T = string>(
             <span className="oui:text-sm oui:text-[var(--color-fg-subtle)]">{placeholder}</span>
           ) : null}
           {visible.map((option) => (
-            <Chip key={String(option.value)} size="sm">
+            <Chip key={options.indexOf(option)} size="sm">
               {option.label}
             </Chip>
           ))}
@@ -238,12 +245,14 @@ function MultiSelectInner<T = string>(
               type="button"
               onClick={() =>
                 onChange(
-                  value.length === options.length ? [] : options.map((option) => option.value),
+                  areAllSelected
+                    ? value.filter((item) => !enabled.includes(item))
+                    : [...value, ...enabled.filter((item) => !value.includes(item))],
                 )
               }
               className="oui:mx-2 oui:mb-1 oui:w-[calc(100%-1rem)] oui:rounded-md oui:bg-[var(--color-bg-muted)] oui:px-3 oui:py-1.5 oui:text-start oui:text-xs oui:font-medium oui:text-[var(--color-fg-base)] oui:hover:brightness-110"
             >
-              {value.length === options.length ? clearAllLabel : selectAllLabel}
+              {areAllSelected ? clearAllLabel : selectAllLabel}
             </button>
           ) : null}
           {filtered.length === 0 ? (
@@ -266,7 +275,8 @@ function MultiSelectInner<T = string>(
               const isSelected = value.some((item) => Object.is(item, option.value));
               return (
                 <button
-                  key={String(option.value)}
+                  // Not the value, which can be an object.
+                  key={active.optionId(index)}
                   type="button"
                   id={active.optionId(index)}
                   role="option"

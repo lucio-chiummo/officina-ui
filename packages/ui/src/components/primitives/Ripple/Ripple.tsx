@@ -1,4 +1,5 @@
 import { cn } from '@lib/utils/cn';
+import { useReducedMotion } from 'framer-motion';
 import { useRef, useState, type ComponentPropsWithoutRef, type PointerEvent } from 'react';
 
 type RippleInstance = { key: number; x: number; y: number; size: number };
@@ -22,6 +23,7 @@ export function Ripple({
   onPointerDown,
   ...props
 }: RippleProps) {
+  const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const counter = useRef(0);
   const [ripples, setRipples] = useState<RippleInstance[]>([]);
@@ -29,7 +31,8 @@ export function Ripple({
   const handlePointerDown = (event: PointerEvent<HTMLSpanElement>) => {
     onPointerDown?.(event);
     const node = ref.current;
-    if (disabled || !node) return;
+    // Without the animation nothing would remove the ripple again.
+    if (disabled || reduceMotion || !node) return;
     const rect = node.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height);
     const key = counter.current++;

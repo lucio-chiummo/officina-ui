@@ -19,8 +19,12 @@ export type CheckboxProps = {
   required?: boolean;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Form field name, for native form submission / form libraries. */
   name?: string;
+  /** What a form submits under `name` when checked. Defaults to "on". */
+  value?: string;
   /** Visible label beside the checkbox. */
   label?: string;
   /** Secondary helper text under the label. */
@@ -44,8 +48,10 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
     indeterminate,
     disabled,
     required,
-    invalid,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
     name,
+    value,
     label,
     description,
     className,
@@ -60,6 +66,7 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
   const checkboxProps = {
     ...(id !== undefined ? { id } : {}),
     ...(name !== undefined ? { name } : {}),
+    ...(value !== undefined ? { value } : {}),
     ...(checked !== undefined ? { checked } : {}),
     ...(defaultChecked !== undefined ? { defaultChecked } : {}),
     ...(onChange !== undefined ? { onChange } : {}),

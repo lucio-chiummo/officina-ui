@@ -26,6 +26,8 @@ type SharedProps = {
   disabled?: boolean;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /**
    * Name for screen readers, which also read the chosen date. Use it when the label on the page is
    * not the `label` of this component.
@@ -113,7 +115,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
               onFocus={props.onFocus}
               className={cn(
                 'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-start oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20',
-                props.invalid &&
+                (props.invalid ?? props['aria-invalid']) &&
                   'oui:border-[var(--color-danger)] oui:focus-visible:border-[var(--color-danger)] oui:focus-visible:ring-[var(--color-danger)]',
                 'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
               )}

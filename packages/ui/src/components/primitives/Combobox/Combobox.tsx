@@ -1,7 +1,7 @@
 import { activeOptionClass } from '@lib/activeOption';
 import { useMessages } from '@lib/i18n/context';
 import { comboboxText, commonText } from '@lib/i18n/messages';
-import { keepKey } from '@lib/keyboard';
+import { isComposing, keepKey } from '@lib/keyboard';
 import { useActiveOption } from '@lib/useActiveOption';
 import { cn } from '@lib/utils/cn';
 import { Check, ChevronDown, Loader2, X } from 'lucide-react';
@@ -56,6 +56,8 @@ export type ComboboxProps<T = string> = {
   required?: boolean;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
   /** Accessible name, when no `<label>` points at the input through `id`. */
@@ -85,7 +87,8 @@ export function Combobox<T = string>({
   name,
   id,
   required,
-  invalid,
+  'aria-invalid': ariaInvalid,
+  invalid = ariaInvalid,
   'aria-describedby': ariaDescribedBy,
   'aria-label': ariaLabel,
   onBlur,
@@ -176,7 +179,7 @@ export function Combobox<T = string>({
             setActiveIndex(-1);
           }}
           onKeyDown={(event) => {
-            if (disabled) return;
+            if (disabled || isComposing(event)) return;
             if (event.key === 'ArrowDown') {
               event.preventDefault();
               setOpen(true);
@@ -261,7 +264,8 @@ export function Combobox<T = string>({
             <div id={active.listId} role="listbox" aria-label={ariaLabel ?? t.options}>
               {filtered.map((option, index) => (
                 <button
-                  key={String(option.value)}
+                  // Not the value, which can be an object.
+                  key={active.optionId(index)}
                   id={active.optionId(index)}
                   type="button"
                   role="option"

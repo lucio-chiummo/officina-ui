@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { Pencil, Trash2 } from 'lucide-react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -173,14 +173,18 @@ describe('ImagePreview', () => {
 });
 
 describe('AnimatedNumber', () => {
-  it('exposes the final formatted value as its accessible name', () => {
+  it('announces the final formatted value', () => {
     render(<AnimatedNumber value={1234} />);
-    expect(screen.getByRole('status', { name: '1,234' })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('status')).getByText('1,234', { ignore: '[aria-hidden]' }),
+    ).toBeInTheDocument();
   });
 
   it('supports a custom formatter', () => {
     render(<AnimatedNumber value={0.42} format={(n) => `${(n * 100).toFixed(0)}%`} />);
-    expect(screen.getByRole('status', { name: '42%' })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('status')).getByText('42%', { ignore: '[aria-hidden]' }),
+    ).toBeInTheDocument();
   });
 });
 

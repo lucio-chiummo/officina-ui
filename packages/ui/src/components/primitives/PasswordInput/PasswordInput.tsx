@@ -34,7 +34,8 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
       hideLabel: hideLabelProp,
       value,
       className,
-      invalid,
+      'aria-invalid': ariaInvalid,
+      invalid = ariaInvalid === true || ariaInvalid === 'true',
       ...props
     },
     ref,

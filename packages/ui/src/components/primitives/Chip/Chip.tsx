@@ -80,7 +80,7 @@ export const Chip = forwardRef<HTMLSpanElement | HTMLButtonElement, ChipProps>(f
       'oui:transition-[background-color,color,border-color,box-shadow,transform] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:active:scale-[0.985] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none',
     className,
   );
-  const content = (
+  const label = (
     <>
       {icon ? (
         <span className="oui:inline-flex oui:size-3.5 oui:shrink-0 oui:items-center oui:justify-center oui:[&>svg]:size-3.5">
@@ -88,25 +88,42 @@ export const Chip = forwardRef<HTMLSpanElement | HTMLButtonElement, ChipProps>(f
         </span>
       ) : null}
       <span className="oui:truncate">{children}</span>
-      {onRemove ? (
-        <button
-          type="button"
-          aria-label={removeLabel}
-          onClick={onRemove}
-          className="oui:-me-1 oui:inline-flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
-        >
-          <X className="oui:size-3" />
-        </button>
-      ) : null}
     </>
   );
+  const removeButton = onRemove ? (
+    <button
+      type="button"
+      aria-label={removeLabel}
+      onClick={onRemove}
+      className="oui:-me-1 oui:inline-flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:transition-colors oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+    >
+      <X className="oui:size-3" />
+    </button>
+  ) : null;
+  if (interactive && removeButton) {
+    // Side by side: a button cannot hold another one.
+    return (
+      <span className={classes}>
+        <button
+          ref={ref as React.Ref<HTMLButtonElement>}
+          type="button"
+          className="oui:inline-flex oui:h-full oui:min-w-0 oui:items-center oui:gap-1.5 oui:rounded-[var(--radius-full)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+          {...props}
+        >
+          {label}
+        </button>
+        {removeButton}
+      </span>
+    );
+  }
   return interactive ? (
     <button ref={ref as React.Ref<HTMLButtonElement>} type="button" className={classes} {...props}>
-      {content}
+      {label}
     </button>
   ) : (
     <span ref={ref} className={classes} {...props}>
-      {content}
+      {label}
+      {removeButton}
     </span>
   );
 });

@@ -25,6 +25,8 @@ export type PhoneInputProps = Pick<
   id?: string;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
   /** Accessible name of the number field, when no `<label>` points at it through `id`. */
@@ -32,7 +34,14 @@ export type PhoneInputProps = Pick<
 };
 
 export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(function PhoneInput(
-  { id, invalid, 'aria-describedby': ariaDescribedby, 'aria-label': ariaLabel, ...props },
+  {
+    id,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
+    'aria-describedby': ariaDescribedby,
+    'aria-label': ariaLabel,
+    ...props
+  },
   ref,
 ) {
   const t = useMessages('phoneInput', phoneInputText);

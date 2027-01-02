@@ -24,6 +24,8 @@ export type FileUploadProps = Omit<DropzoneOptions, 'onDrop'> & {
   required?: boolean;
   /** Shows the field as invalid. Describe the error with `aria-describedby`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
   onBlur?: FocusEventHandler<HTMLDivElement>;
@@ -40,7 +42,8 @@ export function FileUpload({
   id,
   name,
   required,
-  invalid,
+  'aria-invalid': ariaInvalid,
+  invalid = ariaInvalid,
   'aria-describedby': ariaDescribedBy,
   onBlur,
   onFocus,

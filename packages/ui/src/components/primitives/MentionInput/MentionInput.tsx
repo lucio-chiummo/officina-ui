@@ -1,11 +1,14 @@
 import { activeOptionClass } from '@lib/activeOption';
 import { useMessages } from '@lib/i18n/context';
 import { mentionInputText } from '@lib/i18n/messages';
-import { keepKey } from '@lib/keyboard';
+import { isComposing, keepKey } from '@lib/keyboard';
 import { useActiveOption } from '@lib/useActiveOption';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { Chip } from '../Chip';
+
+/** An @ and the start of a name, at the end of the text. Not in an email address. */
+const MENTION = /(^|\W)@([\p{L}\p{M}\p{N}_-]*)$/u;
 
 export type MentionOption = { id: string; label: string };
 
@@ -36,7 +39,11 @@ export function MentionInput({
   'aria-describedby': ariaDescribedBy,
 }: MentionInputProps) {
   const t = useMessages('mentionInput', mentionInputText);
-  const [query, setQuery] = useState('');
+  const fieldRef = useRef<HTMLTextAreaElement>(null);
+  /** Where the user types, which can be before other text. */
+  const [caret, setCaret] = useState(value.length);
+  const mention = MENTION.exec(value.slice(0, caret));
+  const query = mention?.[2] ?? '';
   const [isDismissed, setIsDismissed] = useState(false);
   const matches = useMemo(
     () =>
@@ -45,18 +52,30 @@ export function MentionInput({
         .slice(0, 6),
     [options, query],
   );
-  const isOpen = !isDismissed && /@([\w-]*)$/.test(value);
+  const isOpen = !isDismissed && mention !== null;
   const active = useActiveOption(matches, isOpen, id);
   const activeIndex = Math.max(active.index, 0);
   const commitMention = (index: number) => {
     const choice = matches[index];
-    if (!choice) return;
-    onChange(value.replace(/@([\w-]*)$/, `@[${choice.label}](${choice.id}) `));
+    if (!choice || !mention) return;
+    const before = value.slice(0, caret - query.length - 1) + `@[${choice.label}](${choice.id}) `;
+    onChange(before + value.slice(caret));
+    nextCaret.current = before.length;
+    setCaret(before.length);
     active.setIndex(0);
   };
+  /** After a mention: the browser puts the caret at the end of a text that it did not type. */
+  const nextCaret = useRef<number | null>(null);
+  useEffect(() => {
+    if (nextCaret.current === null) return;
+    fieldRef.current?.setSelectionRange(nextCaret.current, nextCaret.current);
+    nextCaret.current = null;
+  }, [value]);
+
   return (
     <div className="oui:relative">
       <textarea
+        ref={fieldRef}
         id={id}
         aria-label={ariaLabel}
         aria-describedby={ariaDescribedBy}
@@ -67,12 +86,14 @@ export function MentionInput({
         placeholder={placeholder}
         onChange={(event) => {
           onChange(event.target.value);
-          setQuery(/@([\w-]*)$/.exec(event.target.value)?.[1] ?? '');
+          setCaret(event.target.selectionStart);
           setIsDismissed(false);
           active.setIndex(0);
         }}
+        onSelect={(event) => setCaret(event.currentTarget.selectionStart)}
+        onBlur={() => setIsDismissed(true)}
         onKeyDown={(event) => {
-          if (!isOpen) return;
+          if (!isOpen || isComposing(event)) return;
           if (event.key === 'ArrowDown') {
             event.preventDefault();
             active.move(1);

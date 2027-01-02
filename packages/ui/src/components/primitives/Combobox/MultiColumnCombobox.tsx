@@ -1,7 +1,7 @@
 import { activeOptionClass } from '@lib/activeOption';
 import { useMessages } from '@lib/i18n/context';
 import { comboboxText, commonText } from '@lib/i18n/messages';
-import { keepKey } from '@lib/keyboard';
+import { isComposing, keepKey } from '@lib/keyboard';
 import { useActiveOption } from '@lib/useActiveOption';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, X } from 'lucide-react';
@@ -135,6 +135,7 @@ export function MultiColumnCombobox({
             setActiveIndex(0);
           }}
           onKeyDown={(event) => {
+            if (isComposing(event)) return;
             if (event.key === 'ArrowDown') {
               event.preventDefault();
               setOpen(true);

@@ -22,6 +22,8 @@ export type MaskedInputProps = {
   disabled?: boolean;
   /** Mark the field invalid for validation styling. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   required?: boolean;
   /** Overrides the auto-generated id (e.g. to pair with `FormControl`). */
   id?: string;
@@ -67,7 +69,8 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
     label,
     placeholder,
     disabled,
-    invalid,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
     required,
     id: idProp,
     name,

@@ -31,7 +31,8 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
     showClear = true,
     clearLabel: clearLabelProp,
     className,
-    invalid,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid === true || ariaInvalid === 'true',
     ...props
   },
   ref,

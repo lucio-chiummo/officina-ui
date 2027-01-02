@@ -1,4 +1,5 @@
 import { cn } from '@lib/utils/cn';
+import { useId } from 'react';
 
 import { Checkbox } from '../Checkbox';
 import { RadioGroup, type RadioGroupProps, type RadioOption } from '../RadioGroup';
@@ -70,7 +71,8 @@ export function CheckboxGroup({
           disabled={Boolean(disabled || option.disabled)}
           label={option.label}
           {...(option.description ? { description: option.description } : {})}
-          {...(name ? { id: `${name}-${option.value}` } : {})}
+          value={option.value}
+          {...(name ? { name, id: `${name}-${option.value}` } : {})}
         />
       ))}
     </div>
@@ -112,6 +114,7 @@ export function SwitchGroup({
   className,
   ...aria
 }: SwitchGroupProps) {
+  const groupId = useId();
   const toggle = (optionValue: string, checked: boolean) => {
     if (checked) {
       if (!value.includes(optionValue)) onChange([...value, optionValue]);
@@ -133,7 +136,7 @@ export function SwitchGroup({
       )}
     >
       {options.map((option) => {
-        const id = `switch-${option.value}`;
+        const id = `${groupId}-${option.value}`;
         return (
           <div
             key={option.value}

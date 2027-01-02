@@ -3,7 +3,7 @@ import { carouselText } from '@lib/i18n/messages';
 import { useDirection } from '@lib/useDirection';
 import { cn } from '@lib/utils/cn';
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
 
 type CarouselProps = {
   /** Slides to render, one per child. */
@@ -26,6 +26,8 @@ export function Carousel({
   showArrows = true,
 }: CarouselProps) {
   const t = useMessages('carousel', carouselText);
+  // Without `false` and `null`, which would be empty slides.
+  const slides = Children.toArray(children);
   const rootRef = useRef<HTMLDivElement>(null);
   const direction = useDirection(rootRef);
   const [emblaRef, emblaApi]: UseEmblaCarouselType = useEmblaCarousel({
@@ -34,6 +36,8 @@ export function Carousel({
     ...options,
   });
   const [selected, setSelected] = useState(0);
+  /** Fewer than the slides when `options` scroll several at a time. */
+  const [stops, setStops] = useState(slides.length);
 
   /** Whether the user chose the slide. Slides that change by themselves are not announced. */
   const [isChosen, setIsChosen] = useState(false);
@@ -43,6 +47,7 @@ export function Carousel({
     const onSelect = () => {
       const index = emblaApi.selectedScrollSnap();
       setSelected(index);
+      setStops(emblaApi.scrollSnapList().length);
       // Links in the slides that do not show must not be reachable.
       const shown = emblaApi.internalEngine().slideRegistry[index] ?? [index];
       emblaApi.slideNodes().forEach((slide, i) => {
@@ -64,11 +69,11 @@ export function Carousel({
   return (
     <div ref={rootRef} className={cn('oui:relative', className)}>
       <div role="status" className="oui:sr-only">
-        {isChosen ? t.position(selected + 1, children.length) : null}
+        {isChosen ? t.position(selected + 1, stops) : null}
       </div>
       <div ref={emblaRef} className="oui:overflow-hidden">
         <div className="oui:flex">
-          {children.map((child, i) => (
+          {slides.map((child, i) => (
             // eslint-disable-next-line react/no-array-index-key -- carousel slide order is stable per parent
             <div key={i} className="oui:min-w-0 oui:shrink-0 oui:grow oui:basis-full">
               {child}
@@ -100,9 +105,8 @@ export function Carousel({
 
       {showDots ? (
         <div className="oui:mt-2 oui:flex oui:justify-center">
-          {children.map((_, i) => (
+          {Array.from({ length: stops }, (_, i) => (
             <button
-              // eslint-disable-next-line react/no-array-index-key -- dot index matches slide index
               key={i}
               type="button"
               aria-label={t.goTo(i + 1)}

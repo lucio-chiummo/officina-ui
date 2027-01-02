@@ -32,6 +32,8 @@ export type SliderProps = {
   disabled?: boolean;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
   onBlur?: FocusEventHandler<HTMLSpanElement>;
@@ -51,7 +53,8 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
     id,
     name,
     disabled,
-    invalid,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
     onBlur,
     onFocus,

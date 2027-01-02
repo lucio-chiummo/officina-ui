@@ -1,4 +1,4 @@
-import { cn, useMessages, commonText } from '@officina/ui/internal';
+import { cn, commonText, isComposing, useMessages } from '@officina/ui/internal';
 import {
   createColumnHelper,
   flexRender,
@@ -81,7 +81,7 @@ function EditableCell({
   }, []);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key !== 'Enter' && e.key !== 'Escape') return;
+    if ((e.key !== 'Enter' && e.key !== 'Escape') || isComposing(e)) return;
     e.preventDefault();
     e.stopPropagation();
     isDone.current = true;
