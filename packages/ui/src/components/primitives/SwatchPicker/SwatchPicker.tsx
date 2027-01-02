@@ -2,6 +2,7 @@ import { useMessages } from '@lib/i18n/context';
 import { commonText, swatchPickerText } from '@lib/i18n/messages';
 import { onRadioGroupKeyDown } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
+import { readHex } from '@lib/utils/read-hex';
 import { Check } from 'lucide-react';
 
 export type Swatch = { value: string; label?: string };
@@ -102,7 +103,8 @@ export function SwatchPicker({
         >
           <input
             type="color"
-            value={value}
+            // It takes nothing else, such as "#abc" or "red".
+            value={readHex(value, true) ?? '#000000'}
             aria-label={common.customColor}
             onChange={(event) => onChange(event.target.value)}
             className="oui:absolute oui:inset-0 oui:cursor-pointer oui:opacity-0"

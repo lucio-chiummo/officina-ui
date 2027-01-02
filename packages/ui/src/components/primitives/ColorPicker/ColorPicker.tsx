@@ -1,6 +1,7 @@
 import { useMessages } from '@lib/i18n/context';
 import { colorPickerText, commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
+import { readHex } from '@lib/utils/read-hex';
 import { forwardRef, useId, useState, type FocusEventHandler } from 'react';
 
 import { Popover } from '../Popover';
@@ -43,14 +44,6 @@ const DEFAULT_PRESETS = [
   '#db2777', // pink
   '#0f172a', // slate-near-black
 ];
-
-/** `#rrggbb` for what a person typed, or `null`. Short forms count only when they are done. */
-function readHex(text: string, done: boolean): string | null {
-  const digits = text.trim().replace(/^#/, '').toLowerCase();
-  if (/^[0-9a-f]{6}$/.test(digits)) return `#${digits}`;
-  if (done && /^[0-9a-f]{3}$/.test(digits)) return `#${digits.replace(/./g, '$&$&')}`;
-  return null;
-}
 
 /** The draft lives here, so that closing the picker drops a color nobody finished. */
 function HexField({ value, onChange }: Pick<ColorPickerProps, 'value' | 'onChange'>) {

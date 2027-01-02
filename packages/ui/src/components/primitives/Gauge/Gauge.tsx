@@ -61,8 +61,9 @@ export function Gauge({
 
   let activeColor = color ?? 'var(--color-accent)';
   if (thresholds) {
-    for (const t of thresholds) {
-      if (clamped >= t.value) activeColor = t.color;
+    // In any order: the highest one that is reached counts.
+    for (const threshold of [...thresholds].sort((a, b) => a.value - b.value)) {
+      if (clamped >= threshold.value) activeColor = threshold.color;
     }
   }
 
