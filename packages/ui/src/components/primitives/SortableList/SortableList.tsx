@@ -89,6 +89,8 @@ export function SortableList<T extends { id: string }>({
     if (!over || active.id === over.id) return;
     const oldIndex = items.findIndex((item) => item.id === active.id);
     const newIndex = items.findIndex((item) => item.id === over.id);
+    // The app removed one of them in the meantime.
+    if (oldIndex < 0 || newIndex < 0) return;
     onChange(arrayMove(items, oldIndex, newIndex));
   };
   return (

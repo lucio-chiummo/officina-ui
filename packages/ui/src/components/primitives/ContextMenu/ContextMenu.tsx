@@ -2,6 +2,9 @@ import { keepKey, onMenuKeyDown } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 import { uniqueKeys } from '@lib/utils/unique-keys';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+
+import { portalRoot } from '../_internal/floating';
 
 export type ContextMenuItem = {
   label: string;
@@ -32,6 +35,7 @@ export function ContextMenu({
 }: ContextMenuProps) {
   const keys = uniqueKeys(items.map((item) => item.label));
   const [point, setPoint] = useState<{ x: number; y: number } | null>(null);
+  const regionRef = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLDivElement>(null);
   const returnFocusTo = useRef<Element | null>(null);
   const isOpen = point !== null;
@@ -50,16 +54,31 @@ export function ContextMenu({
     const onClick = (event: MouseEvent) => {
       if (!ref.current?.contains(event.target as Node)) setPoint(null);
     };
+    // A right click is not a click, and opens the menu of another region.
+    const onContextMenu = (event: MouseEvent) => {
+      if (!regionRef.current?.contains(event.target as Node)) onClick(event);
+    };
     window.addEventListener('click', onClick);
-    return () => window.removeEventListener('click', onClick);
+    window.addEventListener('contextmenu', onContextMenu, true);
+    return () => {
+      window.removeEventListener('click', onClick);
+      window.removeEventListener('contextmenu', onContextMenu, true);
+    };
   }, [isOpen]);
 
   return (
     <div
+      ref={regionRef}
       className={className}
       onContextMenu={(event) => {
+        const isInMenu = ref.current?.contains(event.target as Node);
+        if (event.defaultPrevented && !isInMenu) {
+          // For a region inside this one, which shows its own menu.
+          setPoint(null);
+          return;
+        }
         event.preventDefault();
-        if (ref.current?.contains(event.target as Node)) return;
+        if (isInMenu) return;
         if (!isOpen) returnFocusTo.current = document.activeElement;
         const menuWidth = 220;
         const menuHeight = Math.max(44, items.length * 36 + 8);
@@ -69,47 +88,53 @@ export function ContextMenu({
       }}
     >
       {children}
-      {point ? (
-        <div
-          ref={ref}
-          role="menu"
-          aria-label={ariaLabel}
-          tabIndex={-1}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') {
-              // Only the menu closes, not a dialog around it.
-              keepKey(event);
-              close();
-            } else if (event.key === 'Tab') {
-              event.preventDefault();
-              close();
-            } else onMenuKeyDown(event);
-          }}
-          className="oui:fixed oui:z-[9997] oui:min-w-44 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none"
-          style={{ left: point.x, top: point.y }}
-        >
-          {items.map((item, index) => (
-            <button
-              key={keys[index]}
-              type="button"
-              role="menuitem"
-              tabIndex={-1}
-              disabled={item.disabled}
-              onClick={() => {
-                close();
-                item.onClick?.();
-              }}
-              className={cn(
-                'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-1.5 oui:text-start oui:text-sm oui:outline-none oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:disabled:opacity-45',
-                item.danger && 'oui:text-[var(--color-danger-fg)]',
-              )}
-            >
-              {item.icon}
-              {item.label}
-            </button>
-          ))}
-        </div>
-      ) : null}
+      {point
+        ? createPortal(
+            <div className="officina-ui oui:contents">
+              <div
+                ref={ref}
+                role="menu"
+                aria-label={ariaLabel}
+                tabIndex={-1}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape') {
+                    // Only the menu closes, not a dialog around it.
+                    keepKey(event);
+                    close();
+                  } else if (event.key === 'Tab') {
+                    event.preventDefault();
+                    close();
+                  } else onMenuKeyDown(event);
+                }}
+                className="oui:fixed oui:z-[9998] oui:min-w-44 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none"
+                style={{ left: point.x, top: point.y }}
+              >
+                {items.map((item, index) => (
+                  <button
+                    key={keys[index]}
+                    type="button"
+                    role="menuitem"
+                    tabIndex={-1}
+                    disabled={item.disabled}
+                    onClick={() => {
+                      close();
+                      item.onClick?.();
+                    }}
+                    className={cn(
+                      'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-1.5 oui:text-start oui:text-sm oui:outline-none oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:disabled:opacity-45',
+                      item.danger && 'oui:text-[var(--color-danger-fg)]',
+                    )}
+                  >
+                    {item.icon}
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>,
+            // `fixed` is relative to an element with a transform, such as a row of a virtual list.
+            portalRoot(regionRef.current).root ?? document.body,
+          )
+        : null}
     </div>
   );
 }

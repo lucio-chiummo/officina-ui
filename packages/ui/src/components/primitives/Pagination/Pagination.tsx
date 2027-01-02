@@ -63,7 +63,8 @@ export function Pagination({
       <button
         type="button"
         onClick={() => {
-          if (!(page <= 1)) onPageChange(page - 1);
+          // The list can have become shorter than the page people were on.
+          if (!(page <= 1)) onPageChange(Math.min(page - 1, totalPages));
         }}
         aria-disabled={page <= 1}
         aria-label={t.previous}

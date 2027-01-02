@@ -82,7 +82,8 @@ export function KanbanBoard({ columns, cards, onMoveCard, className }: KanbanBoa
     const columnId = resolveDropColumn(overId, cards);
     if (!columnId) return;
     const current = cards.find((card) => card.id === cardId);
-    if (current?.columnId === columnId) return;
+    // Gone when the app removed it in the meantime.
+    if (!current || current.columnId === columnId) return;
     onMoveCard?.(cardId, columnId);
   }
 

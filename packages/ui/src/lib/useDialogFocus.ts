@@ -1,4 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+
+import { useOpener } from './useOpener';
 
 const FOCUSABLE =
   'a[href], area[href], button, input, select, textarea, iframe, summary, [tabindex], [contenteditable="true"]';
@@ -33,7 +35,7 @@ const openDialogs: HTMLElement[] = [];
 
 /**
  * Focus for a modal dialog (WCAG 2.4.3, WAI-ARIA dialog pattern): moves focus
- * into it when it opens, keeps Tab and Shift+Tab inside it, and gives focus back
+ * into it when it opens, unless a field in it has `autoFocus`, keeps Tab and Shift+Tab inside it, and gives focus back
  * to where it was when it closes. The container needs `tabIndex={-1}`, for
  * dialogs with nothing focusable inside.
  *
@@ -41,12 +43,22 @@ const openDialogs: HTMLElement[] = [];
  * its parent's effects run, and the element changing is what re-runs this one.
  */
 export function useDialogFocus(container: HTMLElement | null, open: boolean): void {
+  const opener = useOpener(open);
+  const autoFocused = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!open || !container) return undefined;
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previous = opener.current;
     openDialogs.push(container);
-    const initial = focusables(container);
-    focusStop(initial, initial[0] ?? container);
+    const focused = document.activeElement;
+    if (focused instanceof HTMLElement && container.contains(focused))
+      autoFocused.current = focused;
+    if (autoFocused.current && container.contains(autoFocused.current)) {
+      // Strict mode runs this twice, and the focus has left the field in between.
+      autoFocused.current.focus();
+    } else {
+      const initial = focusables(container);
+      focusStop(initial, initial[0] ?? container);
+    }
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Tab' || openDialogs.at(-1) !== container) return;
@@ -74,5 +86,5 @@ export function useDialogFocus(container: HTMLElement | null, open: boolean): vo
       openDialogs.splice(openDialogs.indexOf(container), 1);
       if (previous?.isConnected) previous.focus();
     };
-  }, [open, container]);
+  }, [open, container, opener]);
 }
