@@ -23,7 +23,9 @@ import type { ExportColumn } from '../export/types';
 import type { FilterDialect, FilterFieldDef, FilterMode } from '../filters-core';
 
 import { FilterBar, FiltersProvider, useFilters } from '../Filters';
+import { useFoundRows } from '../use-found-rows';
 import { usePageReset } from '../use-page-reset';
+import { useSameRows } from '../use-same-rows';
 import { useServerQuery } from '../use-server-query';
 import { isSearchable, useTableDefaults } from '../use-table-defaults';
 import { ExportToolbar, type ExportFormat } from './ExportToolbar';
@@ -223,26 +225,32 @@ function DataTableBase<TData extends object>({
     initialState: { pagination: { pageSize } },
   });
   usePageReset(table, pageSize, sorting, globalFilter, filterKey);
+  const foundRows = useFoundRows(table, globalFilter, filterKey);
 
   const padCell =
     density === 'compact' ? 'oui:px-3 oui:py-1.5 oui:text-xs' : 'oui:px-4 oui:py-3 oui:text-sm';
   const exportColumns = exportable?.columns ?? getExportColumns(columns);
   const exportFormats = exportable?.formats ?? ['csv', 'xlsx', 'json', 'pdf'];
   const exportScope = exportable?.scope ?? 'visible';
-  /** As the table sorts them. Rows that the search hides have no place there and come last. */
-  const inOrder = (rows: TData[]) => {
-    if (sorting.length === 0) return rows;
-    const places = new Map(table.getSortedRowModel().rows.map((row, i) => [row.original, i]));
-    const place = (row: TData) => places.get(row) ?? places.size;
-    return [...rows].sort((a, b) => place(a) - place(b));
-  };
-  const visibleRows = table.getRowModel().rows.map((row) => row.original);
-  const exportData =
-    exportScope === 'selected'
-      ? inOrder(rowsOf(rowSelection))
-      : exportScope === 'all'
-        ? inOrder(data)
-        : visibleRows;
+  const isExportable = exportable !== undefined;
+  const chosen = exportScope === 'selected' ? rowSelection : null;
+  const visibleRows = table.getRowModel().rows;
+  const sortedRows = table.getSortedRowModel().rows;
+  const isSorted = sorting.length > 0;
+  // Only when the rows are others: a large table would sort them again for every checkbox.
+  const exportData = useMemo(() => {
+    if (!isExportable) return [];
+    if (exportScope === 'visible') return visibleRows.map((row) => row.original);
+    const isSelected = exportScope === 'selected';
+    const rows = isSelected ? allData.filter((row, index) => chosen?.[rowId(row, index)]) : data;
+    if (!isSorted) return rows;
+    // As the table sorts them. Rows that the search hides have no place there and come last.
+    const shown = (isSelected ? sortedRows.filter(({ id }) => chosen?.[id]) : sortedRows).map(
+      (row) => row.original,
+    );
+    const places = new Set(shown);
+    return [...shown, ...rows.filter((row) => !places.has(row))];
+  }, [isExportable, exportScope, visibleRows, sortedRows, isSorted, chosen, allData, data, rowId]);
 
   return (
     <div
@@ -372,8 +380,11 @@ function DataTableBase<TData extends object>({
         </table>
       </div>
       <div className="oui:flex oui:items-center oui:justify-between oui:gap-3 oui:border-t oui:border-[var(--color-border)] oui:p-3 oui:text-xs">
-        <span className="oui:text-[var(--color-fg-muted)]">
+        <span aria-live="polite" className="oui:text-[var(--color-fg-muted)]">
           {common.pageOf(table.getState().pagination.pageIndex + 1, table.getPageCount() || 1)}
+        </span>
+        <span role="status" className="oui:sr-only">
+          {isLoading ? '' : foundRows}
         </span>
         <div className="oui:flex oui:items-center oui:gap-1">
           <button
@@ -419,9 +430,9 @@ function DataTableWithFilters<TData extends object>({
     ...(dialect ? { dialect } : {}),
   });
 
-  const visibleData = useMemo(
-    () => (mode === 'client' ? controls.filter(data) : data),
-    [controls, data, mode],
+  const { filter } = controls;
+  const visibleData = useSameRows(
+    useMemo(() => (mode === 'client' ? filter(data) : data), [filter, data, mode]),
   );
 
   useServerQuery(controls, onServerQueryChange);

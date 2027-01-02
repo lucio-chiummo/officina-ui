@@ -17,6 +17,7 @@ import withDragAndDropModule, {
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import 'react-big-calendar/lib/addons/dragAndDrop/styles.css';
 
+import { endOfMoved, LONG_PRESS, useDragging } from '../drag';
 import {
   AgendaEventButton,
   CalendarFrame,
@@ -116,6 +117,7 @@ export function Scheduler({
   const t = useMessages('calendar', calendarText);
   const { dateLocale } = useOfficina();
   const { localizer, culture } = localizerFor(locale ?? dateLocale);
+  const dragging = useDragging(localizer);
   const [chosenView, setView] = useState<View>(defaultView);
   // react-big-calendar crashes on a view that is not in `views`, such as the default one.
   const view = views.includes(chosenView) ? chosenView : (views[0] ?? chosenView);
@@ -145,15 +147,16 @@ export function Scheduler({
 
   const move = (args: EventInteractionArgs<SchedulerEvent>) =>
     change(args, ({ allDay, start, end }) => {
+      const moved = { end: endOfMoved({ start, end }, new Date(args.end)) };
       // The month view has one place for both kinds of events.
-      if (view === 'month') return {};
+      if (view === 'month') return moved;
       if (allDay && !args.isAllDay) {
         const from = new Date(args.start).getTime();
         return { allDay: false, end: new Date(from + HOUR) };
       }
       // Events of several days are at the top too, and keep their times there.
       const isShort = start && end && start.toDateString() === end.toDateString();
-      return args.isAllDay && !allDay && isShort ? { allDay: true } : {};
+      return args.isAllDay && !allDay && isShort ? { ...moved, allDay: true } : moved;
     });
 
   const eventPropGetter = useCallback((event: SchedulerEvent) => {
@@ -222,41 +225,47 @@ export function Scheduler({
         className,
       )}
       style={{ minHeight }}
+      {...(readOnly ? {} : dragging.frameProps)}
     >
-      <DnDCalendar
-        localizer={localizer}
-        culture={culture}
-        messages={{ ...t, ...messages }}
-        events={events}
-        view={view}
-        onView={setView}
-        date={date}
-        onNavigate={setDate}
-        views={views}
-        selectable={!readOnly && Boolean(onSlotSelect)}
-        resizable={!readOnly}
-        draggableAccessor={() => !readOnly}
-        onEventDrop={move}
-        onEventResize={(args) => change(args)}
-        onSelectSlot={
-          onSlotSelect
-            ? (slot) => {
-                onSlotSelect({
-                  start: new Date(slot.start),
-                  end: new Date(slot.end),
-                  ...(slot.resourceId != null ? { resourceId: String(slot.resourceId) } : {}),
-                });
-              }
-            : undefined
-        }
-        onSelectEvent={onEventClick}
-        onKeyPressEvent={onEventKeyDown}
-        components={components}
-        eventPropGetter={eventPropGetter}
-        popup
-        style={{ minHeight: minHeight - 24 }}
-        {...resourceProps}
-      />
+      {(isRtl) => (
+        <DnDCalendar
+          localizer={dragging.localizer}
+          rtl={isRtl}
+          longPressThreshold={LONG_PRESS}
+          culture={culture}
+          messages={{ ...t, ...messages }}
+          events={events}
+          view={view}
+          onView={setView}
+          date={date}
+          onNavigate={setDate}
+          views={views}
+          selectable={!readOnly && Boolean(onSlotSelect)}
+          resizable={!readOnly}
+          draggableAccessor={() => !readOnly}
+          onDragStart={dragging.onDragStart}
+          onEventDrop={move}
+          onEventResize={(args) => change(args)}
+          onSelectSlot={
+            onSlotSelect
+              ? (slot) => {
+                  onSlotSelect({
+                    start: new Date(slot.start),
+                    end: new Date(slot.end),
+                    ...(slot.resourceId != null ? { resourceId: String(slot.resourceId) } : {}),
+                  });
+                }
+              : undefined
+          }
+          onSelectEvent={onEventClick}
+          onKeyPressEvent={onEventKeyDown}
+          components={components}
+          eventPropGetter={eventPropGetter}
+          popup
+          style={{ minHeight: minHeight - 24 }}
+          {...resourceProps}
+        />
+      )}
     </CalendarFrame>
   );
 }

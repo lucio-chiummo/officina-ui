@@ -59,23 +59,26 @@ export function Calendar({
       )}
       style={style}
     >
-      <BigCalendar
-        localizer={localizer}
-        culture={culture}
-        messages={{ ...t, ...messages }}
-        style={{ minHeight: 500 }}
-        {...props}
-        {...(props.defaultDate
-          ? { defaultDate: validDate(new Date(props.defaultDate)) ?? new Date() }
-          : {})}
-        // react-big-calendar crashes on a view that is not in `views`, such as its default one.
-        defaultView={names.includes(defaultView) ? defaultView : (names[0] ?? defaultView)}
-        components={allComponents}
-        onKeyPressEvent={(event, e) => {
-          onKeyPressEvent?.(event, e);
-          onEventKeyDown(event, e);
-        }}
-      />
+      {(isRtl) => (
+        <BigCalendar
+          localizer={localizer}
+          culture={culture}
+          messages={{ ...t, ...messages }}
+          style={{ minHeight: 500 }}
+          rtl={isRtl}
+          {...props}
+          {...(props.defaultDate
+            ? { defaultDate: validDate(new Date(props.defaultDate)) ?? new Date() }
+            : {})}
+          // react-big-calendar crashes on a view that is not in `views`, such as its default one.
+          defaultView={names.includes(defaultView) ? defaultView : (names[0] ?? defaultView)}
+          components={allComponents}
+          onKeyPressEvent={(event, e) => {
+            onKeyPressEvent?.(event, e);
+            onEventKeyDown(event, e);
+          }}
+        />
+      )}
     </CalendarFrame>
   );
 }

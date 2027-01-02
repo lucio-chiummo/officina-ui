@@ -237,6 +237,10 @@ export const countdownText = {
 
 export const dataTableText = {
   exportFailed: 'Could not export',
+  /** Instead of a PDF with wrong letters: its font has those of Western Europe only. */
+  pdfLetters: 'A PDF cannot show some of the letters in these rows. Choose another format.',
+  /** Read after a search or another filter. */
+  rowsFound: (count: number) => (count === 1 ? '1 row' : `${count} rows`),
   empty: 'No results',
   selectAll: 'Select all rows',
   selectRow: 'Select row',

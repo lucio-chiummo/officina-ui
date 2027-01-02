@@ -20,6 +20,8 @@ import {
   type SyntheticEvent,
 } from 'react';
 
+import { useIsRtl } from './drag';
+
 /** What react-big-calendar leaves out for the keyboard, shared by Calendar and Scheduler. */
 
 const CalendarLocale = createContext<Locale>(enUS);
@@ -336,7 +338,9 @@ export function CalendarFrame({
   slotKeys,
   children,
   ...props
-}: Omit<HTMLAttributes<HTMLDivElement>, 'onClickCapture' | 'onKeyDown'> & {
+}: Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onClickCapture' | 'onKeyDown'> & {
+  /** The calendar. It must know the direction of the text, or a click goes to the day opposite. */
+  children: (isRtl: boolean) => ReactNode;
   locale?: Locale | undefined;
   /** Lets people choose an empty slot with the keyboard. */
   slotKeys?: SlotKeys | undefined;
@@ -344,6 +348,7 @@ export function CalendarFrame({
   const { frame, onKeyDown } = useSlotKeys(slotKeys);
   // The server does not know what day or hour it is for the reader, and the grid depends on both.
   const isHydrated = useHydrated();
+  const isRtl = useIsRtl(frame);
   return (
     <CalendarLocale.Provider value={locale}>
       <div
@@ -356,7 +361,7 @@ export function CalendarFrame({
         }}
         {...props}
       >
-        {isHydrated ? children : null}
+        {isHydrated ? children(isRtl) : null}
       </div>
     </CalendarLocale.Provider>
   );

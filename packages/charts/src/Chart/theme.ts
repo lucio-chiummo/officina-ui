@@ -91,6 +91,10 @@ export function buildTheme() {
       color('--color-danger'),
       color('--color-info'),
     ],
+    /** Text on each color of the palette. */
+    paletteText: ['accent', 'success', 'warning', 'danger', 'info'].map(
+      (name) => color(`--color-${name}-contrast`) || '#fff',
+    ),
   };
 }
 
@@ -104,7 +108,13 @@ export function useChartTheme(): Theme {
     setTheme(buildTheme());
     const handler = () => setTheme(buildTheme());
     document.addEventListener('officina-theme-updated', handler);
-    return () => document.removeEventListener('officina-theme-updated', handler);
+    // The store only knows light and dark, and a canvas does not follow the tokens by itself.
+    const observer = new MutationObserver(handler);
+    observer.observe(document.documentElement, { attributeFilter: ['data-contrast'] });
+    return () => {
+      document.removeEventListener('officina-theme-updated', handler);
+      observer.disconnect();
+    };
   }, [mode]);
 
   return theme;

@@ -198,6 +198,8 @@ export const ar: OfficinaMessages = {
   },
   dataTable: {
     exportFailed: 'تعذّر التصدير',
+    pdfLetters: 'لا يمكن لملف PDF عرض بعض الأحرف في هذه الصفوف. اختر تنسيقًا آخر.',
+    rowsFound: (count) => `عدد الصفوف: ${count}`,
     empty: 'لا توجد نتائج',
     selectAll: 'تحديد كل الصفوف',
     selectRow: 'تحديد الصف',

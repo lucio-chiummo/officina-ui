@@ -19,7 +19,9 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import type { FilterDialect, FilterFieldDef, FilterMode } from '../filters-core';
 
 import { FilterBar, FiltersProvider, useFilters } from '../Filters';
+import { useFoundRows } from '../use-found-rows';
 import { usePageReset } from '../use-page-reset';
+import { useSameRows } from '../use-same-rows';
 import { useServerQuery } from '../use-server-query';
 import { isSearchable, useTableDefaults } from '../use-table-defaults';
 
@@ -164,6 +166,7 @@ function DataGridBase<TData extends object>({
     initialState: { pagination: { pageSize } },
   });
   usePageReset(table, pageSize, sorting, globalFilter, filterKey);
+  const foundRows = useFoundRows(table, globalFilter, filterKey);
 
   /** The name that `editableColumns` has for a column. Its id has no dots: "owner_name". */
   const editableName = ({ id, columnDef }: Column<TData>) =>
@@ -188,6 +191,9 @@ function DataGridBase<TData extends object>({
         className,
       )}
     >
+      <span role="status" className="oui:sr-only">
+        {foundRows}
+      </span>
       <table className="oui:w-full oui:min-w-max oui:border-collapse oui:text-sm">
         <thead className={cn(stickyHeader && 'oui:sticky oui:top-0 oui:z-10')}>
           {table.getHeaderGroups().map((hg) => (
@@ -302,7 +308,9 @@ function DataGridBase<TData extends object>({
 
       {table.getPageCount() > 1 && (
         <div className="oui:flex oui:items-center oui:justify-between oui:border-t oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:px-4 oui:py-2 oui:text-xs oui:text-[var(--color-fg-muted)]">
-          <span>{t.pageOf(table.getState().pagination.pageIndex + 1, table.getPageCount())}</span>
+          <span aria-live="polite">
+            {t.pageOf(table.getState().pagination.pageIndex + 1, table.getPageCount())}
+          </span>
           <div className="oui:flex oui:gap-1">
             <button
               type="button"
@@ -348,9 +356,9 @@ function DataGridWithFilters<TData extends object>({
     ...(dialect ? { dialect } : {}),
   });
 
-  const visibleData = useMemo(
-    () => (mode === 'client' ? controls.filter(data) : data),
-    [controls, data, mode],
+  const { filter } = controls;
+  const visibleData = useSameRows(
+    useMemo(() => (mode === 'client' ? filter(data) : data), [filter, data, mode]),
   );
 
   useServerQuery(controls, onServerQueryChange);

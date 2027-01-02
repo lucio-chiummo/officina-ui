@@ -196,6 +196,9 @@ export const de: OfficinaMessages = {
   },
   dataTable: {
     exportFailed: 'Export fehlgeschlagen',
+    pdfLetters:
+      'Eine PDF-Datei kann einige Buchstaben in diesen Zeilen nicht darstellen. Wählen Sie ein anderes Format.',
+    rowsFound: (count) => (count === 1 ? '1 Zeile' : `${count} Zeilen`),
     empty: 'Keine Ergebnisse',
     selectAll: 'Alle Zeilen auswählen',
     selectRow: 'Zeile auswählen',

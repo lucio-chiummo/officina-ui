@@ -41,14 +41,18 @@ export function ExportToolbar<T extends object>({
 }: ExportToolbarProps<T>) {
   const t = useOptionalTranslation();
   const text = useMessages('dataTable', dataTableText);
-  const [hasFailed, setHasFailed] = useState(false);
+  const [problem, setProblem] = useState<'exportFailed' | 'pdfLetters' | null>(null);
   const disabled = !data.length || !columns.length;
 
   // The PDF and Excel writers load on first use, so apps that never export do
   // not download them.
   const load = (writer: Promise<void>) => {
-    setHasFailed(false);
-    writer.catch(() => setHasFailed(true));
+    setProblem(null);
+    writer.catch((error: unknown) =>
+      setProblem(
+        error instanceof Error && error.name === 'PdfLettersError' ? 'pdfLetters' : 'exportFailed',
+      ),
+    );
   };
   const handlers: Record<ExportFormat, () => void> = {
     csv: () => downloadCsv(`${filename}.csv`, toCsv(data, columns)),
@@ -86,9 +90,9 @@ export function ExportToolbar<T extends object>({
           },
         ]}
       />
-      {hasFailed ? (
+      {problem ? (
         <span role="alert" className="oui:text-xs oui:text-[var(--color-danger-fg)]">
-          {text.exportFailed}
+          {text[problem]}
         </span>
       ) : null}
     </>

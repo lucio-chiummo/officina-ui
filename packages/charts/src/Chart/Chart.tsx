@@ -385,14 +385,30 @@ function EChartsCanvas({
   ...handlers
 }: { option: unknown } & Partial<ReturnType<typeof useZoom>['canvasProps']>) {
   // ECharts needs the DOM, so the server and the first client render show the
-  // placeholder instead.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // placeholder instead. And it needs a size: in a hidden tab it has none, and a Sankey chart
+  // throws and stays empty.
+  const [hasSize, setHasSize] = useState(false);
+  const placeholderRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = placeholderRef.current;
+    if (!element || typeof ResizeObserver === 'undefined') {
+      setHasSize(true);
+      return undefined;
+    }
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry && entry.contentRect.width > 0 && entry.contentRect.height > 0) setHasSize(true);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   const placeholder = (
-    <div className="oui:h-full oui:w-full oui:animate-pulse oui:rounded oui:bg-[var(--color-bg-muted)]" />
+    <div
+      ref={placeholderRef}
+      className="oui:h-full oui:w-full oui:animate-pulse oui:rounded oui:bg-[var(--color-bg-muted)]"
+    />
   );
-  if (!mounted) return placeholder;
+  if (!hasSize) return placeholder;
 
   return (
     <Suspense fallback={placeholder}>
@@ -404,6 +420,29 @@ function EChartsCanvas({
         {...handlers}
       />
     </Suspense>
+  );
+}
+
+/** A function for the tooltip that stays the same. ECharts would draw the chart again for a new one. */
+function useFormatter<Params>(format: (params: Params) => string) {
+  const latest = useRef(format);
+  useEffect(() => {
+    latest.current = format;
+  });
+  const [formatter] = useState(() => (params: Params) => latest.current(params));
+  return formatter;
+}
+
+/** The values of a line. One between two gaps has no line to either side, so it gets a dot. */
+function linePoints(data: Datum[], key: string) {
+  const hasValue = (datum: Datum | undefined) => {
+    const value: unknown = datum?.[key];
+    return value !== null && value !== undefined && value !== '' && !Number.isNaN(Number(value));
+  };
+  return data.map((d, i) =>
+    hasValue(d) && !hasValue(data[i - 1]) && !hasValue(data[i + 1])
+      ? { value: d[key], symbol: 'circle', symbolSize: 7 }
+      : d[key],
   );
 }
 
@@ -428,9 +467,10 @@ export function LineChart({
     series: series.map((s, i) => ({
       name: s.name ?? s.dataKey,
       type: 'line',
-      data: data.map((d) => d[s.dataKey]),
+      data: linePoints(data, s.dataKey),
       smooth: true,
       symbol: 'none',
+      showAllSymbol: true,
       lineStyle: { width: 2.5, color: s.color ?? t.palette[i % t.palette.length] },
       itemStyle: { color: s.color ?? t.palette[i % t.palette.length] },
     })),
@@ -511,9 +551,10 @@ export function AreaChart({
       return {
         name: s.name ?? s.dataKey,
         type: 'line',
-        data: data.map((d) => d[s.dataKey]),
+        data: linePoints(data, s.dataKey),
         smooth: true,
         symbol: 'none',
+        showAllSymbol: true,
         lineStyle: { width: 2.5, color },
         itemStyle: { color },
         areaStyle: { opacity: 0.22, color },
@@ -630,6 +671,8 @@ export function RadarChart({
       indicator: categories.map((name) => ({ name })),
       axisLine: { lineStyle: { color: t.border } },
       splitLine: { lineStyle: { color: t.border } },
+      // By itself it has light bands, also in the dark theme.
+      splitArea: { areaStyle: { color: ['transparent', colorWithAlpha(t.border, 0.25)] } },
       axisName: { color: t.fgMuted, fontSize: 12 },
     },
     series: [
@@ -727,8 +770,25 @@ export function HeatmapChart({
   'aria-label': ariaLabel,
 }: HeatmapChartProps) {
   const t = useChartTheme();
+  // By itself it names the column only. ECharts shows it as HTML.
+  const formatter = useFormatter(({ dataIndex }: { dataIndex: number }) => {
+    const cell = data[dataIndex];
+    if (!cell) return '';
+    const [x, y, value] = cell;
+    const [row, column] = [yLabels[y], xLabels[x]].map((label) =>
+      echarts.format.encodeHTML(label ?? ''),
+    );
+    return `${row}<br/>${column}: <b>${echarts.format.addCommas(value)}</b>`;
+  });
+  // Not Math.min(...values): a call cannot have a hundred thousand arguments.
+  let min = 0;
+  let max = 0;
+  for (const [, , value] of data) {
+    min = Math.min(min, value);
+    max = Math.max(max, value);
+  }
   const option = {
-    tooltip: { position: 'top', ...sharedTooltip(t) },
+    tooltip: { position: 'top', formatter, ...sharedTooltip(t) },
     grid: { top: 12, right: 20, bottom: 40, left: 60 },
     xAxis: {
       type: 'category',
@@ -745,8 +805,8 @@ export function HeatmapChart({
       axisLabel: { color: t.fgMuted, fontSize: 11 },
     },
     visualMap: {
-      min: Math.min(0, ...data.map((d) => d[2])),
-      max: Math.max(0, ...data.map((d) => d[2])),
+      min,
+      max,
       calculable: false,
       show: false,
       inRange: { color: [colorWithAlpha(t.accent, 0.13), t.accent] },
@@ -781,27 +841,25 @@ export function ScatterChart({
   'aria-label': ariaLabel,
 }: ScatterChartProps) {
   const t = useChartTheme();
+  // ECharts shows it as HTML.
+  const formatter = useFormatter(({ dataIndex }: { dataIndex: number }) => {
+    const point = data[dataIndex];
+    if (!point) return '';
+    return [
+      ...(point.name === undefined ? [] : [point.name]),
+      `${xLabel ?? 'X'}: ${String(point.x)}`,
+      `${yLabel ?? 'Y'}: ${String(point.y)}`,
+    ]
+      .map((line) => echarts.format.encodeHTML(line))
+      .join('<br/>');
+  });
   const option = {
-    tooltip: {
-      trigger: 'item',
-      // ECharts shows it as HTML.
-      formatter: ({ dataIndex }: { dataIndex: number }) => {
-        const point = data[dataIndex];
-        if (!point) return '';
-        return [
-          ...(point.name === undefined ? [] : [point.name]),
-          `${xLabel ?? 'X'}: ${String(point.x)}`,
-          `${yLabel ?? 'Y'}: ${String(point.y)}`,
-        ]
-          .map((line) => echarts.format.encodeHTML(line))
-          .join('<br/>');
-      },
-      ...sharedTooltip(t),
-    },
+    tooltip: { trigger: 'item', formatter, ...sharedTooltip(t) },
     grid: { top: 12, right: 18, bottom: 36, left: 48 },
     xAxis: {
       type: 'value',
       name: xLabel,
+      nameTextStyle: { color: t.fgMuted },
       axisLine: { show: false },
       axisTick: { show: false },
       splitLine: { lineStyle: { color: t.border } },
@@ -810,6 +868,7 @@ export function ScatterChart({
     yAxis: {
       type: 'value',
       name: yLabel,
+      nameTextStyle: { color: t.fgMuted },
       axisLine: { show: false },
       axisTick: { show: false },
       splitLine: { lineStyle: { color: t.border } },
@@ -851,10 +910,12 @@ export function FunnelChart({
         width: '80%',
         sort: 'descending',
         gap: 4,
-        label: { show: true, position: 'inside', color: '#fff', fontSize: 12 },
+        label: { show: true, position: 'inside', fontSize: 12 },
+        itemStyle: { borderColor: t.bg },
         data: data.map((d, i) => ({
           name: d.name,
           value: d.value,
+          label: { color: t.paletteText[i % t.paletteText.length] },
           itemStyle: { color: t.palette[i % t.palette.length] },
         })),
       },
@@ -872,6 +933,15 @@ export function FunnelChart({
   );
 }
 
+/** A node and those in it, which have its color. */
+const withLabelColor = (node: TreemapNode, color: string | undefined): object => ({
+  ...node,
+  label: { color },
+  ...(node.children && {
+    children: node.children.map((child) => withLabelColor(child, color)),
+  }),
+});
+
 export function TreemapChart({
   data,
   height = 280,
@@ -885,10 +955,10 @@ export function TreemapChart({
       {
         type: 'treemap',
         data: data.map((d, i) => ({
-          ...d,
+          ...withLabelColor(d, t.paletteText[i % t.paletteText.length]),
           itemStyle: { color: t.palette[i % t.palette.length] },
         })),
-        label: { show: true, color: '#fff', fontSize: 12 },
+        label: { show: true, fontSize: 12 },
         breadcrumb: { show: false },
         roam: false,
         // A click would move the map out of view, and nothing leads back.
@@ -940,17 +1010,18 @@ export function WaterfallChart({
     return d.value >= 0 ? t.success : t.danger;
   });
 
+  // By itself it would list the invisible bar too, and every step without its sign.
+  const formatter = useFormatter(([bar]: { dataIndex: number }[]) => {
+    const step = bar && data[bar.dataIndex];
+    if (!step) return '';
+    const value = echarts.format.addCommas(step.value);
+    return `${echarts.format.encodeHTML(step.name)}: <b>${value}</b>`;
+  });
   const option = {
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
-      // By itself it would list the invisible bar too, and every step without its sign.
-      formatter: ([bar]: { dataIndex: number }[]) => {
-        const step = bar && data[bar.dataIndex];
-        if (!step) return '';
-        const value = echarts.format.addCommas(step.value);
-        return `${echarts.format.encodeHTML(step.name)}: <b>${value}</b>`;
-      },
+      formatter,
       ...sharedTooltip(t),
     },
     grid: { top: 12, right: 18, bottom: 36, left: 44 },
@@ -1008,8 +1079,15 @@ export function WaterfallChart({
  */
 function drawableLinks(nodes: SankeyChartProps['nodes'], links: SankeyChartProps['links']) {
   const targets = new Map(nodes.map(({ name }) => [name, new Set<string>()]));
-  const leadsTo = (from: string, to: string): boolean =>
-    from === to || [...(targets.get(from) ?? [])].some((next) => leadsTo(next, to));
+  const leadsTo = (from: string, to: string): boolean => {
+    // Each node once: there can be millions of ways through a few layers.
+    const reached = new Set([from]);
+    for (const node of reached) {
+      if (node === to) return true;
+      for (const next of targets.get(node) ?? []) reached.add(next);
+    }
+    return false;
+  };
   return links.filter(({ source, target }) => {
     if (!targets.has(source) || !targets.has(target) || leadsTo(target, source)) return false;
     targets.get(source)?.add(target);
