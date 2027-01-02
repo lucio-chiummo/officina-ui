@@ -6,6 +6,7 @@ import { useFieldLabel } from '@lib/fieldLabel';
 import { FormValue } from '@lib/FormValue';
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { datePickerText } from '@lib/i18n/messages';
+import { LocalText } from '@lib/LocalText';
 import 'react-day-picker/style.css';
 import { cn } from '@lib/utils/cn';
 import { format } from 'date-fns';
@@ -137,7 +138,9 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
                 'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
               )}
             >
-              <span id={`${id}-value`}>{display || (props.placeholder ?? t.placeholder)}</span>
+              <LocalText id={`${id}-value`}>
+                {display || (props.placeholder ?? t.placeholder)}
+              </LocalText>
             </button>
           }
           className={

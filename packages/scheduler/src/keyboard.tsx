@@ -1,5 +1,6 @@
 import type { Locale } from 'date-fns';
 
+import { useHydrated } from '@officina/ui/internal';
 import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale/en-US';
 import {
@@ -333,6 +334,7 @@ function useSlotKeys(keys: SlotKeys | undefined) {
 export function CalendarFrame({
   locale = enUS,
   slotKeys,
+  children,
   ...props
 }: Omit<HTMLAttributes<HTMLDivElement>, 'onClickCapture' | 'onKeyDown'> & {
   locale?: Locale | undefined;
@@ -340,6 +342,8 @@ export function CalendarFrame({
   slotKeys?: SlotKeys | undefined;
 }) {
   const { frame, onKeyDown } = useSlotKeys(slotKeys);
+  // The server does not know what day or hour it is for the reader, and the grid depends on both.
+  const isHydrated = useHydrated();
   return (
     <CalendarLocale.Provider value={locale}>
       <div
@@ -351,7 +355,9 @@ export function CalendarFrame({
           onKeyDown(event);
         }}
         {...props}
-      />
+      >
+        {isHydrated ? children : null}
+      </div>
     </CalendarLocale.Provider>
   );
 }

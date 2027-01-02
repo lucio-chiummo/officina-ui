@@ -1,5 +1,7 @@
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { ganttText } from '@lib/i18n/messages';
+import { LocalText } from '@lib/LocalText';
+import { useHydrated } from '@lib/useHydrated';
 import { cn } from '@lib/utils/cn';
 import { differenceInCalendarDays, format, min } from 'date-fns';
 
@@ -19,6 +21,7 @@ export interface GanttChartProps {
 export function GanttChart({ items, className }: GanttChartProps) {
   const t = useMessages('gantt', ganttText);
   const { dateLocale } = useOfficina();
+  const isHydrated = useHydrated();
   if (items.length === 0)
     return (
       <div className="oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:p-4 oui:text-sm oui:text-[var(--color-fg-muted)]">
@@ -38,7 +41,7 @@ export function GanttChart({ items, className }: GanttChartProps) {
       )}
     >
       <div className="oui:mb-3 oui:text-xs oui:text-[var(--color-fg-muted)]">
-        {day(start)} - {t.days(totalDays)}
+        <LocalText>{`${day(start)} - ${t.days(totalDays)}`}</LocalText>
       </div>
       <div className="oui:space-y-3">
         {items.map((item) => {
@@ -53,10 +56,12 @@ export function GanttChart({ items, className }: GanttChartProps) {
               <span className="oui:truncate oui:text-sm oui:text-[var(--color-fg-base)]">
                 {item.label}
                 {/* The bar says this to people who see it. */}
-                <span className="oui:sr-only">{`, ${day(item.start)} – ${day(item.end)}`}</span>
+                <LocalText className="oui:sr-only">{`, ${day(item.start)} – ${day(item.end)}`}</LocalText>
               </span>
               <div className="oui:h-7 oui:rounded oui:bg-[var(--color-bg-muted)]">
                 <div
+                  // Placed by local days, which the server counts in its own time zone.
+                  key={String(isHydrated)}
                   className="oui:h-7 oui:rounded oui:bg-[var(--color-accent)]"
                   style={{
                     marginInlineStart: `${left}%`,
