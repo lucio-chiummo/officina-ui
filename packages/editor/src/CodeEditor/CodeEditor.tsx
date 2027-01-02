@@ -6,7 +6,13 @@ import { markdown } from '@codemirror/lang-markdown';
 import { python } from '@codemirror/lang-python';
 import { oneDark } from '@codemirror/theme-one-dark';
 import { cn, useMessages, useOfficina, codeEditorText } from '@officina/ui/internal';
-import ReactCodeMirror, { EditorView, type Extension } from '@uiw/react-codemirror';
+import ReactCodeMirror, {
+  Compartment,
+  EditorView,
+  ExternalChange,
+  minimalSetup,
+  type Extension,
+} from '@uiw/react-codemirror';
 import { useId, useMemo, useState } from 'react';
 
 import { tokenTheme } from './tokenTheme';
@@ -53,6 +59,26 @@ const LANG_MAP: Partial<Record<CodeEditorLanguage, () => Extension>> = {
   markdown,
 };
 
+/** Undo that starts again when the app sets another value: it must not bring back the last file. */
+function undoHistory(): Extension {
+  const slot = new Compartment();
+  // The only way to the history that needs no other package.
+  const history = minimalSetup({
+    defaultKeymap: false,
+    drawSelection: false,
+    highlightSpecialChars: false,
+    syntaxHighlighting: false,
+  });
+  return [
+    slot.of(history),
+    EditorView.updateListener.of(({ transactions, view }) => {
+      if (!transactions.some((one) => one.annotation(ExternalChange))) return;
+      view.dispatch({ effects: slot.reconfigure([]) });
+      view.dispatch({ effects: slot.reconfigure(history) });
+    }),
+  ];
+}
+
 export function CodeEditor({
   value,
   onChange,
@@ -69,11 +95,13 @@ export function CodeEditor({
   const { nonce } = useOfficina();
   const hintId = useId();
   const [showHint, setShowHint] = useState(false);
+  const [history] = useState(undoHistory);
   const langExtension = useMemo(() => LANG_MAP[language]?.() ?? [], [language]);
   // CodeMirror inserts <style> tags: a strict content security policy needs their nonce.
   const extensions = useMemo(
     () => [
       langExtension,
+      history,
       // The editable area is the textbox assistive technology lands on: name it.
       EditorView.contentAttributes.of({
         'aria-label': t.label,
@@ -81,7 +109,7 @@ export function CodeEditor({
       }),
       ...(nonce ? [EditorView.cspNonce.of(nonce)] : []),
     ],
-    [hintId, langExtension, nonce, readOnly, t.label],
+    [hintId, history, langExtension, nonce, readOnly, t.label],
   );
 
   // auto follows the Officina theme of the page or container, through the tokens.
@@ -109,7 +137,7 @@ export function CodeEditor({
         extensions={extensions}
         readOnly={readOnly}
         {...(placeholder !== undefined ? { placeholder } : {})}
-        basicSetup={{ lineNumbers, foldGutter: true, autocompletion: true }}
+        basicSetup={{ lineNumbers, foldGutter: true, autocompletion: true, history: false }}
         {...(onChange !== undefined ? { onChange } : {})}
         aria-label={t.label}
       />

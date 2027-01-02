@@ -178,6 +178,8 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
           onChange={(event) => {
             const next = event.target.value;
             setIsDismissed(false);
+            // It was about the text of before.
+            setError(null);
             active.setIndex(-1);
             const parts = split(next);
             if (parts) addSplit(parts);

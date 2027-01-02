@@ -69,41 +69,51 @@ export function Wizard({
   const nextLabel = nextLabelProp ?? t.next;
   const backLabel = backLabelProp ?? t.back;
   const completeLabel = completeLabelProp ?? t.finish;
-  const [wantedIndex, setCurrentIndex] = useState(0);
-  // The app can remove steps, also the one that is open.
-  const currentIndex = Math.max(0, Math.min(wantedIndex, steps.length - 1));
+  const [wanted, setWanted] = useState<{ index: number; id: string | undefined }>({
+    index: 0,
+    id: steps[0]?.id,
+  });
+  // The app can add and remove steps: before the open one, which stays open, and also that one.
+  const position = steps.findIndex(({ id }) => id === wanted.id);
+  const currentIndex =
+    position < 0 ? Math.max(0, Math.min(wanted.index, steps.length - 1)) : position;
+  const currentId = steps[currentIndex]?.id;
+  if (steps.length > 0 && (wanted.index !== currentIndex || wanted.id !== currentId)) {
+    setWanted({ index: currentIndex, id: currentId });
+  }
   const [busy, setBusy] = useState(false);
   const isBusy = useRef(false);
   const latest = useRef({ steps, onComplete });
   latest.current = { steps, onComplete };
   const rootRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const shownIndex = useRef(currentIndex);
+  const shownId = useRef(currentId);
 
   useEffect(() => {
-    if (shownIndex.current === currentIndex) return;
-    shownIndex.current = currentIndex;
+    if (shownId.current === currentId) return;
+    shownId.current = currentId;
     const { activeElement } = document;
     // Focus is on the body when the pressed button was in the step that is gone.
     const isHere = activeElement === document.body || rootRef.current?.contains(activeElement);
     // The step may have focused a field of its own.
     if (isHere && !contentRef.current?.contains(activeElement)) contentRef.current?.focus();
-  }, [currentIndex]);
+  }, [currentId]);
 
   const isFirst = currentIndex === 0;
   const isLast = currentIndex === steps.length - 1;
 
   const goTo = useCallback(
     (index: number) => {
-      if (index >= 0 && index < steps.length) setCurrentIndex(index);
+      if (index >= 0 && index < steps.length) setWanted({ index, id: steps[index]?.id });
     },
-    [steps.length],
+    [steps],
   );
 
   const back = useCallback(() => {
     if (isBusy.current) return;
     steps[currentIndex]?.onBack?.();
-    setCurrentIndex(Math.max(0, currentIndex - 1));
+    const index = Math.max(0, currentIndex - 1);
+    setWanted({ index, id: steps[index]?.id });
   }, [currentIndex, steps]);
 
   const next = useCallback(async () => {
@@ -121,9 +131,12 @@ export function Wizard({
         setBusy(false);
       }
     }
-    // `onNext` can have added or removed the steps after this one.
-    if (currentIndex >= latest.current.steps.length - 1) latest.current.onComplete?.();
-    else setCurrentIndex(currentIndex + 1);
+    // `onNext` can have added or removed other steps.
+    const now = latest.current.steps;
+    const position = now.findIndex(({ id }) => id === step?.id);
+    const index = (position < 0 ? currentIndex : position) + 1;
+    if (index >= now.length) latest.current.onComplete?.();
+    else setWanted({ index, id: now[index]?.id });
   }, [currentIndex, steps]);
 
   const api: WizardStepApi = {

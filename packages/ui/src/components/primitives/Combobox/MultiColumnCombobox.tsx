@@ -160,7 +160,11 @@ export function MultiColumnCombobox({
               type="button"
               aria-label={combobox.clearSelection}
               onMouseDown={(event) => event.preventDefault()}
-              onClick={() => {
+              onClick={(event) => {
+                // The button goes away: with the keyboard, focus would be lost.
+                if (document.activeElement === event.currentTarget) {
+                  rootRef.current?.querySelector('input')?.focus();
+                }
                 onChange(null);
                 setQuery('');
               }}

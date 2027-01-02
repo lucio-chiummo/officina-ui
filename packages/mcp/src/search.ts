@@ -20,6 +20,20 @@ const words = (text: string): string[] =>
     .split(/[^a-z0-9]+/)
     .filter((word) => word.length > 1);
 
+/** People ask for "tooltips", and the component is called Tooltip. */
+const singular = (query: string): string =>
+  query
+    .split(/\s+/)
+    .map((word) =>
+      word.length < 4
+        ? word
+        : word
+            .replace(/ies$/, 'y')
+            .replace(/(x|ch|sh|ss)es$/, '$1')
+            .replace(/([^s])s$/, '$1'),
+    )
+    .join(' ');
+
 /** Splits `DateRangePicker` into `date range picker`. */
 const spaced = (name: string): string =>
   name
@@ -50,7 +64,7 @@ function score(component: Component, query: string, terms: string[], data: Agent
 }
 
 /** Exported functions and hooks, such as `toast` or `useMediaQuery`, as entries without props. */
-function otherExports(data: AgentData): Component[] {
+export function otherExports(data: AgentData): Component[] {
   const found = new Map<string, Component>();
   const modules = Object.entries(data.exports).sort(
     ([a, x], [b, y]) =>
@@ -70,11 +84,11 @@ function otherExports(data: AgentData): Component[] {
 /** Ranks components by how well their name, description, props and docs match `query`. */
 export function searchComponents(data: AgentData, query: string, limit = 10): SearchResult[] {
   const normalized = query.trim().toLowerCase();
-  const terms = words(normalized);
-  if (terms.length === 0) return [];
+  if (words(normalized).length === 0) return [];
+  const queries = [...new Set([normalized, singular(normalized)])];
   return [...Object.values(data.components), ...otherExports(data)]
     .map((component) => {
-      const base = score(component, normalized, terms, data);
+      const base = Math.max(...queries.map((asked) => score(component, asked, words(asked), data)));
       // Ties go to the component a page is about, over its parts.
       const ownPage = component.page?.endsWith(`/${component.name.toLowerCase()}`) ?? false;
       return {

@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+
+import { useElementEffect } from './useElementEffect';
 
 interface Rect {
   width: number;
@@ -23,9 +25,7 @@ export function useMeasure<T extends HTMLElement = HTMLElement>() {
   const ref = useRef<T>(null);
   const [rect, setRect] = useState<Rect>(defaultRect);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+  useElementEffect(ref, (el) => {
     const observer = new ResizeObserver(([entry]) => {
       if (!entry) return;
       setRect(rectOf(entry.target));
@@ -33,7 +33,7 @@ export function useMeasure<T extends HTMLElement = HTMLElement>() {
     observer.observe(el);
     setRect(rectOf(el));
     return () => observer.disconnect();
-  }, []);
+  });
 
   return [ref, rect] as const;
 }

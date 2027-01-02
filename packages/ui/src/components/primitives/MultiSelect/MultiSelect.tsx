@@ -247,6 +247,8 @@ function MultiSelectInner<T = string>(
               setActiveIndex(event.target.value ? 0 : -1);
             }}
             onKeyDown={(event) => {
+              // Enter picks an option, if there is one; it must not send the form around the field.
+              if (event.key === 'Enter') event.preventDefault();
               if (event.key === 'Backspace' && !query && value.length) onChange(value.slice(0, -1));
               onKeyDown(event);
             }}

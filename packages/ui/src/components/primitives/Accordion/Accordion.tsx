@@ -1,7 +1,7 @@
 import { Disclosure, DisclosureButton, DisclosurePanel, Transition } from '@headlessui/react';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown } from 'lucide-react';
-import { type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 export interface AccordionItem {
   id: string;
@@ -33,6 +33,14 @@ export function Accordion({
     'oui:space-y-2 oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-2',
     className,
   );
+
+  // Only one can be open, so only the first of them. Once: an item that is added above it later
+  // would open next to it.
+  const wantedId = (
+    defaultOpenIds ? items.find((item) => defaultOpenIds.includes(item.id)) : items[0]
+  )?.id;
+  const [openId, setOpenId] = useState(wantedId);
+  if (openId === undefined && wantedId !== undefined) setOpenId(wantedId);
 
   if (allowMultiple) {
     return (
@@ -86,11 +94,6 @@ export function Accordion({
       </div>
     );
   }
-
-  // Only one can be open, so only the first of them.
-  const openId = (
-    defaultOpenIds ? items.find((item) => defaultOpenIds.includes(item.id)) : items[0]
-  )?.id;
 
   return (
     <div data-accordion className={rootClassName}>

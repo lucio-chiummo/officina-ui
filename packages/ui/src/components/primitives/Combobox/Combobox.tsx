@@ -8,15 +8,19 @@ import { cn } from '@lib/utils/cn';
 import { Check, ChevronDown, Loader2, X } from 'lucide-react';
 import { matchSorter } from 'match-sorter';
 import {
+  forwardRef,
   useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
   type FocusEventHandler,
+  type ReactElement,
   type ReactNode,
   type Ref,
 } from 'react';
+
+import { composeRefs } from '../_internal/floating';
 
 export type ComboboxOption<T = string> = {
   value: T;
@@ -43,11 +47,17 @@ export type ComboboxProps<T = string> = {
   onInputChange?: (q: string) => void;
   /** Custom renderer for an option row. */
   renderOption?: (option: ComboboxOption<T>) => ReactNode;
-  /** Control size. */
+  /**
+   * Control size.
+   * @default md
+   */
   size?: 'sm' | 'md';
   /** Disables the input and prevents selection. */
   disabled?: boolean;
-  /** Show a clear button to reset the selection. */
+  /**
+   * Show a clear button to reset the selection.
+   * @default true
+   */
   clearable?: boolean;
   /** Form field name. The form sends the value of the option, not its label. */
   name?: string;
@@ -71,50 +81,62 @@ export type ComboboxProps<T = string> = {
   className?: string;
 };
 
-function isSameValue<T>(a: T | null, b: T) {
-  return Object.is(a, b);
-}
-
-export function Combobox<T = string>({
-  options,
-  value,
-  onChange,
-  placeholder,
-  emptyMessage: emptyMessageProp,
-  loading,
-  onInputChange,
-  renderOption,
-  size = 'md',
-  disabled,
-  clearable = true,
-  name,
-  id,
-  required,
-  'aria-required': ariaRequired,
-  'aria-invalid': ariaInvalid,
-  invalid = ariaInvalid,
-  'aria-describedby': ariaDescribedBy,
-  'aria-label': ariaLabel,
-  onBlur,
-  onFocus,
-  className,
-  inputRef,
-  selectedOption,
-  isFiltered = true,
-}: ComboboxProps<T> & {
+type InternalProps<T> = {
   /** Ref forwarded to the underlying text input. */
   inputRef?: Ref<HTMLInputElement>;
   /** The option of `value`, for when `options` does not have it. */
   selectedOption?: ComboboxOption<T> | undefined;
-  /** Whether typing narrows `options`. Off when they already are the answer to the query. */
+  /**
+   * Whether typing narrows `options`. Off when they already are the answer to the query.
+   * @default true
+   */
   isFiltered?: boolean;
-}) {
+  /** Called when the typed text goes away without typing, as the list closes. */
+  onQueryReset?: (() => void) | undefined;
+};
+
+function isSameValue<T>(a: T | null, b: T) {
+  return Object.is(a, b);
+}
+
+function ComboboxInner<T = string>(
+  {
+    options,
+    value,
+    onChange,
+    placeholder,
+    emptyMessage: emptyMessageProp,
+    loading,
+    onInputChange,
+    renderOption,
+    size = 'md',
+    disabled,
+    clearable = true,
+    name,
+    id,
+    required,
+    'aria-required': ariaRequired,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
+    'aria-describedby': ariaDescribedBy,
+    'aria-label': ariaLabel,
+    onBlur,
+    onFocus,
+    className,
+    inputRef,
+    selectedOption,
+    isFiltered = true,
+    onQueryReset,
+  }: ComboboxProps<T> & InternalProps<T>,
+  ref: Ref<HTMLInputElement>,
+) {
   const t = useMessages('common', commonText);
   const combobox = useMessages('combobox', comboboxText);
   const emptyMessage = emptyMessageProp ?? t.noResults;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const rootRef = useRef<HTMLDivElement>(null);
+  const setRef = useMemo(() => composeRefs(ref, inputRef), [ref, inputRef]);
   const selected =
     options.find((option) => isSameValue(value, option.value)) ??
     (selectedOption && isSameValue(value, selectedOption.value) ? selectedOption : undefined);
@@ -132,7 +154,8 @@ export function Combobox<T = string>({
     setOpen(false);
     setActiveIndex(-1);
     setQuery('');
-  }, [setActiveIndex]);
+    onQueryReset?.();
+  }, [setActiveIndex, onQueryReset]);
 
   useEffect(() => {
     const onPointerDown = (event: MouseEvent) => {
@@ -152,7 +175,7 @@ export function Combobox<T = string>({
     >
       <div className="oui:relative">
         <input
-          ref={inputRef}
+          ref={setRef}
           id={id}
           value={inputValue}
           disabled={disabled}
@@ -216,14 +239,19 @@ export function Combobox<T = string>({
           {loading ? (
             <Loader2 className="oui:size-4 oui:animate-spin oui:text-[var(--color-fg-subtle)]" />
           ) : null}
-          {clearable && value !== null ? (
+          {clearable && value !== null && value !== undefined && !disabled ? (
             <button
               type="button"
               aria-label={t.clear}
               onMouseDown={(event) => event.preventDefault()}
-              onClick={() => {
+              onClick={(event) => {
+                // The button goes away: with the keyboard, focus would be lost.
+                if (document.activeElement === event.currentTarget) {
+                  rootRef.current?.querySelector('input')?.focus();
+                }
                 onChange(null);
                 setQuery('');
+                onQueryReset?.();
               }}
               className="oui:rounded oui:p-1.5 oui:text-[var(--color-fg-subtle)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
             >
@@ -316,3 +344,11 @@ export function Combobox<T = string>({
     </div>
   );
 }
+
+const ForwardedCombobox = forwardRef(ComboboxInner);
+ForwardedCombobox.displayName = 'Combobox';
+
+/** The ref goes to the text field. */
+export const Combobox = ForwardedCombobox as <T = string>(
+  props: ComboboxProps<T> & InternalProps<T> & { ref?: Ref<HTMLInputElement> },
+) => ReactElement;

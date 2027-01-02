@@ -5,7 +5,13 @@ import { cn, useMessages, useOfficina, editorText } from '@officina/ui/internal'
  * Why: PLAN-MINIMAL §1.6.
  */
 import { Placeholder } from '@tiptap/extensions';
-import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
+import {
+  createDocument,
+  EditorContent,
+  useEditor,
+  useEditorState,
+  type Editor as TiptapEditor,
+} from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { useEffect, useRef } from 'react';
 
@@ -14,6 +20,15 @@ function toHref(address: string): string {
   if (/^[^\s@:/?#]+@[^\s@:/?#]+\.[^\s@:/?#]+$/.test(address)) return `mailto:${address}`;
   const isDomain = /^([\p{L}\p{N}-]+\.)+\p{L}{2,}(:\d+)?([/?#]|$)/u.test(address);
   return isDomain ? `https://${address}` : address;
+}
+
+/** Undo is for what the user did: it must not bring back the document that was here before. */
+function forgetHistory({ state, view }: TiptapEditor) {
+  // A plugin that is taken out and put back starts again. Its key is not in the types.
+  const others = state.plugins.filter(
+    (plugin) => !(plugin as unknown as { key: string }).key.startsWith('history$'),
+  );
+  view.updateState(state.reconfigure({ plugins: others }).reconfigure({ plugins: state.plugins }));
 }
 
 type EditorProps = {
@@ -52,9 +67,15 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
   });
 
   useEffect(() => {
-    if (editor && value !== editor.getHTML()) {
-      editor.commands.setContent(value, { emitUpdate: false });
-    }
+    if (!editor || value === editor.getHTML()) return;
+    // An app can store the same content in other words, such as without the attributes its
+    // sanitizer removes. Setting it again would move the cursor to the end with every key.
+    const isSame = (['full', false] as const).some((preserveWhitespace) =>
+      createDocument(value, editor.schema, { preserveWhitespace }).eq(editor.state.doc),
+    );
+    if (isSame) return;
+    editor.commands.setContent(value, { emitUpdate: false });
+    forgetHistory(editor);
   }, [editor, value]);
 
   useEffect(() => {

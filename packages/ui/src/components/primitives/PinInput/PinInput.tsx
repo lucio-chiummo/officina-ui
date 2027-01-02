@@ -68,6 +68,8 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
       value={value}
       onChange={onChange}
       maxLength={length}
+      // Codes are often written in groups, as "123 456" or "123-456".
+      pasteTransformer={(text) => text.replace(/[\s\p{Pd}]/gu, '')}
       disabled={disabled}
       required={required}
       aria-label={label}

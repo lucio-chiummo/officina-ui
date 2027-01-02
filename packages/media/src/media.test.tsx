@@ -19,6 +19,7 @@ describe('ImageCropper output', () => {
     const sizes: number[][] = [];
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
       drawImage,
+      fillRect: vi.fn(),
     } as unknown as ReturnType<HTMLCanvasElement['getContext']>);
     const toBlob = vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation(function (
       this: HTMLCanvasElement,

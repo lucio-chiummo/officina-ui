@@ -1,5 +1,5 @@
 import { cn } from '@officina/ui/internal';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useCallback, useMemo } from 'react';
 
 const ReactPlayer = lazy(() => import('react-player'));
 
@@ -15,6 +15,20 @@ type PlayerProps = {
 };
 
 export function Player({ src, poster, controls = true, className }: PlayerProps) {
+  // react-player does not pass the poster on.
+  const setPoster = useCallback(
+    (media: HTMLElement | null) => {
+      if (poster) media?.setAttribute('poster', poster);
+      else media?.removeAttribute('poster');
+    },
+    [poster],
+  );
+  // react-player sets volume and speed back whenever it renders, so it must not do that with the
+  // page around it. Nor does it get `playing`, which would pause what the user has started.
+  const player = useMemo(
+    () => <ReactPlayer ref={setPoster} src={src} controls={controls} width="100%" height="100%" />,
+    [controls, setPoster, src],
+  );
   return (
     <div
       className={cn(
@@ -24,16 +38,7 @@ export function Player({ src, poster, controls = true, className }: PlayerProps)
         className,
       )}
     >
-      <Suspense fallback={null}>
-        <ReactPlayer
-          src={src}
-          playing={false}
-          controls={controls}
-          width="100%"
-          height="100%"
-          poster={poster}
-        />
-      </Suspense>
+      <Suspense fallback={null}>{player}</Suspense>
     </div>
   );
 }

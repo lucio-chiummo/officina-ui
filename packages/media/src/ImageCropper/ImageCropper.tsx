@@ -1,6 +1,6 @@
 import { Button } from '@officina/ui/button';
 import { useMessages, imageCropperText } from '@officina/ui/internal';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import 'react-image-crop/dist/ReactCrop.css';
 import ReactCrop, { centerCrop, makeAspectCrop, type PercentCrop } from 'react-image-crop';
 
@@ -26,6 +26,10 @@ export type ImageCropperProps = {
 
 const INITIAL_CROP: PercentCrop = { unit: '%', x: 10, y: 10, width: 80, height: 80 };
 
+/** A selection in the middle that has the asked shape, which depends on the shape of the image. */
+const centered = (aspect: number, { width, height }: HTMLImageElement): PercentCrop =>
+  centerCrop(makeAspectCrop({ unit: '%', width: 80 }, aspect, width, height), width, height);
+
 export function ImageCropper({
   src,
   aspect,
@@ -41,6 +45,14 @@ export function ImageCropper({
   const [isCropping, setIsCropping] = useState(false);
   // Clicking outside the selection clears it.
   const isEmpty = crop.width === 0 || crop.height === 0;
+
+  // The selection of the old shape stays on screen otherwise, and that is what would be cropped.
+  useEffect(() => {
+    const image = imageRef.current;
+    if (aspect !== undefined && image && image.width > 0 && image.naturalWidth > 0) {
+      setCrop(centered(aspect, image));
+    }
+  }, [aspect]);
 
   const confirm = async () => {
     const image = imageRef.current;
@@ -82,18 +94,9 @@ export function ImageCropper({
           src={src}
           alt=""
           decoding="async"
-          onLoad={({ currentTarget: { width, height } }) => {
-            // The first selection has the asked shape too, which depends on the image's.
-            setCrop(
-              aspect === undefined
-                ? INITIAL_CROP
-                : centerCrop(
-                    makeAspectCrop({ unit: '%', width: 80 }, aspect, width, height),
-                    width,
-                    height,
-                  ),
-            );
-          }}
+          onLoad={({ currentTarget }) =>
+            setCrop(aspect === undefined ? INITIAL_CROP : centered(aspect, currentTarget))
+          }
           className="oui:max-h-96 oui:rounded-[var(--radius-lg)]"
         />
       </ReactCrop>

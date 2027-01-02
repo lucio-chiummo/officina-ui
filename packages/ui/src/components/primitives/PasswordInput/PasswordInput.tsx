@@ -2,8 +2,9 @@ import { useMessages } from '@lib/i18n/context';
 import { passwordInputText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Eye, EyeOff } from 'lucide-react';
-import { forwardRef, useMemo, useState, type InputHTMLAttributes } from 'react';
+import { forwardRef, useEffect, useMemo, useRef, useState, type InputHTMLAttributes } from 'react';
 
+import { composeRefs } from '../_internal/floating';
 import { Progress } from '../Progress';
 
 export type PasswordInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
@@ -33,6 +34,8 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
       revealLabel: revealLabelProp,
       hideLabel: hideLabelProp,
       value,
+      defaultValue,
+      onChange,
       className,
       'aria-invalid': ariaInvalid,
       invalid = ariaInvalid === true || ariaInvalid === 'true',
@@ -44,14 +47,35 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     const revealLabel = revealLabelProp ?? t.show;
     const hideLabel = hideLabelProp ?? t.hide;
     const [visible, setVisible] = useState(false);
-    const score = useMemo(() => scorePassword(String(value ?? '')), [value]);
+    // Without `value`, as with `register` of react-hook-form, the field has its own text.
+    const [typed, setTyped] = useState(defaultValue);
+    const ownRef = useRef<HTMLInputElement>(null);
+    const setRef = useMemo(() => composeRefs(ref, ownRef), [ref]);
+    useEffect(() => {
+      const field = ownRef.current;
+      // A form library writes its default value into the field, without an event.
+      const read = () => setTyped(field?.value);
+      read();
+      const form = field?.form;
+      // The event comes before the fields change.
+      const onReset = () => setTimeout(read);
+      form?.addEventListener('reset', onReset);
+      return () => form?.removeEventListener('reset', onReset);
+    }, []);
+    const text = value ?? typed;
+    const score = useMemo(() => scorePassword(String(text ?? '')), [text]);
     return (
       <div className={className}>
         <div className="oui:relative">
           <input
-            ref={ref}
+            ref={setRef}
             type={visible ? 'text' : 'password'}
             value={value}
+            defaultValue={defaultValue}
+            onChange={(event) => {
+              setTyped(event.target.value);
+              onChange?.(event);
+            }}
             aria-invalid={invalid ? true : undefined}
             className={cn(
               'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:pe-10 oui:text-sm oui:outline-none oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15',

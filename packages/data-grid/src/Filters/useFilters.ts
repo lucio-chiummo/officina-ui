@@ -90,10 +90,9 @@ const readUrlState = (urlKey: string): FilterState | null => {
   return fromUrl(encoded, () => nanoid());
 };
 
-const writeUrlState = (urlKey: string, state: FilterState): void => {
+const writeUrlState = (urlKey: string, encoded: string): void => {
   if (typeof window === 'undefined') return;
   const params = new URLSearchParams(window.location.search);
-  const encoded = toUrl(state);
   if (encoded) params.set(urlKey, encoded);
   else params.delete(urlKey);
   const qs = params.toString();
@@ -154,18 +153,20 @@ export function useFilters<TRow>(opts: UseFiltersOptions<TRow>): UseFiltersRetur
 
   const state = rawState;
   const validated = useMemo(() => validateState(rawState, fields), [rawState, fields]);
-  const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
+  const encodedUrl = useMemo(() => toUrl(validated), [validated]);
+  const onChangeRef = useRef(() => {});
+  onChangeRef.current = () => onChange?.(validated);
 
   useEffect(() => {
-    onChangeRef.current?.(validated);
-  }, [validated]);
+    onChangeRef.current();
+    // Not for `validated`, which is new whenever `fields` is, though the filters are the same.
+  }, [encodedUrl]);
 
   useEffect(() => {
     if (!urlKey) return;
-    const t = setTimeout(() => writeUrlState(urlKey, validated), 200);
+    const t = setTimeout(() => writeUrlState(urlKey, encodedUrl), 200);
     return () => clearTimeout(t);
-  }, [validated, urlKey]);
+  }, [encodedUrl, urlKey]);
 
   useEffect(() => {
     if (!urlKey || typeof window === 'undefined') return;
@@ -252,7 +253,6 @@ export function useFilters<TRow>(opts: UseFiltersOptions<TRow>): UseFiltersRetur
   }, [validated, fields, removeCondition, t, language]);
 
   const activeCount = useMemo(() => countActiveConditions(validated), [validated]);
-  const encodedUrl = useMemo(() => toUrl(validated), [validated]);
 
   return {
     state,

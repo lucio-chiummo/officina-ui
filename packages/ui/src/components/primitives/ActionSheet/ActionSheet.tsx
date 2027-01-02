@@ -54,7 +54,7 @@ export function ActionSheet({
       <div className="oui:fixed oui:inset-0 oui:flex oui:items-end oui:justify-center oui:p-3 oui:sm:p-4">
         <DialogPanel
           className={cn(
-            'oui:w-full oui:max-w-md oui:rounded-2xl oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)]',
+            'oui:flex oui:max-h-full oui:w-full oui:max-w-md oui:flex-col oui:rounded-2xl oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)]',
             className,
           )}
         >
@@ -72,15 +72,16 @@ export function ActionSheet({
               ) : null}
             </div>
           ) : null}
-          <div className="oui:p-2">
+          <div className="oui:min-h-0 oui:overflow-y-auto oui:p-2">
             {actions.map((action, index) => (
               <button
                 key={keys[index]}
                 type="button"
                 disabled={Boolean(action.disabled)}
                 onClick={() => {
-                  action.onSelect();
+                  // First, so that the action can open the sheet again, with other actions.
                   onClose();
+                  action.onSelect();
                 }}
                 className={cn(
                   'oui:flex oui:w-full oui:items-center oui:gap-3 oui:rounded-lg oui:px-4 oui:py-3 oui:text-start oui:text-sm oui:font-medium oui:transition-colors oui:duration-[var(--motion-fast)]',

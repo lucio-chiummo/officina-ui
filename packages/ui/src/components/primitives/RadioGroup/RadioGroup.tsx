@@ -3,10 +3,13 @@ import type { FocusEventHandler, ReactElement, ReactNode, Ref } from 'react';
 import { Radio, RadioGroup as HeadlessRadioGroup } from '@headlessui/react';
 import { useFieldLabel } from '@lib/fieldLabel';
 import { mirrorArrowKeys } from '@lib/keyboard';
+import { useFieldsetDisabled } from '@lib/useFieldsetDisabled';
 import { cn } from '@lib/utils/cn';
 import { AriaDiv } from '@lib/withAria';
 import { CheckCircle2 } from 'lucide-react';
-import { forwardRef } from 'react';
+import { forwardRef, useMemo, useRef } from 'react';
+
+import { composeRefs } from '../_internal/floating';
 
 export type RadioOption<T = string> = {
   value: T;
@@ -72,6 +75,9 @@ function RadioGroupInner<T = string>(
   ref: Ref<HTMLElement>,
 ) {
   const fieldLabel = useFieldLabel(id, undefined);
+  const ownRef = useRef<HTMLElement>(null);
+  const setRef = useMemo(() => composeRefs(ref, ownRef), [ref]);
+  const isFieldsetDisabled = useFieldsetDisabled(ownRef);
   const ariaLabelledby = labelledBy ?? (ariaLabel ? undefined : fieldLabel);
   return (
     <HeadlessRadioGroup
@@ -79,7 +85,8 @@ function RadioGroupInner<T = string>(
       aria-label={ariaLabel}
       labelledBy={ariaLabelledby}
       describedBy={ariaDescribedBy}
-      ref={ref}
+      ref={setRef}
+      {...(isFieldsetDisabled ? { disabled: true } : {})}
       onKeyDownCapture={mirrorArrowKeys}
       value={value}
       onChange={onChange}

@@ -68,6 +68,13 @@
   & .rbc-day-slot .rbc-background-event:focus {
     outline: 2px solid var(--color-fg-base);
   }
+  /*
+   * react-big-calendar rounds the top of a dragged event down to a slot. Browsers round positions
+   * down too, so an event moved sideways to another day could start half an hour earlier.
+   */
+  & .rbc-day-slot .rbc-event {
+    margin-top: 1px;
+  }
   /* Two slots of 24px and a border: the smallest size for touch in WCAG 2.2. They were 20px. */
   & .rbc-timeslot-group {
     min-height: 49px;

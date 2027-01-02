@@ -98,6 +98,8 @@ it('QRCode says when the text does not fit', () => {
 });
 
 it('Dropdown makes a button of a text', async () => {
+  // jsdom lays nothing out, and Headless UI closes a menu that has no size.
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 100));
   const onClick = vi.fn();
   render(<Dropdown trigger="Options" sections={[{ items: [{ label: 'Copy', onClick }] }]} />);
   await userEvent.click(screen.getByRole('button', { name: 'Options' }));

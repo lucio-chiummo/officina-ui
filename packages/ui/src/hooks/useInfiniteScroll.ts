@@ -33,8 +33,10 @@ export function useInfiniteScroll<T extends HTMLElement = HTMLElement>({
     const el = node.current;
     if (!el || !hasMoreRef.current) return;
     observer.current = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting && hasMoreRef.current) onLoadMoreRef.current();
+      (entries) => {
+        // A busy page reports several changes at once.
+        if (entries.some((entry) => entry.isIntersecting) && hasMoreRef.current)
+          onLoadMoreRef.current();
       },
       { threshold },
     );

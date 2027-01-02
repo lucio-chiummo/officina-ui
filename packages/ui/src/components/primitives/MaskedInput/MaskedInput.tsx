@@ -1,5 +1,13 @@
 import { cn } from '@lib/utils/cn';
-import { forwardRef, useId, type ChangeEvent, type FocusEventHandler } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  type ChangeEvent,
+  type ClipboardEvent,
+  type FocusEventHandler,
+} from 'react';
 
 /**
  * Mask tokens:
@@ -102,6 +110,28 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
     onChange(masked);
   };
 
+  /** Where the caret goes after a paste that is written here. */
+  const nextCaret = useRef<{ field: HTMLInputElement; at: number } | null>(null);
+  useEffect(() => {
+    const { field, at } = nextCaret.current ?? {};
+    nextCaret.current = null;
+    field?.setSelectionRange(at ?? null, at ?? null);
+  }, [value]);
+  const handlePaste = (event: ClipboardEvent<HTMLInputElement>) => {
+    const field = event.currentTarget;
+    const before = field.value.slice(0, field.selectionStart ?? field.value.length);
+    const after = field.value.slice(field.selectionEnd ?? field.value.length);
+    const text = before + event.clipboardData.getData('text');
+    // The browser cuts a text at `maxLength` before the mask takes out what does not belong in it:
+    // "123 456" would lose its last digit.
+    if (after || text.length <= mask.length) return;
+    event.preventDefault();
+    const masked = applyMask(text, mask);
+    if (masked === value) return;
+    nextCaret.current = { field, at: masked.length };
+    onChange(masked);
+  };
+
   return (
     <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
       {label ? (
@@ -117,6 +147,7 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
         inputMode={/^[^9]*9/.test(mask) && !/[a*]/.test(mask) ? 'numeric' : 'text'}
         value={value}
         onChange={handleChange}
+        onPaste={handlePaste}
         onBlur={onBlur}
         onFocus={onFocus}
         placeholder={placeholder ?? mask.replace(/9/g, '0').replace(/a/g, 'A').replace(/\*/g, '#')}

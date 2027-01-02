@@ -10,7 +10,15 @@ import {
 import { useDoubleClickGuard } from '@lib/useDoubleClickGuard';
 import { cn } from '@lib/utils/cn';
 import { uniqueKeys } from '@lib/utils/unique-keys';
-import { Fragment, isValidElement, useEffect, type MouseEvent, type ReactNode } from 'react';
+import {
+  Fragment,
+  isValidElement,
+  useEffect,
+  useRef,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
+import { flushSync } from 'react-dom';
 
 import { Button } from '../Button';
 
@@ -54,8 +62,25 @@ function OnOpen({ open, run }: { open: boolean; run: () => void }) {
   return null;
 }
 
+/**
+ * Headless UI focuses the button two frames after an item is chosen, also when a dialog that the
+ * item opened has the focus by then, but on its panel. This gives it back to the dialog.
+ */
+function keepFocusOff(button: HTMLButtonElement | null) {
+  const giveBack = ({ relatedTarget }: FocusEvent) => {
+    if (relatedTarget instanceof HTMLElement) relatedTarget.focus({ preventScroll: true });
+  };
+  button?.addEventListener('focus', giveBack);
+  const wait = (frames: number) => {
+    if (frames > 0) requestAnimationFrame(() => wait(frames - 1));
+    else button?.removeEventListener('focus', giveBack);
+  };
+  wait(3);
+}
+
 export function Dropdown({ trigger, sections, align = 'end', className }: DropdownProps) {
   const { isSecondClick, reset } = useDoubleClickGuard();
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const sectionKeys = uniqueKeys(
     sections.map(({ heading, items }) => heading ?? items.map((item) => item.label).join('-')),
   );
@@ -64,7 +89,7 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
       {({ open }) => (
         <>
           <OnOpen open={open} run={reset} />
-          <MenuButton as={Fragment}>
+          <MenuButton as={Fragment} ref={buttonRef}>
             {isValidElement(trigger) && trigger.type !== Fragment ? (
               trigger
             ) : (
@@ -95,7 +120,7 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
                     key={key}
                     {...(item.disabled !== undefined ? { disabled: item.disabled } : {})}
                   >
-                    {({ focus }) => {
+                    {({ focus, close }) => {
                       const base = cn(
                         'oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2.5 oui:py-1.5 oui:text-xs oui:font-medium',
                         'oui:transition-colors oui:duration-[var(--duration-fast)] oui:cursor-pointer',
@@ -110,8 +135,19 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
                         item.disabled && 'oui:opacity-40 oui:cursor-not-allowed',
                       );
                       const choose = (event: MouseEvent) => {
-                        if (isSecondClick(event)) event.preventDefault();
-                        else item.onClick?.();
+                        if (isSecondClick(event)) {
+                          event.preventDefault();
+                          return;
+                        }
+                        if (!item.onClick) return;
+                        if (!item.href) {
+                          // First, so that a dialog the action opens gets the focus, and gives it
+                          // back to the button rather than to an item that is gone.
+                          flushSync(close);
+                          buttonRef.current?.focus({ preventScroll: true });
+                          keepFocusOff(buttonRef.current);
+                        }
+                        item.onClick();
                       };
                       return item.href ? (
                         <a href={item.href} onClick={choose} className={base}>

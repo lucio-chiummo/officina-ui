@@ -29,6 +29,8 @@ it('ConfirmDialog confirms once', () => {
 });
 
 it('Dropdown runs an action once, and again when its menu is opened again', async () => {
+  // jsdom lays nothing out, and Headless UI closes a menu that has no size.
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 100));
   const onClick = vi.fn();
   render(<Dropdown trigger="More" sections={[{ items: [{ label: 'Copy', onClick }] }]} />);
   await userEvent.click(screen.getByRole('button', { name: 'More' }));

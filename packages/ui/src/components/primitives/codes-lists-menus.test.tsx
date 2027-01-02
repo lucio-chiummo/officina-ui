@@ -203,6 +203,7 @@ describe('fields', () => {
 
 describe('menus', () => {
   it('calls onClick of a Dropdown item with href', async () => {
+    withLayout();
     const user = userEvent.setup();
     const onClick = vi.fn();
     render(

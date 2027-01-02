@@ -31,12 +31,18 @@ const WIDTH = { sm: 'oui:sm:max-w-sm', md: 'oui:sm:max-w-md', lg: 'oui:sm:max-w-
 export function Drawer({ open, onClose, title, description, children, width = 'md' }: DrawerProps) {
   const t = useMessages('common', commonText);
   const closingRef = useRef(false);
+  const openRef = useRef(open);
+  openRef.current = open;
   const ignoreInitialCloseRef = useRef(false);
   const requestClose = useCallback(
     (force = false) => {
       if (!force && ignoreInitialCloseRef.current) return;
       if (closingRef.current) return;
       closingRef.current = true;
+      // The app can keep it open, for example to ask about unsaved changes.
+      window.setTimeout(() => {
+        if (openRef.current) closingRef.current = false;
+      }, 0);
       onClose();
     },
     [onClose],

@@ -211,6 +211,8 @@ function addStep(messages: AIMessage[], name: string, id: string, options: AGUIO
     const index = parts.findIndex((part) => part.type === 'steps');
     const steps = parts[index];
     if (steps?.type !== 'steps') return [...parts, { type: 'steps', steps: [step(0)] }];
+    // Sent twice, as after a reconnection.
+    if (id && steps.steps.some((one) => one.id === id)) return parts;
     const more = { ...steps, steps: [...steps.steps, step(steps.steps.length)] };
     return parts.map((part, at) => (at === index ? more : part));
   });
@@ -358,11 +360,12 @@ function fromSnapshot(current: AIMessage[], snapshot: Fields[], options: AGUIOpt
           ...old.parts.map((part): AIPart => {
             const update = fresh.get(partId(part));
             if (partId(part) === undefined || !update) return part;
-            // A call that waits for the user is not running, which a snapshot cannot say.
+            // A call that waits for the user is not running, and one that the user refused is not
+            // done, which a snapshot cannot say.
             if (
               part.type === 'tool' &&
               update.type === 'tool' &&
-              update.tool.status === 'running'
+              (update.tool.status === 'running' || part.tool.status === 'denied')
             ) {
               return { ...update, tool: { ...update.tool, status: part.tool.status } };
             }
@@ -450,7 +453,8 @@ export function applyAGUIEvent(
         ...tool,
         input: parsed(tool.input),
         output: parsed(contentText(event['content'])),
-        status: 'done',
+        // The agent answers a call that the user refused too, to say so to the model.
+        status: tool.status === 'denied' ? 'denied' : 'done',
       }));
 
     case 'STEP_STARTED':

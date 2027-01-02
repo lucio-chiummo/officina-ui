@@ -53,6 +53,8 @@ export function ConfirmDialog({
   const [typed, setTyped] = useState('');
   const { isSecondClick, reset: resetClicks } = useDoubleClickGuard();
   const closingRef = useRef(false);
+  const openRef = useRef(open);
+  openRef.current = open;
   const ignoreInitialCloseRef = useRef(false);
   const enabled = typeToConfirm === undefined || typed === typeToConfirm;
   const requestClose = useCallback(
@@ -60,6 +62,10 @@ export function ConfirmDialog({
       if (!force && ignoreInitialCloseRef.current) return;
       if (closingRef.current) return;
       closingRef.current = true;
+      // The app can keep it open, for example to ask about unsaved changes.
+      window.setTimeout(() => {
+        if (openRef.current) closingRef.current = false;
+      }, 0);
       setTyped('');
       onClose();
     },
@@ -69,6 +75,8 @@ export function ConfirmDialog({
   useEffect(() => {
     if (!open) return undefined;
     closingRef.current = false;
+    // Also when the app closed it, with the name typed in.
+    setTyped('');
     resetClicks();
     ignoreInitialCloseRef.current = true;
     const timer = window.setTimeout(() => {
@@ -101,7 +109,7 @@ export function ConfirmDialog({
             leaveFrom="oui:opacity-100 oui:scale-100"
             leaveTo="oui:opacity-0 oui:scale-95"
           >
-            <DialogPanel className="oui:w-full oui:max-w-md oui:rounded-lg oui:bg-[var(--color-bg-base)] oui:p-6 oui:shadow-xl oui:forced-colors:border">
+            <DialogPanel className="oui:max-h-full oui:w-full oui:max-w-md oui:overflow-y-auto oui:rounded-lg oui:bg-[var(--color-bg-base)] oui:p-6 oui:shadow-xl oui:forced-colors:border">
               <DialogTitle className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
                 {title}
               </DialogTitle>

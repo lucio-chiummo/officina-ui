@@ -2,7 +2,7 @@ import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
 import { mirrorArrowKeys } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 import { uniqueKeys } from '@lib/utils/unique-keys';
-import { type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 export type TabItem = {
   /** Tells the tabs apart, so that one keeps its content when its label changes. Default: the label. */
@@ -28,6 +28,15 @@ export type TabsProps = {
   variant?: 'underline' | 'pills';
 };
 
+/** The tab at `index`, or the next one that can be used, as Headless UI chooses the first tab. */
+function usableIndex(items: TabItem[], index: number) {
+  const start = Math.max(0, Math.min(index, items.length - 1));
+  const order = [...items.keys()];
+  return (
+    [...order.slice(start), ...order.slice(0, start)].find((i) => !items[i]?.disabled) ?? start
+  );
+}
+
 export function Tabs({
   items,
   defaultIndex,
@@ -36,16 +45,28 @@ export function Tabs({
   className,
   variant = 'underline',
 }: TabsProps) {
-  const tabGroupProps = {
-    ...(defaultIndex !== undefined ? { defaultIndex } : {}),
-    ...(selectedIndex !== undefined ? { selectedIndex } : {}),
-    ...(onChange !== undefined ? { onChange } : {}),
-  };
-
   const keys = uniqueKeys(items.map((item) => item.id ?? item.label));
 
+  // Headless UI remembers the position, and shows another tab when one before it is removed.
+  const [own, setOwn] = useState<{ index: number; key: string | undefined }>({
+    index: defaultIndex ?? 0,
+    key: undefined,
+  });
+  const ownPosition = own.key === undefined ? -1 : keys.indexOf(own.key);
+  const ownIndex = ownPosition < 0 ? usableIndex(items, own.index) : ownPosition;
+  if (items.length > 0 && (own.index !== ownIndex || own.key !== keys[ownIndex])) {
+    setOwn({ index: ownIndex, key: keys[ownIndex] });
+  }
+
   return (
-    <TabGroup {...tabGroupProps} className={cn('oui:w-full', className)}>
+    <TabGroup
+      selectedIndex={selectedIndex ?? ownIndex}
+      onChange={(index) => {
+        setOwn({ index, key: keys[index] });
+        onChange?.(index);
+      }}
+      className={cn('oui:w-full', className)}
+    >
       <TabList
         onKeyDownCapture={mirrorArrowKeys}
         className={cn(

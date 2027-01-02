@@ -45,7 +45,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
             leaveTo="oui:translate-y-full oui:sm:translate-y-2 oui:opacity-0"
           >
             <DialogPanel
-              className="oui:w-full oui:max-w-md oui:rounded-t-xl oui:bg-[var(--color-bg-base)] oui:p-4 oui:pb-[max(1.5rem,env(safe-area-inset-bottom))] oui:shadow-xl oui:sm:rounded-xl oui:sm:p-6"
+              className="oui:flex oui:w-full oui:max-w-md oui:flex-col oui:rounded-t-xl oui:bg-[var(--color-bg-base)] oui:p-4 oui:pb-[max(1.5rem,env(safe-area-inset-bottom))] oui:shadow-xl oui:sm:rounded-xl oui:sm:p-6"
               style={{ maxHeight: 'calc(100dvh - 4rem)' }}
             >
               <div className="oui:flex oui:items-start oui:justify-between oui:gap-4">
@@ -57,7 +57,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
                   <X className="oui:size-4" aria-hidden="true" />
                 </Button>
               </div>
-              <div className="oui:mt-4 oui:overflow-y-auto">{children}</div>
+              <div className="oui:mt-4 oui:min-h-0 oui:overflow-y-auto">{children}</div>
             </DialogPanel>
           </TransitionChild>
         </div>

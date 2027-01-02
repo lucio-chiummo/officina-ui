@@ -55,7 +55,14 @@ export function Field({
   children,
 }: FieldProps) {
   const generatedId = useId();
-  const id = providedId ?? generatedId;
+  const childProps = isValidElement<{
+    id?: string;
+    'aria-describedby'?: string;
+    'aria-invalid'?: boolean | 'true' | 'false';
+  }>(children)
+    ? children.props
+    : undefined;
+  const id = providedId ?? childProps?.id ?? generatedId;
   const errorId = `${id}-error`;
   const labelId = `${id}-label`;
   const fieldLabel = useMemo(() => ({ id, labelId }), [id, labelId]);
@@ -71,9 +78,8 @@ export function Field({
   const describedBy = errorMessage ? errorId : hint ? hintId : '';
   // The asterisk is hidden from screen readers.
   const requiredProps = required ? { 'aria-required': true as const } : {};
-  const childDescribedBy = isValidElement<{ 'aria-describedby'?: string }>(children)
-    ? children.props['aria-describedby']
-    : undefined;
+  const childInvalid = childProps?.['aria-invalid'];
+  const isChildInvalid = childInvalid === true || childInvalid === 'true';
 
   return (
     <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
@@ -102,8 +108,8 @@ export function Field({
           : isValidElement(children)
             ? cloneElement(children as ReactElement<Record<string, unknown>>, {
                 id,
-                'aria-invalid': Boolean(errorMessage),
-                'aria-describedby': cn(childDescribedBy, describedBy) || undefined,
+                'aria-invalid': Boolean(errorMessage) || isChildInvalid,
+                'aria-describedby': cn(childProps?.['aria-describedby'], describedBy) || undefined,
                 ...requiredProps,
               })
             : children}

@@ -1,9 +1,12 @@
 import { useFieldLabel } from '@lib/fieldLabel';
 import { useMessages } from '@lib/i18n/context';
 import { fileUploadText } from '@lib/i18n/messages';
+import { useFieldsetDisabled } from '@lib/useFieldsetDisabled';
 import { cn } from '@lib/utils/cn';
-import { useId, type RefObject, type FocusEventHandler } from 'react';
+import { useId, useMemo, useRef, type RefObject, type FocusEventHandler } from 'react';
 import { useDropzone, type DropzoneOptions } from 'react-dropzone';
+
+import { composeRefs } from '../_internal/floating';
 
 export type FileUploadProps = Omit<DropzoneOptions, 'onDrop'> & {
   /** Called with the accepted files. Not called when every file was rejected. */
@@ -62,6 +65,7 @@ export function FileUpload({
   'aria-labelledby': labelledBy,
   onBlur,
   onFocus,
+  disabled,
   ...dropzone
 }: FileUploadProps) {
   const ariaLabelledBy = useFieldLabel(id, labelledBy);
@@ -71,33 +75,40 @@ export function FileUpload({
   const label = labelProp ?? t.prompt;
   const hintId = useId();
   const describedBy = [hint ? hintId : '', ariaDescribedBy].filter(Boolean).join(' ');
-  const { getRootProps, getInputProps, inputRef, isDragActive } = useDropzone({
+  const ownRef = useRef<HTMLElement>(null);
+  const isFieldsetDisabled = useFieldsetDisabled(ownRef);
+  const isDisabled = isFieldsetDisabled || Boolean(disabled);
+  const { getRootProps, getInputProps, inputRef, rootRef, isDragActive } = useDropzone({
     ...dropzone,
+    disabled: isDisabled,
     onDrop: (files, _, event) => {
       keepForForm(inputRef, files, 'dataTransfer' in event);
       if (files.length > 0) onFiles(files);
     },
   });
 
+  // Not ours alone: react-dropzone needs its own for the keyboard.
+  const setRef = useMemo(() => composeRefs(rootRef, ownRef), [rootRef]);
+
   return (
     <>
       {/* The drop zone is the control people reach: naming both would announce it twice. */}
-      <input {...getInputProps({ name, required, 'aria-hidden': true })} />
+      <input {...getInputProps({ name, required, disabled: isDisabled, 'aria-hidden': true })} />
       <div
-        {...getRootProps({ onBlur, onFocus })}
+        {...getRootProps({ onBlur, onFocus, ref: setRef })}
         id={id}
         role="button"
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelProp ? undefined : ariaLabelledBy}
         aria-describedby={describedBy || undefined}
-        aria-disabled={dropzone.disabled ? true : undefined}
+        aria-disabled={isDisabled ? true : undefined}
         className={cn(
           'oui:flex oui:cursor-pointer oui:flex-col oui:items-center oui:justify-center oui:gap-2 oui:rounded-lg oui:border-2 oui:border-dashed oui:p-8 oui:text-center oui:transition-colors',
           isDragActive
             ? 'oui:border-[var(--color-accent)] oui:bg-[var(--color-accent-subtle)]'
             : 'oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:hover:border-[var(--color-fg-subtle)]',
           invalid && 'oui:border-[var(--color-danger)]',
-          dropzone.disabled && 'oui:cursor-not-allowed oui:opacity-50',
+          isDisabled && 'oui:cursor-not-allowed oui:opacity-50',
           className,
         )}
       >

@@ -17,7 +17,10 @@ export type NumberInputProps = {
   min?: number;
   /** Maximum allowed value. */
   max?: number;
-  /** Increment/decrement step. Defaults to 1. */
+  /**
+   * Increment/decrement step. Defaults to 1.
+   * @default 1
+   */
   step?: number;
   /** Number of decimal places to enforce. */
   precision?: number;
@@ -60,7 +63,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     onChange,
     min,
     max,
-    step = 1,
+    step: stepProp,
     precision,
     placeholder,
     suffix,
@@ -83,6 +86,10 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   ref,
 ) {
   const t = useMessages('numberInput', numberInputText);
+  const step = stepProp ?? 1;
+  // The browser refuses to send numbers between two steps. 1.25 is fine with two decimals.
+  const nativeStep =
+    stepProp ?? (precision ? Number((10 ** -precision).toFixed(precision)) : undefined);
   // The first digit of 25 can be too small. It is kept here instead of being changed at once.
   const [draft, setDraft] = useState<number | null>(null);
   // Form libraries give NaN for an empty field.
@@ -143,7 +150,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         value={shown ?? ''}
         min={min}
         max={max}
-        step={step}
+        step={nativeStep ?? step}
         disabled={disabled}
         required={required}
         placeholder={placeholder}

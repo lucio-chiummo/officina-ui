@@ -1,6 +1,7 @@
 import { useMessages } from '@lib/i18n/context';
 import { windowText } from '@lib/i18n/messages';
 import { useEscape } from '@lib/useEscape';
+import { useOpener } from '@lib/useOpener';
 import { cn } from '@lib/utils/cn';
 import { Maximize2, Minimize2, Move, X } from 'lucide-react';
 import {
@@ -126,19 +127,21 @@ export function Window({
     document.addEventListener('pointercancel', endDrag);
   };
 
-  useEscape(open, onClose);
-
+  const opener = useOpener(open);
   const [frameElement, setFrameElement] = useState<HTMLDivElement | null>(null);
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  useEscape(open, onClose, frameRef);
   useEffect(() => {
     if (!frameElement) return undefined;
-    const previous = document.activeElement as HTMLElement | null;
+    const previous = opener.current;
+    frameRef.current = frameElement;
     // The content may have focused a field of its own.
-    if (!frameElement.contains(previous)) frameElement.focus();
+    if (!frameElement.contains(document.activeElement)) frameElement.focus();
     return () => {
       // Only when focus went with the window: the page behind it can be used too.
       if (document.activeElement === document.body) previous?.focus();
     };
-  }, [frameElement]);
+  }, [frameElement, opener]);
 
   const onArrowKey = (mode: 'move' | 'resize') => (event: ReactKeyboardEvent) => {
     const step = event.shiftKey ? 50 : 10;

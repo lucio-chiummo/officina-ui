@@ -1,6 +1,6 @@
 import { type RefObject, useEffect, useRef } from 'react';
 
-type Target = Window | Document | HTMLElement | null;
+import { useElementEffect } from './useElementEffect';
 
 export function useEventListener<K extends keyof WindowEventMap>(
   event: K,
@@ -18,12 +18,18 @@ export function useEventListener<K extends keyof WindowEventMap>(
   const optionsRef = useRef(options);
   optionsRef.current = options;
 
-  useEffect(() => {
-    const el: Target = target && 'current' in target ? target.current : window;
-    if (!el) return;
+  const listen = (el: Window | HTMLElement) => {
     const listenerOptions = optionsRef.current;
     const listener = (e: Event) => handlerRef.current(e as WindowEventMap[K]);
     el.addEventListener(event, listener, listenerOptions);
     return () => el.removeEventListener(event, listener, listenerOptions);
-  }, [event, target, capture, once, passive]);
+  };
+  const isOnWindow = !target;
+
+  useEffect(() => {
+    if (isOnWindow) return listen(window);
+    return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `listen` is new on every render
+  }, [event, isOnWindow, capture, once, passive]);
+  useElementEffect(target, listen, [event, capture, once, passive]);
 }

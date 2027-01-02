@@ -691,7 +691,7 @@
   },
   "AsyncSelect": {
     "name": "AsyncSelect",
-    "description": "",
+    "description": "The ref goes to the text field.",
     "props": [
       {
         "name": "onChange",
@@ -760,7 +760,7 @@
         "name": "clearable",
         "type": "boolean",
         "required": false,
-        "defaultValue": null,
+        "defaultValue": "true",
         "description": "Show a clear button to reset the selection."
       },
       {
@@ -858,7 +858,7 @@
         "name": "size",
         "type": "\"sm\" | \"md\"",
         "required": false,
-        "defaultValue": null,
+        "defaultValue": "md",
         "description": "Control size."
       }
     ]
@@ -2123,7 +2123,7 @@
   },
   "Combobox": {
     "name": "Combobox",
-    "description": "",
+    "description": "The ref goes to the text field.",
     "props": [
       {
         "name": "onChange",
@@ -2250,6 +2250,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Called as the user types — use for async/remote filtering."
+      },
+      {
+        "name": "onQueryReset",
+        "type": "(() => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when the typed text goes away without typing, as the list closes."
       },
       {
         "name": "placeholder",
@@ -2758,6 +2765,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Per-column filter configuration."
+      },
+      {
+        "name": "getRowId",
+        "type": "(row: TData) => string",
+        "required": false,
+        "defaultValue": null,
+        "description": "The id of a row, such as `(row) => row.id`. Set it when rows can be added, removed or reordered\nwhile someone edits a cell: without it, the field stays at the same position in `data`."
       },
       {
         "name": "globalFilter",
@@ -8224,7 +8238,7 @@
         "type": "\"month\" | \"week\" | \"work_week\" | \"day\" | \"agenda\"",
         "required": false,
         "defaultValue": "week",
-        "description": "Calendar view shown on first render."
+        "description": "Calendar view shown on first render. Defaults to the week, or to the first of `views` without it."
       },
       {
         "name": "locale",

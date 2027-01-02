@@ -9,7 +9,8 @@ export type ExportCellValue = string | number | boolean | null;
 
 export function stableStringify(value: unknown): string {
   if (value === undefined) return 'null';
-  if (value instanceof Date) return JSON.stringify(value.toISOString());
+  // `null` for an invalid one.
+  if (value instanceof Date) return JSON.stringify(value);
   if (Array.isArray(value)) return `[${value.map((item) => stableStringify(item)).join(',')}]`;
   if (value && typeof value === 'object') {
     const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) =>
@@ -49,6 +50,7 @@ export function serializeExportValue(value: unknown): ExportCellValue {
     return value;
   }
   if (typeof value === 'bigint') return value.toString();
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? '' : value.toISOString();
   return stableStringify(value);
 }
 
