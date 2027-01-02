@@ -6,6 +6,7 @@ export { useOptionalTranslation } from '@hooks/useOptionalTranslation';
 export { isComposing } from '@lib/keyboard';
 export { cn } from '@lib/utils/cn';
 export { interopDefault } from '@lib/utils/interop-default';
+export { validDate, validRange } from '@lib/utils/valid-date';
 export { uniqueKeys } from '@lib/utils/unique-keys';
 export { hostOf, isAllowedUrl } from '@lib/utils/safe-url';
 export { LocalText } from '@lib/LocalText';

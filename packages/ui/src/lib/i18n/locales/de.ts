@@ -340,7 +340,7 @@ export const de: OfficinaMessages = {
   pinInput: { label: 'Sicherheitscode' },
   progress: { label: 'Fortschritt' },
   progressBar: { loading: 'Seite wird geladen' },
-  qrCode: { label: 'QR-Code' },
+  qrCode: { label: 'QR-Code', tooLong: 'Zu lang für einen QR-Code' },
   rating: { label: 'Bewertung' },
   savedViews: {
     label: 'Gespeicherte Ansichten',

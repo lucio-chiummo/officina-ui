@@ -19,7 +19,8 @@ export const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps
     { value, max = 100, size = 88, thickness = 8, label, className, ...props },
     ref,
   ) {
-    const normalized = Math.max(0, Math.min(value, max));
+    // 0 of 0 is NaN, as when nothing has loaded yet.
+    const normalized = Math.max(0, Math.min(value || 0, max));
     const radius = (size - thickness) / 2;
     const circumference = 2 * Math.PI * radius;
     const share = max > 0 ? normalized / max : 0;

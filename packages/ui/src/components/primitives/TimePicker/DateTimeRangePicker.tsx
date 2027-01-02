@@ -3,6 +3,7 @@ import type { DateRange } from 'react-day-picker';
 import { useMessages } from '@lib/i18n/context';
 import { dateTimeRangeText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
+import { validRange } from '@lib/utils/valid-date';
 import { useMemo } from 'react';
 
 import { DateRangePicker } from '../DatePicker';
@@ -34,13 +35,14 @@ function withTime(date: Date, time: TimeValue): Date {
 }
 
 export function DateTimeRangePicker({
-  value,
+  value: valueProp,
   onChange,
   placeholder,
   startLabel: startLabelProp,
   endLabel: endLabelProp,
   className,
 }: DateTimeRangePickerProps) {
+  const value = validRange(valueProp);
   const t = useMessages('dateTimeRange', dateTimeRangeText);
   const startLabel = startLabelProp ?? t.start;
   const endLabel = endLabelProp ?? t.end;

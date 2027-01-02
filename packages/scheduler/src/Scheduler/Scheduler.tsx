@@ -1,5 +1,6 @@
 import type { Locale } from 'date-fns';
 
+import { validDate } from '@officina/ui/internal';
 import { cn, interopDefault, useMessages, useOfficina, calendarText } from '@officina/ui/internal';
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
@@ -116,7 +117,7 @@ export function Scheduler({
   const { dateLocale } = useOfficina();
   const { localizer, culture } = localizerFor(locale ?? dateLocale);
   const [view, setView] = useState<View>(defaultView);
-  const [date, setDate] = useState<Date>(defaultDate ?? new Date());
+  const [date, setDate] = useState<Date>(validDate(defaultDate) ?? new Date());
 
   const change = useCallback(
     (

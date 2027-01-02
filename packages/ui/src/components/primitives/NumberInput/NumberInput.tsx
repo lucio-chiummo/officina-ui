@@ -56,7 +56,7 @@ const textRoom = (text: string, offset: number) => offset + 0.5 + text.length * 
 
 export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function NumberInput(
   {
-    value,
+    value: valueProp,
     onChange,
     min,
     max,
@@ -85,6 +85,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   const t = useMessages('numberInput', numberInputText);
   // The first digit of 25 can be too small. It is kept here instead of being changed at once.
   const [draft, setDraft] = useState<number | null>(null);
+  // Form libraries give NaN for an empty field.
+  const value = Number.isNaN(valueProp) ? null : valueProp;
   const shown = draft ?? value;
   const commit = (next: number | null) => {
     setDraft(null);

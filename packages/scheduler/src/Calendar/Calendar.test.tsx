@@ -27,3 +27,8 @@ it('formats dates in the locale it is given', async () => {
   );
   expect(screen.getByText('Mai 2026')).toBeInTheDocument();
 });
+
+it('opens on today when its date is invalid', () => {
+  render(<Calendar defaultDate={new Date('')} defaultView="month" events={[]} />);
+  expect(screen.getByText(String(new Date().getFullYear()), { exact: false })).toBeInTheDocument();
+});

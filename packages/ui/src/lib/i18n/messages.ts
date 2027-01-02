@@ -430,7 +430,7 @@ export const progressText = { label: 'Progress' };
 
 export const progressBarText = { loading: 'Page loading' };
 
-export const qrCodeText = { label: 'QR code' };
+export const qrCodeText = { label: 'QR code', tooLong: 'Too long for a QR code' };
 
 export const ratingText = { label: 'Rating' };
 

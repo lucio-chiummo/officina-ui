@@ -55,7 +55,7 @@ export function Gauge({
 }: GaugeProps) {
   const t = useMessages('gauge', gaugeText);
   const titleId = useId();
-  const clamped = clamp(value, min, max);
+  const clamped = clamp(value || 0, min, max);
   const ratio = (clamped - min) / (max - min || 1);
   const fmt = formatValue ?? ((v: number) => String(Math.round(v)));
 

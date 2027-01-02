@@ -9,7 +9,9 @@ import {
 } from '@headlessui/react';
 import { cn } from '@lib/utils/cn';
 import { uniqueKeys } from '@lib/utils/unique-keys';
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, isValidElement, type ReactNode } from 'react';
+
+import { Button } from '../Button';
 
 export type DropdownItem = {
   label: string;
@@ -27,7 +29,7 @@ export type DropdownSection = {
 };
 
 export type DropdownProps = {
-  /** Element that opens the dropdown when activated. */
+  /** Opens the menu: a button, or the text and icons for one. */
   trigger: ReactNode;
   /** Grouped menu items, optionally with section headings. */
   sections: DropdownSection[];
@@ -49,7 +51,13 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
   );
   return (
     <Menu as="div" className={cn('oui:relative oui:inline-block', className)}>
-      <MenuButton as={Fragment}>{trigger}</MenuButton>
+      <MenuButton as={Fragment}>
+        {isValidElement(trigger) && trigger.type !== Fragment ? (
+          trigger
+        ) : (
+          <Button variant="secondary">{trigger}</Button>
+        )}
+      </MenuButton>
 
       <MenuItems
         anchor={{ to: `bottom ${align}`, gap: 6 }}

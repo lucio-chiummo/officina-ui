@@ -2,6 +2,7 @@ import { Dialog as HeadlessDialog, DialogPanel, DialogTitle } from '@headlessui/
 import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
+import { uniqueKeys } from '@lib/utils/unique-keys';
 import { type ReactNode } from 'react';
 
 export type ActionSheetAction = {
@@ -41,6 +42,7 @@ export function ActionSheet({
   cancelLabel: cancelLabelProp,
   className,
 }: ActionSheetProps) {
+  const keys = uniqueKeys(actions.map((action) => action.label));
   const t = useMessages('common', commonText);
   const cancelLabel = cancelLabelProp ?? t.cancel;
   return (
@@ -71,9 +73,9 @@ export function ActionSheet({
             </div>
           ) : null}
           <div className="oui:p-2">
-            {actions.map((action) => (
+            {actions.map((action, index) => (
               <button
-                key={action.label}
+                key={keys[index]}
                 type="button"
                 disabled={Boolean(action.disabled)}
                 onClick={() => {

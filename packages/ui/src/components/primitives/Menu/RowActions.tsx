@@ -1,6 +1,7 @@
 import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
+import { uniqueKeys } from '@lib/utils/unique-keys';
 import { type ReactNode } from 'react';
 
 import { IconButton } from '../Button';
@@ -45,6 +46,7 @@ export function RowActions({
   const t = useMessages('common', commonText);
   const menuLabel = menuLabelProp ?? t.moreActions;
   const inline = actions.slice(0, max);
+  const keys = uniqueKeys(inline.map((action) => action.label));
   const overflow = actions.slice(max);
 
   const overflowItems: ActionMenuItem[] = overflow.map((action) => ({
@@ -58,9 +60,9 @@ export function RowActions({
 
   return (
     <div className={cn('oui:flex oui:items-center oui:gap-0.5', className)}>
-      {inline.map((action) =>
+      {inline.map((action, index) =>
         action.href && !action.disabled ? (
-          <Tooltip key={action.label} content={action.label}>
+          <Tooltip key={keys[index]} content={action.label}>
             <a
               href={action.href}
               aria-label={action.label}
@@ -83,7 +85,7 @@ export function RowActions({
           </Tooltip>
         ) : (
           <IconButton
-            key={action.label}
+            key={keys[index]}
             icon={action.icon}
             size={size}
             variant="ghost"

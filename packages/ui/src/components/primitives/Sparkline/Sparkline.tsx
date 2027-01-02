@@ -6,7 +6,7 @@ import { useId } from 'react';
 import { barHeights } from './barHeights';
 
 export type SparklineProps = {
-  /** Series values to plot. */
+  /** Series values to plot. The line goes on past `NaN`, for a missing value. */
   data: number[];
   /** Render as a line or as bars. */
   variant?: 'line' | 'bars';
@@ -24,15 +24,17 @@ export type SparklineProps = {
 };
 
 function linePath(data: number[], width: number, height: number, pad = 2): string {
-  const min = Math.min(...data);
-  const max = Math.max(...data);
+  const known = data.filter(Number.isFinite);
+  const min = Math.min(...known);
+  const max = Math.max(...known);
   const span = max - min || 1;
   // A line needs two points: a single value is a level line.
   const points = data.length === 1 ? [data[0]!, data[0]!] : data;
   const stepX = (width - pad * 2) / (points.length - 1);
   return points
-    .map((v, i) => {
-      const x = pad + i * stepX;
+    .map((v, i) => [v, pad + i * stepX] as const)
+    .filter(([v]) => Number.isFinite(v))
+    .map(([v, x], i) => {
       const y = pad + (1 - (v - min) / span) * (height - pad * 2);
       return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
     })
@@ -52,10 +54,10 @@ export function Sparkline({
   const t = useMessages('sparkline', sparklineText);
   const gradientId = useId();
 
-  if (data.length === 0) return null;
+  if (!data.some(Number.isFinite)) return null;
 
   if (variant === 'bars') {
-    const max = Math.max(...data);
+    const max = Math.max(...data.filter(Number.isFinite));
     const heights = barHeights(data);
     return (
       <div
@@ -80,7 +82,9 @@ export function Sparkline({
   }
 
   const d = linePath(data, width, height);
-  const areaD = `${d} L${width - 2},${height - 2} L2,${height - 2} Z`;
+  // Down from the last point and back below the first, which are not the corners when one is missing.
+  const xs = [...d.matchAll(/[ML]([\d.]+)/g)].map((match) => match[1]);
+  const areaD = `${d} L${xs.at(-1)},${height - 2} L${xs[0]},${height - 2} Z`;
 
   return (
     <svg

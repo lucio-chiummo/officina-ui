@@ -57,8 +57,9 @@ export function Meter({
   'aria-label': ariaLabel,
 }: MeterProps) {
   const total = segments ? segments.reduce((sum, segment) => sum + segment.value, 0) : value;
+  const shownTotal = total || 0;
   const safeMax = max > 0 ? max : 1;
-  const percent = (part: number) => `${Math.min(Math.max((part / safeMax) * 100, 0), 100)}%`;
+  const percent = (part: number) => `${Math.min(Math.max(((part || 0) / safeMax) * 100, 0), 100)}%`;
   const trackHeight = size === 'sm' ? 'oui:h-1.5' : 'oui:h-2.5';
   const labelId = useId();
   const hasVisibleLabel = Boolean(label);
@@ -85,7 +86,7 @@ export function Meter({
       <div
         role="meter"
         // Without the noise of sums such as 0.1 + 0.2.
-        aria-valuenow={Number(Math.min(Math.max(total, 0), safeMax).toFixed(4))}
+        aria-valuenow={Number(Math.min(Math.max(shownTotal, 0), safeMax).toFixed(4))}
         aria-valuemin={0}
         aria-valuemax={safeMax}
         aria-valuetext={typeof valueLabel === 'string' ? valueLabel : undefined}

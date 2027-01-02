@@ -7,8 +7,9 @@ import { FormValue } from '@lib/FormValue';
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { datePickerText } from '@lib/i18n/messages';
 import { LocalText } from '@lib/LocalText';
-import 'react-day-picker/style.css';
 import { cn } from '@lib/utils/cn';
+import 'react-day-picker/style.css';
+import { validDate, validRange } from '@lib/utils/valid-date';
 import { format } from 'date-fns';
 import { forwardRef, useId, type FocusEventHandler } from 'react';
 
@@ -84,12 +85,11 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
     const generatedId = useId();
     const id = props.id ?? generatedId;
     const ariaLabelledBy = useFieldLabel(props.id, props['aria-labelledby']);
-    const display =
-      props.mode === 'range'
-        ? props.value?.from
-          ? `${show(props.value.from, locale)} → ${show(props.value.to, locale) || '…'}`
-          : ''
-        : show(props.value, locale);
+    const range = props.mode === 'range' ? validRange(props.value ?? {}) : undefined;
+    const day = props.mode === 'range' ? undefined : validDate(props.value);
+    const display = range?.from
+      ? `${show(range.from, locale)} → ${show(range.to, locale) || '…'}`
+      : show(day, locale);
 
     return (
       <div className={cn('oui:flex oui:flex-col oui:gap-1.5', props.className)}>
@@ -104,10 +104,9 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
         ) : null}
         <FormValue
           name={props.name}
-          values={(props.mode === 'range'
-            ? [props.value?.from, props.value?.to]
-            : [props.value]
-          ).map((date) => date && format(date, 'yyyy-MM-dd'))}
+          values={(range ? [range.from, range.to] : [day]).map(
+            (date) => date && format(date, 'yyyy-MM-dd'),
+          )}
           disabled={props.disabled}
         />
         <Popover
@@ -154,8 +153,8 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
                 // Focus starts on the selected day, or today: the popover would take the first button.
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- the user just opened the calendar
                 autoFocus
-                defaultMonth={props.value?.from}
-                selected={props.value}
+                defaultMonth={range?.from}
+                selected={props.value && range}
                 onSelect={props.onChange}
                 numberOfMonths={2}
                 classNames={dayPickerClassNames}
@@ -166,8 +165,8 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
                 mode="single"
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- the user just opened the calendar
                 autoFocus
-                defaultMonth={props.value}
-                selected={props.value}
+                defaultMonth={day}
+                selected={day}
                 onSelect={(date) => {
                   props.onChange(date);
                   close();

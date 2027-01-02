@@ -3,11 +3,13 @@ import { ganttText } from '@lib/i18n/messages';
 import { LocalText } from '@lib/LocalText';
 import { useHydrated } from '@lib/useHydrated';
 import { cn } from '@lib/utils/cn';
-import { differenceInCalendarDays, format, min } from 'date-fns';
+import { validDate } from '@lib/utils/valid-date';
+import { differenceInCalendarDays, format, max, min } from 'date-fns';
 
 export interface GanttItem {
   id: string;
   label: string;
+  /** Without a valid start and end, the item has a name but no bar. */
   start: Date;
   end: Date;
   color?: string;
@@ -28,10 +30,14 @@ export function GanttChart({ items, className }: GanttChartProps) {
         {t.empty}
       </div>
     );
-  const start = min(items.map((item) => item.start));
+  const dated = items.filter((item) => validDate(item.start) && validDate(item.end));
+  const start = min(dated.map((item) => item.start));
   const day = (date: Date) =>
     format(date, 'MMM d', dateLocale ? { locale: dateLocale } : undefined);
-  const totalDays = Math.max(...items.map((item) => differenceInCalendarDays(item.end, start))) + 1;
+  // An end can be before its start, by mistake.
+  const totalDays =
+    Math.max(...dated.map((item) => differenceInCalendarDays(max([item.start, item.end]), start))) +
+    1;
 
   return (
     <div
@@ -41,10 +47,11 @@ export function GanttChart({ items, className }: GanttChartProps) {
       )}
     >
       <div className="oui:mb-3 oui:text-xs oui:text-[var(--color-fg-muted)]">
-        <LocalText>{`${day(start)} - ${t.days(totalDays)}`}</LocalText>
+        {dated.length > 0 ? <LocalText>{`${day(start)} - ${t.days(totalDays)}`}</LocalText> : null}
       </div>
       <div className="oui:space-y-3">
         {items.map((item) => {
+          const hasBar = dated.includes(item);
           const left = (differenceInCalendarDays(item.start, start) / totalDays) * 100;
           const width =
             (Math.max(1, differenceInCalendarDays(item.end, item.start) + 1) / totalDays) * 100;
@@ -56,19 +63,23 @@ export function GanttChart({ items, className }: GanttChartProps) {
               <span className="oui:truncate oui:text-sm oui:text-[var(--color-fg-base)]">
                 {item.label}
                 {/* The bar says this to people who see it. */}
-                <LocalText className="oui:sr-only">{`, ${day(item.start)} – ${day(item.end)}`}</LocalText>
+                {hasBar ? (
+                  <LocalText className="oui:sr-only">{`, ${day(item.start)} – ${day(item.end)}`}</LocalText>
+                ) : null}
               </span>
               <div className="oui:h-7 oui:rounded oui:bg-[var(--color-bg-muted)]">
-                <div
-                  // Placed by local days, which the server counts in its own time zone.
-                  key={String(isHydrated)}
-                  className="oui:h-7 oui:rounded oui:bg-[var(--color-accent)]"
-                  style={{
-                    marginInlineStart: `${left}%`,
-                    width: `${width}%`,
-                    background: item.color,
-                  }}
-                />
+                {hasBar ? (
+                  <div
+                    // Placed by local days, which the server counts in its own time zone.
+                    key={String(isHydrated)}
+                    className="oui:h-7 oui:rounded oui:bg-[var(--color-accent)]"
+                    style={{
+                      marginInlineStart: `${left}%`,
+                      width: `${width}%`,
+                      background: item.color,
+                    }}
+                  />
+                ) : null}
               </div>
             </div>
           );
