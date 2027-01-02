@@ -60,7 +60,7 @@ export function Stepper({
               >
                 {state === 'done' ? <Check className="oui:size-4" aria-hidden="true" /> : i + 1}
               </button>
-              <div className="oui:min-h-8 oui:ps-3">
+              <div className="oui:min-h-8 oui:min-w-0 oui:ps-3">
                 <span
                   id={labelId(i)}
                   className={cn(
@@ -91,7 +91,7 @@ export function Stepper({
         const state = i < current ? 'done' : i === current ? 'active' : 'todo';
         const clickable = onStepClick !== undefined;
         return (
-          <li key={step.id} className="oui:flex oui:items-center oui:gap-3">
+          <li key={step.id} className="oui:flex oui:min-w-0 oui:items-center oui:gap-3">
             <button
               type="button"
               disabled={!clickable}
@@ -111,7 +111,7 @@ export function Stepper({
             >
               {state === 'done' ? <Check className="oui:size-4" aria-hidden="true" /> : i + 1}
             </button>
-            <div className="oui:flex oui:flex-col">
+            <div className="oui:flex oui:min-w-0 oui:flex-col">
               <span
                 id={labelId(i)}
                 className={cn(
@@ -132,7 +132,7 @@ export function Stepper({
             {i < steps.length - 1 ? (
               <span
                 aria-hidden="true"
-                className="oui:h-px oui:w-6 oui:bg-[var(--color-bg-muted)]"
+                className="oui:h-px oui:w-6 oui:shrink-0 oui:bg-[var(--color-bg-muted)]"
               />
             ) : null}
           </li>

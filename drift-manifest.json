@@ -521,6 +521,7 @@
       "invalid",
       "label",
       "leafOnly",
+      "name",
       "nodes",
       "onChange",
       "placeholder",
@@ -1166,6 +1167,7 @@
       "invalid",
       "label",
       "max",
+      "name",
       "onChange",
       "precision",
       "readOnly",
@@ -1458,6 +1460,7 @@
       "hour12",
       "invalid",
       "label",
+      "name",
       "onChange",
       "showSeconds",
       "value"

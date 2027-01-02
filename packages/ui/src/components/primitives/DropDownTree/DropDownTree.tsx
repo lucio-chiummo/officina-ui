@@ -1,4 +1,5 @@
 import { useFieldLabel } from '@lib/fieldLabel';
+import { FormValue } from '@lib/FormValue';
 import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
 import { useTree, type Tree } from '@lib/useTree';
@@ -28,6 +29,8 @@ export type DropDownTreeProps = {
   className?: string;
   /** Id of the button, for a label on the page. */
   id?: string;
+  /** Form field name. The form sends the id of the chosen node. */
+  name?: string;
   disabled?: boolean;
   /** Marks the field invalid. */
   invalid?: boolean;
@@ -152,6 +155,7 @@ export function DropDownTree({
   defaultExpandedIds = [],
   className,
   id: idProp,
+  name,
   disabled,
   'aria-invalid': ariaInvalid,
   invalid = ariaInvalid,
@@ -179,6 +183,7 @@ export function DropDownTree({
           {label}
         </label>
       ) : null}
+      <FormValue name={name} values={[value]} disabled={disabled} />
       <Popover
         open={open}
         onOpenChange={(next) => {
@@ -209,11 +214,14 @@ export function DropDownTree({
                 'oui:border-[var(--color-danger)] oui:focus-visible:border-[var(--color-danger)] oui:focus-visible:ring-[var(--color-danger)]',
             )}
           >
-            <span id={`${id}-value`} className={display ? '' : 'oui:text-[var(--color-fg-subtle)]'}>
+            <span
+              id={`${id}-value`}
+              className={cn('oui:truncate', !display && 'oui:text-[var(--color-fg-subtle)]')}
+            >
               {display ?? placeholder}
             </span>
             <ChevronDown
-              className="oui:size-4 oui:text-[var(--color-fg-subtle)]"
+              className="oui:size-4 oui:shrink-0 oui:text-[var(--color-fg-subtle)]"
               aria-hidden="true"
             />
           </button>

@@ -69,7 +69,10 @@ export function Meter({
       {label || valueLabel ? (
         <div className="oui:flex oui:items-baseline oui:justify-between oui:gap-2 oui:text-sm">
           {label ? (
-            <span id={labelId} className="oui:font-medium oui:text-[var(--color-fg-base)]">
+            <span
+              id={labelId}
+              className="oui:min-w-0 oui:font-medium oui:text-[var(--color-fg-base)]"
+            >
               {label}
             </span>
           ) : null}

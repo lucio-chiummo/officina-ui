@@ -122,7 +122,7 @@ export function Timeline({ items, orientation = 'vertical', className }: Timelin
           />
           <div className="oui:flex oui:flex-col">
             <div className="oui:flex oui:items-center oui:justify-between oui:gap-2">
-              <span className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
+              <span className="oui:min-w-0 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
                 {item.title}
               </span>
               {item.timestamp ? (

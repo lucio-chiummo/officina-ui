@@ -64,7 +64,7 @@ export function StatCard({
       )}
     >
       <div className="oui:flex oui:items-start oui:justify-between oui:gap-2">
-        <p className="oui:text-[10px] oui:font-semibold oui:tracking-wider oui:text-[var(--color-fg-subtle)] oui:uppercase">
+        <p className="oui:min-w-0 oui:text-[10px] oui:font-semibold oui:tracking-wider oui:text-[var(--color-fg-subtle)] oui:uppercase">
           {label}
         </p>
         {icon && <span className="oui:shrink-0 oui:text-[var(--color-fg-subtle)]">{icon}</span>}

@@ -49,9 +49,10 @@ export function Tabs({
       <TabList
         onKeyDownCapture={mirrorArrowKeys}
         className={cn(
-          'oui:flex oui:gap-1',
+          // More tabs than fit scroll sideways. Clipped, so lines and focus rings stay inside.
+          'oui:flex oui:[scrollbar-width:thin] oui:gap-1 oui:overflow-x-auto',
           variant === 'underline'
-            ? 'oui:border-b oui:border-[var(--color-border)]'
+            ? 'oui:shadow-[inset_0_-1px_0_var(--color-border)] oui:forced-colors:border-b'
             : 'oui:rounded-lg oui:bg-[var(--color-bg-muted)] oui:p-1',
         )}
       >
@@ -61,14 +62,14 @@ export function Tabs({
             {...(item.disabled !== undefined ? { disabled: item.disabled } : {})}
             className={({ selected }) =>
               cn(
-                'oui:group oui:relative oui:flex oui:cursor-pointer oui:items-center oui:gap-1.5 oui:px-3 oui:py-2 oui:text-sm oui:font-medium',
+                'oui:group oui:relative oui:flex oui:shrink-0 oui:cursor-pointer oui:items-center oui:gap-1.5 oui:px-3 oui:py-2 oui:text-sm oui:font-medium',
                 'oui:transition-[color,background-color,box-shadow,transform] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
                 'oui:active:scale-[0.99]',
-                'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]',
+                'oui:focus:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-inset',
                 'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
                 variant === 'underline'
                   ? cn(
-                      'oui:-mb-px oui:border-b-2',
+                      'oui:border-b-2',
                       selected
                         ? 'oui:border-[var(--color-accent)] oui:text-[var(--color-accent)]'
                         : 'oui:border-transparent oui:text-[var(--color-fg-muted)] oui:hover:text-[var(--color-fg-base)] oui:forced-colors:border-[Canvas]',

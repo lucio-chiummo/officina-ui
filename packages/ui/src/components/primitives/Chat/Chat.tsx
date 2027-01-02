@@ -130,7 +130,7 @@ export function Chat({
                     )}
                     <div
                       className={cn(
-                        'oui:rounded-[var(--radius-lg)] oui:px-3 oui:py-2 oui:text-sm oui:leading-relaxed',
+                        'oui:max-w-full oui:rounded-[var(--radius-lg)] oui:px-3 oui:py-2 oui:text-sm oui:leading-relaxed',
                         isUser
                           ? 'oui:rounded-ee-sm oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)]'
                           : 'oui:rounded-es-sm oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-base)]',

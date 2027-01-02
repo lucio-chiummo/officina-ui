@@ -15,9 +15,9 @@ export function LoadingState({ label: labelProp, className }: LoadingStateProps)
     >
       <span
         aria-hidden="true"
-        className="oui:size-4 oui:animate-spin oui:rounded-full oui:border-2 oui:border-[var(--color-border-strong)] oui:border-t-[var(--color-accent)]"
+        className="oui:size-4 oui:shrink-0 oui:animate-spin oui:rounded-full oui:border-2 oui:border-[var(--color-border-strong)] oui:border-t-[var(--color-accent)]"
       />
-      <span className="oui:text-sm oui:text-[var(--color-fg-muted)]">{label}</span>
+      <span className="oui:min-w-0 oui:text-sm oui:text-[var(--color-fg-muted)]">{label}</span>
     </div>
   );
 }

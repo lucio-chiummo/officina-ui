@@ -84,11 +84,11 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
             onClick={() =>
               wrapperRef.current?.querySelector<HTMLElement>('[role="slider"]')?.focus()
             }
-            className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
+            className="oui:min-w-0 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
           >
             {label}
           </label>
-          <span className="oui:text-xs oui:text-[var(--color-fg-muted)]">
+          <span className="oui:shrink-0 oui:text-xs oui:text-[var(--color-fg-muted)]">
             {fmt(value[0])} – {fmt(value[1])}
           </span>
         </div>

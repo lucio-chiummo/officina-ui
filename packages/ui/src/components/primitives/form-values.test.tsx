@@ -5,9 +5,11 @@ import { expect, it, vi } from 'vitest';
 
 import { Combobox } from './Combobox';
 import { DatePicker } from './DatePicker';
+import { DropDownTree } from './DropDownTree';
 import { MultiSelect } from './MultiSelect';
+import { Rating } from './Rating';
 import { TagInput } from './TagInput';
-import { DateTimePicker } from './TimePicker';
+import { DateTimePicker, TimePicker } from './TimePicker';
 
 const options = [
   { value: 'a', label: 'Apple' },
@@ -51,6 +53,24 @@ it.each<[string, () => ReactElement, string[]]>([
     'DateTimePicker',
     () => <DateTimePicker name="n" value={day} onChange={noop} />,
     ['2026-01-31T09:05'],
+  ],
+  ['Rating', () => <Rating name="n" value={3.5} onChange={noop} />, ['3.5']],
+  [
+    'TimePicker',
+    () => <TimePicker name="n" value={{ hours: 9, minutes: 5 }} onChange={noop} />,
+    ['09:05'],
+  ],
+  [
+    'TimePicker on a 12-hour clock',
+    () => (
+      <TimePicker name="n" hour12 showSeconds value={{ hours: 21, minutes: 5 }} onChange={noop} />
+    ),
+    ['21:05:00'],
+  ],
+  [
+    'DropDownTree',
+    () => <DropDownTree name="n" nodes={[{ id: 'a', label: 'Apple' }]} value="a" onChange={noop} />,
+    ['a'],
   ],
   ['disabled DatePicker', () => <DatePicker name="n" value={day} onChange={noop} disabled />, []],
 ])('a form gets the value of %s', (_, control, expected) => {

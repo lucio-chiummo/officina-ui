@@ -75,7 +75,7 @@ export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T
       aria-labelledby={props.ariaLabel ? undefined : ariaLabelledBy}
       aria-describedby={props['aria-describedby']}
       className={cn(
-        'oui:inline-flex oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)]',
+        'oui:inline-flex oui:max-w-full oui:[scrollbar-width:thin] oui:overflow-x-auto oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)]',
         props.className,
       )}
     >
@@ -90,7 +90,7 @@ export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T
           role={props.type === 'single' ? 'radio' : undefined}
           onClick={() => toggle(option.value)}
           className={cn(
-            'oui:inline-flex oui:h-9 oui:items-center oui:gap-2 oui:border-e oui:border-[var(--color-border)] oui:px-3 oui:text-sm oui:font-medium oui:text-[var(--color-fg-muted)] oui:last:border-e-0',
+            'oui:inline-flex oui:h-9 oui:shrink-0 oui:items-center oui:gap-2 oui:border-e oui:border-[var(--color-border)] oui:px-3 oui:text-sm oui:font-medium oui:text-[var(--color-fg-muted)] oui:last:border-e-0',
             'oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:-outline-offset-3 oui:focus-visible:outline-none oui:focus-visible:ring-inset oui:disabled:opacity-45',
             active(option.value) &&
               'oui:bg-[var(--color-accent)] oui:text-[var(--color-accent-contrast)] oui:hover:bg-[var(--color-accent-hover)] oui:hover:text-[var(--color-accent-contrast)] oui:focus-visible:ring-[var(--color-accent-contrast)] oui:forced-colors:focus-visible:outline-[HighlightText]!',

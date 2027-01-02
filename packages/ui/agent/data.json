@@ -3912,6 +3912,13 @@
      "description": "Only allow selecting leaf nodes (no children)."
     },
     {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Form field name. The form sends the id of the chosen node."
+    },
+    {
      "name": "placeholder",
      "type": "string",
      "required": false,
@@ -8923,6 +8930,13 @@
      "description": "Number of stars. Defaults to 5."
     },
     {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Form field name. The form sends the number of stars."
+    },
+    {
      "name": "onChange",
      "type": "(value: number) => void",
      "required": false,
@@ -11175,6 +11189,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Names the field for screen readers, and heads the popup."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Form field name. The form sends the time as `09:30`, or `09:30:00` with `showSeconds`."
     },
     {
      "name": "showSeconds",

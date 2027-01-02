@@ -1,4 +1,5 @@
 import { useFieldLabel } from '@lib/fieldLabel';
+import { FormValue } from '@lib/FormValue';
 import { useMessages } from '@lib/i18n/context';
 import { ratingText } from '@lib/i18n/messages';
 import { directionOf } from '@lib/useDirection';
@@ -24,6 +25,8 @@ export type RatingProps = {
   className?: string;
   /** Element id, applied to the rating group. */
   id?: string;
+  /** Form field name. The form sends the number of stars. */
+  name?: string;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
   /** Same as `invalid`, as `Field` and form libraries set it. */
@@ -60,6 +63,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     size = 'md',
     className,
     id,
+    name,
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
@@ -144,6 +148,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
           </button>
         );
       })}
+      <FormValue name={name} values={[value]} />
     </div>
   );
 });

@@ -79,7 +79,7 @@ function TreeItem({
         className="oui:flex oui:w-full oui:items-center oui:gap-2 oui:rounded-md oui:px-2 oui:py-1 oui:text-start oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
       >
         {hasChildren ? (
-          <span aria-hidden="true" className="oui:text-[var(--color-fg-muted)]">
+          <span aria-hidden="true" className="oui:shrink-0 oui:text-[var(--color-fg-muted)]">
             {isOpen ? (
               <ChevronDown className="oui:size-3.5" />
             ) : (
@@ -87,10 +87,10 @@ function TreeItem({
             )}
           </span>
         ) : (
-          <span aria-hidden="true" className="oui:size-3" />
+          <span aria-hidden="true" className="oui:size-3 oui:shrink-0" />
         )}
         {node.icon}
-        <span className="oui:text-[var(--color-fg-muted)]">{node.label}</span>
+        <span className="oui:min-w-0 oui:text-[var(--color-fg-muted)]">{node.label}</span>
       </button>
       {hasChildren && isOpen ? (
         <ul role="group" className="oui:list-none">
