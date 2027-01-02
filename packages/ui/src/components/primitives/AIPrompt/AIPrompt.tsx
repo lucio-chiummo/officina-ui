@@ -152,12 +152,12 @@ export function AIPrompt({
           )}
         </div>
         <div className="oui:mt-1.5 oui:flex oui:items-center oui:justify-between oui:px-1">
-          <span className="oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
+          <span className="oui:text-[0.625rem] oui:text-[var(--color-fg-subtle)]">
             {hint ?? t.hint}
           </span>
           <span role="status">
             {busy ? (
-              <span className="oui:inline-flex oui:items-center oui:gap-1 oui:text-[10px] oui:text-[var(--color-fg-muted)]">
+              <span className="oui:inline-flex oui:items-center oui:gap-1 oui:text-[0.625rem] oui:text-[var(--color-fg-muted)]">
                 <Loader2 className="oui:size-3 oui:animate-spin" aria-hidden="true" />{' '}
                 {t.generating}
               </span>

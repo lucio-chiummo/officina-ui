@@ -262,7 +262,7 @@ export const MultiColumnCombobox = forwardRef<HTMLInputElement, MultiColumnCombo
                       key={column.key}
                       scope="col"
                       style={column.width ? { width: column.width } : undefined}
-                      className="oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-1.5 oui:text-start oui:text-[11px] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-muted)] oui:uppercase"
+                      className="oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-1.5 oui:text-start oui:text-[0.6875rem] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-muted)] oui:uppercase"
                     >
                       {column.header}
                     </th>

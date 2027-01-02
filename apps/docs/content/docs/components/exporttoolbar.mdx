@@ -18,6 +18,9 @@ in front, because the rows may hold what strangers typed. If another program rea
 file and needs the exact text, use `toCsv(rows, columns, { escapeFormulas: false })` with
 `downloadCsv`. A column whose `value` returns `null` exports an empty cell.
 
+The PDF font has the letters of Western European languages only. With other text, such as
+Arabic or Chinese, the menu says so and makes no PDF: offer `xlsx` or `csv` for it.
+
 ## Example
 
 <Demo>

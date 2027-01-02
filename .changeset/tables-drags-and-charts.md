@@ -6,7 +6,7 @@
 
 `DataTable` and `DataGrid`:
 
-- Short tables sort as people read them, in the language of the provider: "apple" before "Zebra", 9 before "10". Empty cells stay together, after the others, where they mixed up the order.
+- Short tables sort as people read them, in the language of the provider: "apple" before "Zebra", 9 before "10". Empty cells stay together, after the others in ascending order, where they mixed up the order.
 - The search finds text in a column whose first cell is empty.
 - Another `pageSize` takes effect, and the header of a group of columns is as wide as the group.
 - `onServerQueryChange` is called once for each query, and `onChange` of `useFilters` once for each change. An app that wrote `fields` in its component and kept the query in state rendered forever.

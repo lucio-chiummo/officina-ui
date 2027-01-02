@@ -7,8 +7,6 @@ const source = __dirname;
 it('sets text sizes in rem, so that they follow the text size of the browser', () => {
   const inPixels = readdirSync(source, { recursive: true, encoding: 'utf8' })
     .filter((file) => file.endsWith('.tsx') && !file.includes('.test.'))
-    // Form controls, which are changed on their own.
-    .filter((file) => !/AIPrompt|Combobox/.test(file))
     .filter((file) => /oui:text-\[[\d.]+px\]/.test(readFileSync(join(source, file), 'utf8')));
   expect(inPixels).toEqual([]);
 });
