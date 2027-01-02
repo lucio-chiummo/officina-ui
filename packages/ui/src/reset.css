@@ -16,6 +16,8 @@
     'Segoe UI',
     sans-serif;
   line-height: 1.5;
+  /* Long words and addresses break where they would leave their box. */
+  overflow-wrap: break-word;
 }
 
 :where(.officina-ui, [data-floating-ui-portal], [data-headlessui-portal]) {

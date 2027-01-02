@@ -1,4 +1,5 @@
 import { useFieldLabel } from '@lib/fieldLabel';
+import { FormValue } from '@lib/FormValue';
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { timePickerText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
@@ -28,6 +29,8 @@ export type TimePickerProps = {
   disabled?: boolean;
   /** Id of the button, for a label on the page. */
   id?: string;
+  /** Form field name. The form sends the time as `09:30`, or `09:30:00` with `showSeconds`. */
+  name?: string;
   /** Shows the field as invalid. Describe the error with `aria-describedby`. */
   invalid?: boolean;
   /** Same as `invalid`, as `Field` and form libraries set it. */
@@ -59,6 +62,7 @@ export function TimePicker({
   label: labelProp,
   disabled,
   id,
+  name,
   'aria-invalid': ariaInvalid,
   invalid = ariaInvalid,
   'aria-describedby': ariaDescribedBy,
@@ -73,88 +77,100 @@ export function TimePicker({
   const shownHours = hour12 ? value.hours % 12 || 12 : value.hours;
   const display = `${pad(shownHours)}:${pad(value.minutes)}${showSeconds ? `:${pad(value.seconds ?? 0)}` : ''}${hour12 ? ` ${periodName(value.hours, locale)}` : ''}`;
   return (
-    <Popover
-      trigger={
-        <Button
-          variant="secondary"
-          id={id}
-          aria-label={`${label}: ${display}`}
-          aria-labelledby={
-            !labelProp && ariaLabelledBy ? `${ariaLabelledBy} ${valueId}` : undefined
-          }
-          aria-describedby={ariaDescribedBy}
-          className={cn(
-            'oui:min-w-40 oui:justify-start oui:border-[var(--color-border-input)] oui:font-normal',
-            invalid && 'oui:border-[var(--color-danger)]',
-          )}
-          {...(disabled !== undefined ? { disabled } : {})}
-        >
-          <Clock className="oui:size-4" />
-          <span id={valueId}>{display}</span>
-        </Button>
-      }
-      className="oui:w-[min(360px,94vw)]"
-    >
-      <div className="oui:space-y-3">
-        <p className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">{label}</p>
-        {/* Hours come first in every language. */}
-        <div
-          dir="ltr"
-          className={cn('oui:grid oui:gap-2', showSeconds ? 'oui:grid-cols-3' : 'oui:grid-cols-2')}
-        >
-          <NumberInput
-            value={shownHours}
-            onChange={(hours) =>
-              onChange({
-                ...value,
-                hours: hour12 ? ((hours ?? 0) % 12) + (isAfternoon ? 12 : 0) : (hours ?? 0),
-              })
+    <>
+      <FormValue
+        name={name}
+        values={[
+          `${pad(value.hours)}:${pad(value.minutes)}${showSeconds ? `:${pad(value.seconds ?? 0)}` : ''}`,
+        ]}
+        disabled={disabled}
+      />
+      <Popover
+        trigger={
+          <Button
+            variant="secondary"
+            id={id}
+            aria-label={`${label}: ${display}`}
+            aria-labelledby={
+              !labelProp && ariaLabelledBy ? `${ariaLabelledBy} ${valueId}` : undefined
             }
-            min={hour12 ? 1 : 0}
-            max={hour12 ? 12 : 23}
-            ariaLabel={t.hours}
-            showSteppers={false}
+            aria-describedby={ariaDescribedBy}
+            className={cn(
+              'oui:min-w-40 oui:justify-start oui:border-[var(--color-border-input)] oui:font-normal',
+              invalid && 'oui:border-[var(--color-danger)]',
+            )}
             {...(disabled !== undefined ? { disabled } : {})}
-          />
-          <NumberInput
-            value={value.minutes}
-            onChange={(minutes) => onChange({ ...value, minutes: minutes ?? 0 })}
-            min={0}
-            max={59}
-            ariaLabel={t.minutes}
-            showSteppers={false}
-            {...(disabled !== undefined ? { disabled } : {})}
-          />
-          {showSeconds ? (
+          >
+            <Clock className="oui:size-4" />
+            <span id={valueId}>{display}</span>
+          </Button>
+        }
+        className="oui:w-[min(360px,94vw)]"
+      >
+        <div className="oui:space-y-3">
+          <p className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">{label}</p>
+          {/* Hours come first in every language. */}
+          <div
+            dir="ltr"
+            className={cn(
+              'oui:grid oui:gap-2',
+              showSeconds ? 'oui:grid-cols-3' : 'oui:grid-cols-2',
+            )}
+          >
             <NumberInput
-              value={value.seconds ?? 0}
-              onChange={(seconds) => onChange({ ...value, seconds: seconds ?? 0 })}
-              min={0}
-              max={59}
-              ariaLabel={t.seconds}
+              value={shownHours}
+              onChange={(hours) =>
+                onChange({
+                  ...value,
+                  hours: hour12 ? ((hours ?? 0) % 12) + (isAfternoon ? 12 : 0) : (hours ?? 0),
+                })
+              }
+              min={hour12 ? 1 : 0}
+              max={hour12 ? 12 : 23}
+              ariaLabel={t.hours}
               showSteppers={false}
               {...(disabled !== undefined ? { disabled } : {})}
             />
+            <NumberInput
+              value={value.minutes}
+              onChange={(minutes) => onChange({ ...value, minutes: minutes ?? 0 })}
+              min={0}
+              max={59}
+              ariaLabel={t.minutes}
+              showSteppers={false}
+              {...(disabled !== undefined ? { disabled } : {})}
+            />
+            {showSeconds ? (
+              <NumberInput
+                value={value.seconds ?? 0}
+                onChange={(seconds) => onChange({ ...value, seconds: seconds ?? 0 })}
+                min={0}
+                max={59}
+                ariaLabel={t.seconds}
+                showSteppers={false}
+                {...(disabled !== undefined ? { disabled } : {})}
+              />
+            ) : null}
+          </div>
+          {hour12 ? (
+            <div role="group" aria-label={t.period} className="oui:flex oui:gap-2">
+              {[false, true].map((afternoon) => (
+                <ToggleButton
+                  key={String(afternoon)}
+                  size="sm"
+                  pressed={isAfternoon === afternoon}
+                  onPressedChange={() =>
+                    onChange({ ...value, hours: (value.hours % 12) + (afternoon ? 12 : 0) })
+                  }
+                  {...(disabled !== undefined ? { disabled } : {})}
+                >
+                  {periodName(afternoon ? 12 : 0, locale)}
+                </ToggleButton>
+              ))}
+            </div>
           ) : null}
         </div>
-        {hour12 ? (
-          <div role="group" aria-label={t.period} className="oui:flex oui:gap-2">
-            {[false, true].map((afternoon) => (
-              <ToggleButton
-                key={String(afternoon)}
-                size="sm"
-                pressed={isAfternoon === afternoon}
-                onPressedChange={() =>
-                  onChange({ ...value, hours: (value.hours % 12) + (afternoon ? 12 : 0) })
-                }
-                {...(disabled !== undefined ? { disabled } : {})}
-              >
-                {periodName(afternoon ? 12 : 0, locale)}
-              </ToggleButton>
-            ))}
-          </div>
-        ) : null}
-      </div>
-    </Popover>
+      </Popover>
+    </>
   );
 }

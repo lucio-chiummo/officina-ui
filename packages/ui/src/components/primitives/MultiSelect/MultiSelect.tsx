@@ -209,7 +209,9 @@ function MultiSelectInner<T = string>(
           )}
         >
           {selected.length === 0 ? (
-            <span className="oui:text-sm oui:text-[var(--color-fg-subtle)]">{placeholder}</span>
+            <span className="oui:min-w-0 oui:text-sm oui:text-[var(--color-fg-subtle)]">
+              {placeholder}
+            </span>
           ) : null}
           {visible.map((option) => (
             <Chip key={options.indexOf(option)} size="sm">
@@ -220,7 +222,7 @@ function MultiSelectInner<T = string>(
             <Chip size="sm">+{selected.length - maxBadgeCount}</Chip>
           ) : null}
         </span>
-        <ChevronDown className="oui:size-4 oui:text-[var(--color-fg-subtle)]" />
+        <ChevronDown className="oui:size-4 oui:shrink-0 oui:text-[var(--color-fg-subtle)]" />
       </button>
       {open ? (
         <div

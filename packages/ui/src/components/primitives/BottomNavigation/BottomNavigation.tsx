@@ -49,7 +49,7 @@ export function BottomNavigation({ className, items, onChange, value }: BottomNa
                 {item.icon}
               </span>
             ) : null}
-            <span className="oui:truncate">{item.label}</span>
+            <span className="oui:max-w-full oui:truncate">{item.label}</span>
           </button>
         );
       })}

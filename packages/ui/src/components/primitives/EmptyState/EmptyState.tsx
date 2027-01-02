@@ -37,9 +37,11 @@ export function EmptyState({
       <div className="oui:mb-3 oui:flex oui:size-10 oui:items-center oui:justify-center oui:rounded-[var(--radius-full)] oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]">
         {icon ?? <Inbox className="oui:size-5" />}
       </div>
-      <h3 className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">{title}</h3>
+      <h3 className="oui:max-w-full oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">
+        {title}
+      </h3>
       {description ? (
-        <p className="oui:mt-1 oui:max-w-sm oui:text-sm oui:text-[var(--color-fg-subtle)]">
+        <p className="oui:mt-1 oui:w-full oui:max-w-sm oui:text-sm oui:text-[var(--color-fg-subtle)]">
           {description}
         </p>
       ) : null}

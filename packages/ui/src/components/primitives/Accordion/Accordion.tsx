@@ -52,8 +52,8 @@ export function Accordion({
                   disabled={Boolean(item.disabled)}
                   className="oui:group oui:flex oui:w-full oui:items-center oui:justify-between oui:gap-3 oui:px-4 oui:py-3 oui:text-start oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)] oui:transition-colors oui:focus-visible:-outline-offset-2 oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
                 >
-                  <span>{item.title}</span>
-                  <span className="oui:grid oui:size-7 oui:place-items-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:group-hover:bg-[var(--color-bg-base)] oui:group-hover:text-[var(--color-fg-base)]">
+                  <span className="oui:min-w-0">{item.title}</span>
+                  <span className="oui:grid oui:size-7 oui:shrink-0 oui:place-items-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:group-hover:bg-[var(--color-bg-base)] oui:group-hover:text-[var(--color-fg-base)]">
                     <ChevronDown
                       aria-hidden="true"
                       className={cn(
@@ -119,8 +119,8 @@ export function Accordion({
                 data-accordion-button="true"
                 className="oui:group oui:flex oui:w-full oui:items-center oui:justify-between oui:gap-3 oui:px-4 oui:py-3 oui:text-start oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)] oui:transition-colors oui:focus-visible:-outline-offset-2 oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
               >
-                <span>{item.title}</span>
-                <span className="oui:grid oui:size-7 oui:place-items-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:group-hover:bg-[var(--color-bg-base)] oui:group-hover:text-[var(--color-fg-base)]">
+                <span className="oui:min-w-0">{item.title}</span>
+                <span className="oui:grid oui:size-7 oui:shrink-0 oui:place-items-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:group-hover:bg-[var(--color-bg-base)] oui:group-hover:text-[var(--color-fg-base)]">
                   <ChevronDown
                     aria-hidden="true"
                     className={cn(

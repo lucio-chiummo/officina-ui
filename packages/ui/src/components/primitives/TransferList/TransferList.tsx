@@ -44,7 +44,12 @@ export function TransferList({
   const selected = items.filter((item) => selectedSet.has(item.value));
 
   return (
-    <div className={cn('oui:grid oui:gap-3 oui:md:grid-cols-[1fr_auto_1fr]', className)}>
+    <div
+      className={cn(
+        'oui:grid oui:grid-cols-1 oui:gap-3 oui:md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
+        className,
+      )}
+    >
       <TransferColumn
         label={availableLabel}
         items={available}
@@ -114,6 +119,7 @@ function TransferColumn({
           >
             <input
               type="checkbox"
+              className="oui:shrink-0"
               disabled={item.disabled}
               checked={picked.includes(item.value)}
               onChange={(event) =>
@@ -124,7 +130,7 @@ function TransferColumn({
                 )
               }
             />
-            {item.label}
+            <span className="oui:min-w-0">{item.label}</span>
           </label>
         ))}
       </div>

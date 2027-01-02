@@ -104,7 +104,7 @@ export function FileUpload({
         <span aria-hidden="true" className="oui:text-2xl oui:text-[var(--color-fg-subtle)]">
           ↑
         </span>
-        <p className="oui:text-sm oui:text-[var(--color-fg-muted)]">
+        <p className="oui:max-w-full oui:text-sm oui:text-[var(--color-fg-muted)]">
           {isDragActive ? activeLabel : label}
         </p>
         {hint ? (

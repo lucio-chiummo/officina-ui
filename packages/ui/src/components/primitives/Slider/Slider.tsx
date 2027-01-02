@@ -83,11 +83,11 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
             onClick={() =>
               wrapperRef.current?.querySelector<HTMLElement>('[role="slider"]')?.focus()
             }
-            className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
+            className="oui:min-w-0 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
           >
             {label}
           </label>
-          <span className="oui:text-xs oui:text-[var(--color-fg-muted)]">
+          <span className="oui:shrink-0 oui:text-xs oui:text-[var(--color-fg-muted)]">
             {value.map(fmt).join(' – ')}
           </span>
         </div>

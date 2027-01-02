@@ -222,7 +222,7 @@ export function NotificationCenter({
                             </div>
                             <div className="oui:min-w-0 oui:flex-1">
                               <div className="oui:flex oui:items-start oui:justify-between oui:gap-2">
-                                <p className="oui:text-sm oui:leading-snug oui:font-medium oui:text-[var(--color-fg-base)]">
+                                <p className="oui:min-w-0 oui:text-sm oui:leading-snug oui:font-medium oui:text-[var(--color-fg-base)]">
                                   {n.title}
                                   {n.unread && <span className="oui:sr-only"> {t.isUnread}</span>}
                                 </p>

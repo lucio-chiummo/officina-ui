@@ -64,9 +64,9 @@ export function Progress({
   return (
     <div className={cn('oui:w-full', className)}>
       {(label || showValue) && (
-        <div className="oui:mb-1.5 oui:flex oui:items-center oui:justify-between">
+        <div className="oui:mb-1.5 oui:flex oui:items-center oui:justify-between oui:gap-2">
           {label && (
-            <span className="oui:text-xs oui:font-medium oui:text-[var(--color-fg-muted)]">
+            <span className="oui:min-w-0 oui:text-xs oui:font-medium oui:text-[var(--color-fg-muted)]">
               {label}
             </span>
           )}

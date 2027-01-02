@@ -138,7 +138,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
         {value.map((tag) => (
           <span
             key={tag}
-            className="oui:inline-flex oui:h-7 oui:items-center oui:gap-1.5 oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:px-2.5 oui:text-sm oui:text-[var(--color-fg-base)]"
+            className="oui:inline-flex oui:h-7 oui:max-w-full oui:items-center oui:gap-1.5 oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:px-2.5 oui:text-sm oui:text-[var(--color-fg-base)]"
           >
             <span className="oui:truncate">{tag}</span>
             <button
@@ -150,7 +150,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
                 // The button goes away.
                 inputRef.current?.focus();
               }}
-              className="oui:inline-flex oui:size-5 oui:items-center oui:justify-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:hover:text-[var(--color-fg-base)] oui:disabled:cursor-not-allowed"
+              className="oui:inline-flex oui:size-5 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:text-[var(--color-fg-muted)] oui:transition-[background-color,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:hover:bg-black/10 oui:hover:text-[var(--color-fg-base)] oui:disabled:cursor-not-allowed"
             >
               <X className="oui:size-3.5" />
             </button>
