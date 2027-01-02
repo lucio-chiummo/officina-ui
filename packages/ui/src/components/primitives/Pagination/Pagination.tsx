@@ -26,8 +26,9 @@ function buildPages(page: number, total: number, siblings: number): (number | 'e
   const left = Math.max(2, page - siblings);
   const right = Math.min(total - 1, page + siblings);
 
-  const showLeft = left > 2;
-  const showRight = right < total - 1;
+  // Dots in place of a single page would hide it without saving any room.
+  const showLeft = left > 3;
+  const showRight = right < total - 2;
 
   if (!showLeft && showRight) return [...range(1, 3 + siblings * 2), 'ellipsis', total];
   if (showLeft && !showRight) return [1, 'ellipsis', ...range(total - 2 - siblings * 2, total)];

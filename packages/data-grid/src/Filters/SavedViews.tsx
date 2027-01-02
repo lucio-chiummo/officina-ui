@@ -62,10 +62,10 @@ const storageKeyFor = (urlKey: string) => `officina.filters.views.${urlKey}`;
 
 const loadLocalViews = (urlKey: string): SavedView[] => {
   if (typeof window === 'undefined') return [];
-  const raw = window.localStorage.getItem(storageKeyFor(urlKey));
-  if (!raw) return [];
   try {
-    return JSON.parse(raw) as SavedView[];
+    // Reading it fails too when the browser blocks storage.
+    const views: unknown = JSON.parse(window.localStorage.getItem(storageKeyFor(urlKey)) ?? '[]');
+    return Array.isArray(views) ? (views as SavedView[]) : [];
   } catch {
     return [];
   }
@@ -73,7 +73,11 @@ const loadLocalViews = (urlKey: string): SavedView[] => {
 
 const saveLocalViews = (urlKey: string, views: SavedView[]) => {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(storageKeyFor(urlKey), JSON.stringify(views));
+  try {
+    window.localStorage.setItem(storageKeyFor(urlKey), JSON.stringify(views));
+  } catch {
+    // Blocked or full: the views last until the page closes.
+  }
 };
 
 const shareUrl = (urlKey: string, encodedUrl: string): string => {
@@ -151,7 +155,11 @@ function LegacySavedViews({
           params.set('view', id);
           const encoded = encodeFilters(currentFilters);
           if (encoded) params.set('filters', encoded);
-          window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+          window.history.replaceState(
+            window.history.state,
+            '',
+            `${window.location.pathname}?${params.toString()}${window.location.hash}`,
+          );
         }}
       >
         <Save className="oui:size-4" />

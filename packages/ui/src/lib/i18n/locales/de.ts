@@ -174,6 +174,7 @@ export const de: OfficinaMessages = {
     toggle: 'Liste öffnen oder schließen',
     clearSelection: 'Auswahl aufheben',
     minChars: (count) => `Mindestens ${count} Zeichen eingeben`,
+    searchFailed: 'Die Suche ist fehlgeschlagen. Bitte erneut versuchen.',
   },
   commandPalette: {
     label: 'Befehlspalette',

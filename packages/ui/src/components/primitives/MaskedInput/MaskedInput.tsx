@@ -86,7 +86,17 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
   const id = idProp ?? generatedId;
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    onChange(applyMask(event.target.value, mask));
+    const field = event.target;
+    const text = field.value;
+    const masked = applyMask(text, mask);
+    if (masked !== text) {
+      // Written here: a new value from React would send the caret to the end, also in the middle of
+      // a correction.
+      const caret = applyMask(text.slice(0, field.selectionStart ?? text.length), mask).length;
+      field.value = masked;
+      field.setSelectionRange(caret, caret);
+    }
+    onChange(masked);
   };
 
   return (

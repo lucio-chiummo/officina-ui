@@ -161,6 +161,13 @@ describe('checkUsage', () => {
       'error: SavedViews needs either "urlKey", or "currentFilters", "onChange", "storageKey", "value".',
     ]);
   });
+
+  it('knows names that come out of an object', () => {
+    expect(
+      messages('const { Button, Card: Badge = Div } = ours; <><Button /><Badge /></>'),
+    ).toEqual([]);
+    expect(messages('const Row = ({ Button }) => <Button />;')).toEqual([]);
+  });
 });
 
 const tsxBlocks = (markdown: string) =>

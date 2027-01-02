@@ -340,6 +340,13 @@ export function checkUsage(data: AgentData, code: string): Issue[] {
       declared.add(node.id.name);
     } else if (node.type === 'VariableDeclarator' && node.id.type === 'Identifier') {
       declared.add(node.id.name);
+    } else if (node.type === 'ObjectPattern') {
+      // `const { Button } = ours`, or the props of a function.
+      for (const property of node.properties) {
+        const value = property.type === 'RestElement' ? property.argument : property.value;
+        const target = value.type === 'AssignmentPattern' ? value.left : value;
+        if (target.type === 'Identifier') declared.add(target.name);
+      }
     }
   });
 

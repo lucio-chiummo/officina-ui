@@ -838,6 +838,13 @@
      "description": "Show a clear button to reset the selection."
     },
     {
+     "name": "debounceMs",
+     "type": "number",
+     "required": false,
+     "defaultValue": "200",
+     "description": "Milliseconds without typing before it searches."
+    },
+    {
      "name": "disabled",
      "type": "boolean",
      "required": false,
@@ -850,6 +857,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Message shown when no options match the query."
+    },
+    {
+     "name": "errorMessage",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Shown when the search fails."
     },
     {
      "name": "id",
@@ -3071,6 +3085,13 @@
      "description": ""
     },
     {
+     "name": "getRowId",
+     "type": "(row: TData) => string",
+     "required": false,
+     "defaultValue": null,
+     "description": "The id of a row, such as `(row) => row.id`. Set it when rows can be added, removed or reordered\nwhile some are selected: without it, the selection stays at the same positions in `data`."
+    },
+    {
      "name": "globalFilter",
      "type": "string",
      "required": false,
@@ -3096,7 +3117,7 @@
      "type": "(rows: TData[]) => void",
      "required": false,
      "defaultValue": null,
-     "description": "Called with the selected rows when selection changes."
+     "description": "Called with the selected rows when selection changes, also those that a filter hides."
     },
     {
      "name": "pageSize",
@@ -3396,7 +3417,7 @@
   "DateTimePicker": {
    "name": "DateTimePicker",
    "import": "@officina/ui/time-picker",
-   "description": "Combined date and time field that selects a single Date with both day and time of day.",
+   "description": "A date and a time as one value. The ref and the field props go to the button of the date.",
    "status": "beta",
    "page": "components/datetimepicker",
    "props": [
@@ -3415,12 +3436,79 @@
      "description": "Selected date-time, or `undefined` when empty (controlled)."
     },
     {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Name of the date for screen readers, when no label is visible."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Extra classes for the wrapper."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": ""
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the date button, for a label on the page."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Marks the date invalid."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Field label shown above the date."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Name of the date button, for form libraries."
+    },
+    {
      "name": "placeholder",
      "type": "string",
      "required": false,
      "defaultValue": null,
      "description": "Placeholder text when nothing is selected."
     }
+   ],
+   "otherProps": [
+    "onBlur",
+    "onFocus"
    ]
   },
   "DateTimeRangePicker": {

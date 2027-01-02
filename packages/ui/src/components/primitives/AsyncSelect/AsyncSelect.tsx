@@ -1,7 +1,7 @@
 import { useMessages } from '@lib/i18n/context';
 import { comboboxText } from '@lib/i18n/messages';
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Combobox, type ComboboxOption, type ComboboxProps } from '../Combobox';
 
@@ -9,6 +9,10 @@ export type AsyncSelectProps<T = string> = Omit<
   ComboboxProps<T>,
   'options' | 'loading' | 'onInputChange'
 > & {
+  /** Milliseconds without typing before it searches. */
+  debounceMs?: number;
+  /** Shown when the search fails. */
+  errorMessage?: string;
   /** React Query cache key for a query. */
   queryKey: (query: string) => unknown[];
   /** Fetches the options for a query. All of them are shown, in this order. */
@@ -26,6 +30,8 @@ export function AsyncSelect<T = string>({
   queryFn,
   minChars = 1,
   minCharsMessage,
+  debounceMs = 200,
+  errorMessage,
   selectedOption,
   onChange,
   ...props
@@ -34,16 +40,25 @@ export function AsyncSelect<T = string>({
   const [query, setQuery] = useState('');
   // Later answers do not have the chosen option, and its label would disappear.
   const [picked, setPicked] = useState<ComboboxOption<T>>();
+  // What is searched: the text once the person stops typing.
+  const [search, setSearch] = useState('');
+  useEffect(() => {
+    const timer = setTimeout(() => setSearch(query), debounceMs);
+    return () => clearTimeout(timer);
+  }, [query, debounceMs]);
   const belowMin = query.length > 0 && query.length < minChars;
   const result = useQuery({
-    queryKey: queryKey(query),
-    queryFn: () => queryFn(query),
-    enabled: query.length >= minChars,
+    queryKey: queryKey(search),
+    queryFn: () => queryFn(search),
+    enabled: search.length >= minChars,
   });
+  const isCurrent = search === query;
   const nextEmptyMessage = belowMin
     ? (minCharsMessage ?? t.minChars(minChars))
-    : props.emptyMessage;
-  const options = query.length >= minChars ? (result.data ?? []) : [];
+    : isCurrent && result.isError
+      ? (errorMessage ?? t.searchFailed)
+      : props.emptyMessage;
+  const options = query.length >= minChars && isCurrent ? (result.data ?? []) : [];
   return (
     <Combobox<T>
       {...props}
@@ -54,7 +69,7 @@ export function AsyncSelect<T = string>({
         setPicked(options.find((option) => Object.is(option.value, next)));
         onChange(next);
       }}
-      loading={query.length >= minChars ? result.isFetching : false}
+      loading={query.length >= minChars ? !isCurrent || result.isFetching : false}
       {...(nextEmptyMessage !== undefined ? { emptyMessage: nextEmptyMessage } : {})}
       onInputChange={setQuery}
     />

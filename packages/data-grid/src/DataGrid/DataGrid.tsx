@@ -17,6 +17,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent }
 import type { FilterDialect, FilterFieldDef, FilterMode } from '../filters-core';
 
 import { FilterBar, FiltersProvider, useFilters } from '../Filters';
+import { usePageReset } from '../use-page-reset';
 
 export type DataGridColumn<TData extends object> = ColumnDef<TData, unknown>;
 
@@ -80,13 +81,16 @@ function EditableCell({
     ref.current?.focus();
   }, []);
 
+  // Only a change: looking at a cell must not turn a number or nothing into text.
+  const commit = (next: string) => (next === value ? onAbort() : onCommit(next));
+
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if ((e.key !== 'Enter' && e.key !== 'Escape') || isComposing(e)) return;
     e.preventDefault();
     e.stopPropagation();
     isDone.current = true;
     const cell = e.currentTarget.closest('td');
-    if (e.key === 'Enter') onCommit(e.currentTarget.value);
+    if (e.key === 'Enter') commit(e.currentTarget.value);
     else onAbort();
     // The field disappears: keep the place in the grid.
     cell?.focus();
@@ -98,7 +102,7 @@ function EditableCell({
       defaultValue={value}
       aria-label={label}
       onBlur={(e) => {
-        if (!isDone.current) onCommit(e.currentTarget.value);
+        if (!isDone.current) commit(e.currentTarget.value);
       }}
       onKeyDown={handleKeyDown}
       className="oui:w-full oui:rounded oui:border oui:border-[var(--color-accent)] oui:bg-[var(--color-bg-base)] oui:px-1.5 oui:py-0.5 oui:text-sm oui:ring-2 oui:ring-[var(--color-accent)]/25 oui:outline-none"
@@ -110,7 +114,10 @@ function EditableCell({
 const headerLabel = (header: unknown, columnId: string) =>
   typeof header === 'string' ? header : columnId;
 
-type DataGridBaseProps<TData extends object> = Omit<DataGridProps<TData>, 'filters'>;
+type DataGridBaseProps<TData extends object> = Omit<DataGridProps<TData>, 'filters'> & {
+  /** The filters as text. Another text means other filters. */
+  filterKey?: string;
+};
 
 function DataGridBase<TData extends object>({
   data,
@@ -122,6 +129,7 @@ function DataGridBase<TData extends object>({
   pageSize = 50,
   stickyHeader = false,
   className,
+  filterKey,
 }: DataGridBaseProps<TData>) {
   const t = useMessages('common', commonText);
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -136,8 +144,10 @@ function DataGridBase<TData extends object>({
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
+    autoResetPageIndex: false,
     initialState: { pagination: { pageSize } },
   });
+  usePageReset(table, sorting, globalFilter, filterKey);
 
   const isEditable = useCallback(
     (columnId: string) => editableColumns?.includes(columnId) ?? false,
@@ -321,6 +331,7 @@ function DataGridWithFilters<TData extends object>({
         <FilterBar />
         <DataGridBase
           data={visibleData}
+          filterKey={controls.encodedUrl}
           {...(className ? { className } : {})}
           {...(onCellChange
             ? {
