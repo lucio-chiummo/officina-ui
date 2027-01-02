@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-const IDLE_EVENTS = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'] as const;
+const IDLE_EVENTS = ['mousemove', 'keydown', 'click', 'scroll', 'wheel', 'touchstart'] as const;
 
 interface UseIdleTimeoutOptions {
   timeout: number;
@@ -16,8 +16,15 @@ export function useIdleTimeout({ timeout, onIdle, onActive }: UseIdleTimeoutOpti
   onIdleRef.current = onIdle;
   onActiveRef.current = onActive;
 
-  const reset = useCallback(() => {
+  const wait = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      idle.current = true;
+      onIdleRef.current();
+    }, timeout);
+  }, [timeout]);
+
+  const reset = useCallback(() => {
     // onActive marks the idle -> active transition. Firing it on every mousemove
     // (and once on mount, before any idle period) makes it useless for the
     // "welcome back" work call sites use it for.
@@ -25,18 +32,16 @@ export function useIdleTimeout({ timeout, onIdle, onActive }: UseIdleTimeoutOpti
       idle.current = false;
       onActiveRef.current?.();
     }
-    timer.current = setTimeout(() => {
-      idle.current = true;
-      onIdleRef.current();
-    }, timeout);
-  }, [timeout]);
+    wait();
+  }, [wait]);
 
   useEffect(() => {
-    reset();
+    // A new timeout does not mean that somebody is back.
+    if (!idle.current) wait();
     IDLE_EVENTS.forEach((ev) => window.addEventListener(ev, reset, { passive: true }));
     return () => {
       if (timer.current) clearTimeout(timer.current);
       IDLE_EVENTS.forEach((ev) => window.removeEventListener(ev, reset));
     };
-  }, [reset]);
+  }, [reset, wait]);
 }

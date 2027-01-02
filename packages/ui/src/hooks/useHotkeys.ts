@@ -50,6 +50,9 @@ export function useHotkeys(
 
     const listener = (e: Event) => {
       const ke = e as KeyboardEvent;
+      // Autofill sends key events without a key. Enter and Escape during a composition belong to
+      // the input method.
+      if (typeof ke.key !== 'string' || ke.isComposing) return;
       if (ignoreInputs) {
         // The composed path also sees fields inside a shadow root.
         const origin = ke.composedPath()[0];

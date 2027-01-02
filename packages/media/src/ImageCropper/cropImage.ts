@@ -20,6 +20,11 @@ function draw(image: HTMLImageElement, crop: PercentCrop, type: string): Promise
   canvas.height = height;
   const context = canvas.getContext('2d');
   if (!context) return Promise.reject(new Error('This browser cannot draw on a canvas.'));
+  if (type === 'image/jpeg') {
+    // JPEG has no transparency: what is see-through in a logo would become black.
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, width, height);
+  }
   context.drawImage(
     image,
     Math.round((crop.x / 100) * image.naturalWidth),

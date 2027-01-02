@@ -84,13 +84,16 @@ export function AIConversation({
   const announcements = useAnnouncements(messages, t);
   const scrollRef = useRef<HTMLDivElement>(null);
   const followRef = useRef(true);
+  const lastTop = useRef(0);
   const retried = useRef(false);
   const busy = busyProp ?? messages.at(-1)?.status === 'streaming';
 
   // Follow the answer, unless the user scrolled up to read.
   useEffect(() => {
     const list = scrollRef.current;
-    if (list && followRef.current) list.scrollTop = list.scrollHeight;
+    if (!list || !followRef.current) return;
+    list.scrollTop = list.scrollHeight;
+    lastTop.current = list.scrollTop;
   }, [messages]);
 
   // The retry button goes away when the answer starts again. Keep the focus of whoever pressed it.
@@ -174,7 +177,12 @@ export function AIConversation({
         tabIndex={0}
         onScroll={(event) => {
           const list = event.currentTarget;
-          followRef.current = list.scrollHeight - list.scrollTop - list.clientHeight < NEAR_END;
+          const rest = list.scrollHeight - list.scrollTop - list.clientHeight;
+          // A few pixels up count too: the next word of the answer would undo them, and nobody
+          // could scroll away with a touchpad.
+          const isGoingUp = list.scrollTop < lastTop.current && rest > 1;
+          lastTop.current = list.scrollTop;
+          followRef.current = rest < NEAR_END && !isGoingUp;
         }}
         className="oui:min-h-0 oui:flex-1 oui:overflow-y-auto oui:p-4 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:focus-visible:ring-inset"
       >

@@ -4,7 +4,7 @@ import { z } from 'zod';
 import type { Component, LoadedData, Status } from './data.js';
 
 import { checkUsage } from './check.js';
-import { closest, searchComponents } from './search.js';
+import { closest, otherExports, searchComponents } from './search.js';
 
 const READ_ONLY = { readOnlyHint: true, openWorldHint: false, idempotentHint: true } as const;
 
@@ -158,6 +158,14 @@ export function createServer(loaded: LoadedData, serverVersion: string): McpServ
     ({ name }) => {
       const component = findComponent(loaded, name);
       if (component) return text(describeComponent(loaded, component));
+      // search_components lists these too.
+      const other = otherExports(data).find((one) => one.name === name.trim());
+      if (other) {
+        return text(
+          `${other.name} is a ${other.description.slice(0, -1).replace('Function', 'function')}, not a component:\n\n` +
+            `\`\`\`tsx\nimport { ${other.name} } from '${other.import}';\n\`\`\`\n\nIts types are in that module.`,
+        );
+      }
       const typo = closest(name, Object.keys(data.components));
       const matches = searchComponents(data, name, 5).map((r) => r.name);
       return {

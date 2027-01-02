@@ -21,7 +21,8 @@ export function useClickOutside<T extends HTMLElement = HTMLElement>(
       // A tap sends both events, and a handler that toggles must run once.
       if (e.type === 'touchstart') lastTouch.current = e.timeStamp;
       else if (e.timeStamp - lastTouch.current < TOUCH_ECHO_MS) return;
-      if (!ref.current || ref.current.contains(e.target as Node)) return;
+      // The path, not the target: a shadow root hides that, and a press can have removed it.
+      if (!ref.current || e.composedPath().includes(ref.current)) return;
       handlerRef.current(e);
     };
     document.addEventListener('mousedown', listener);

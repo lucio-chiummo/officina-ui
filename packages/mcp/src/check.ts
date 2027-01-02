@@ -298,12 +298,20 @@ const asSnippet = (code: string) =>
   );
 
 /**
+ * Code out of a Markdown fence, on the same lines. With the fence it is a template string, in which
+ * nothing would be checked.
+ */
+const withoutFence = (code: string) =>
+  code.replace(/^(\s*)```[^\n`]*\n([\s\S]*?)(?:\n[ \t]*```\s*)?$/, '$1\n$2');
+
+/**
  * Checks code that uses Officina: modules and names it imports, the props it
  * passes, and the values of props that take a fixed set of strings. It does
  * not type-check: run the project's compiler for that. Snippets, such as two
  * sibling elements without a wrapper, are accepted too.
  */
-export function checkUsage(data: AgentData, code: string): Issue[] {
+export function checkUsage(data: AgentData, source: string): Issue[] {
+  const code = withoutFence(source);
   let { ast, issues } = tryParse(code);
   if (issues.length > 0) {
     const snippet = tryParse(asSnippet(code));

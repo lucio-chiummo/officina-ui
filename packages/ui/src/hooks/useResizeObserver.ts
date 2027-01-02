@@ -1,4 +1,6 @@
-import { type RefObject, useEffect, useRef } from 'react';
+import { type RefObject, useRef } from 'react';
+
+import { useElementEffect } from './useElementEffect';
 
 export function useResizeObserver<T extends HTMLElement = HTMLElement>(
   ref: RefObject<T | null>,
@@ -11,13 +13,11 @@ export function useResizeObserver<T extends HTMLElement = HTMLElement>(
   const callbackRef = useRef(callback);
   callbackRef.current = callback;
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+  useElementEffect(ref, (el) => {
     const observer = new ResizeObserver(([entry]) => {
       if (entry) callbackRef.current(entry);
     });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [ref]);
+  });
 }

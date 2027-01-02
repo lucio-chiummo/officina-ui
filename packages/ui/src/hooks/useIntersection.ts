@@ -1,4 +1,6 @@
-import { type RefObject, useEffect, useRef, useState } from 'react';
+import { type RefObject, useRef, useState } from 'react';
+
+import { useElementEffect } from './useElementEffect';
 
 export function useIntersection<T extends HTMLElement = HTMLElement>(
   ref: RefObject<T | null>,
@@ -14,17 +16,19 @@ export function useIntersection<T extends HTMLElement = HTMLElement>(
   const optionsRef = useRef(options);
   optionsRef.current = options;
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver((entries) => {
-      // A fast scroll reports several changes at once: the last one is how things are now.
-      const latest = entries[entries.length - 1];
-      if (latest) setEntry(latest);
-    }, optionsRef.current);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref, root, rootMargin, thresholdKey]);
+  useElementEffect(
+    ref,
+    (el) => {
+      const observer = new IntersectionObserver((entries) => {
+        // A fast scroll reports several changes at once: the last one is how things are now.
+        const latest = entries[entries.length - 1];
+        if (latest) setEntry(latest);
+      }, optionsRef.current);
+      observer.observe(el);
+      return () => observer.disconnect();
+    },
+    [root, rootMargin, thresholdKey],
+  );
 
   return entry;
 }

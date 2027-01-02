@@ -26,6 +26,8 @@ export function useKeyPress(targetKey: string): boolean {
     window.addEventListener('keyup', up);
     window.addEventListener('blur', release);
     return () => {
+      // The release of this key is not for the next one.
+      setPressed(false);
       window.removeEventListener('keydown', down);
       window.removeEventListener('keyup', up);
       window.removeEventListener('blur', release);
