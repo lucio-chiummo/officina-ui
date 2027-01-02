@@ -222,6 +222,7 @@
       "locale"
     ],
     "CalendarFrame": [
+      "children",
       "locale",
       "slotKeys"
     ],
@@ -464,10 +465,13 @@
       "value"
     ],
     "DateRangePicker": [
+      "disabled",
       "inline",
+      "invalid",
       "locale",
       "maxDate",
       "minDate",
+      "name",
       "onChange",
       "placeholder",
       "presets",
@@ -483,7 +487,9 @@
       "value"
     ],
     "DateTimeRangePicker": [
+      "disabled",
       "endLabel",
+      "invalid",
       "onChange",
       "placeholder",
       "startLabel",
@@ -864,9 +870,13 @@
       "trigger"
     ],
     "MentionInput": [
+      "disabled",
+      "invalid",
+      "name",
       "onChange",
       "options",
       "placeholder",
+      "required",
       "value"
     ],
     "Menu": [
@@ -903,10 +913,13 @@
       "disabled",
       "displayKey",
       "emptyMessage",
+      "invalid",
       "items",
       "label",
+      "name",
       "onChange",
       "placeholder",
+      "required",
       "value"
     ],
     "MultiSelect": [
@@ -1125,6 +1138,7 @@
     ],
     "RadioCardGroup": [
       "columns",
+      "disabled",
       "invalid",
       "name",
       "onChange",
@@ -1134,6 +1148,7 @@
       "value"
     ],
     "RadioGroup": [
+      "disabled",
       "invalid",
       "name",
       "onChange",
@@ -1166,6 +1181,7 @@
       "value"
     ],
     "Rating": [
+      "disabled",
       "invalid",
       "label",
       "max",
@@ -1392,6 +1408,7 @@
     ],
     "SwatchPicker": [
       "allowCustom",
+      "disabled",
       "onChange",
       "size",
       "swatches",
@@ -1476,6 +1493,8 @@
     ],
     "ToggleGroup": [
       "ariaLabel",
+      "disabled",
+      "invalid",
       "onChange",
       "options",
       "type",

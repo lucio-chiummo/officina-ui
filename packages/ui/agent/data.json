@@ -1880,7 +1880,7 @@
   "CheckboxGroup": {
    "name": "CheckboxGroup",
    "import": "@officina/ui/form",
-   "description": "Controlled multi-select of checkboxes backed by an array of selected values.",
+   "description": "The ref goes to the group. Its `focus()` focuses the first checkbox.",
    "status": "stable",
    "page": "components/checkboxgroup",
    "props": [
@@ -1906,6 +1906,27 @@
      "description": "Currently selected option values (controlled)."
     },
     {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the group. Not needed in a `Field`."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -1920,11 +1941,18 @@
      "description": "Disables every checkbox in the group."
     },
     {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Element id, applied to the group."
+    },
+    {
      "name": "invalid",
      "type": "boolean",
      "required": false,
      "defaultValue": null,
-     "description": "Marks the group invalid for validation styling (sets `data-invalid`)."
+     "description": "Marks the checkboxes invalid for validation styling and `aria-invalid`."
     },
     {
      "name": "name",
@@ -1943,7 +1971,8 @@
    ],
    "otherProps": [
     "aria-label",
-    "aria-labelledby"
+    "onBlur",
+    "onFocus"
    ]
   },
   "Chip": {
@@ -3414,7 +3443,7 @@
   "DateRangePicker": {
    "name": "DateRangePicker",
    "import": "@officina/ui/date-picker",
-   "description": "Field for picking a start/end date range, with quick presets and min/max bounds.",
+   "description": "The ref goes to the button, which an `inline` picker does not have.",
    "status": "stable",
    "page": "components/daterangepicker",
    "props": [
@@ -3433,11 +3462,60 @@
      "description": "Selected range ({ from, to })."
     },
     {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Name for screen readers, which also read the chosen range, when no label is visible."
+    },
+    {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": ""
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Element id, applied to the button."
+    },
+    {
      "name": "inline",
      "type": "boolean",
      "required": false,
      "defaultValue": "false",
      "description": "Render the calendar inline instead of in a popover."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Marks the field invalid for validation styling."
     },
     {
      "name": "locale",
@@ -3461,6 +3539,13 @@
      "description": "Earliest selectable date."
     },
     {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Form field name. The form sends two entries, the start and the end, as `2026-01-31`."
+    },
+    {
      "name": "placeholder",
      "type": "string",
      "required": false,
@@ -3476,7 +3561,9 @@
     }
    ],
    "otherProps": [
-    "className"
+    "className",
+    "onBlur",
+    "onFocus"
    ]
   },
   "DateTimePicker": {
@@ -3586,7 +3673,7 @@
   "DateTimeRangePicker": {
    "name": "DateTimeRangePicker",
    "import": "@officina/ui/time-picker",
-   "description": "Picks a start and end date-time range, each with its own day and time of day.",
+   "description": "The ref and the field props go to the button of the dates.",
    "status": "beta",
    "page": "components/datetimerangepicker",
    "props": [
@@ -3605,6 +3692,34 @@
      "description": "Selected start/end date-time range (controlled)."
     },
     {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Name of the dates for screen readers, when no label is visible."
+    },
+    {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -3612,11 +3727,32 @@
      "description": "Extra classes for the picker container."
     },
     {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": ""
+    },
+    {
      "name": "endLabel",
      "type": "string",
      "required": false,
      "defaultValue": null,
      "description": "Label for the end date-time field."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the date button, for a label on the page."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Marks the dates invalid."
     },
     {
      "name": "placeholder",
@@ -3632,6 +3768,10 @@
      "defaultValue": null,
      "description": "Label for the start date-time field."
     }
+   ],
+   "otherProps": [
+    "onBlur",
+    "onFocus"
    ]
   },
   "DescriptionList": {
@@ -3823,7 +3963,7 @@
   "DropDownTree": {
    "name": "DropDownTree",
    "import": "@officina/ui/drop-down-tree",
-   "description": "Select-style trigger opening a tree picker — for hierarchical taxonomies.",
+   "description": "Select-style trigger opening a tree picker — for hierarchical taxonomies. The ref goes to the trigger.",
    "status": "beta",
    "page": "components/dropdowntree",
    "props": [
@@ -3939,6 +4079,10 @@
      "defaultValue": null,
      "description": "Placeholder text when nothing is selected."
     }
+   ],
+   "otherProps": [
+    "onBlur",
+    "onFocus"
    ]
   },
   "Editor": {
@@ -4317,7 +4461,7 @@
   "FileUpload": {
    "name": "FileUpload",
    "import": "@officina/ui/file-upload",
-   "description": "Click-or-drag dropzone that validates and hands selected files to your upload logic.",
+   "description": "The ref goes to the drop zone.",
    "status": "stable",
    "page": "components/fileupload",
    "props": [
@@ -6248,7 +6392,7 @@
   "MentionInput": {
    "name": "MentionInput",
    "import": "@officina/ui/mention-input",
-   "description": "Multi-line text input with @-mention autocomplete for tagging people or entities.",
+   "description": "The ref goes to the text field.",
    "status": "beta",
    "page": "components/mentioninput",
    "props": [
@@ -6285,7 +6429,7 @@
      "type": "boolean",
      "required": false,
      "defaultValue": null,
-     "description": "Marks the field invalid, as `Field` and form libraries set it."
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
      "name": "aria-label",
@@ -6299,7 +6443,14 @@
      "type": "boolean",
      "required": false,
      "defaultValue": null,
-     "description": "Marks the field required for screen readers, as `Field` sets it."
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": ""
     },
     {
      "name": "id",
@@ -6309,12 +6460,37 @@
      "description": "Element id, for a `<label htmlFor>`."
     },
     {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Marks the field invalid for validation styling and `aria-invalid`."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Form field name. The form sends the text, with its mentions."
+    },
+    {
      "name": "placeholder",
      "type": "string",
      "required": false,
      "defaultValue": null,
      "description": "Placeholder text when empty."
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Marks the field as required for native form validation and `aria-required`."
     }
+   ],
+   "otherProps": [
+    "onBlur",
+    "onFocus"
    ]
   },
   "Menu": {
@@ -6792,7 +6968,7 @@
   "MultiColumnCombobox": {
    "name": "MultiColumnCombobox",
    "import": "@officina/ui/combobox",
-   "description": "Combobox whose popup is a small table — search across all columns, render\nstructured rows. For picking entities with several identifying fields\n(e.g. SKU + name + stock, employee + department + role).",
+   "description": "Combobox whose popup is a small table — search across all columns, render\nstructured rows. For picking entities with several identifying fields\n(e.g. SKU + name + stock, employee + department + role).\nThe ref goes to the text field.",
    "status": "beta",
    "page": "components/multicolumncombobox",
    "props": [
@@ -6825,6 +7001,34 @@
      "description": "Id of the selected item, or null."
     },
     {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Accessible name, when no label is visible."
+    },
+    {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+    },
+    {
      "name": "clearable",
      "type": "boolean",
      "required": false,
@@ -6853,6 +7057,20 @@
      "description": "Message shown when no items match the query."
     },
     {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Explicit id for the input."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Marks the field invalid for validation styling and `aria-invalid`."
+    },
+    {
      "name": "label",
      "type": "string",
      "required": false,
@@ -6860,15 +7078,31 @@
      "description": "Visible field label."
     },
     {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Form field name. The form sends the id of the selected item."
+    },
+    {
      "name": "placeholder",
      "type": "string",
      "required": false,
      "defaultValue": null,
      "description": "Placeholder when nothing is selected."
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Marks the field as required for native form validation and `aria-required`."
     }
    ],
    "otherProps": [
-    "className"
+    "className",
+    "onBlur",
+    "onFocus"
    ]
   },
   "MultiSelect": {
@@ -8550,6 +8784,13 @@
      "description": "Lay cards out as a fixed-column grid instead of wrapping rows."
     },
     {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Disables every option."
+    },
+    {
      "name": "id",
      "type": "string",
      "required": false,
@@ -8574,8 +8815,8 @@
      "name": "orientation",
      "type": "\"vertical\" | \"horizontal\"",
      "required": false,
-     "defaultValue": null,
-     "description": "Layout direction of the options."
+     "defaultValue": "horizontal",
+     "description": "Layout direction of the cards."
     },
     {
      "name": "required",
@@ -8594,7 +8835,7 @@
   "RadioGroup": {
    "name": "RadioGroup",
    "import": "@officina/ui/radio-group",
-   "description": "Single-choice radio selector driven by an options array, with plain or card layouts.",
+   "description": "The ref goes to the group. Its `focus()` focuses the option that the Tab key reaches.",
    "status": "stable",
    "page": "components/radiogroup",
    "props": [
@@ -8653,6 +8894,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Disables every option."
     },
     {
      "name": "id",
@@ -8764,7 +9012,7 @@
   "RangeSlider": {
    "name": "RangeSlider",
    "import": "@officina/ui/slider",
-   "description": "Controlled two-thumb slider for selecting a lower and upper bound within a range.",
+   "description": "The ref goes to the slider. Its `focus()` focuses the first thumb.",
    "status": "beta",
    "page": "components/rangeslider",
    "props": [
@@ -8914,6 +9162,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": ""
     },
     {
      "name": "id",
@@ -9771,7 +10026,7 @@
   "Slider": {
    "name": "Slider",
    "import": "@officina/ui/slider",
-   "description": "Controlled single-thumb slider for picking a numeric value within a min/max range.",
+   "description": "The ref goes to the slider. Its `focus()` focuses the first thumb.",
    "status": "stable",
    "page": "components/slider",
    "props": [
@@ -10468,7 +10723,7 @@
   "SwatchPicker": {
    "name": "SwatchPicker",
    "import": "@officina/ui/swatch-picker",
-   "description": "Controlled color/accent preset selector. Domain-neutral — the app wires\n`value`/`onChange` to its own theme state (e.g. brand accent color).",
+   "description": "Controlled color/accent preset selector. Domain-neutral — the app wires\n`value`/`onChange` to its own theme state (e.g. brand accent color).\nThe ref goes to the group. Its `focus()` focuses the swatch that the Tab key reaches.",
    "status": "beta",
    "page": "components/swatchpicker",
    "props": [
@@ -10529,6 +10784,13 @@
      "description": "Extra classes for the picker container."
     },
     {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Disables every swatch."
+    },
+    {
      "name": "id",
      "type": "string",
      "required": false,
@@ -10542,6 +10804,10 @@
      "defaultValue": "md",
      "description": "Swatch size. Defaults to `'md'`."
     }
+   ],
+   "otherProps": [
+    "onBlur",
+    "onFocus"
    ]
   },
   "Switch": {
@@ -10666,7 +10932,7 @@
   "SwitchGroup": {
    "name": "SwitchGroup",
    "import": "@officina/ui/form",
-   "description": "Stacked rows of labeled switches for settings panels, tracked as an array of on values.",
+   "description": "The ref goes to the group. Its `focus()` focuses the first switch.",
    "status": "beta",
    "page": "components/switchgroup",
    "props": [
@@ -10692,6 +10958,13 @@
      "description": "Values of the switches currently on (controlled)."
     },
     {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
      "name": "aria-label",
      "type": "string",
      "required": false,
@@ -10703,7 +10976,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": "Id of an element labelling the group."
+     "description": "Id of an element labelling the group. Not needed in a `Field`."
     },
     {
      "name": "bordered",
@@ -10725,7 +10998,18 @@
      "required": false,
      "defaultValue": null,
      "description": "Disables every switch in the group."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Element id, applied to the group."
     }
+   ],
+   "otherProps": [
+    "onBlur",
+    "onFocus"
    ]
   },
   "Table": {
@@ -11130,7 +11414,7 @@
   "TimePicker": {
    "name": "TimePicker",
    "import": "@officina/ui/time-picker",
-   "description": "Controlled time-of-day input with 12/24-hour formats and optional seconds.",
+   "description": "The ref goes to the button.",
    "status": "stable",
    "page": "components/timepicker",
    "props": [
@@ -11218,6 +11502,10 @@
      "defaultValue": null,
      "description": "Show a seconds field."
     }
+   ],
+   "otherProps": [
+    "onBlur",
+    "onFocus"
    ]
   },
   "ToggleButton": {
@@ -11268,7 +11556,7 @@
   "ToggleGroup": {
    "name": "ToggleGroup",
    "import": "@officina/ui/toggle-group",
-   "description": "A segmented control for single- or multi-select choices from a set of options.",
+   "description": "The ref goes to the group. Its `focus()` focuses the option that the Tab key reaches.",
    "status": "stable",
    "page": "components/togglegroup",
    "props": [
@@ -11308,6 +11596,13 @@
      "description": "Id(s) of element(s) describing the field (helper/error text)."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
      "name": "aria-labelledby",
      "type": "string",
      "required": false,
@@ -11329,12 +11624,30 @@
      "description": "Extra classes for the toggle container."
     },
     {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Disables every option."
+    },
+    {
      "name": "id",
      "type": "string",
      "required": false,
      "defaultValue": null,
      "description": "Element id, applied to the group."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Marks the group invalid for validation styling and `aria-invalid`."
     }
+   ],
+   "otherProps": [
+    "onBlur",
+    "onFocus"
    ]
   },
   "Toolbar": {
@@ -14935,25 +15248,25 @@
    "title": "Introduction",
    "description": "Officina UI is an Apache-2.0 React component library with more than 200 typed, token-driven components.",
    "url": "https://officina-ui-docs.vercel.app/docs",
-   "markdown": "Officina UI is a React component library with **more than 200 components**: forms,\ndata display, overlays, charts, scheduling, and editor surfaces. All are typed and\nstyled entirely through CSS custom properties.\n\n```bash\npnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router\n```\n\n## What you get\n\n- **A core, and packages for the heavy parts.** `@officina/ui` has most components.\n  AI conversations and screens, charts, data grids, editors, media and schedulers have [their own\n  packages](https://officina-ui-docs.vercel.app/docs/installation#packages-for-larger-components), so you only\n  download and audit what you use.\n- **No pro tier.** Every package is open source, under the same licence.\n- **Clear guarantees.** Each component is labelled [stable, beta or\n  experimental](https://officina-ui-docs.vercel.app/docs/support#component-status).\n- **Token-driven theming.** Components read CSS variables rather than hardcoded\n  values, so rebranding is a matter of overriding a handful of tokens. See\n  [Theming](https://officina-ui-docs.vercel.app/docs/theming).\n- **Types that match the docs.** The prop tables on this site are generated from\n  the component source, so they cannot drift from what you install.\n- **Accessible by default.** ARIA roles, keyboard navigation, and focus\n  management ship with the components. CI scans every demo with axe-core, in\n  light and dark. Focus and selected states also show in Windows contrast themes,\n  and popups open without movement for people who ask their system for less motion.\n\n## What it is not\n\nOfficina UI is a component library, not an application framework. It has no\nrouter, no data layer, and no opinion about how you fetch or authenticate. It\nrenders in any React 18.3 or 19 app — Next.js, Vite, Remix, or your own setup.\n\n## Quick taste\n\n```tsx\nimport { Button } from '@officina/ui';\n\nexport function Example() {\n  return <Button variant=\"primary\">Get started</Button>;\n}\n```\n\n## Where to next\n\n- [Installation](https://officina-ui-docs.vercel.app/docs/installation) — add the package and wire up its two\n  stylesheets.\n- [Theming](https://officina-ui-docs.vercel.app/docs/theming) — override tokens to match your brand.\n- [Peer dependencies](https://officina-ui-docs.vercel.app/docs/peer-dependencies) — the libraries to install next\n  to it.\n- [Components](https://officina-ui-docs.vercel.app/docs/components/button) — live demos and API tables for every\n  primitive."
+   "markdown": "Officina UI is a React component library with **more than 200 components**: forms,\ndata display, overlays, charts, scheduling, and editor surfaces. All are typed and\nstyled entirely through CSS custom properties.\n\n```bash\npnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router\n```\n\n## What you get\n\n- **A core, and packages for the heavy parts.** `@officina/ui` has most components.\n  AI conversations and screens, charts, data grids, editors, media and schedulers have [their own\n  packages](https://officina-ui-docs.vercel.app/docs/installation#packages-for-larger-components), so you only\n  download and audit what you use.\n- **No pro tier.** Every package is open source, under the same licence.\n- **Clear guarantees.** Each component is labelled [stable, beta or\n  experimental](https://officina-ui-docs.vercel.app/docs/support#component-status).\n- **Token-driven theming.** Components read CSS variables rather than hardcoded\n  values, so rebranding is a matter of overriding a handful of tokens. See\n  [Theming](https://officina-ui-docs.vercel.app/docs/theming).\n- **Types that match the docs.** The prop tables on this site are generated from\n  the component source, so they cannot drift from what you install.\n- **Accessible by default.** ARIA roles, keyboard navigation, and focus\n  management ship with the components. CI scans every demo with axe-core, in\n  light and dark. Focus and selected states also show in Windows contrast themes,\n  and popups open without movement for people who ask their system for less motion.\n\n## What it is not\n\nOfficina UI is a component library, not an application framework. It has no\nrouter, no data layer, and no opinion about how you fetch or authenticate. It\nrenders in any React 18.3 or 19 app — Next.js, Vite, Remix, or your own setup. See the\n[framework notes](https://officina-ui-docs.vercel.app/docs/installation#framework-notes).\n\n## Quick taste\n\n```tsx\nimport { Button } from '@officina/ui';\n\nexport function Example() {\n  return <Button variant=\"primary\">Get started</Button>;\n}\n```\n\n## Where to next\n\n- [Installation](https://officina-ui-docs.vercel.app/docs/installation) — add the package and wire up its two\n  stylesheets.\n- [Theming](https://officina-ui-docs.vercel.app/docs/theming) — override tokens to match your brand.\n- [Peer dependencies](https://officina-ui-docs.vercel.app/docs/peer-dependencies) — the libraries to install next\n  to it.\n- [Components](https://officina-ui-docs.vercel.app/docs/components/button) — live demos and API tables for every\n  primitive."
   },
   "installation": {
    "title": "Installation",
    "description": "Add @officina/ui to a React app, import its two stylesheets in the right order, and render your first component.",
    "url": "https://officina-ui-docs.vercel.app/docs/installation",
-   "markdown": "## 1. Install\n\n```bash\npnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router\n```\n\n`@officina/ui` ships ESM with bundled TypeScript types. React 18.3 or 19 is a required\npeer dependency, and so are two TanStack libraries. [Peer\ndependencies](https://officina-ui-docs.vercel.app/docs/peer-dependencies) explains why.\n\n### Packages for larger components\n\nComponents with large dependencies have their own packages, so you only download\nand audit what you use:\n\n| Package               | Components                                                     |\n| --------------------- | -------------------------------------------------------------- |\n| `@officina/a2ui`      | `A2UIRenderer`                                                 |\n| `@officina/ai`        | `AIConversation` and its parts                                 |\n| `@officina/charts`    | `LineChart`, `BarChart`, `PieChart` and the other charts       |\n| `@officina/data-grid` | `DataTable`, `DataGrid`, filters, saved views, `ExportToolbar` |\n| `@officina/editor`    | `Editor`, `CodeEditor`                                         |\n| `@officina/media`     | `Player`, `ImageLightbox`, `ImageCropper`                      |\n| `@officina/scheduler` | `Scheduler`, `Calendar`                                        |\n\nInstall them at the same version as `@officina/ui`, and upgrade them together. Package\nmanagers do not refuse a mix: they install `@officina/ui` twice, and components\nlose their styles and translations. `npm ls @officina/ui` must show one version.\n\n```bash\npnpm add @officina/data-grid @tanstack/react-table\n```\n\nTheir styles are already part of `@officina/ui/styles.css`.\n\n### Upgrading from 0.3 or earlier\n\nUntil 0.3 these components were part of `@officina/ui`. Follow the steps in\n[Upgrading to 0.4](https://officina-ui-docs.vercel.app/docs/support#upgrading-to-04).\n\n## 2. Import the stylesheets\n\nComponents carry no hardcoded colors or spacing — they read CSS custom\nproperties. Import both stylesheets once, at your app entry:\n\n```ts\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\n```\n\n`styles.css` is compiled: it holds every rule the components need, and you do\nnot need Tailwind. Load `tokens.css` first and your own overrides last.\n\nThen add the `officina-ui` class to the element that contains your app, usually\n`<body>`:\n\n```html\n<body class=\"officina-ui\"></body>\n```\n\nThe class sets the base font and text color, and resets browser defaults such\nas button borders and heading margins inside that element only. To add Officina\nto an existing page without touching the rest of it, put the class on a smaller\ncontainer. Overlays carry the reset with them.\n\n## 3. Render a component\n\n```tsx\nimport { Button } from '@officina/ui';\n\nexport function Example() {\n  return <Button variant=\"primary\">Get started</Button>;\n}\n```\n\n## Import single components\n\nEvery component also has its own entry point, named after it in kebab-case:\n\n```tsx\nimport { Button } from '@officina/ui/button';\nimport { DatePicker } from '@officina/ui/date-picker';\nimport { useDisclosure } from '@officina/ui/hooks';\n```\n\nPrefer these. The app downloads the same styles either way, but the main\n`@officina/ui` entry loads the whole library in development and makes builds\ndepend on your bundler to remove what you do not use.\n\n## Framework notes\n\n### Next.js (App Router)\n\nThe package is compiled as a single client module — every entry ships a\n`\"use client\"` directive — so you can import it directly from a Server\nComponent without wrapping it yourself.\n\nThe package ships compiled JavaScript, so you do not need `transpilePackages`.\n\nImport the stylesheets in your root layout:\n\n```tsx\n// app/layout.tsx\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\n```\n\n### Vite\n\nNo configuration needed. Import the stylesheets in `main.tsx` before your own\nCSS so your overrides win:\n\n```tsx\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\nimport './index.css';\n```\n\n### Strict content security policies\n\nThe components work without `unsafe-inline`, except `Editor` and `CodeEditor`:\nTiptap and CodeMirror insert `<style>` tags. Pass your policy's nonce to\n[`OfficinaProvider`](https://officina-ui-docs.vercel.app/docs/languages), and they put it on those tags:\n\n```tsx\nimport { OfficinaProvider } from '@officina/ui/officina-provider';\n\n<OfficinaProvider nonce={nonce}>\n  <App />\n</OfficinaProvider>;\n```\n\n### Tailwind CSS\n\nTailwind is optional. If your app uses Tailwind v4, import both. The order does\nnot matter:\n\n```css title=\"app/globals.css\"\n@import 'tailwindcss';\n@import '@officina/ui/tokens.css';\n@import '@officina/ui/styles.css';\n```\n\nOfficina's own classes carry an `oui:` prefix, so they cannot clash with yours.\nThey also sit below your utilities, so any class you pass wins:\n\n```tsx\nimport { Card } from '@officina/ui/card';\n\n<Card className=\"p-10\" />;\n```\n\nThe same goes for Tailwind Typography: inside a `prose` container, its rules for\nparagraphs, lists and headings also reach into components. Wrap those components\nin `not-prose`:\n\n```tsx\nimport { DataTable } from '@officina/data-grid';\n\n<article className=\"prose\">\n  <div className=\"not-prose\">\n    <DataTable columns={columns} data={invoices} />\n  </div>\n</article>;\n```\n\nDo not use the `oui:` classes in your own code. The stylesheet only contains the\nones the components need, and they can change in any release.\n\nTailwind already resets browser defaults, so you can leave out the\n`officina-ui` class.\n\n### Apps with their own global CSS\n\nOfficina's styles sit in CSS cascade layers, and any CSS outside a layer beats\nthem. A global rule such as `button { background: grey }` therefore changes\nOfficina buttons too. Move broad element rules into a layer to avoid this:\n\n```css\n@layer base {\n  button {\n    background: grey;\n  }\n}\n```\n\nFor a stylesheet you do not control, import it into a layer:\n\n```css\n@import 'bootstrap/dist/css/bootstrap.css' layer(base);\n```\n\n## Next steps\n\n- [Theming](https://officina-ui-docs.vercel.app/docs/theming) — override tokens to match your brand.\n- [Components](https://officina-ui-docs.vercel.app/docs/components/button) — live demos and API tables."
+   "markdown": "## 1. Install\n\n```bash\npnpm add @officina/ui react react-dom @tanstack/react-query @tanstack/react-router\n```\n\n`@officina/ui` ships ESM with bundled TypeScript types. React 18.3 or 19 is a required\npeer dependency, and so are two TanStack libraries. [Peer\ndependencies](https://officina-ui-docs.vercel.app/docs/peer-dependencies) explains why.\n\n### Packages for larger components\n\nComponents with large dependencies have their own packages, so you only download\nand audit what you use:\n\n| Package               | Components                                                     |\n| --------------------- | -------------------------------------------------------------- |\n| `@officina/a2ui`      | `A2UIRenderer`                                                 |\n| `@officina/ai`        | `AIConversation` and its parts                                 |\n| `@officina/charts`    | `LineChart`, `BarChart`, `PieChart` and the other charts       |\n| `@officina/data-grid` | `DataTable`, `DataGrid`, filters, saved views, `ExportToolbar` |\n| `@officina/editor`    | `Editor`, `CodeEditor`                                         |\n| `@officina/media`     | `Player`, `ImageLightbox`, `ImageCropper`                      |\n| `@officina/scheduler` | `Scheduler`, `Calendar`                                        |\n\nInstall them at the same version as `@officina/ui`, and upgrade them together. Package\nmanagers do not refuse a mix: they install `@officina/ui` twice, and components\nlose their styles and translations. `npm ls @officina/ui` must show one version.\n\n```bash\npnpm add @officina/data-grid @tanstack/react-table\n```\n\nTheir styles are already part of `@officina/ui/styles.css`.\n\n### Upgrading from 0.3 or earlier\n\nUntil 0.3 these components were part of `@officina/ui`. Follow the steps in\n[Upgrading to 0.4](https://officina-ui-docs.vercel.app/docs/support#upgrading-to-04).\n\n## 2. Import the stylesheets\n\nComponents carry no hardcoded colors or spacing — they read CSS custom\nproperties. Import both stylesheets once, at your app entry:\n\n```ts\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\n```\n\n`styles.css` is compiled: it holds every rule the components need, and you do\nnot need Tailwind. Load `tokens.css` first and your own overrides last.\n\nThen add the `officina-ui` class to the element that contains your app, usually\n`<body>`:\n\n```html\n<body class=\"officina-ui\"></body>\n```\n\nThe class sets the base font and text color, and resets browser defaults such\nas button borders and heading margins inside that element only. To add Officina\nto an existing page without touching the rest of it, put the class on a smaller\ncontainer. Overlays carry the reset with them.\n\n## 3. Render a component\n\n```tsx\nimport { Button } from '@officina/ui';\n\nexport function Example() {\n  return <Button variant=\"primary\">Get started</Button>;\n}\n```\n\n## Import single components\n\nEvery component also has its own entry point, named after it in kebab-case:\n\n```tsx\nimport { Button } from '@officina/ui/button';\nimport { DatePicker } from '@officina/ui/date-picker';\nimport { useDisclosure } from '@officina/ui/hooks';\n```\n\nPrefer these. The app downloads the same styles either way, but the main\n`@officina/ui` entry loads the whole library in development and makes builds\ndepend on your bundler to remove what you do not use.\n\n## Framework notes\n\n### Next.js (App Router)\n\nThe package is compiled as a single client module — every entry ships a\n`\"use client\"` directive — so you can import it directly from a Server\nComponent without wrapping it yourself.\n\nThe package ships compiled JavaScript, so you do not need `transpilePackages`.\n\nImport the stylesheets in your root layout:\n\n```tsx\n// app/layout.tsx\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\n```\n\n### Vite\n\nAn app that runs in the browser only needs no configuration. Import the stylesheets in `main.tsx` before your own\nCSS so your overrides win:\n\n```tsx\nimport '@officina/ui/tokens.css';\nimport '@officina/ui/styles.css';\nimport './index.css';\n```\n\nIf Vite also renders your app on the server, as in Remix, React Router or TanStack\nStart, add the packages to `ssr.noExternal`. Some of their files import CSS, which\nNode cannot load by itself:\n\n```ts title=\"vite.config.ts\"\nimport { defineConfig } from 'vite';\n\nexport default defineConfig({\n  ssr: { noExternal: [/^@officina\\//] },\n});\n```\n\n### Strict content security policies\n\nThe components work without `unsafe-inline`, except `Editor` and `CodeEditor`:\nTiptap and CodeMirror insert `<style>` tags. Pass your policy's nonce to\n[`OfficinaProvider`](https://officina-ui-docs.vercel.app/docs/languages), and they put it on those tags:\n\n```tsx\nimport { OfficinaProvider } from '@officina/ui/officina-provider';\n\n<OfficinaProvider nonce={nonce}>\n  <App />\n</OfficinaProvider>;\n```\n\nIf you render on the server, also allow style attributes with\n`style-src-attr 'unsafe-inline'`. React writes the `style` of a component into the\nHTML, such as the width of a `Progress` bar, and the browser drops it otherwise.\n\n### Tailwind CSS\n\nTailwind is optional. If your app uses Tailwind v4, import both. The order does\nnot matter:\n\n```css title=\"app/globals.css\"\n@import 'tailwindcss';\n@import '@officina/ui/tokens.css';\n@import '@officina/ui/styles.css';\n```\n\nOfficina's own classes carry an `oui:` prefix, so they cannot clash with yours.\nThey also sit below your utilities, so any class you pass wins:\n\n```tsx\nimport { Card } from '@officina/ui/card';\n\n<Card className=\"p-10\" />;\n```\n\nThe same goes for Tailwind Typography: inside a `prose` container, its rules for\nparagraphs, lists and headings also reach into components. Wrap those components\nin `not-prose`:\n\n```tsx\nimport { DataTable } from '@officina/data-grid';\n\n<article className=\"prose\">\n  <div className=\"not-prose\">\n    <DataTable columns={columns} data={invoices} />\n  </div>\n</article>;\n```\n\nDo not use the `oui:` classes in your own code. The stylesheet only contains the\nones the components need, and they can change in any release.\n\nTailwind already resets browser defaults, so you can leave out the\n`officina-ui` class.\n\n### Apps with their own global CSS\n\nOfficina's styles sit in CSS cascade layers, and any CSS outside a layer beats\nthem. A global rule such as `button { background: grey }` therefore changes\nOfficina buttons too. Move broad element rules into a layer to avoid this:\n\n```css\n@layer base {\n  button {\n    background: grey;\n  }\n}\n```\n\nFor a stylesheet you do not control, import it into a layer:\n\n```css\n@import 'bootstrap/dist/css/bootstrap.css' layer(base);\n```\n\n## Next steps\n\n- [Theming](https://officina-ui-docs.vercel.app/docs/theming) — override tokens to match your brand.\n- [Components](https://officina-ui-docs.vercel.app/docs/components/button) — live demos and API tables."
   },
   "languages": {
    "title": "Languages",
    "description": "Translate the text components show by themselves, and set number and date formats, with one OfficinaProvider.",
    "url": "https://officina-ui-docs.vercel.app/docs/languages",
-   "markdown": "Components show some text by themselves: \"Next page\" on `Pagination`, \"No results\"\nin an empty `DataTable`, \"Close modal\" for screen readers. It is in English until\nyou translate it. Wrap your app in `OfficinaProvider` once:\n\n```tsx\nimport { OfficinaProvider } from '@officina/ui/officina-provider';\nimport { de } from 'date-fns/locale/de';\n\nexport function App() {\n  return (\n    <OfficinaProvider\n      locale=\"de-DE\"\n      dateLocale={de}\n      messages={{\n        common: { cancel: 'Abbrechen', close: 'Schließen', noResults: 'Keine Ergebnisse' },\n        pagination: { label: 'Seiten', previous: 'Vorherige Seite', next: 'Nächste Seite' },\n        carousel: { goTo: (slide) => `Zu Folie ${slide}` },\n      }}\n    >\n      <Routes />\n    </OfficinaProvider>\n  );\n}\n```\n\nIt covers every package: `@officina/data-grid`, `@officina/editor` and the others\nread the same provider.\n\n| Prop         | What it sets                                                                                              |\n| ------------ | --------------------------------------------------------------------------------------------------------- |\n| `messages`   | Translations of the built-in text, by group. What you leave out stays in English.                         |\n| `locale`     | Language tag for numbers, currencies and times, such as `de-DE`. Defaults to the user's.                  |\n| `dateLocale` | [date-fns locale](https://date-fns.org/docs/I18n) for date pickers and calendars. Defaults to US English. |\n| `nonce`      | Nonce for the `<style>` tags of `Editor` and `CodeEditor`, for a strict content security policy.          |\n\n## Ready translations\n\nGerman and Arabic come with the library, complete:\n\n```tsx\nimport { ar } from '@officina/ui/messages/ar';\nimport { OfficinaProvider } from '@officina/ui/officina-provider';\nimport { ar as arabicDates } from 'date-fns/locale/ar';\n\n<html lang=\"ar\" dir=\"rtl\">\n  <OfficinaProvider messages={ar} locale=\"ar\" dateLocale={arabicDates}>\n    <App />\n  </OfficinaProvider>\n</html>;\n```\n\nUse `@officina/ui/messages/de` for German. Both are checked in CI: a test renders\nan app in each language and fails if any English text is left. Corrections from\nnative speakers are welcome.\n\n## What to translate\n\n`englishMessages` holds every piece of text, by group, with its English value.\nCopy it as the starting point of a translation:\n\n```ts\nimport { englishMessages } from '@officina/ui/officina-provider';\n```\n\nText with a value in it, such as \"Go to slide 3\", is a function, so you can put\nthe value where your language needs it. A prop on a component still wins over\nthe provider: `<Spinner label=\"Saving\" />` says \"Saving\" in any language.\n\n## Nested providers\n\nA provider inside another changes only what it sets. Use one to give part of a\npage another language, or to change a single label:\n\n```tsx\nimport { DataTable } from '@officina/data-grid';\nimport { OfficinaProvider } from '@officina/ui/officina-provider';\n\n<OfficinaProvider messages={{ dataTable: { empty: 'Noch keine Rechnungen' } }}>\n  <DataTable columns={columns} data={invoices} />\n</OfficinaProvider>;\n```\n\n## Right-to-left languages\n\nSet `dir=\"rtl\"` on `<html>` for Arabic, Hebrew and other right-to-left languages.\nSee [Theming](https://officina-ui-docs.vercel.app/docs/theming#right-to-left-languages)."
+   "markdown": "Components show some text by themselves: \"Next page\" on `Pagination`, \"No results\"\nin an empty `DataTable`, \"Close modal\" for screen readers. It is in English until\nyou translate it. Wrap your app in `OfficinaProvider` once:\n\n```tsx\nimport { OfficinaProvider } from '@officina/ui/officina-provider';\nimport { de } from 'date-fns/locale/de';\n\nexport function App() {\n  return (\n    <OfficinaProvider\n      locale=\"de-DE\"\n      dateLocale={de}\n      messages={{\n        common: { cancel: 'Abbrechen', close: 'Schließen', noResults: 'Keine Ergebnisse' },\n        pagination: { label: 'Seiten', previous: 'Vorherige Seite', next: 'Nächste Seite' },\n        carousel: { goTo: (slide) => `Zu Folie ${slide}` },\n      }}\n    >\n      <Routes />\n    </OfficinaProvider>\n  );\n}\n```\n\nIt covers every package: `@officina/data-grid`, `@officina/editor` and the others\nread the same provider.\n\nThe locales for dates come from `date-fns`. Install it to import them: `pnpm add date-fns`.\n\n| Prop         | What it sets                                                                                              |\n| ------------ | --------------------------------------------------------------------------------------------------------- |\n| `messages`   | Translations of the built-in text, by group. What you leave out stays in English.                         |\n| `locale`     | Language tag for numbers, currencies and times, such as `de-DE`. Defaults to the user's.                  |\n| `dateLocale` | [date-fns locale](https://date-fns.org/docs/I18n) for date pickers and calendars. Defaults to US English. |\n| `nonce`      | Nonce for the `<style>` tags of `Editor` and `CodeEditor`, for a strict content security policy.          |\n\n## Ready translations\n\nGerman and Arabic come with the library, complete:\n\n```tsx\nimport { ar } from '@officina/ui/messages/ar';\nimport { OfficinaProvider } from '@officina/ui/officina-provider';\nimport { ar as arabicDates } from 'date-fns/locale/ar';\n\n<html lang=\"ar\" dir=\"rtl\">\n  <OfficinaProvider messages={ar} locale=\"ar\" dateLocale={arabicDates}>\n    <App />\n  </OfficinaProvider>\n</html>;\n```\n\nUse `@officina/ui/messages/de` for German. Both are checked in CI: a test renders\nan app in each language and fails if any English text is left. Corrections from\nnative speakers are welcome.\n\n## What to translate\n\n`englishMessages` holds every piece of text, by group, with its English value.\nCopy it as the starting point of a translation:\n\n```ts\nimport { englishMessages } from '@officina/ui/officina-provider';\n```\n\nText with a value in it, such as \"Go to slide 3\", is a function, so you can put\nthe value where your language needs it. A prop on a component still wins over\nthe provider: `<Spinner label=\"Saving\" />` says \"Saving\" in any language.\n\n## Nested providers\n\nA provider inside another changes only what it sets. Use one to give part of a\npage another language, or to change a single label:\n\n```tsx\nimport { DataTable } from '@officina/data-grid';\nimport { OfficinaProvider } from '@officina/ui/officina-provider';\n\n<OfficinaProvider messages={{ dataTable: { empty: 'Noch keine Rechnungen' } }}>\n  <DataTable columns={columns} data={invoices} />\n</OfficinaProvider>;\n```\n\n## Right-to-left languages\n\nSet `dir=\"rtl\"` on `<html>` for Arabic, Hebrew and other right-to-left languages.\nSee [Theming](https://officina-ui-docs.vercel.app/docs/theming#right-to-left-languages)."
   },
   "peer-dependencies": {
    "title": "Peer dependencies",
    "description": "React 18.3 or 19 and two TanStack libraries are required next to @officina/ui, and TanStack Table next to @officina/data-grid.",
    "url": "https://officina-ui-docs.vercel.app/docs/peer-dependencies",
-   "markdown": "Install these alongside `@officina/ui`:\n\n| Package                  | Range                  | Used by          |\n| ------------------------ | ---------------------- | ---------------- |\n| `react` / `react-dom`    | `^18.3.0 \\|\\| ^19.0.0` | Everything       |\n| `@tanstack/react-query`  | `^5.62.0`              | `AsyncSelect`    |\n| `@tanstack/react-router` | `^1.95.0`              | `TopProgressBar` |\n\n```bash\npnpm add react react-dom @tanstack/react-query @tanstack/react-router\n```\n\n`@officina/data-grid` also needs `@tanstack/react-table` `^8.21.0`. The other\nOfficina packages only need React.\n\n```bash\npnpm add @officina/data-grid @tanstack/react-table\n```\n\n## Why all of them are required\n\nThe main `@officina/ui` entry imports both TanStack libraries, so bundlers\nneed them even when you only render a `Button`. Versions\nup to 0.2.2 marked them as optional, which made builds fail when they were\nmissing. Your bundler still drops the code you do not use.\n\n## Why they are peers\n\nThese libraries own state that belongs to your app, not to the component\nlibrary. `DataTable` has to use the same copy of `@tanstack/react-table` your\ncode does: a second copy would give you two incompatible instances of the same\ntypes.\n\nEverything else Officina UI needs is a regular dependency and comes with the\ninstall."
+   "markdown": "Install these alongside `@officina/ui`:\n\n| Package                  | Range                  | Used by          |\n| ------------------------ | ---------------------- | ---------------- |\n| `react` / `react-dom`    | `^18.3.0 \\|\\| ^19.0.0` | Everything       |\n| `@tanstack/react-query`  | `^5.62.0`              | `AsyncSelect`    |\n| `@tanstack/react-router` | `^1.95.0`              | `TopProgressBar` |\n\n```bash\npnpm add react react-dom @tanstack/react-query @tanstack/react-router\n```\n\n`@officina/data-grid` also needs `@tanstack/react-table` `^8.21.0`. The other\nOfficina packages only need React.\n\n```bash\npnpm add @officina/data-grid @tanstack/react-table\n```\n\n`AsyncSelect` reads its `QueryClient` from a `QueryClientProvider`, so your app needs\none around it.\n\n## Packages for your own code\n\nImport only what your own `package.json` lists. Some examples on this site use\npackages that come with Officina, but that your app has to install to import them:\n\n| Package           | What for                                              |\n| ----------------- | ----------------------------------------------------- |\n| `react-hook-form` | `useForm`, for [`Form`](https://officina-ui-docs.vercel.app/docs/components/form)        |\n| `date-fns`        | Locales for dates, as in [Languages](https://officina-ui-docs.vercel.app/docs/languages) |\n| `sonner@1`        | `Toaster`, which shows [toasts](#toasts)              |\n| `lucide-react`    | Icons                                                 |\n\n```bash\npnpm add react-hook-form date-fns sonner@1 lucide-react\n```\n\n### Toasts\n\nThe `toast` function, and the message of `CopyButton` when copying fails, only show\nwhen your app renders the `Toaster` of `sonner` once. Use version 1, as Officina does:\n\n```tsx\nimport { toast } from '@officina/ui/toast';\nimport { Button } from '@officina/ui/button';\nimport { Toaster } from 'sonner';\n\nexport function App() {\n  return (\n    <>\n      <Button onClick={() => toast.success('Saved')}>Save</Button>\n      <Toaster />\n    </>\n  );\n}\n```\n\n## Why all of them are required\n\nThe main `@officina/ui` entry imports both TanStack libraries, so bundlers\nneed them even when you only render a `Button`. Versions\nup to 0.2.2 marked them as optional, which made builds fail when they were\nmissing. Your bundler still drops the code you do not use.\n\n## Why they are peers\n\nThese libraries own state that belongs to your app, not to the component\nlibrary. `DataTable` has to use the same copy of `@tanstack/react-table` your\ncode does: a second copy would give you two incompatible instances of the same\ntypes.\n\nEverything else Officina UI needs is a regular dependency and comes with the\ninstall."
   },
   "security": {
    "title": "Security and data",
@@ -14965,13 +15278,13 @@
    "title": "Support",
    "description": "Which versions get fixes, how breaking changes are announced, and which browsers and frameworks Officina UI supports.",
    "url": "https://officina-ui-docs.vercel.app/docs/support",
-   "markdown": "## Versions\n\nOfficina UI follows [semantic versioning](https://semver.org). All `@officina`\npackages share one version: install and upgrade them together.\n\n- **Until 1.0**, minor versions (0.4, 0.5) may contain breaking changes. Each one\n  is listed in the changelog with what to do, and a codemod when one helps. Fixes,\n  security fixes included, go into the latest minor version.\n- **From 1.0**, breaking changes to [stable components](#component-status) only come in major versions. A feature is\n  deprecated, with a warning in development, for at least one minor version\n  before it is removed. Security fixes also go into the previous major version\n  for 12 months after the next one is released.\n\n## Component status\n\nEvery component page shows one of three labels. They are also in the data for\n[AI agents](https://officina-ui-docs.vercel.app/docs/ai-agents), and you can filter the\n[component overview](https://officina-ui-docs.vercel.app/docs/components) by them.\n\n| Label            | What it promises                                                                                                                                                                                              |\n| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Stable**       | The 60 components most business apps need. From 1.0, breaking changes only come in major versions, after a deprecation. Keyboard, visual and screen reader tests, and the conformance report, focus on these. |\n| **Beta**         | Works and is tested, but may change in a minor version, also after 1.0. The changelog lists each change.                                                                                                      |\n| **Experimental** | Decorative, or without an accessible standard to follow yet. May change or be removed in a minor version.                                                                                                     |\n\nThe parts of a component, such as `CardHeader`, have the label of its page.\n`OfficinaProvider` and the `toast` function are stable. Charts stay beta until\neach has an alternative that screen readers can read.\n\n## Browsers\n\nThe compiled styles use cascade layers, `@property` and `color-mix()`, so the\nlibrary needs:\n\n| Browser         | Version |\n| --------------- | ------- |\n| Chrome and Edge | 111+    |\n| Firefox         | 128+    |\n| Safari          | 16.4+   |\n\nOlder browsers show components without part of their styling.\n\n## Frameworks\n\nReact 18.3 and 19. CI installs the packed packages in new Vite 6, 7 and 8 apps,\na React 18 app and a Next.js app, and checks them in a browser in development\nand production.\n\n## Upgrading to 0.4\n\n1. Charts, data grids, editors, media and schedulers moved into their own\n   packages. Rewrite the imports:\n\n   ```bash\n   npx @officina/ui@latest src\n   ```\n\n   Add `--dry` to see which files would change. Run your formatter afterwards.\n\n2. Install the packages it lists, `@officina/ui` included. The new packages have no\n   styles with an older `@officina/ui`.\n3. Change the files under \"Check by hand\" yourself, such as\n   `import * as UI from '@officina/ui'` or `import('@officina/ui')`, and install\n   the packages they need. Your type checker finds what is left.\n4. If you use Tailwind, remove the `@source` line that points at `@officina/ui`.\n\nFrom 0.2, also:\n\n- Install `@tanstack/react-query` and `@tanstack/react-router`, which are\n  [required](https://officina-ui-docs.vercel.app/docs/peer-dependencies) since 0.3.\n- If you do not use Tailwind, add the `officina-ui` class to the element that\n  contains your app. See [Installation](https://officina-ui-docs.vercel.app/docs/installation#2-import-the-stylesheets).\n\nWhat looks or works differently:\n\n- All CSS classes carry the `oui:` prefix. If you used Tailwind to style\n  Officina components through its classes, pass your own `className` instead.\n  Without Tailwind, classes such as `p-4` no longer come with `styles.css`.\n- `onCellChange` of `DataGrid` reports the row's index in `data`, not its position\n  on screen.\n- `DatePicker` shows dates as \"Jan 1, 2026\" (or your `locale`), not \"2026-01-01\".\n- `Popover` and the date, time and filter popups have the role `dialog`, not `menu`.\n  Tests that look for roles may need updating.\n- `NumberInput`'s up and down buttons leave the tab order: the field takes the\n  arrow keys, as a native number field does.\n- Form controls have darker borders, from the new `--color-border-input` token.\n\nSee the [changelog](https://github.com/lucio-chiummo/officina-ui/blob/main/packages/ui/CHANGELOG.md)\nfor every change."
+   "markdown": "## Versions\n\nOfficina UI follows [semantic versioning](https://semver.org). All `@officina`\npackages for your app share one version: install and upgrade them together.\n`@officina/mcp` has its own.\n\n- **Until 1.0**, minor versions (0.4, 0.5) may contain breaking changes. Each one\n  is listed in the changelog with what to do, and a codemod when one helps. Fixes,\n  security fixes included, go into the latest minor version.\n- **From 1.0**, breaking changes to [stable components](#component-status) only come in major versions. A feature is\n  deprecated, with a warning in development, for at least one minor version\n  before it is removed. Security fixes also go into the previous major version\n  for 12 months after the next one is released.\n\n## Component status\n\nEvery component page shows one of three labels. They are also in the data for\n[AI agents](https://officina-ui-docs.vercel.app/docs/ai-agents), and you can filter the\n[component overview](https://officina-ui-docs.vercel.app/docs/components) by them.\n\n| Label            | What it promises                                                                                                                                                                                              |\n| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Stable**       | The 60 components most business apps need. From 1.0, breaking changes only come in major versions, after a deprecation. Keyboard, visual and screen reader tests, and the conformance report, focus on these. |\n| **Beta**         | Works and is tested, but may change in a minor version, also after 1.0. The changelog lists each change.                                                                                                      |\n| **Experimental** | Decorative, or without an accessible standard to follow yet. May change or be removed in a minor version.                                                                                                     |\n\nThe parts of a component, such as `CardHeader`, have the label of its page.\n`OfficinaProvider` and the [`toast` function](https://officina-ui-docs.vercel.app/docs/peer-dependencies#toasts) are stable. Charts stay beta until\neach has an alternative that screen readers can read.\n\n## Browsers\n\nThe compiled styles use cascade layers, `@property` and `color-mix()`, so the\nlibrary needs:\n\n| Browser         | Version |\n| --------------- | ------- |\n| Chrome and Edge | 111+    |\n| Firefox         | 128+    |\n| Safari          | 16.4+   |\n\nOlder browsers show components without part of their styling.\n\n## Frameworks\n\nReact 18.3 and 19. CI installs the packed packages in new Vite 6, 7 and 8 apps,\na React 18 app and a Next.js app, and checks them in a browser in development\nand production.\n\n## Upgrading to 0.4\n\n1. Charts, data grids, editors, media and schedulers moved into their own\n   packages. Rewrite the imports:\n\n   ```bash\n   npx @officina/ui@latest src\n   ```\n\n   Add `--dry` to see which files would change. Run your formatter afterwards.\n\n2. Install the packages it lists, `@officina/ui` included. The new packages have no\n   styles with an older `@officina/ui`.\n3. Change the files under \"Check by hand\" yourself, such as\n   `import * as UI from '@officina/ui'` or `import('@officina/ui')`, and install\n   the packages they need. Your type checker finds what is left.\n4. If you use Tailwind, remove the `@source` line that points at `@officina/ui`.\n\nFrom 0.2, also:\n\n- Install `@tanstack/react-query` and `@tanstack/react-router`, which are\n  [required](https://officina-ui-docs.vercel.app/docs/peer-dependencies) since 0.3.\n- If you do not use Tailwind, add the `officina-ui` class to the element that\n  contains your app. See [Installation](https://officina-ui-docs.vercel.app/docs/installation#2-import-the-stylesheets).\n\nWhat looks or works differently:\n\n- All CSS classes carry the `oui:` prefix. If you used Tailwind to style\n  Officina components through its classes, pass your own `className` instead.\n  Without Tailwind, classes such as `p-4` no longer come with `styles.css`.\n- `onCellChange` of `DataGrid` reports the row's index in `data`, not its position\n  on screen.\n- `DatePicker` shows dates as \"Jan 1, 2026\" (or your `locale`), not \"2026-01-01\".\n- `Popover` and the date, time and filter popups have the role `dialog`, not `menu`.\n  Tests that look for roles may need updating.\n- `NumberInput`'s up and down buttons leave the tab order: the field takes the\n  arrow keys, as a native number field does.\n- Form controls have darker borders, from the new `--color-border-input` token.\n\nSee the [changelog](https://github.com/lucio-chiummo/officina-ui/blob/main/packages/ui/CHANGELOG.md)\nfor every change."
   },
   "theming": {
    "title": "Theming",
    "description": "Officina UI is driven by CSS custom properties — override a few tokens to rebrand the entire system.",
    "url": "https://officina-ui-docs.vercel.app/docs/theming",
-   "markdown": "Every Officina component reads its colors, radii, and motion from CSS custom\nproperties defined in `tokens.css`, so theming is a matter of overriding\nvariables. The exceptions are the default swatches in `ColorPicker` and the\ncolors in `Confetti`.\n\n## Override tokens\n\nSet the variables you want to change on `:root` (or any scope) after importing\nthe defaults:\n\n```css\n:root {\n  --color-accent: #6d28d9;\n  --color-accent-hover: #7c3aed;\n  --radius-lg: 0.75rem;\n}\n```\n\n## Common token groups\n\n| Group  | Examples                                                                 |\n| ------ | ------------------------------------------------------------------------ |\n| Color  | `--color-bg-base`, `--color-fg-base`, `--color-accent`, `--color-danger` |\n| Border | `--color-border`, `--color-border-strong`, `--color-border-input`        |\n| Radius | `--radius-sm`, `--radius-md`, `--radius-lg`                              |\n| Motion | `--motion-fast`, `--ease-standard`                                       |\n\n## Dark mode\n\n`tokens.css` includes a light and a dark set of values. Light is the default.\nTurn on dark with either of these on the `<html>` element:\n\n```html\n<html data-theme=\"dark\"></html>\n<html class=\"dark\"></html>\n```\n\nOfficina does not read the operating system's preference by itself. To follow\nit, set the attribute from your app:\n\n```ts\nconst dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\ndocument.documentElement.dataset.theme = dark ? 'dark' : 'light';\n```\n\n## Right-to-left languages\n\nComponents follow the reading direction. Set `dir=\"rtl\"` on the `<html>` element,\nor on any container, for languages such as Arabic and Hebrew:\n\n```html\n<html dir=\"rtl\" lang=\"ar\"></html>\n```\n\nSpacing, borders, rounded corners, text alignment and positions flip, and\nchevrons and arrows point the other way. In your own styles, use the same\ndirection-aware properties: `margin-inline-start` instead of `margin-left`, or\n`ms-2` instead of `ml-2` in Tailwind.\n\n## More contrast\n\nFor people who need stronger contrast, set `data-contrast=\"more\"` on `<html>`.\nText then meets WCAG AAA (7:1) and borders get darker, in the light and the dark\ntheme. To follow the operating system's setting:\n\n```ts\nconst more = window.matchMedia('(prefers-contrast: more)').matches;\ndocument.documentElement.dataset.contrast = more ? 'more' : 'normal';\n```\n\n## Compact density\n\nFor dense screens, such as back offices, set `data-density=\"compact\"` on `<html>`\nor a container. Buttons, inputs and textareas become one size smaller.\n\n## Design tokens for other tools\n\nThe tokens ship as [Design Tokens Format](https://www.designtokens.org/) 2025.10\nfiles, which Figma variables, Tokens Studio and Style Dictionary can import:\n\n| File                                                 | Contents                                |\n| ---------------------------------------------------- | --------------------------------------- |\n| `@officina/ui/tokens/officina.tokens.json`           | Every token, light theme                |\n| `@officina/ui/tokens/dark.tokens.json`               | What the dark theme changes             |\n| `@officina/ui/tokens/high-contrast.tokens.json`      | What more contrast changes, light theme |\n| `@officina/ui/tokens/high-contrast-dark.tokens.json` | What more contrast changes, dark theme  |\n\nIn TypeScript, `@officina/ui/tokens` gives each token as a CSS variable\nreference, and its value in each theme for places that cannot read CSS\nvariables, such as a canvas:\n\n```ts\nimport { tokens, tokenValues } from '@officina/ui/tokens';\n\nelement.style.color = tokens['color-accent']; // 'var(--color-accent)'\ncontext.fillStyle = tokenValues.dark['color-accent'];\n```"
+   "markdown": "Every Officina component reads its colors, radii, and motion from CSS custom\nproperties defined in `tokens.css`, so theming is a matter of overriding\nvariables. The exceptions are the default swatches in `ColorPicker` and the\ncolors in `Confetti`.\n\n## Override tokens\n\nSet the variables you want to change on `:root` (or any scope) after importing\nthe defaults:\n\n```css\n:root {\n  --color-accent: #6d28d9;\n  --color-accent-hover: #7c3aed;\n  --radius-lg: 0.75rem;\n}\n```\n\nYour value then applies in the dark theme and with more contrast too. Give dark its\nown accent: the text on it is white in light and nearly black in dark. Variants such as `--color-accent-hover` and\n`--color-accent-fg` have their own values and do not follow `--color-accent`:\n\n```css\n[data-theme='dark'] {\n  --color-accent: #a78bfa;\n  --color-accent-hover: #c4b5fd;\n}\n```\n\n## Common token groups\n\n| Group  | Examples                                                                 |\n| ------ | ------------------------------------------------------------------------ |\n| Color  | `--color-bg-base`, `--color-fg-base`, `--color-accent`, `--color-danger` |\n| Border | `--color-border`, `--color-border-strong`, `--color-border-input`        |\n| Radius | `--radius-sm`, `--radius-md`, `--radius-lg`                              |\n| Motion | `--motion-fast`, `--ease-standard`                                       |\n\n## Dark mode\n\n`tokens.css` includes a light and a dark set of values. Light is the default.\nTurn on dark with either of these on the `<html>` element:\n\n```html\n<html data-theme=\"dark\"></html>\n<html class=\"dark\"></html>\n```\n\nOfficina does not read the operating system's preference by itself. To follow\nit, set the attribute from your app:\n\n```ts\nconst dark = window.matchMedia('(prefers-color-scheme: dark)').matches;\ndocument.documentElement.dataset.theme = dark ? 'dark' : 'light';\n```\n\n## Right-to-left languages\n\nComponents follow the reading direction. Set `dir=\"rtl\"` on the `<html>` element,\nor on any container, for languages such as Arabic and Hebrew:\n\n```html\n<html dir=\"rtl\" lang=\"ar\"></html>\n```\n\nSpacing, borders, rounded corners, text alignment and positions flip, and\nchevrons and arrows point the other way. In your own styles, use the same\ndirection-aware properties: `margin-inline-start` instead of `margin-left`, or\n`ms-2` instead of `ml-2` in Tailwind.\n\n## More contrast\n\nFor people who need stronger contrast, set `data-contrast=\"more\"` on `<html>`.\nText then meets WCAG AAA (7:1) and borders get darker, in the light and the dark\ntheme. To follow the operating system's setting:\n\n```ts\nconst more = window.matchMedia('(prefers-contrast: more)').matches;\ndocument.documentElement.dataset.contrast = more ? 'more' : 'normal';\n```\n\n## Compact density\n\nFor dense screens, such as back offices, set `data-density=\"compact\"` on `<html>`\nor a container. Buttons, inputs, selects and textareas become one size smaller.\n\n## Design tokens for other tools\n\nThe tokens ship as [Design Tokens Format](https://www.designtokens.org/) 2025.10\nfiles, which Figma variables, Tokens Studio and Style Dictionary can import:\n\n| File                                                 | Contents                                |\n| ---------------------------------------------------- | --------------------------------------- |\n| `@officina/ui/tokens/officina.tokens.json`           | Every token, light theme                |\n| `@officina/ui/tokens/dark.tokens.json`               | What the dark theme changes             |\n| `@officina/ui/tokens/high-contrast.tokens.json`      | What more contrast changes, light theme |\n| `@officina/ui/tokens/high-contrast-dark.tokens.json` | What more contrast changes, dark theme  |\n\nIn TypeScript, `@officina/ui/tokens` gives each token as a CSS variable\nreference, and its value in each theme for places that cannot read CSS\nvariables, such as a canvas:\n\n```ts\nimport { tokens, tokenValues } from '@officina/ui/tokens';\n\nelement.style.color = tokens['color-accent']; // 'var(--color-accent)'\ncontext.fillStyle = tokenValues.dark['color-accent'];\n```"
   },
   "components/a2uirenderer": {
    "title": "A2UIRenderer",
@@ -14995,7 +15308,7 @@
    "title": "ActionSheet",
    "description": "'Mobile-first bottom sheet presenting a vertical list of actions.'",
    "url": "https://officina-ui-docs.vercel.app/docs/components/actionsheet",
-   "markdown": "`ActionSheet` presents a vertical list of actions in a sheet that slides up from\nthe bottom on mobile and centers at the bottom with a max width on desktop. Pass\n`actions` as a list of entries, each with a `label`, an `onSelect` handler, and\noptional `icon`, `tone` (`'default'` or `'danger'`), and `disabled`. It is a\nportaled modal that dismisses on `Escape`, backdrop click, the cancel button, or\nafter an action runs. Controlled via `open`/`onClose`.\n\n## Example\n\n```tsx\nimport { ActionSheet } from '@officina/ui';\n\n<ActionSheet\n  open={open}\n  onClose={() => setOpen(false)}\n  title=\"Photo options\"\n  actions={[\n    { label: 'Share', onSelect: share },\n    { label: 'Delete', tone: 'danger', onSelect: remove },\n  ]}\n/>;\n```"
+   "markdown": "`ActionSheet` presents a vertical list of actions in a sheet that slides up from\nthe bottom on mobile and centers at the bottom with a max width on desktop. Pass\n`actions` as a list of entries, each with a `label`, an `onSelect` handler, and\noptional `icon`, `tone` (`'default'` or `'danger'`), and `disabled`. It is a\nportaled modal that dismisses on `Escape`, backdrop click, the cancel button, or\nwhen an action is picked. Controlled via `open`/`onClose`.\n\nPicking an action calls `onClose` first and then its `onSelect`, so an action can open\nthe sheet again, with other actions.\n\n## Example\n\n```tsx\nimport { ActionSheet } from '@officina/ui';\n\n<ActionSheet\n  open={open}\n  onClose={() => setOpen(false)}\n  title=\"Photo options\"\n  actions={[\n    { label: 'Share', onSelect: share },\n    { label: 'Delete', tone: 'danger', onSelect: remove },\n  ]}\n/>;\n```"
   },
   "components/activityfeed": {
    "title": "ActivityFeed",
@@ -15013,7 +15326,7 @@
    "title": "AIPrompt",
    "description": "Prompt input for AI features — suggestion chips, Cmd+Enter submit, busy/stop, output slot.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/aiprompt",
-   "markdown": "`AIPrompt` is a ready-made prompt surface for AI features: a multiline input\nthat submits on Cmd/Ctrl+Enter, optional `suggestions` chips, a `busy` state\nthat swaps the send button for a stop affordance (`onStop`), and an `output`\nslot for the rendered response. It is transport-free — wire your own model call\nin `onSubmit`, which receives the prompt text. Add a `hint` for footer notes\nlike the model name.\n\n## Example\n\n```tsx\nimport { AIPrompt } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Assistant() {\n  const [busy, setBusy] = useState(false);\n  const [output, setOutput] = useState<React.ReactNode>(null);\n  return (\n    <AIPrompt\n      busy={busy}\n      onStop={() => setBusy(false)}\n      suggestions={['Summarize this report', 'Draft a follow-up email']}\n      hint=\"gpt-style model\"\n      output={output ?? undefined}\n      onSubmit={async (prompt) => {\n        setBusy(true);\n        setOutput(await runModel(prompt));\n        setBusy(false);\n      }}\n    />\n  );\n}\n```"
+   "markdown": "`AIPrompt` is a ready-made prompt surface for AI features: a multiline input\nthat submits on Cmd/Ctrl+Enter, optional `suggestions` chips, a `busy` state\nthat swaps the send button for a stop affordance (`onStop`), and an `output`\nslot for the rendered response. It is transport-free — wire your own model call\nin `onSubmit`, which receives the prompt text. Add a `hint` for footer notes\nlike the model name.\n\n## Example\n\n```tsx\nimport { AIPrompt } from '@officina/ui';\nimport { useRef, useState } from 'react';\n\nfunction Assistant() {\n  const [busy, setBusy] = useState(false);\n  const [output, setOutput] = useState<React.ReactNode>(null);\n  const request = useRef<AbortController | undefined>(undefined);\n\n  const ask = async (prompt: string) => {\n    const controller = new AbortController();\n    request.current = controller;\n    setBusy(true);\n    try {\n      setOutput(await runModel(prompt, controller.signal));\n    } catch {\n      if (!controller.signal.aborted) setOutput('Something went wrong. Try again.');\n    } finally {\n      setBusy(false);\n    }\n  };\n\n  return (\n    <AIPrompt\n      busy={busy}\n      onStop={() => request.current?.abort()}\n      suggestions={['Summarize this report', 'Draft a follow-up email']}\n      hint=\"gpt-style model\"\n      output={output ?? undefined}\n      onSubmit={ask}\n    />\n  );\n}\n```"
   },
   "components/alert": {
    "title": "Alert",
@@ -15055,7 +15368,7 @@
    "title": "AsyncSelect",
    "description": "Combobox that loads options remotely as you type, powered by a React Query fetcher.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/asyncselect",
-   "markdown": "`AsyncSelect` is a [`Combobox`](https://officina-ui-docs.vercel.app/docs/components/combobox) that fetches its\noptions from a server as the user types. You supply `queryFn` (returns a promise\nof `ComboboxOption`s for the query) and `queryKey` (the React Query cache key for\nthat query); loading and empty states are handled for you. Use `minChars` to\navoid firing requests on short input and `minCharsMessage` to prompt the user.\nIt is controlled via `value`/`onChange` like a regular Combobox.\n\nThe server decides what matches: every option it returns is shown, in its order. If\nthe field starts with a `value`, pass its option as `selectedOption`, so that the\nlabel can be shown before the first search.\n\n## Example\n\n```tsx\nimport { AsyncSelect } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction UserSearch() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <AsyncSelect\n      value={value}\n      onChange={setValue}\n      minChars={2}\n      placeholder=\"Search users…\"\n      queryKey={(query) => ['users', query]}\n      queryFn={async (query) => {\n        const res = await fetch(`/api/users?q=${query}`);\n        const users = await res.json();\n        return users.map((u) => ({ value: u.id, label: u.name }));\n      }}\n    />\n  );\n}\n```"
+   "markdown": "`AsyncSelect` is a [`Combobox`](https://officina-ui-docs.vercel.app/docs/components/combobox) that fetches its\noptions from a server as the user types. You supply `queryFn` (returns a promise\nof `ComboboxOption`s for the query) and `queryKey` (the React Query cache key for\nthat query); loading and empty states are handled for you. Use `minChars` to\navoid firing requests on short input and `minCharsMessage` to prompt the user.\nIt is controlled via `value`/`onChange` like a regular Combobox.\n\nThe server decides what matches: every option it returns is shown, in its order. If\nthe field starts with a `value`, pass its option as `selectedOption`, so that the\nlabel can be shown before the first search.\n\nIt needs a `QueryClientProvider` from `@tanstack/react-query` around it, once in your\napp. A `ref` goes to the text field.\n\n## Example\n\n```tsx\nimport { AsyncSelect } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction UserSearch() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <AsyncSelect\n      value={value}\n      onChange={setValue}\n      minChars={2}\n      aria-label=\"User\"\n      placeholder=\"Search users…\"\n      queryKey={(query) => ['users', query]}\n      queryFn={async (query) => {\n        const res = await fetch(`/api/users?q=${encodeURIComponent(query)}`);\n        const users = await res.json();\n        return users.map((u) => ({ value: u.id, label: u.name }));\n      }}\n    />\n  );\n}\n```"
   },
   "components/avatar": {
    "title": "Avatar",
@@ -15193,7 +15506,7 @@
    "title": "CheckboxGroup",
    "description": "Controlled multi-select of checkboxes backed by an array of selected values.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/checkboxgroup",
-   "markdown": "`CheckboxGroup` renders a set of `options` as checkboxes and tracks which are\nselected as a `string[]`. It is controlled — `value` is the array of selected\nvalues and `onChange` fires with the next array whenever a box toggles. Stack\nthem vertically or horizontally with `orientation`, disable the whole set with\n`disabled`, and flag validation state with `invalid`.\n\n## Example\n\n```tsx\nimport { CheckboxGroup } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState<string[]>(['email']);\n  return (\n    <CheckboxGroup\n      value={value}\n      onChange={setValue}\n      options={[\n        { value: 'email', label: 'Email' },\n        { value: 'sms', label: 'SMS' },\n        { value: 'push', label: 'Push' },\n      ]}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key     | What it does                                         |\n| ------- | ---------------------------------------------------- |\n| `Tab`   | Moves to the next checkbox, and skips disabled ones. |\n| `Space` | Turns it on or off.                                  |"
+   "markdown": "`CheckboxGroup` renders a set of `options` as checkboxes and tracks which are\nselected as a `string[]`. It is controlled — `value` is the array of selected\nvalues and `onChange` fires with the next array whenever a box toggles. Stack\nthem vertically or horizontally with `orientation`, disable the whole set with\n`disabled`, and flag validation state with `invalid`.\n\n## Example\n\n```tsx\nimport { CheckboxGroup } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState<string[]>(['email']);\n  return (\n    <CheckboxGroup\n      aria-label=\"Notifications\"\n      value={value}\n      onChange={setValue}\n      options={[\n        { value: 'email', label: 'Email' },\n        { value: 'sms', label: 'SMS' },\n        { value: 'push', label: 'Push' },\n      ]}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key     | What it does                                         |\n| ------- | ---------------------------------------------------- |\n| `Tab`   | Moves to the next checkbox, and skips disabled ones. |\n| `Space` | Turns it on or off.                                  |"
   },
   "components/chip": {
    "title": "Chip",
@@ -15223,7 +15536,7 @@
    "title": "CodeEditor",
    "description": "Syntax-highlighted code editor (CodeMirror) with language modes, themes, and line numbers.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/codeeditor",
-   "markdown": "`CodeEditor` is a CodeMirror-based editor with syntax highlighting. It is\ncontrolled by `value`/`onChange`. Set `language` (`'javascript'`,\n`'typescript'`, `'python'`, `'css'`, `'html'`, `'json'`, or `'markdown'`) for\nthe right highlighting, and `theme` (`'light'`, `'dark'`, or `'auto'` to follow\nthe app theme). Control the viewport with `height`/`minHeight`, toggle\n`lineNumbers`, and set `readOnly` for display-only snippets.\n\n## Example\n\n```tsx\nimport { CodeEditor } from '@officina/editor';\nimport { useState } from 'react';\n\nfunction SnippetEditor() {\n  const [value, setValue] = useState('const greet = (name) => `Hi, ${name}`;\\n');\n  return (\n    <CodeEditor\n      value={value}\n      onChange={setValue}\n      language=\"typescript\"\n      theme=\"auto\"\n      height=\"180px\"\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key                    | What it does                  |\n| ---------------------- | ----------------------------- |\n| `Tab`, `Shift` + `Tab` | Indent and unindent the line. |\n| `Escape`, then `Tab`   | Leaves the editor.            |\n\nScreen readers announce how to leave. The hint also appears in the corner of the editor after `Tab` is pressed."
+   "markdown": "`CodeEditor` is a CodeMirror-based editor with syntax highlighting. It is\ncontrolled by `value`/`onChange`. Set `language` (`'javascript'`,\n`'typescript'`, `'python'`, `'css'`, `'html'`, `'json'`, or `'markdown'`) for\nthe right highlighting, and `theme` (`'light'`, `'dark'`, or `'auto'` to follow\nthe app theme). Control the viewport with `height`/`minHeight`, toggle\n`lineNumbers`, and set `readOnly` for display-only snippets.\n\nUndo only takes back what the user did: a `value` set by your app cannot be undone.\n\n## Example\n\n```tsx\nimport { CodeEditor } from '@officina/editor';\nimport { useState } from 'react';\n\nfunction SnippetEditor() {\n  const [value, setValue] = useState('const greet = (name) => `Hi, ${name}`;\\n');\n  return (\n    <CodeEditor\n      value={value}\n      onChange={setValue}\n      language=\"typescript\"\n      theme=\"auto\"\n      height=\"180px\"\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key                    | What it does                  |\n| ---------------------- | ----------------------------- |\n| `Tab`, `Shift` + `Tab` | Indent and unindent the line. |\n| `Escape`, then `Tab`   | Leaves the editor.            |\n\nScreen readers announce how to leave. The hint also appears in the corner of the editor after `Tab` is pressed."
   },
   "components/collapsible": {
    "title": "Collapsible",
@@ -15247,7 +15560,7 @@
    "title": "Combobox",
    "description": "Searchable single-select with type-to-filter, keyboard navigation, and custom rendering.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/combobox",
-   "markdown": "`Combobox` is a single-select that filters its `options` as the user types and\nis navigable with the arrow keys, `Enter`, and `Escape`. It is controlled:\n`value` holds the chosen option value (or `null`) and `onChange` reports\nchanges. Each option is a `ComboboxOption` (`value`, `label`, optional\n`description`/`icon`). Filtering is built in, but pass `onInputChange` to drive\nremote search, and use `renderOption` for custom rows, `clearable` for a clear\nbutton, and `loading` to show a fetching state.\n\n## Example\n\n```tsx\nimport { Combobox } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction FruitPicker() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <Combobox\n      value={value}\n      onChange={setValue}\n      clearable\n      placeholder=\"Search fruit…\"\n      options={[\n        { value: 'apple', label: 'Apple' },\n        { value: 'banana', label: 'Banana' },\n        { value: 'cherry', label: 'Cherry' },\n      ]}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key      | What it does                                                       |\n| -------- | ------------------------------------------------------------------ |\n| A letter | Filters the options.                                               |\n| `↑`, `↓` | Open the list, and move between the options that are not disabled. |\n| `Enter`  | Picks the active option and closes the list.                       |\n| `Escape` | Closes the list.                                                   |\n| `Tab`    | Closes the list and moves on.                                      |"
+   "markdown": "`Combobox` is a single-select that filters its `options` as the user types and\nis navigable with the arrow keys, `Enter`, and `Escape`. It is controlled:\n`value` holds the chosen option value (or `null`) and `onChange` reports\nchanges. Each option is a `ComboboxOption` (`value`, `label`, optional\n`description`/`icon`). Filtering is built in, but pass `onInputChange` to drive\nremote search, and use `renderOption` for custom rows, `clearable` for a clear\nbutton, and `loading` to show a fetching state. A `ref` goes to the text field.\n\n## Example\n\n```tsx\nimport { Combobox } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction FruitPicker() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <Combobox\n      value={value}\n      onChange={setValue}\n      clearable\n      aria-label=\"Fruit\"\n      placeholder=\"Search fruit…\"\n      options={[\n        { value: 'apple', label: 'Apple' },\n        { value: 'banana', label: 'Banana' },\n        { value: 'cherry', label: 'Cherry' },\n      ]}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key      | What it does                                                       |\n| -------- | ------------------------------------------------------------------ |\n| A letter | Filters the options.                                               |\n| `↑`, `↓` | Open the list, and move between the options that are not disabled. |\n| `Enter`  | Picks the active option and closes the list.                       |\n| `Escape` | Closes the list.                                                   |\n| `Tab`    | Closes the list and moves on.                                      |"
   },
   "components/commandpalette": {
    "title": "CommandPalette",
@@ -15283,7 +15596,7 @@
    "title": "CopyButton",
    "description": "Copies a string to the clipboard and shows a brief confirmation state.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/copybutton",
-   "markdown": "`CopyButton` writes its `value` to the clipboard on click, then swaps its icon\nand label to a confirmation (`copiedLabel`) for about a second before reverting.\nUse it next to API keys, share links, code snippets, or IDs. If the clipboard\nwrite fails it raises a toast; it forwards `Button` props except `onClick`,\nwhich it owns.\n\n## Example\n\n```tsx\nimport { CopyButton } from '@officina/ui';\n\n<CopyButton value=\"sk_live_8f2c…\" copyLabel=\"Copy key\" copiedLabel=\"Copied!\" />;\n```\n\n## Keyboard\n\n| Key              | What it does                                     |\n| ---------------- | ------------------------------------------------ |\n| `Enter`, `Space` | Copy the text. The button then says that it did. |"
+   "markdown": "`CopyButton` writes its `value` to the clipboard on click, then swaps its icon\nand label to a confirmation (`copiedLabel`) for a second and a half before reverting.\nUse it next to API keys, share links, code snippets, or IDs. If the clipboard\nwrite fails it raises a toast, which shows when your app renders a\n[`Toaster`](https://officina-ui-docs.vercel.app/docs/peer-dependencies#toasts). It forwards `Button` props except `onClick`,\nwhich it owns.\n\n## Example\n\n```tsx\nimport { CopyButton } from '@officina/ui';\n\n<CopyButton value=\"sk_live_8f2c…\" copyLabel=\"Copy key\" copiedLabel=\"Copied!\" />;\n```\n\n## Keyboard\n\n| Key              | What it does                                     |\n| ---------------- | ------------------------------------------------ |\n| `Enter`, `Space` | Copy the text. The button then says that it did. |"
   },
   "components/copyfield": {
    "title": "CopyField",
@@ -15295,25 +15608,25 @@
    "title": "CountdownTimer",
    "description": "Live countdown to a target date, ticking once a second in days, hours, minutes, and seconds.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/countdowntimer",
-   "markdown": "`CountdownTimer` counts down to a `target` `Date`, updating every second and\nshowing the remaining days, hours, minutes, and seconds. It is SSR-safe — it\nrenders a placeholder until mount to avoid hydration mismatches — and shows\n`doneLabel` once time runs out. Use it for sales, launches, or session\nexpirations.\n\n## Example\n\n```tsx\nimport { CountdownTimer } from '@officina/ui';\n\nfunction LaunchCountdown() {\n  return <CountdownTimer target={new Date('2026-12-31T23:59:59')} doneLabel=\"We're live!\" />;\n}\n```"
+   "markdown": "`CountdownTimer` counts down to a `target` `Date`, updating every second and\nshowing the remaining days, hours, minutes, and seconds. It is SSR-safe — it\nrenders a placeholder until mount to avoid hydration mismatches — and shows\n`doneLabel` once time runs out. Use it for sales, launches, or session\nexpirations.\n\n## Example\n\n```tsx\nimport { CountdownTimer } from '@officina/ui';\n\nconst launch = new Date('2030-01-01T09:00:00');\n\nfunction LaunchCountdown() {\n  return <CountdownTimer target={launch} doneLabel=\"We're live!\" />;\n}\n```"
   },
   "components/currencyinput": {
    "title": "CurrencyInput",
    "description": "NumberInput preset for money — shows the currency symbol and keeps the decimals that the currency has.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/currencyinput",
-   "markdown": "`CurrencyInput` is a `NumberInput` preset for monetary amounts. Give it a\n`currency` (ISO 4217 code like `\"USD\"`) and it derives the symbol with\n`Intl.NumberFormat`, displays it as a prefix, and sets the decimals and the step that\nthe currency has: two for US dollars, none for Japanese yen, three for Kuwaiti dinars. The controlled `value` is the amount in major units (or\n`null` when empty); pass `locale` to format the symbol for a specific region.\n\n## Example\n\n```tsx\nimport { CurrencyInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [amount, setAmount] = useState<number | null>(19.99);\n  return <CurrencyInput value={amount} onChange={setAmount} currency=\"USD\" />;\n}\n```\n\n## Keyboard\n\n| Key                    | What it does                           |\n| ---------------------- | -------------------------------------- |\n| `↑`, `↓`               | Change the amount by one step.         |\n| `Page Up`, `Page Down` | Change it by ten steps.                |\n| `Home`, `End`          | Go to `min` or `max`, if they are set. |"
+   "markdown": "`CurrencyInput` is a `NumberInput` preset for monetary amounts. Give it a\n`currency` (ISO 4217 code like `\"USD\"`) and it derives the symbol with\n`Intl.NumberFormat`, displays it as a prefix, and sets the decimals and the step that\nthe currency has: two for US dollars, none for Japanese yen, three for Kuwaiti dinars. The controlled `value` is the amount in major units (or\n`null` when empty); pass `locale` to format the symbol for a specific region.\n\n## Example\n\n```tsx\nimport { CurrencyInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [amount, setAmount] = useState<number | null>(19.99);\n  return <CurrencyInput value={amount} onChange={setAmount} currency=\"USD\" ariaLabel=\"Price\" />;\n}\n```\n\n## Keyboard\n\n| Key                    | What it does                           |\n| ---------------------- | -------------------------------------- |\n| `↑`, `↓`               | Change the amount by one step.         |\n| `Page Up`, `Page Down` | Change it by ten steps.                |\n| `Home`, `End`          | Go to `min` or `max`, if they are set. |"
   },
   "components/datagrid": {
    "title": "DataGrid",
    "description": "Spreadsheet-style data grid with sortable columns, inline cell editing, and sticky headers.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/datagrid",
-   "markdown": "`DataGrid` is the spreadsheet-style cousin of `DataTable`. It is also built on\nTanStack Table and takes `data` plus `columns`, but its focus is in-place\nediting: mark columns in `editableColumns` and users can double-click a cell to\nedit it, or press `Enter` or `F2` on it. `Enter` commits through `onCellChange`,\nwhose row index refers to your `data`, and `Escape` cancels. It adds a sticky header (`stickyHeader`), sortable columns, and\npagination (`pageSize`, 50 rows by default). Choose `DataGrid` when users edit values directly in the\ntable; choose `DataTable` for read-heavy lists with selection and export.\n\n## Example\n\n```tsx\nimport { DataGrid } from '@officina/data-grid';\nimport type { ColumnDef } from '@tanstack/react-table';\n\ntype Row = { sku: string; price: number };\n\nconst columns: ColumnDef<Row>[] = [\n  { accessorKey: 'sku', header: 'SKU' },\n  { accessorKey: 'price', header: 'Price' },\n];\n\nfunction PriceGrid({ rows }: { rows: Row[] }) {\n  return (\n    <DataGrid\n      data={rows}\n      columns={columns}\n      editableColumns={['price']}\n      stickyHeader\n      onCellChange={(rowIndex, columnId, value) => console.log(rowIndex, columnId, value)}\n    />\n  );\n}\n```"
+   "markdown": "`DataGrid` is the spreadsheet-style cousin of `DataTable`. It is also built on\nTanStack Table and takes `data` plus `columns`, but its focus is in-place\nediting: mark columns in `editableColumns` and users can double-click a cell to\nedit it, or press `Enter` or `F2` on it. `Enter` commits through `onCellChange`,\nwhose row index refers to your `data`, and `Escape` cancels. It adds a sticky header (`stickyHeader`), sortable columns, and\npagination (`pageSize`, 50 rows by default). Choose `DataGrid` when users edit values directly in the\ntable; choose `DataTable` for read-heavy lists with selection and export.\n\nPass `getRowId` when rows can be added, removed or reordered while someone edits a\ncell. Without it, the field stays at the same position in `data`.\n\n## Example\n\n```tsx\nimport { DataGrid } from '@officina/data-grid';\nimport type { ColumnDef } from '@tanstack/react-table';\nimport { useState } from 'react';\n\ntype Row = { sku: string; price: number };\n\nconst columns: ColumnDef<Row>[] = [\n  { accessorKey: 'sku', header: 'SKU' },\n  { accessorKey: 'price', header: 'Price' },\n];\n\nfunction PriceGrid({ initialRows }: { initialRows: Row[] }) {\n  const [rows, setRows] = useState(initialRows);\n  return (\n    <DataGrid\n      data={rows}\n      columns={columns}\n      getRowId={(row) => row.sku}\n      editableColumns={['price']}\n      stickyHeader\n      onCellChange={(rowIndex, columnId, value) =>\n        setRows((current) =>\n          current.map((row, index) =>\n            index === rowIndex && columnId === 'price' ? { ...row, price: Number(value) } : row,\n          ),\n        )\n      }\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key           | What it does                                                |\n| ------------- | ----------------------------------------------------------- |\n| `Enter`, `F2` | On a cell that can be edited, start editing.                |\n| `Enter`       | While editing, save. Focus stays on the cell.               |\n| `Escape`      | While editing, keep the old value. Focus stays on the cell. |"
   },
   "components/datatable": {
    "title": "DataTable",
    "description": "Data-driven table built on TanStack Table with sorting, pagination, selection, and empty states.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/datatable",
-   "markdown": "`DataTable` is the high-level, data-driven table. Unlike the raw `Table`\nprimitives (which you assemble row by row), you hand it `data` and TanStack\nTable `columns` and it renders the rows for you — with built-in sorting,\npagination (`pageSize`, 25 rows by default), row selection (`enableRowSelection`), loading\nskeletons (`isLoading`), empty states, and a toolbar/export slot. Reach for it\nwhenever the dataset is dynamic or large; use the `Table` primitives only for\nsmall, fully hand-controlled markup.\n\n## Example\n\n```tsx\nimport { DataTable } from '@officina/data-grid';\nimport type { ColumnDef } from '@tanstack/react-table';\n\ntype User = { id: string; name: string; role: string };\n\nconst columns: ColumnDef<User>[] = [\n  { accessorKey: 'name', header: 'Name' },\n  { accessorKey: 'role', header: 'Role' },\n];\n\nfunction UsersTable({ users }: { users: User[] }) {\n  return (\n    <DataTable\n      data={users}\n      columns={columns}\n      pageSize={10}\n      enableRowSelection\n      onRowSelectionChange={(rows) => console.log(rows)}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key              | What it does                                                       |\n| ---------------- | ------------------------------------------------------------------ |\n| `Tab`            | Moves between the column headers that sort and the other controls. |\n| `Enter`, `Space` | On a header, sort by that column. Focus stays on it.               |\n| `Enter`          | On a row, open it, when `onRowClick` is set.                       |"
+   "markdown": "`DataTable` is the high-level, data-driven table. Unlike the raw `Table`\nprimitives (which you assemble row by row), you hand it `data` and TanStack\nTable `columns` and it renders the rows for you — with built-in sorting,\npagination (`pageSize`, 25 rows by default), row selection (`enableRowSelection`), loading\nskeletons (`isLoading`), empty states, and a toolbar/export slot. Reach for it\nwhenever the dataset is dynamic or large; use the `Table` primitives only for\nsmall, fully hand-controlled markup.\n\nCells with `null` or `undefined` sort together, after the others in ascending order.\n\nWith `filters` in `server` mode, `onServerQueryChange` receives the query once at the\nstart and then only when it is another one, so you can keep it in state.\n\n## Example\n\n```tsx\nimport { DataTable } from '@officina/data-grid';\nimport type { ColumnDef } from '@tanstack/react-table';\n\ntype User = { id: string; name: string; role: string };\n\nconst columns: ColumnDef<User>[] = [\n  { accessorKey: 'name', header: 'Name' },\n  { accessorKey: 'role', header: 'Role' },\n];\n\nfunction UsersTable({ users }: { users: User[] }) {\n  return (\n    <DataTable\n      data={users}\n      columns={columns}\n      pageSize={10}\n      enableRowSelection\n      onRowSelectionChange={(rows) => console.log(rows)}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key              | What it does                                                       |\n| ---------------- | ------------------------------------------------------------------ |\n| `Tab`            | Moves between the column headers that sort and the other controls. |\n| `Enter`, `Space` | On a header, sort by that column. Focus stays on it.               |\n| `Enter`          | On a row, open it, when `onRowClick` is set.                       |"
   },
   "components/datepicker": {
    "title": "DatePicker",
@@ -15325,13 +15638,13 @@
    "title": "DateRangeFilter",
    "description": "Date-range filter whose trigger shows the picked from–to span and opens a range calendar.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/daterangefilter",
-   "markdown": "`DateRangeFilter` filters by a date span. Its trigger shows the selected\n`from`–`to` range (or the `label`/`placeholder` when empty) and opens a\nlazy-loaded range calendar in a popover. It is controlled via `value` (a\n`{ from, to }` `DateRange`) and `onChange`; pass `onClear` to expose a clear\ncontrol, or `inline` to render the calendar without the popover. Use it for\n\"created between\" or \"due between\" filters.\n\n## Example\n\n```tsx\nimport { DateRangeFilter } from '@officina/data-grid';\nimport { useState } from 'react';\nimport type { DateRange } from 'react-day-picker';\n\nfunction CreatedFilter() {\n  const [range, setRange] = useState<DateRange>({ from: undefined, to: undefined });\n  return (\n    <DateRangeFilter\n      label=\"Created\"\n      value={range}\n      onChange={setRange}\n      onClear={() => setRange({ from: undefined, to: undefined })}\n    />\n  );\n}\n```"
+   "markdown": "`DateRangeFilter` filters by a date span. Its trigger shows the selected\n`from`–`to` range (or the `label`/`placeholder` when empty) and opens a\nlazy-loaded range calendar in a popover. It is controlled via `value` (a\n`{ from, to }` `DateRange`) and `onChange`; pass `onClear` to expose a clear\ncontrol, or `inline` to render the calendar without the popover. Use it for\n\"created between\" or \"due between\" filters.\n\n## Example\n\n```tsx\nimport { DateRangeFilter } from '@officina/data-grid';\nimport { useState } from 'react';\nimport type { DateRange } from '@officina/ui';\n\nfunction CreatedFilter() {\n  const [range, setRange] = useState<DateRange>({ from: undefined, to: undefined });\n  return (\n    <DateRangeFilter\n      label=\"Created\"\n      value={range}\n      onChange={setRange}\n      onClear={() => setRange({ from: undefined, to: undefined })}\n    />\n  );\n}\n```"
   },
   "components/daterangepicker": {
    "title": "DateRangePicker",
    "description": "Field for picking a start/end date range, with quick presets and min/max bounds.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/daterangepicker",
-   "markdown": "`DateRangePicker` picks a start and end date as a `DateRange` (`{ from, to }`).\nIt is controlled via `value`/`onChange`. Offer one-click ranges with `presets`\n(each `{ label, range }`), constrain selection with `minDate`/`maxDate`,\nlocalize labels with a date-fns `locale`, and render the calendar `inline`\ninstead of in a popover.\n\n## Example\n\n```tsx\nimport { DateRangePicker, type DateRange } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction ReportRange() {\n  const [range, setRange] = useState<DateRange>({ from: undefined, to: undefined });\n  return (\n    <DateRangePicker\n      value={range}\n      onChange={setRange}\n      placeholder=\"Select a range\"\n      presets={[{ label: 'Last 7 days', range: { from: new Date(), to: new Date() } }]}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key                    | What it does                                           |\n| ---------------------- | ------------------------------------------------------ |\n| `Enter`, `Space`       | On the button, open the calendar. In it, pick the day. |\n| `←`, `→`               | Move by a day.                                         |\n| `↑`, `↓`               | Move by a week.                                        |\n| `Home`, `End`          | Move to the start or end of the week.                  |\n| `Page Up`, `Page Down` | Move by a month. With `Shift`, by a year.              |\n| `Escape`               | Closes the calendar. Focus goes back to the button.    |\n\nIn right-to-left text, `←` and `→` swap."
+   "markdown": "`DateRangePicker` picks a start and end date as a `DateRange` (`{ from, to }`).\nIt is controlled via `value`/`onChange`. Offer one-click ranges with `presets`\n(each `{ label, range }`), constrain selection with `minDate`/`maxDate`,\nlocalize labels with a date-fns `locale`, and render the calendar `inline`\ninstead of in a popover.\n\n## Example\n\n```tsx\nimport { DateRangePicker, type DateRange } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction ReportRange() {\n  const [range, setRange] = useState<DateRange>({ from: undefined, to: undefined });\n  const weekAgo = new Date();\n  weekAgo.setDate(weekAgo.getDate() - 6);\n  return (\n    <DateRangePicker\n      value={range}\n      onChange={setRange}\n      placeholder=\"Select a range\"\n      presets={[{ label: 'Last 7 days', range: { from: weekAgo, to: new Date() } }]}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key                    | What it does                                           |\n| ---------------------- | ------------------------------------------------------ |\n| `Enter`, `Space`       | On the button, open the calendar. In it, pick the day. |\n| `←`, `→`               | Move by a day.                                         |\n| `↑`, `↓`               | Move by a week.                                        |\n| `Home`, `End`          | Move to the start or end of the week.                  |\n| `Page Up`, `Page Down` | Move by a month. With `Shift`, by a year.              |\n| `Escape`               | Closes the calendar. Focus goes back to the button.    |\n\nIn right-to-left text, `←` and `→` swap."
   },
   "components/datetimepicker": {
    "title": "DateTimePicker",
@@ -15385,7 +15698,7 @@
    "title": "Editor",
    "description": "Rich-text editor (TipTap) with bold, italic, lists, and headings, controlled as HTML.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/editor",
-   "markdown": "`Editor` is a rich-text editor built on TipTap, with a toolbar for bold,\nitalic, lists, and headings. It is controlled by an HTML string: pass `value`\nand `onChange` receives the updated HTML on every edit. Use it for comments,\ndescriptions, or any content that needs light formatting; add a `placeholder`\nfor the empty state.\n\n## Example\n\n```tsx\nimport { Editor } from '@officina/editor';\nimport { useState } from 'react';\n\nfunction DescriptionEditor() {\n  const [value, setValue] = useState('<p>Write something…</p>');\n  return <Editor value={value} onChange={setValue} placeholder=\"Write a description…\" />;\n}\n```\n\n## Keyboard\n\n| Key                     | What it does                                        |\n| ----------------------- | --------------------------------------------------- |\n| `Tab`                   | Goes through the toolbar buttons and into the text. |\n| `Enter`, `Space`        | On a toolbar button, turn its format on or off.     |\n| `Ctrl` / `⌘` + `B`, `I` | Bold and italic.                                    |\n\nToolbar buttons tell screen readers whether their format is on at the cursor."
+   "markdown": "`Editor` is a rich-text editor built on TipTap, with a toolbar for bold,\nitalic, lists, and headings. It is controlled by an HTML string: pass `value`\nand `onChange` receives the updated HTML on every edit. Use it for comments,\ndescriptions, or any content that needs light formatting; add a `placeholder`\nfor the empty state.\n\nUndo only takes back what the user did: a `value` set by your app cannot be undone.\n\n## Example\n\n```tsx\nimport { Editor } from '@officina/editor';\nimport { useState } from 'react';\n\nfunction DescriptionEditor() {\n  const [value, setValue] = useState('<p>Write something…</p>');\n  return <Editor value={value} onChange={setValue} placeholder=\"Write a description…\" />;\n}\n```\n\n## Keyboard\n\n| Key                     | What it does                                        |\n| ----------------------- | --------------------------------------------------- |\n| `Tab`                   | Goes through the toolbar buttons and into the text. |\n| `Enter`, `Space`        | On a toolbar button, turn its format on or off.     |\n| `Ctrl` / `⌘` + `B`, `I` | Bold and italic.                                    |\n\nToolbar buttons tell screen readers whether their format is on at the cursor."
   },
   "components/emptystate": {
    "title": "EmptyState",
@@ -15415,7 +15728,7 @@
    "title": "Field",
    "description": "Labeled control wrapper that pulls validation errors from React Hook Form context by name.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/field",
-   "markdown": "`Field` wraps a single form control with its label, optional hint, and error\nmessage, and handles the accessibility wiring (`id`, `aria-invalid`,\n`aria-describedby`) for you. Inside a `Form`, pass `name` and it reads the\nmatching validation error straight from React Hook Form context; you can also\npass an `error` string manually to override it. The child can be a regular\nelement (it gets cloned with the resolved ARIA props) or a render function that\nreceives those props.\n\n## Example\n\n```tsx\nimport { Field, Input } from '@officina/ui';\n\n<Field name=\"email\" label=\"Email\" hint=\"We never share it.\" required>\n  <Input type=\"email\" />\n</Field>;\n```"
+   "markdown": "`Field` wraps a single form control with its label, optional hint, and error\nmessage, and handles the accessibility wiring (`id`, `aria-invalid`,\n`aria-describedby`) for you. Inside a `Form`, pass `name` and it reads the\nmatching validation error straight from React Hook Form context; you can also\npass an `error` string manually to override it. `name` only finds the error: connect the\ncontrol to the form with `form.register`. The child can be a regular\nelement (it gets cloned with the resolved ARIA props) or a render function that\nreceives those props.\n\n## Example\n\n```tsx\nimport { Field, Input } from '@officina/ui';\n\n<Field name=\"email\" label=\"Email\" hint=\"We never share it.\" required>\n  <Input type=\"email\" />\n</Field>;\n```"
   },
   "components/fieldset": {
    "title": "Fieldset",
@@ -15439,7 +15752,7 @@
    "title": "FilterBar",
    "description": "Add-filter control plus active filter chips, wired to the shared FiltersProvider state.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/filterbar",
-   "markdown": "`FilterBar` is the turnkey filtering UI: an \"Add filter\" control that lets users\npick a field and build a condition, the row of active `FilterChips`, and an\nadvanced group editor that appears when nested groups are in play. It reads\neverything from the surrounding `FiltersProvider`, so it takes no data props of\nits own — only optional labels and an optional `savedViews` slot. Render it\ninside `FiltersProvider`.\n\nDate conditions hold calendar days, such as `2026-03-02`. In client mode they follow the\ntime zone of the person: a range includes all of its last day, and \"today\" is the calendar\nday. In server mode the days are sent as they are, and your server decides the time zone.\n\n## Example\n\n```tsx\nimport { FiltersProvider, FilterBar, SavedViews, useFilters } from '@officina/data-grid';\n\nfunction Toolbar() {\n  const filters = useFilters({\n    mode: 'client',\n    fields: [{ id: 'status', label: 'Status', type: 'enum' }],\n  });\n  return (\n    <FiltersProvider value={filters}>\n      <FilterBar addLabel=\"Add filter\" savedViews={<SavedViews urlKey=\"status\" />} />\n    </FiltersProvider>\n  );\n}\n```"
+   "markdown": "`FilterBar` is the turnkey filtering UI: an \"Add filter\" control that lets users\npick a field and build a condition, the row of active `FilterChips`, and an\nadvanced group editor that appears when nested groups are in play. It reads\neverything from the surrounding `FiltersProvider`, so it takes no data props of\nits own — only optional labels and an optional `savedViews` slot. Render it\ninside `FiltersProvider`.\n\nDate conditions hold calendar days, such as `2026-03-02`. In client mode they follow the\ntime zone of the person: a range includes all of its last day, and \"today\" is the calendar\nday. In server mode the days are sent as they are, and your server decides the time zone.\n\n## Example\n\n```tsx\nimport { FiltersProvider, FilterBar, SavedViews, useFilters } from '@officina/data-grid';\n\nfunction Toolbar() {\n  const filters = useFilters({\n    mode: 'client',\n    fields: [\n      {\n        id: 'status',\n        label: 'Status',\n        type: 'enum',\n        options: [\n          { value: 'active', label: 'Active' },\n          { value: 'archived', label: 'Archived' },\n        ],\n      },\n    ],\n  });\n  return (\n    <FiltersProvider value={filters}>\n      <FilterBar addLabel=\"Add filter\" savedViews={<SavedViews urlKey=\"status\" />} />\n    </FiltersProvider>\n  );\n}\n```"
   },
   "components/filterbuilder": {
    "title": "FilterBuilder",
@@ -15451,13 +15764,13 @@
    "title": "FilterChips",
    "description": "Renders active filters as removable chips with an optional clear-all button.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/filterchips",
-   "markdown": "`FilterChips` displays the currently applied filters as a row of removable\nchips, each calling its own `onRemove` when dismissed, plus an optional\n\"Clear all\" button when you pass `onClearAll`. It renders nothing when there are\nno active chips. Feed it the `chips` array from a `useFilters` store (this is\nwhat `FilterBar` shows above the add-filter control).\n\n## Example\n\n```tsx\nimport { FilterChips, useFilters } from '@officina/data-grid';\n\nfunction ActiveFilters() {\n  const filters = useFilters({ mode: 'client', fields });\n  return <FilterChips chips={filters.chips} onClearAll={filters.clear} />;\n}\n```\n\n## Keyboard\n\n| Key              | What it does                                                    |\n| ---------------- | --------------------------------------------------------------- |\n| `Tab`            | Goes through the remove buttons and “Clear all”.                |\n| `Enter`, `Space` | Remove the filter. Focus moves to the nearest one that is left. |"
+   "markdown": "`FilterChips` displays the currently applied filters as a row of removable\nchips, each calling its own `onRemove` when dismissed, plus an optional\n\"Clear all\" button when you pass `onClearAll`. It renders nothing when there are\nno active chips. Feed it the `chips` array from a `useFilters` store (this is\nwhat `FilterBar` shows above the add-filter control).\n\n## Example\n\n```tsx\nimport { FilterChips, useFiltersContext } from '@officina/data-grid';\n\n// Inside the FiltersProvider that the filter controls use.\nfunction ActiveFilters() {\n  const filters = useFiltersContext();\n  return <FilterChips chips={filters.chips} onClearAll={filters.clear} />;\n}\n```\n\n## Keyboard\n\n| Key              | What it does                                                    |\n| ---------------- | --------------------------------------------------------------- |\n| `Tab`            | Goes through the remove buttons and “Clear all”.                |\n| `Enter`, `Space` | Remove the filter. Focus moves to the nearest one that is left. |"
   },
   "components/filtergroupeditor": {
    "title": "FilterGroupEditor",
    "description": "Advanced query builder for nested AND/OR groups of filter conditions, read from FiltersProvider.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/filtergroupeditor",
-   "markdown": "`FilterGroupEditor` is the advanced query builder for complex filters. It lets\nusers nest conditions into AND/OR groups (up to `maxDepth`), combining multiple\n`FilterBuilder` rows into a tree. It reads and updates the shared state from\n`FiltersProvider`, so it takes only the optional `fields` list and a depth\nlimit. The panel is lazy-loaded; `FilterBar` reveals it automatically once a\ngroup exists.\n\nOn the server, use the `rsql` or `graphql-where` dialect of `useFilters` for\nnested groups. The `rest` dialect is a flat list of parameters: it sends every\ncondition, but of the groups only whether the outer one is AND or OR.\n\n## Example\n\n```tsx\nimport { FiltersProvider, FilterGroupEditor, useFilters } from '@officina/data-grid';\n\n<FiltersProvider value={filters}>\n  <FilterGroupEditor\n    fields={[\n      { id: 'status', label: 'Status', type: 'enum' },\n      { id: 'amount', label: 'Amount', type: 'number' },\n    ]}\n    maxDepth={2}\n  />\n</FiltersProvider>;\n```"
+   "markdown": "`FilterGroupEditor` is the advanced query builder for complex filters. It lets\nusers nest conditions into AND/OR groups (up to `maxDepth`), combining multiple\n`FilterBuilder` rows into a tree. It reads and updates the shared state from\n`FiltersProvider`, so it takes only the optional `fields` list and a depth\nlimit. The panel is lazy-loaded; `FilterBar` reveals it automatically once a\ngroup exists.\n\nOn the server, use the `rsql` or `graphql-where` dialect of `useFilters` for\nnested groups. The `rest` dialect is a flat list of parameters: it sends every\ncondition, but of the groups only whether the outer one is AND or OR.\n\n## Example\n\n```tsx\nimport { FiltersProvider, FilterGroupEditor, useFilters } from '@officina/data-grid';\n\n<FiltersProvider value={filters}>\n  <FilterGroupEditor\n    fields={[\n      {\n        id: 'status',\n        label: 'Status',\n        type: 'enum',\n        options: [\n          { value: 'active', label: 'Active' },\n          { value: 'archived', label: 'Archived' },\n        ],\n      },\n      { id: 'amount', label: 'Amount', type: 'number' },\n    ]}\n    maxDepth={2}\n  />\n</FiltersProvider>;\n```"
   },
   "components/filterpopover": {
    "title": "FilterPopover",
@@ -15469,7 +15782,7 @@
    "title": "FiltersProvider",
    "description": "Context provider that shares one useFilters store with FilterBar, FilterGroupEditor, and SavedViews.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/filtersprovider",
-   "markdown": "`FiltersProvider` is the context that ties the filter components together. You\nbuild a filter store with the `useFilters` hook (passing your `fields` and\n`mode`) and hand its return value to the provider's `value` prop; everything\nrendered inside — `FilterBar`, `FilterGroupEditor`, `SavedViews` — then reads and\nmutates that same shared state without prop drilling. Wrap your filtering UI in\nit once near the top of the feature.\n\n## Example\n\n```tsx\nimport { FiltersProvider, FilterBar, useFilters } from '@officina/data-grid';\n\nfunction PeopleFilters() {\n  const filters = useFilters({\n    mode: 'client',\n    fields: [{ id: 'role', label: 'Role', type: 'enum' }],\n  });\n  return (\n    <FiltersProvider value={filters}>\n      <FilterBar />\n    </FiltersProvider>\n  );\n}\n```"
+   "markdown": "`FiltersProvider` is the context that ties the filter components together. You\nbuild a filter store with the `useFilters` hook (passing your `fields` and\n`mode`) and hand its return value to the provider's `value` prop; everything\nrendered inside — `FilterBar`, `FilterGroupEditor`, `SavedViews` — then reads and\nmutates that same shared state without prop drilling. Wrap your filtering UI in\nit once near the top of the feature.\n\n## Example\n\n```tsx\nimport { FiltersProvider, FilterBar, useFilters } from '@officina/data-grid';\n\nfunction PeopleFilters() {\n  const filters = useFilters({\n    mode: 'client',\n    fields: [\n      {\n        id: 'role',\n        label: 'Role',\n        type: 'enum',\n        options: [\n          { value: 'admin', label: 'Admin' },\n          { value: 'member', label: 'Member' },\n        ],\n      },\n    ],\n  });\n  return (\n    <FiltersProvider value={filters}>\n      <FilterBar />\n    </FiltersProvider>\n  );\n}\n```"
   },
   "components/floatingactionbutton": {
    "title": "FloatingActionButton",
@@ -15481,7 +15794,7 @@
    "title": "Form",
    "description": "React Hook Form wrapper that provides form context and runs validation on submit.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/form",
-   "markdown": "`Form` is the canonical wrapper for every form in the library. You create a\nReact Hook Form instance with `useForm`, pass it as the `form` prop, and `Form`\nspreads it through `FormProvider` so nested `Field` and control components can\nread state and errors from context. It renders a `<form noValidate>` and wires\n`onSubmit` through `form.handleSubmit`, so your handler only runs once\nvalidation passes.\n\n## Example\n\n```tsx\nimport { Form, Field, Input } from '@officina/ui';\nimport { useForm } from 'react-hook-form';\n\nfunction ProfileForm() {\n  const form = useForm({ defaultValues: { workspace: '' } });\n  return (\n    <Form form={form} onSubmit={(values) => console.log(values)}>\n      <Field name=\"workspace\" label=\"Workspace\">\n        <Input />\n      </Field>\n    </Form>\n  );\n}\n```\n\n## Keyboard\n\n| Key     | What it does                                                                                       |\n| ------- | -------------------------------------------------------------------------------------------------- |\n| `Enter` | In a field, submits the form. If something is wrong, focus moves to the first field with an error. |\n\n### Form\n\nThe React Hook Form wrapper.\n\n### FormControl\n\nContext provider that wires a label, helper text, and error to one control via\nARIA. `Field` builds on it; use `FormControl` directly when you need a custom\narrangement.\n\n### FormLabel\n\nLabel for a `FormControl` that auto-links to its control and shows a required\nindicator.\n\n### FormHelperText\n\nHelper/description text for a `FormControl`, linked via `aria-describedby`, with\ntone options.\n\n### FormError\n\nError message for a `FormControl` that renders only while the control is marked\ninvalid.\n\n### FormGrid\n\nResponsive grid that arranges form fields into 1–4 columns that collapse on\nsmall screens.\n\n### FormActions\n\nFooter row for form buttons with alignment control and an optional sticky bottom\nbar."
+   "markdown": "`Form` is the canonical wrapper for every form in the library. You create a\nReact Hook Form instance with `useForm`, pass it as the `form` prop, and `Form`\nspreads it through `FormProvider` so nested `Field` and control components can\nread state and errors from context. It renders a `<form noValidate>` and wires\n`onSubmit` through `form.handleSubmit`, so your handler only runs once\nvalidation passes.\n\n`useForm` comes from `react-hook-form`: [install it](https://officina-ui-docs.vercel.app/docs/peer-dependencies#packages-for-your-own-code)\nin your app. `Field` shows the error of its `name`, but does not connect the control.\nPass `{...form.register('name')}` to the control, or its value is not submitted.\n\n## Example\n\n```tsx\nimport { Button, Form, Field, Input } from '@officina/ui';\nimport { useForm } from 'react-hook-form';\n\nfunction ProfileForm() {\n  const form = useForm({ defaultValues: { workspace: '' } });\n  return (\n    <Form form={form} onSubmit={(values) => console.log(values)}>\n      <Field name=\"workspace\" label=\"Workspace\">\n        <Input {...form.register('workspace')} />\n      </Field>\n      <Button type=\"submit\">Save</Button>\n    </Form>\n  );\n}\n```\n\n## Keyboard\n\n| Key     | What it does                                                                                       |\n| ------- | -------------------------------------------------------------------------------------------------- |\n| `Enter` | In a field, submits the form. If something is wrong, focus moves to the first field with an error. |\n\n### Form\n\nThe React Hook Form wrapper.\n\n### FormControl\n\nContext provider that wires a label, helper text, and error to one control via\nARIA. `Field` builds on it; use `FormControl` directly when you need a custom\narrangement.\n\n### FormLabel\n\nLabel for a `FormControl` that auto-links to its control and shows a required\nindicator.\n\n### FormHelperText\n\nHelper/description text for a `FormControl`, linked via `aria-describedby`, with\ntone options.\n\n### FormError\n\nError message for a `FormControl` that renders only while the control is marked\ninvalid.\n\n### FormGrid\n\nResponsive grid that arranges form fields into 1–4 columns that collapse on\nsmall screens.\n\n### FormActions\n\nFooter row for form buttons with alignment control and an optional sticky bottom\nbar."
   },
   "components/funnelchart": {
    "title": "FunnelChart",
@@ -15583,13 +15896,13 @@
    "title": "Input",
    "description": "Styled single-line text input that forwards a ref and accepts all native input props.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/input",
-   "markdown": "`Input` is the base text field the rest of the library is built on. It is a thin\nwrapper over the native `<input>` — it forwards its ref and spreads every\nstandard attribute (`type`, `value`, `placeholder`, `disabled`, etc.) — adding\nfocus, disabled, and invalid styling. Set `aria-invalid` (which `Field` and\n`FormControl` do for you) to switch it to the error state.\n\n## Example\n\n```tsx\nimport { Input } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState('');\n  return (\n    <Input\n      type=\"email\"\n      placeholder=\"you@example.com\"\n      value={value}\n      onChange={(e) => setValue(e.target.value)}\n    />\n  );\n}\n```"
+   "markdown": "`Input` is the base text field the rest of the library is built on. It is a thin\nwrapper over the native `<input>` — it forwards its ref and spreads every\nstandard attribute (`type`, `value`, `placeholder`, `disabled`, etc.) — adding\nfocus, disabled, and invalid styling. Set `aria-invalid` (which `Field` and\n`FormControl` do for you) to switch it to the error state.\n\n## Example\n\n```tsx\nimport { Input } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState('');\n  return (\n    <Input\n      type=\"email\"\n      aria-label=\"Email\"\n      placeholder=\"you@example.com\"\n      value={value}\n      onChange={(e) => setValue(e.target.value)}\n    />\n  );\n}\n```"
   },
   "components/inputgroup": {
    "title": "InputGroup",
    "description": "Wraps an input with leading/trailing addons like icons, units, or fixed prefixes.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/inputgroup",
-   "markdown": "`InputGroup` attaches a `prefix` and/or `suffix` addon to a control, joining them\ninto a single bordered shape that shows a focus ring when the inner input is\nfocused. Use it for fixed prefixes like `https://`, currency or unit labels, or\ninline icon buttons. Place an `Input` (or any input) as the child; the group\nstrips the child's own border so it blends in.\n\n## Example\n\n```tsx\nimport { InputGroup, Input } from '@officina/ui';\n\n<InputGroup prefix=\"https://\" suffix=\".com\">\n  <Input placeholder=\"your-site\" />\n</InputGroup>;\n```"
+   "markdown": "`InputGroup` attaches a `prefix` and/or `suffix` addon to a control, joining them\ninto a single bordered shape that shows a focus ring when the inner input is\nfocused. Use it for fixed prefixes like `https://`, currency or unit labels, or\ninline icon buttons. Place an `Input` (or any input) as the child; the group\nstrips the child's own border so it blends in.\n\n## Example\n\n```tsx\nimport { InputGroup, Input } from '@officina/ui';\n\n<InputGroup prefix=\"https://\" suffix=\".com\">\n  <Input aria-label=\"Website\" placeholder=\"your-site\" />\n</InputGroup>;\n```"
   },
   "components/jsonviewer": {
    "title": "JSONViewer",
@@ -15673,7 +15986,7 @@
    "title": "MentionInput",
    "description": "Multi-line text input with @-mention autocomplete for tagging people or entities.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/mentioninput",
-   "markdown": "`MentionInput` is a textarea that detects when the user types `@` and opens an\ninline autocomplete of candidates. Picking one inserts a structured mention\ntoken (`@[Label](id)`) into the text, so you keep both a human-readable label and\na stable id you can resolve later. Reach for it in comment boxes, chat\ncomposers, task descriptions, or anywhere users need to reference teammates or\nrecords inline. Navigate the suggestion list with the arrow keys, commit with\n`Enter`, and dismiss with `Escape`.\n\nThe value is a plain string you own, so `MentionInput` is fully controlled —\npass `value` and `onChange` and store the text in your own state.\n\n## Example\n\n```tsx\nimport { MentionInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction CommentBox() {\n  const [value, setValue] = useState('');\n  return (\n    <MentionInput\n      value={value}\n      onChange={setValue}\n      placeholder=\"Write a comment… use @ to mention someone\"\n      options={[\n        { id: '1', label: 'Lucio' },\n        { id: '2', label: 'Officina Bot' },\n      ]}\n    />\n  );\n}\n```\n\nEach committed mention is encoded in the text as `@[label](id)`. Parse that\npattern on submit to extract the referenced ids before sending to your backend."
+   "markdown": "`MentionInput` is a textarea that detects when the user types `@` and opens an\ninline autocomplete of candidates. Picking one inserts a structured mention\ntoken (`@[Label](id)`) into the text, so you keep both a human-readable label and\na stable id you can resolve later. Reach for it in comment boxes, chat\ncomposers, task descriptions, or anywhere users need to reference teammates or\nrecords inline. Navigate the suggestion list with the arrow keys, commit with\n`Enter`, and dismiss with `Escape`.\n\nThe value is a plain string you own, so `MentionInput` is fully controlled —\npass `value` and `onChange` and store the text in your own state.\n\n## Example\n\n```tsx\nimport { MentionInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction CommentBox() {\n  const [value, setValue] = useState('');\n  return (\n    <MentionInput\n      aria-label=\"Comment\"\n      value={value}\n      onChange={setValue}\n      placeholder=\"Write a comment… use @ to mention someone\"\n      options={[\n        { id: '1', label: 'Lucio' },\n        { id: '2', label: 'Officina Bot' },\n      ]}\n    />\n  );\n}\n```\n\nEach committed mention is encoded in the text as `@[label](id)`. Parse that\npattern on submit to extract the referenced ids before sending to your backend."
   },
   "components/menu": {
    "title": "Menu",
@@ -15709,7 +16022,7 @@
    "title": "MultiColumnCombobox",
    "description": "Combobox whose popup is a small table — search across columns and pick structured rows.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/multicolumncombobox",
-   "markdown": "`MultiColumnCombobox` renders its dropdown as a small table, so each option is a\nstructured row with several columns. Use it for picking entities identified by\nmore than one field — SKU + name + stock, or employee + department + role. You\ndefine `columns` (each with a `key` and `header`) and pass `items` (objects with\nan `id` plus a string per column key); typing searches across every column. It\nis controlled by the selected row `id`, and `displayKey` chooses which column\nshows in the input once selected.\n\n## Example\n\n```tsx\nimport { MultiColumnCombobox } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction ProductPicker() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <MultiColumnCombobox\n      value={value}\n      onChange={setValue}\n      displayKey=\"name\"\n      placeholder=\"Search products…\"\n      columns={[\n        { key: 'sku', header: 'SKU' },\n        { key: 'name', header: 'Name' },\n        { key: 'stock', header: 'Stock' },\n      ]}\n      items={[\n        { id: '1', sku: 'AB-100', name: 'Widget', stock: '42' },\n        { id: '2', sku: 'AB-200', name: 'Gadget', stock: '7' },\n      ]}\n    />\n  );\n}\n```"
+   "markdown": "`MultiColumnCombobox` renders its dropdown as a small table, so each option is a\nstructured row with several columns. Use it for picking entities identified by\nmore than one field — SKU + name + stock, or employee + department + role. You\ndefine `columns` (each with a `key` and `header`) and pass `items` (objects with\nan `id` plus a string per column key); typing searches across every column. It\nis controlled by the selected row `id`, and `displayKey` chooses which column\nshows in the input once selected.\n\n## Example\n\n```tsx\nimport { MultiColumnCombobox } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction ProductPicker() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <MultiColumnCombobox\n      label=\"Product\"\n      value={value}\n      onChange={setValue}\n      displayKey=\"name\"\n      placeholder=\"Search products…\"\n      columns={[\n        { key: 'sku', header: 'SKU' },\n        { key: 'name', header: 'Name' },\n        { key: 'stock', header: 'Stock' },\n      ]}\n      items={[\n        { id: '1', sku: 'AB-100', name: 'Widget', stock: '42' },\n        { id: '2', sku: 'AB-200', name: 'Gadget', stock: '7' },\n      ]}\n    />\n  );\n}\n```"
   },
   "components/multiselect": {
    "title": "MultiSelect",
@@ -15751,7 +16064,7 @@
    "title": "NumberInput",
    "description": "Numeric field with stepper buttons, min/max clamping, precision, and keyboard increments.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/numberinput",
-   "markdown": "`NumberInput` is a controlled numeric field whose `value` is a `number` or `null`\nwhen empty. `onChange` only gets values between `min` and `max`: a number outside of\nthem can be typed, and is corrected when the user leaves the field or presses Enter.\nIt rounds to `precision` decimals, and shows\noptional +/- stepper buttons. Arrow keys step by `step`, `PageUp`/`PageDown` step\nby ten, and `Home`/`End` jump to the bounds. Add a `prefix` or `suffix` to show a\nunit inside the field.\n\n## Example\n\n```tsx\nimport { NumberInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState<number | null>(1);\n  return <NumberInput value={value} onChange={setValue} min={0} max={10} step={1} suffix=\"qty\" />;\n}\n```\n\n## Keyboard\n\n| Key                    | What it does                           |\n| ---------------------- | -------------------------------------- |\n| `↑`, `↓`               | Change the number by one step.         |\n| `Page Up`, `Page Down` | Change it by ten steps.                |\n| `Home`, `End`          | Go to `min` or `max`, if they are set. |"
+   "markdown": "`NumberInput` is a controlled numeric field whose `value` is a `number` or `null`\nwhen empty. `onChange` only gets values between `min` and `max`: a number outside of\nthem can be typed, and is corrected when the user leaves the field or presses Enter.\nIt rounds to `precision` decimals, and shows\noptional +/- stepper buttons. Arrow keys step by `step`, `PageUp`/`PageDown` step\nby ten, and `Home`/`End` jump to the bounds. Add a `prefix` or `suffix` to show a\nunit inside the field.\n\n## Example\n\n```tsx\nimport { NumberInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState<number | null>(1);\n  return (\n    <NumberInput\n      value={value}\n      onChange={setValue}\n      min={0}\n      max={10}\n      step={1}\n      suffix=\"qty\"\n      ariaLabel=\"Quantity\"\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key                    | What it does                           |\n| ---------------------- | -------------------------------------- |\n| `↑`, `↓`               | Change the number by one step.         |\n| `Page Up`, `Page Down` | Change it by ten steps.                |\n| `Home`, `End`          | Go to `min` or `max`, if they are set. |"
   },
   "components/onboardingtour": {
    "title": "OnboardingTour",
@@ -15799,13 +16112,13 @@
    "title": "PasswordInput",
    "description": "Password field with a show/hide toggle and an optional live strength meter.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/passwordinput",
-   "markdown": "`PasswordInput` is an `Input` with a built-in reveal toggle that switches the\nfield between `password` and `text`. Set `showStrength` to render a live strength\nmeter below it that scores length, case, digits, and symbols. It forwards its ref\nand accepts all native input props (minus `type`), so wire `value`/`onChange` as\nusual; customize the toggle's accessible labels with `revealLabel` and\n`hideLabel`.\n\n## Example\n\n```tsx\nimport { PasswordInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState('');\n  return <PasswordInput showStrength value={value} onChange={(e) => setValue(e.target.value)} />;\n}\n```\n\n## Keyboard\n\n| Key              | What it does                                                |\n| ---------------- | ----------------------------------------------------------- |\n| `Tab`            | Moves from the field to the button that shows the password. |\n| `Enter`, `Space` | On the button, show or hide the password.                   |"
+   "markdown": "`PasswordInput` is an `Input` with a built-in reveal toggle that switches the\nfield between `password` and `text`. Set `showStrength` to render a live strength\nmeter below it that scores length, case, digits, and symbols. It forwards its ref\nand accepts all native input props (minus `type`), so wire `value`/`onChange` as\nusual; customize the toggle's accessible labels with `revealLabel` and\n`hideLabel`.\n\n## Example\n\n```tsx\nimport { PasswordInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState('');\n  return (\n    <PasswordInput\n      aria-label=\"New password\"\n      showStrength\n      value={value}\n      onChange={(e) => setValue(e.target.value)}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key              | What it does                                                |\n| ---------------- | ----------------------------------------------------------- |\n| `Tab`            | Moves from the field to the button that shows the password. |\n| `Enter`, `Space` | On the button, show or hide the password.                   |"
   },
   "components/phoneinput": {
    "title": "PhoneInput",
    "description": "International phone field with a country selector that formats numbers as you type.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/phoneinput",
-   "markdown": "`PhoneInput` is a styled wrapper over `react-international-phone` that pairs a\ncountry selector with a number field and formats the value for the chosen\ncountry as you type. It is controlled — pass `value` and `onChange`, where\n`onChange` receives the number in E.164 format, such as `+12025550123`. Set `defaultCountry` (an ISO\n2-letter code) to pick the starting country.\n\n## Example\n\n```tsx\nimport { PhoneInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [phone, setPhone] = useState('');\n  return <PhoneInput value={phone} onChange={setPhone} defaultCountry=\"us\" />;\n}\n```\n\n## Keyboard\n\n| Key               | What it does                                     |\n| ----------------- | ------------------------------------------------ |\n| `Enter`, `Space`  | On the country, open the list.                   |\n| `↑`, `↓`, letters | Move in the list.                                |\n| `Escape`          | Closes the list. Focus goes back to the country. |"
+   "markdown": "`PhoneInput` is a styled wrapper over `react-international-phone` that pairs a\ncountry selector with a number field and formats the value for the chosen\ncountry as you type. It is controlled — pass `value` and `onChange`, where\n`onChange` receives the number in E.164 format, such as `+12025550123`. Set `defaultCountry` (an ISO\n2-letter code) to pick the starting country.\n\n## Example\n\n```tsx\nimport { PhoneInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [phone, setPhone] = useState('');\n  return (\n    <PhoneInput value={phone} onChange={setPhone} defaultCountry=\"us\" aria-label=\"Phone number\" />\n  );\n}\n```\n\n## Keyboard\n\n| Key               | What it does                                     |\n| ----------------- | ------------------------------------------------ |\n| `Enter`, `Space`  | On the country, open the list.                   |\n| `↑`, `↓`, letters | Move in the list.                                |\n| `Escape`          | Closes the list. Focus goes back to the country. |"
   },
   "components/piechart": {
    "title": "PieChart",
@@ -15877,13 +16190,13 @@
    "title": "RadioCardGroup",
    "description": "Single-choice card selector for plans, roles, or layouts, with a fixed-column grid.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/radiocardgroup",
-   "markdown": "`RadioCardGroup` is a thin preset over [`RadioGroup`](https://officina-ui-docs.vercel.app/docs/components/radiogroup)\nlocked to the `card` variant, rendering each option as a selectable tile. Reach\nfor it when the choices benefit from more room — plans, roles, layouts, or\npreferences with a label, description, and optional icon. Pass `columns`\n(`1`–`4`) to lay the cards out as a responsive fixed grid instead of wrapping\nrows.\n\n## Example\n\n```tsx\nimport { RadioCardGroup } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction RolePicker() {\n  const [role, setRole] = useState('editor');\n  return (\n    <RadioCardGroup\n      value={role}\n      onChange={setRole}\n      columns={2}\n      options={[\n        { value: 'viewer', label: 'Viewer', description: 'Read-only access' },\n        { value: 'editor', label: 'Editor', description: 'Can edit content' },\n      ]}\n    />\n  );\n}\n```"
+   "markdown": "`RadioCardGroup` is a thin preset over [`RadioGroup`](https://officina-ui-docs.vercel.app/docs/components/radiogroup)\nlocked to the `card` variant, rendering each option as a selectable tile. Reach\nfor it when the choices benefit from more room — plans, roles, layouts, or\npreferences with a label, description, and optional icon. Pass `columns`\n(`1`–`4`) to lay the cards out as a responsive fixed grid instead of wrapping\nrows.\n\n## Example\n\n```tsx\nimport { RadioCardGroup } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction RolePicker() {\n  const [role, setRole] = useState('editor');\n  return (\n    <RadioCardGroup\n      aria-label=\"Role\"\n      value={role}\n      onChange={setRole}\n      columns={2}\n      options={[\n        { value: 'viewer', label: 'Viewer', description: 'Read-only access' },\n        { value: 'editor', label: 'Editor', description: 'Can edit content' },\n      ]}\n    />\n  );\n}\n```"
   },
   "components/radiogroup": {
    "title": "RadioGroup",
    "description": "Single-choice radio selector driven by an options array, with plain or card layouts.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/radiogroup",
-   "markdown": "`RadioGroup` is a controlled single-choice input built from an `options` array,\nwhere each option carries a `value`, `label`, and optional `description` and\n`icon`. Use it whenever the user must pick exactly one value from a small,\nvisible set. Lay options out with `orientation` (`'vertical'` or `'horizontal'`)\nand switch between `'plain'` radios and selectable `'card'` tiles via `variant`.\n\n## Example\n\n```tsx\nimport { RadioGroup } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction PlanPicker() {\n  const [plan, setPlan] = useState('free');\n  return (\n    <RadioGroup\n      value={plan}\n      onChange={setPlan}\n      orientation=\"horizontal\"\n      options={[\n        { value: 'free', label: 'Free', description: 'For getting started' },\n        { value: 'pro', label: 'Pro', description: 'For growing teams' },\n      ]}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key                | What it does                      |\n| ------------------ | --------------------------------- |\n| `Tab`              | Moves to the picked option.       |\n| `←`, `→`, `↑`, `↓` | Pick the previous or next option. |\n\nIn right-to-left text, `←` and `→` swap."
+   "markdown": "`RadioGroup` is a controlled single-choice input built from an `options` array,\nwhere each option carries a `value`, `label`, and optional `description` and\n`icon`. Use it whenever the user must pick exactly one value from a small,\nvisible set. Lay options out with `orientation` (`'vertical'` or `'horizontal'`)\nand switch between `'plain'` radios and selectable `'card'` tiles via `variant`.\n\n## Example\n\n```tsx\nimport { RadioGroup } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction PlanPicker() {\n  const [plan, setPlan] = useState('free');\n  return (\n    <RadioGroup\n      aria-label=\"Plan\"\n      value={plan}\n      onChange={setPlan}\n      orientation=\"horizontal\"\n      options={[\n        { value: 'free', label: 'Free', description: 'For getting started' },\n        { value: 'pro', label: 'Pro', description: 'For growing teams' },\n      ]}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key                | What it does                      |\n| ------------------ | --------------------------------- |\n| `Tab`              | Moves to the picked option.       |\n| `←`, `→`, `↑`, `↓` | Pick the previous or next option. |\n\nIn right-to-left text, `←` and `→` swap."
   },
   "components/rangefilter": {
    "title": "RangeFilter",
@@ -15931,7 +16244,7 @@
    "title": "SavedViews",
    "description": "Save, switch, share, and persist named filter presets (\"views\") for a filtered table.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/savedviews",
-   "markdown": "`SavedViews` lets users capture the current filter state as a named view, switch\nbetween saved presets, and share them by URL. In its primary mode it reads the\nlive filter state from `FiltersProvider` and serializes it under `urlKey`,\npersisting views to `localStorage` by default (override with a `storage`\nadapter). Render it inside a filter bar so people can return to a configuration\nin one click.\n\n## Example\n\n```tsx\nimport { FiltersProvider, SavedViews } from '@officina/data-grid';\n\n<FiltersProvider value={filters}>\n  <SavedViews urlKey=\"status\" onShare={(url) => navigator.clipboard.writeText(url)} />\n</FiltersProvider>;\n```"
+   "markdown": "`SavedViews` lets users capture the current filter state as a named view, switch\nbetween saved presets, and share them by URL. In its primary mode it reads the\nlive filter state from `FiltersProvider` and serializes it under `urlKey`,\npersisting views to `localStorage` by default (override with a `storage`\nadapter). Render it inside a filter bar so people can return to a configuration\nin one click. Sharing copies the link, and also passes it to `onShare`.\n\n## Example\n\n```tsx\nimport { FiltersProvider, SavedViews } from '@officina/data-grid';\n\n<FiltersProvider value={filters}>\n  <SavedViews urlKey=\"status\" />\n</FiltersProvider>;\n```"
   },
   "components/scatterchart": {
    "title": "ScatterChart",
@@ -15943,7 +16256,7 @@
    "title": "Scheduler",
    "description": "'Full event scheduler: day/week/month/agenda views, drag to move, drag edges'",
    "url": "https://officina-ui-docs.vercel.app/docs/components/scheduler",
-   "markdown": "`Scheduler` is a full calendar with day, week, month, and agenda views. Users can\ndrag events to move them and drag their edges to resize, while clicking an empty\nslot fires `onSlotSelect` for quick creation. State is controlled: pass `events`\nand an `onEventsChange` handler that persists edits. Set `defaultView`, restrict\nthe available `views`, supply `resources` for lane-based scheduling, or set\n`readOnly` to disable editing.\n\n## Example\n\n```tsx\nimport { Scheduler, type SchedulerEvent } from '@officina/scheduler';\nimport { useState } from 'react';\n\nfunction Calendar() {\n  const [events, setEvents] = useState<SchedulerEvent[]>([\n    { id: 'evt-1', title: 'Design review', start: new Date(), end: new Date() },\n  ]);\n  return (\n    <Scheduler\n      events={events}\n      onEventsChange={setEvents}\n      defaultView=\"week\"\n      onEventClick={(event) => openForm(event)}\n      onSlotSelect={({ start, end }) =>\n        setEvents((prev) => [...prev, { id: `evt-${Date.now()}`, title: 'New event', start, end }])\n      }\n    />\n  );\n}\n```\n\n## Other languages\n\nPass a [date-fns locale](https://date-fns.org/docs/I18n) for dates, weekdays and\nthe first day of the week, and `messages` for the toolbar and view labels:\n\n```tsx\nimport { Scheduler } from '@officina/scheduler';\nimport { de } from 'date-fns/locale/de';\n\n<Scheduler\n  events={events}\n  onEventsChange={setEvents}\n  locale={de}\n  messages={{ today: 'Heute', week: 'Woche', month: 'Monat' }}\n/>;\n```\n\n## Keyboard\n\n| Key              | What it does                                                                                                               |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------- |\n| `Tab`            | Goes through the toolbar, to one empty slot, and through the events.                                                       |\n| Arrow keys       | On an empty slot, go to the next time or day. `Home` and `End` go to the first and last time of the day.                   |\n| `Enter`, `Space` | On an empty slot, call `onSlotSelect`. On an event, call `onEventClick`. On “+2 more”, open the hidden events of that day. |\n| `Escape`         | Closes the hidden events and goes back to “+2 more”. So does `Tab` after the last one.                                     |\n\nDragging events, and dragging over several slots, work with a mouse or touch only.\nFor everybody else, open a form with the event's title, start and end from\n`onEventClick` and `onSlotSelect`, as the demo above does. Without it, people who\ncannot drag can read the events but not move them."
+   "markdown": "`Scheduler` is a full calendar with day, week, month, and agenda views. Users can\ndrag events to move them and drag their edges to resize, while clicking an empty\nslot fires `onSlotSelect` for quick creation. State is controlled: pass `events`\nand an `onEventsChange` handler that persists edits. Set `defaultView`, restrict\nthe available `views`, supply `resources` for lane-based scheduling, or set\n`readOnly` to disable editing.\n\n## Example\n\n```tsx\nimport { Scheduler, type SchedulerEvent } from '@officina/scheduler';\nimport { useState } from 'react';\n\nconst todayAt = (hour: number) => new Date(new Date().setHours(hour, 0, 0, 0));\n\nfunction Calendar() {\n  const [events, setEvents] = useState<SchedulerEvent[]>([\n    { id: 'evt-1', title: 'Design review', start: todayAt(10), end: todayAt(11) },\n  ]);\n  return (\n    <Scheduler\n      events={events}\n      onEventsChange={setEvents}\n      defaultView=\"week\"\n      onEventClick={(event) => openForm(event)}\n      onSlotSelect={({ start, end }) =>\n        setEvents((prev) => [...prev, { id: `evt-${Date.now()}`, title: 'New event', start, end }])\n      }\n    />\n  );\n}\n```\n\n## Other languages\n\nPass a [date-fns locale](https://date-fns.org/docs/I18n) for dates, weekdays and\nthe first day of the week, and `messages` for the toolbar and view labels:\n\n```tsx\nimport { Scheduler } from '@officina/scheduler';\nimport { de } from 'date-fns/locale/de';\n\n<Scheduler\n  events={events}\n  onEventsChange={setEvents}\n  locale={de}\n  messages={{ today: 'Heute', week: 'Woche', month: 'Monat' }}\n/>;\n```\n\n## Keyboard\n\n| Key              | What it does                                                                                                               |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------- |\n| `Tab`            | Goes through the toolbar, to one empty slot, and through the events.                                                       |\n| Arrow keys       | On an empty slot, go to the next time or day. `Home` and `End` go to the first and last time of the day.                   |\n| `Enter`, `Space` | On an empty slot, call `onSlotSelect`. On an event, call `onEventClick`. On “+2 more”, open the hidden events of that day. |\n| `Escape`         | Closes the hidden events and goes back to “+2 more”. So does `Tab` after the last one.                                     |\n\nDragging events, and dragging over several slots, work with a mouse or touch only.\nFor everybody else, open a form with the event's title, start and end from\n`onEventClick` and `onSlotSelect`, as the demo above does. Without it, people who\ncannot drag can read the events but not move them."
   },
   "components/scrollbar": {
    "title": "Scrollbar",
@@ -15967,13 +16280,13 @@
    "title": "SearchInput",
    "description": "Search field with a leading icon, clear button, and a debounced change callback.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/searchinput",
-   "markdown": "`SearchInput` is a controlled text field with a leading search icon and a clear\n(×) button that appears once there is a value. Beyond the immediate `onChange`,\nit offers `onDebouncedChange` that fires after `debounceMs` (default 200ms) of\ninactivity — wire your actual query there to avoid firing a request on every\nkeystroke. Disable the clear button with `showClear={false}`.\n\n## Example\n\n```tsx\nimport { SearchInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [query, setQuery] = useState('');\n  return (\n    <SearchInput\n      value={query}\n      onChange={setQuery}\n      onDebouncedChange={(q) => runSearch(q)}\n      placeholder=\"Search…\"\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key              | What it does                                                  |\n| ---------------- | ------------------------------------------------------------- |\n| `Tab`            | Moves from the field to the clear button, when there is text. |\n| `Enter`, `Space` | On the button, clear the field. Focus goes back to it.        |"
+   "markdown": "`SearchInput` is a controlled text field with a leading search icon and a clear\n(×) button that appears once there is a value. Beyond the immediate `onChange`,\nit offers `onDebouncedChange` that fires after `debounceMs` (default 200ms) of\ninactivity — wire your actual query there to avoid firing a request on every\nkeystroke. Disable the clear button with `showClear={false}`.\n\n## Example\n\n```tsx\nimport { SearchInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [query, setQuery] = useState('');\n  return (\n    <SearchInput\n      aria-label=\"Search\"\n      value={query}\n      onChange={setQuery}\n      onDebouncedChange={(q) => runSearch(q)}\n      placeholder=\"Search…\"\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key              | What it does                                                  |\n| ---------------- | ------------------------------------------------------------- |\n| `Tab`            | Moves from the field to the clear button, when there is text. |\n| `Enter`, `Space` | On the button, clear the field. Focus goes back to it.        |"
   },
   "components/select": {
    "title": "Select",
    "description": "Styled wrapper around the native HTML select element for simple single-choice menus.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/select",
-   "markdown": "`Select` is a thin, styled wrapper around the native `<select>` element, so it\naccepts the same props (`value`, `onChange`, `disabled`, `name`) and standard\n`<option>` children. Reach for it for simple, native single-choice menus where\nthe OS picker is acceptable; for searchable or richly rendered options use\n[`Combobox`](https://officina-ui-docs.vercel.app/docs/components/combobox) instead.\n\n## Example\n\n```tsx\nimport { Select } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction CountrySelect() {\n  const [value, setValue] = useState('us');\n  return (\n    <Select value={value} onChange={(e) => setValue(e.target.value)}>\n      <option value=\"us\">United States</option>\n      <option value=\"it\">Italy</option>\n      <option value=\"jp\">Japan</option>\n    </Select>\n  );\n}\n```\n\n## Keyboard\n\n| Key      | What it does                                                    |\n| -------- | --------------------------------------------------------------- |\n| `↑`, `↓` | Pick the previous or next option. On a Mac, they open the list. |\n| A letter | Picks the next option that starts with it.                      |"
+   "markdown": "`Select` is a thin, styled wrapper around the native `<select>` element, so it\naccepts the same props (`value`, `onChange`, `disabled`, `name`) and standard\n`<option>` children. Reach for it for simple, native single-choice menus where\nthe OS picker is acceptable; for searchable or richly rendered options use\n[`Combobox`](https://officina-ui-docs.vercel.app/docs/components/combobox) instead.\n\n## Example\n\n```tsx\nimport { Select } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction CountrySelect() {\n  const [value, setValue] = useState('us');\n  return (\n    <Select aria-label=\"Country\" value={value} onChange={(e) => setValue(e.target.value)}>\n      <option value=\"us\">United States</option>\n      <option value=\"it\">Italy</option>\n      <option value=\"jp\">Japan</option>\n    </Select>\n  );\n}\n```\n\n## Keyboard\n\n| Key      | What it does                                                    |\n| -------- | --------------------------------------------------------------- |\n| `↑`, `↓` | Pick the previous or next option. On a Mac, they open the list. |\n| A letter | Picks the next option that starts with it.                      |"
   },
   "components/separator": {
    "title": "Separator",
@@ -16111,7 +16424,7 @@
    "title": "SwitchGroup",
    "description": "Stacked rows of labeled switches for settings panels, tracked as an array of on values.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/switchgroup",
-   "markdown": "`SwitchGroup` renders a list of `options` as labeled switch rows, ideal for\npreference and settings panels. It is controlled — `value` is the array of values\ncurrently switched on and `onChange` fires with the next array on every toggle.\nEach option can carry a `description`, and by default the rows sit in a bordered,\ndivided panel (`bordered`, on by default).\n\n## Example\n\n```tsx\nimport { SwitchGroup } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState<string[]>(['marketing']);\n  return (\n    <SwitchGroup\n      value={value}\n      onChange={setValue}\n      options={[\n        { value: 'marketing', label: 'Marketing emails', description: 'Product news and offers.' },\n        { value: 'security', label: 'Security alerts' },\n      ]}\n    />\n  );\n}\n```"
+   "markdown": "`SwitchGroup` renders a list of `options` as labeled switch rows, ideal for\npreference and settings panels. It is controlled — `value` is the array of values\ncurrently switched on and `onChange` fires with the next array on every toggle.\nEach option can carry a `description`, and by default the rows sit in a bordered,\ndivided panel (`bordered`, on by default).\n\n## Example\n\n```tsx\nimport { SwitchGroup } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState<string[]>(['marketing']);\n  return (\n    <SwitchGroup\n      aria-label=\"Emails\"\n      value={value}\n      onChange={setValue}\n      options={[\n        { value: 'marketing', label: 'Marketing emails', description: 'Product news and offers.' },\n        { value: 'security', label: 'Security alerts' },\n      ]}\n    />\n  );\n}\n```"
   },
   "components/table": {
    "title": "Table",
@@ -16141,19 +16454,19 @@
    "title": "TagInput",
    "description": "Token input for entering a list of tags with delimiters, validation, and suggestions.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/taginput",
-   "markdown": "`TagInput` collects a list of free-form tags. It is controlled — `value` is a\n`string[]` and `onChange` fires on every add or remove. A tag commits on `Enter`\nor whenever the typed text matches the `delimiter` regex (comma, semicolon,\nnewline, or tab by default), `Backspace` on an empty field removes the last tag,\nand duplicates are ignored. Cap the count with `maxTags`, reject entries with a\n`validate` callback, and offer `suggestions` that surface while typing.\n\n## Example\n\n```tsx\nimport { TagInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [tags, setTags] = useState<string[]>(['design']);\n  return (\n    <TagInput\n      value={tags}\n      onChange={setTags}\n      placeholder=\"Add a tag…\"\n      suggestions={['design', 'engineering', 'product']}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key         | What it does                                    |\n| ----------- | ----------------------------------------------- |\n| `Enter`     | Adds the tag, or the suggestion that is active. |\n| `Backspace` | In an empty field, removes the last tag.        |\n| `↑`, `↓`    | Move between the suggestions.                   |\n| `Escape`    | Closes the suggestions.                         |"
+   "markdown": "`TagInput` collects a list of free-form tags. It is controlled — `value` is a\n`string[]` and `onChange` fires on every add or remove. A tag commits on `Enter`\nor whenever the typed text matches the `delimiter` regex (comma, semicolon,\nnewline, or tab by default), `Backspace` on an empty field removes the last tag,\nand duplicates are ignored. Cap the count with `maxTags`, reject entries with a\n`validate` callback, and offer `suggestions` that surface while typing.\n\n## Example\n\n```tsx\nimport { TagInput } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [tags, setTags] = useState<string[]>(['design']);\n  return (\n    <TagInput\n      value={tags}\n      onChange={setTags}\n      aria-label=\"Tags\"\n      placeholder=\"Add a tag…\"\n      suggestions={['design', 'engineering', 'product']}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key         | What it does                                    |\n| ----------- | ----------------------------------------------- |\n| `Enter`     | Adds the tag, or the suggestion that is active. |\n| `Backspace` | In an empty field, removes the last tag.        |\n| `↑`, `↓`    | Move between the suggestions.                   |\n| `Escape`    | Closes the suggestions.                         |"
   },
   "components/textarea": {
    "title": "Textarea",
    "description": "Styled multi-line text input that forwards a ref and accepts all native textarea props.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/textarea",
-   "markdown": "`Textarea` is the multi-line counterpart to `Input`. It wraps the native\n`<textarea>`, forwards its ref, and spreads every standard attribute, adding the\nlibrary's focus, disabled, and invalid styling. It has a sensible minimum height\nand resizes vertically; reach for `TextareaAutosize` if you want it to grow with\nits content instead.\n\n## Example\n\n```tsx\nimport { Textarea } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState('');\n  return (\n    <Textarea\n      rows={4}\n      placeholder=\"Add a note…\"\n      value={value}\n      onChange={(e) => setValue(e.target.value)}\n    />\n  );\n}\n```"
+   "markdown": "`Textarea` is the multi-line counterpart to `Input`. It wraps the native\n`<textarea>`, forwards its ref, and spreads every standard attribute, adding the\nlibrary's focus, disabled, and invalid styling. It has a sensible minimum height\nand resizes vertically; reach for `TextareaAutosize` if you want it to grow with\nits content instead.\n\n## Example\n\n```tsx\nimport { Textarea } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState('');\n  return (\n    <Textarea\n      aria-label=\"Note\"\n      rows={4}\n      placeholder=\"Add a note…\"\n      value={value}\n      onChange={(e) => setValue(e.target.value)}\n    />\n  );\n}\n```"
   },
   "components/textareaautosize": {
    "title": "TextareaAutosize",
    "description": "Textarea that grows and shrinks with its content between configurable min and max rows.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/textareaautosize",
-   "markdown": "`TextareaAutosize` is a textarea that measures its content and adjusts its height\non every input, so it expands as the user types and never shows an inner\nscrollbar until it hits `maxRows`. Bound the growth with `minRows` and `maxRows`\n(defaults 2 and 8). It forwards its ref and accepts all native textarea props,\nmaking it ideal for chat composers and comment boxes.\n\n## Example\n\n```tsx\nimport { TextareaAutosize } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState('');\n  return (\n    <TextareaAutosize\n      minRows={2}\n      maxRows={8}\n      placeholder=\"Write a message…\"\n      value={value}\n      onChange={(e) => setValue(e.target.value)}\n    />\n  );\n}\n```"
+   "markdown": "`TextareaAutosize` is a textarea that measures its content and adjusts its height\non every input, so it expands as the user types and never shows an inner\nscrollbar until it hits `maxRows`. Bound the growth with `minRows` and `maxRows`\n(defaults 2 and 8). It forwards its ref and accepts all native textarea props,\nmaking it ideal for chat composers and comment boxes.\n\n## Example\n\n```tsx\nimport { TextareaAutosize } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction Example() {\n  const [value, setValue] = useState('');\n  return (\n    <TextareaAutosize\n      aria-label=\"Message\"\n      minRows={2}\n      maxRows={8}\n      placeholder=\"Write a message…\"\n      value={value}\n      onChange={(e) => setValue(e.target.value)}\n    />\n  );\n}\n```"
   },
   "components/tilt": {
    "title": "Tilt",

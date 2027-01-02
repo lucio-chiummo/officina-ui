@@ -1369,6 +1369,13 @@
     "description": "The frame around a calendar.",
     "props": [
       {
+        "name": "children",
+        "type": "(isRtl: boolean) => ReactNode",
+        "required": true,
+        "defaultValue": null,
+        "description": "The calendar. It must know the direction of the text, or a click goes to the day opposite."
+      },
+      {
         "name": "locale",
         "type": "Locale",
         "required": false,
@@ -1698,7 +1705,7 @@
   },
   "CheckboxGroup": {
     "name": "CheckboxGroup",
-    "description": "",
+    "description": "The ref goes to the group. Its `focus()` focuses the first checkbox.",
     "props": [
       {
         "name": "onChange",
@@ -1722,6 +1729,27 @@
         "description": "Currently selected option values (controlled)."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Same as `invalid`, as `Field` and form libraries set it."
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id of the element that labels the group. Not needed in a `Field`."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -1736,11 +1764,18 @@
         "description": "Disables every checkbox in the group."
       },
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, applied to the group."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "required": false,
         "defaultValue": null,
-        "description": "Marks the group invalid for validation styling (sets `data-invalid`)."
+        "description": "Marks the checkboxes invalid for validation styling and `aria-invalid`."
       },
       {
         "name": "name",
@@ -3100,7 +3135,7 @@
   },
   "DateRangePicker": {
     "name": "DateRangePicker",
-    "description": "",
+    "description": "The ref goes to the button, which an `inline` picker does not have.",
     "props": [
       {
         "name": "onChange",
@@ -3117,11 +3152,60 @@
         "description": "Selected range ({ from, to })."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Same as `invalid`, as `Field` and form libraries set it."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Name for screen readers, which also read the chosen range, when no label is visible."
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id of the element that labels the field. Not needed in a `Field`."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, applied to the button."
+      },
+      {
         "name": "inline",
         "type": "boolean",
         "required": false,
         "defaultValue": "false",
         "description": "Render the calendar inline instead of in a popover."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Marks the field invalid for validation styling."
       },
       {
         "name": "locale",
@@ -3143,6 +3227,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Earliest selectable date."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Form field name. The form sends two entries, the start and the end, as `2026-01-31`."
       },
       {
         "name": "placeholder",
@@ -3259,7 +3350,7 @@
   },
   "DateTimeRangePicker": {
     "name": "DateTimeRangePicker",
-    "description": "",
+    "description": "The ref and the field props go to the button of the dates.",
     "props": [
       {
         "name": "onChange",
@@ -3276,6 +3367,34 @@
         "description": "Selected start/end date-time range (controlled)."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Same as `invalid`, as `Field` and form libraries set it."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Name of the dates for screen readers, when no label is visible."
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id of the element that labels the field. Not needed in a `Field`."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -3283,11 +3402,32 @@
         "description": "Extra classes for the picker container."
       },
       {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
         "name": "endLabel",
         "type": "string",
         "required": false,
         "defaultValue": null,
         "description": "Label for the end date-time field."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id of the date button, for a label on the page."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Marks the dates invalid."
       },
       {
         "name": "placeholder",
@@ -3477,7 +3617,7 @@
   },
   "DropDownTree": {
     "name": "DropDownTree",
-    "description": "Select-style trigger opening a tree picker — for hierarchical taxonomies.",
+    "description": "Select-style trigger opening a tree picker — for hierarchical taxonomies. The ref goes to the trigger.",
     "props": [
       {
         "name": "nodes",
@@ -3937,7 +4077,7 @@
   },
   "FileUpload": {
     "name": "FileUpload",
-    "description": "",
+    "description": "The ref goes to the drop zone.",
     "props": [
       {
         "name": "onFiles",
@@ -5710,7 +5850,7 @@
   },
   "MentionInput": {
     "name": "MentionInput",
-    "description": "",
+    "description": "The ref goes to the text field.",
     "props": [
       {
         "name": "onChange",
@@ -5745,7 +5885,7 @@
         "type": "boolean",
         "required": false,
         "defaultValue": null,
-        "description": "Marks the field invalid, as `Field` and form libraries set it."
+        "description": "Same as `invalid`, as `Field` and form libraries set it."
       },
       {
         "name": "aria-label",
@@ -5759,7 +5899,14 @@
         "type": "boolean",
         "required": false,
         "defaultValue": null,
-        "description": "Marks the field required for screen readers, as `Field` sets it."
+        "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
       },
       {
         "name": "id",
@@ -5769,11 +5916,32 @@
         "description": "Element id, for a `<label htmlFor>`."
       },
       {
+        "name": "invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Marks the field invalid for validation styling and `aria-invalid`."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Form field name. The form sends the text, with its mentions."
+      },
+      {
         "name": "placeholder",
         "type": "string",
         "required": false,
         "defaultValue": null,
         "description": "Placeholder text when empty."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Marks the field as required for native form validation and `aria-required`."
       }
     ]
   },
@@ -5949,7 +6117,7 @@
   },
   "MultiColumnCombobox": {
     "name": "MultiColumnCombobox",
-    "description": "Combobox whose popup is a small table — search across all columns, render\nstructured rows. For picking entities with several identifying fields\n(e.g. SKU + name + stock, employee + department + role).",
+    "description": "Combobox whose popup is a small table — search across all columns, render\nstructured rows. For picking entities with several identifying fields\n(e.g. SKU + name + stock, employee + department + role).\nThe ref goes to the text field.",
     "props": [
       {
         "name": "columns",
@@ -5980,6 +6148,34 @@
         "description": "Id of the selected item, or null."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Same as `invalid`, as `Field` and form libraries set it."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Accessible name, when no label is visible."
+      },
+      {
+        "name": "aria-required",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+      },
+      {
         "name": "clearable",
         "type": "boolean",
         "required": false,
@@ -6008,6 +6204,20 @@
         "description": "Message shown when no items match the query."
       },
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Explicit id for the input."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Marks the field invalid for validation styling and `aria-invalid`."
+      },
+      {
         "name": "label",
         "type": "string",
         "required": false,
@@ -6015,11 +6225,25 @@
         "description": "Visible field label."
       },
       {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Form field name. The form sends the id of the selected item."
+      },
+      {
         "name": "placeholder",
         "type": "string",
         "required": false,
         "defaultValue": null,
         "description": "Placeholder when nothing is selected."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Marks the field as required for native form validation and `aria-required`."
       }
     ]
   },
@@ -7533,6 +7757,13 @@
         "description": "Lay cards out as a fixed-column grid instead of wrapping rows."
       },
       {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Disables every option."
+      },
+      {
         "name": "id",
         "type": "string",
         "required": false,
@@ -7557,8 +7788,8 @@
         "name": "orientation",
         "type": "\"vertical\" | \"horizontal\"",
         "required": false,
-        "defaultValue": null,
-        "description": "Layout direction of the options."
+        "defaultValue": "horizontal",
+        "description": "Layout direction of the cards."
       },
       {
         "name": "required",
@@ -7571,7 +7802,7 @@
   },
   "RadioGroup": {
     "name": "RadioGroup",
-    "description": "",
+    "description": "The ref goes to the group. Its `focus()` focuses the option that the Tab key reaches.",
     "props": [
       {
         "name": "onChange",
@@ -7628,6 +7859,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Disables every option."
       },
       {
         "name": "id",
@@ -7730,7 +7968,7 @@
   },
   "RangeSlider": {
     "name": "RangeSlider",
-    "description": "",
+    "description": "The ref goes to the slider. Its `focus()` focuses the first thumb.",
     "props": [
       {
         "name": "onValueChange",
@@ -7870,6 +8108,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
       },
       {
         "name": "id",
@@ -8618,7 +8863,7 @@
   },
   "Slider": {
     "name": "Slider",
-    "description": "",
+    "description": "The ref goes to the slider. Its `focus()` focuses the first thumb.",
     "props": [
       {
         "name": "onValueChange",
@@ -9273,7 +9518,7 @@
   },
   "SwatchPicker": {
     "name": "SwatchPicker",
-    "description": "Controlled color/accent preset selector. Domain-neutral — the app wires\n`value`/`onChange` to its own theme state (e.g. brand accent color).",
+    "description": "Controlled color/accent preset selector. Domain-neutral — the app wires\n`value`/`onChange` to its own theme state (e.g. brand accent color).\nThe ref goes to the group. Its `focus()` focuses the swatch that the Tab key reaches.",
     "props": [
       {
         "name": "onChange",
@@ -9330,6 +9575,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Extra classes for the picker container."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Disables every swatch."
       },
       {
         "name": "id",
@@ -9460,7 +9712,7 @@
   },
   "SwitchGroup": {
     "name": "SwitchGroup",
-    "description": "",
+    "description": "The ref goes to the group. Its `focus()` focuses the first switch.",
     "props": [
       {
         "name": "onChange",
@@ -9484,6 +9736,13 @@
         "description": "Values of the switches currently on (controlled)."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
         "name": "aria-label",
         "type": "string",
         "required": false,
@@ -9495,7 +9754,7 @@
         "type": "string",
         "required": false,
         "defaultValue": null,
-        "description": "Id of an element labelling the group."
+        "description": "Id of an element labelling the group. Not needed in a `Field`."
       },
       {
         "name": "bordered",
@@ -9517,6 +9776,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Disables every switch in the group."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Element id, applied to the group."
       }
     ]
   },
@@ -9848,7 +10114,7 @@
   },
   "TimePicker": {
     "name": "TimePicker",
-    "description": "",
+    "description": "The ref goes to the button.",
     "props": [
       {
         "name": "onChange",
@@ -9979,7 +10245,7 @@
   },
   "ToggleGroup": {
     "name": "ToggleGroup",
-    "description": "",
+    "description": "The ref goes to the group. Its `focus()` focuses the option that the Tab key reaches.",
     "props": [
       {
         "name": "onChange",
@@ -10017,6 +10283,13 @@
         "description": "Id(s) of element(s) describing the field (helper/error text)."
       },
       {
+        "name": "aria-invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Same as `invalid`, as `Field` and form libraries set it."
+      },
+      {
         "name": "aria-labelledby",
         "type": "string",
         "required": false,
@@ -10038,11 +10311,25 @@
         "description": "Extra classes for the toggle container."
       },
       {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Disables every option."
+      },
+      {
         "name": "id",
         "type": "string",
         "required": false,
         "defaultValue": null,
         "description": "Element id, applied to the group."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Marks the group invalid for validation styling and `aria-invalid`."
       }
     ]
   },

@@ -34,10 +34,10 @@ describe('checkUsage', () => {
     // Found by the agent eval: both compile errors passed the check before.
     expect(
       messages(`
-        import { DateRangePicker } from '@officina/ui/date-picker';
-        export const A = () => <DateRangePicker id="dates" className="w-full" value={{ from: undefined }} onChange={() => {}} />;
+        import { Stepper } from '@officina/ui/stepper';
+        export const A = () => <Stepper id="steps" className="w-full" steps={[]} current={0} />;
       `),
-    ).toEqual([expect.stringMatching(/^error: DateRangePicker has no prop "id"/)]);
+    ).toEqual([expect.stringMatching(/^error: Stepper has no prop "id"/)]);
     expect(
       messages(`
         import { Chat } from '@officina/ui/chat';
