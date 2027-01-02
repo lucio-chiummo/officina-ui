@@ -33,6 +33,8 @@ export type SwitchProps = {
   'aria-labelledby'?: string;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Same as `required`, but only for screen readers, as `Field` sets it. */
+  'aria-required'?: boolean;
   onBlur?: FocusEventHandler<HTMLButtonElement>;
   onFocus?: FocusEventHandler<HTMLButtonElement>;
 };
@@ -43,7 +45,8 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
     defaultChecked,
     onChange,
     disabled,
-    required,
+    'aria-required': ariaRequired,
+    required = ariaRequired,
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     name,

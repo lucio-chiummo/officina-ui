@@ -30,6 +30,8 @@ export type DateTimePickerProps = {
   'aria-label'?: string;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
+  'aria-labelledby'?: string;
   onBlur?: FocusEventHandler<HTMLButtonElement>;
   onFocus?: FocusEventHandler<HTMLButtonElement>;
 };

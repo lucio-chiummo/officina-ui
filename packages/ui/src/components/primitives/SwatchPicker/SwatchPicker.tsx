@@ -1,3 +1,4 @@
+import { useFieldLabel } from '@lib/fieldLabel';
 import { useMessages } from '@lib/i18n/context';
 import { commonText, swatchPickerText } from '@lib/i18n/messages';
 import { onRadioGroupKeyDown } from '@lib/keyboard';
@@ -22,6 +23,12 @@ export type SwatchPickerProps = {
   className?: string;
   /** Accessible label for the swatch group. */
   'aria-label'?: string;
+  /** Id of the element that labels the group. Not needed in a `Field`. */
+  'aria-labelledby'?: string;
+  /** Id(s) of element(s) describing the field (helper/error text). */
+  'aria-describedby'?: string;
+  /** Element id, applied to the group. */
+  id?: string;
 };
 
 function normalize(swatch: string | Swatch): Swatch {
@@ -40,7 +47,11 @@ export function SwatchPicker({
   allowCustom = false,
   className,
   'aria-label': ariaLabelProp,
+  'aria-labelledby': labelledBy,
+  'aria-describedby': ariaDescribedBy,
+  id,
 }: SwatchPickerProps) {
+  const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('swatchPicker', swatchPickerText);
   const common = useMessages('common', commonText);
   const ariaLabel = ariaLabelProp ?? t.label;
@@ -59,7 +70,10 @@ export function SwatchPicker({
     <div
       role="radiogroup"
       onKeyDown={onRadioGroupKeyDown}
+      id={id}
       aria-label={ariaLabel}
+      aria-labelledby={ariaLabelProp ? undefined : ariaLabelledBy}
+      aria-describedby={ariaDescribedBy}
       className={cn('oui:flex oui:flex-wrap oui:items-center oui:gap-2', className)}
     >
       {options.map((swatch, index) => {

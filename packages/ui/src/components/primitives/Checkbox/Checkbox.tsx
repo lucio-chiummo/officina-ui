@@ -1,4 +1,5 @@
 import { Checkbox as HuiCheckbox, Field, Label, Description } from '@headlessui/react';
+import { useFieldLabel } from '@lib/fieldLabel';
 import { cn } from '@lib/utils/cn';
 import { AriaSpan } from '@lib/withAria';
 import { Check, Minus } from 'lucide-react';
@@ -36,6 +37,10 @@ export type CheckboxProps = {
   'aria-label'?: string;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
+  'aria-labelledby'?: string;
+  /** Same as `required`, but only for screen readers, as `Field` sets it. */
+  'aria-required'?: boolean;
   onBlur?: FocusEventHandler<HTMLElement>;
   onFocus?: FocusEventHandler<HTMLElement>;
 };
@@ -47,7 +52,8 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
     onChange,
     indeterminate,
     disabled,
-    required,
+    'aria-required': ariaRequired,
+    required = ariaRequired,
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     name,
@@ -58,11 +64,13 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
     id,
     'aria-label': ariaLabel,
     'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': labelledBy,
     onBlur,
     onFocus,
   },
   ref,
 ) {
+  const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const checkboxProps = {
     ...(id !== undefined ? { id } : {}),
     ...(name !== undefined ? { name } : {}),
@@ -84,6 +92,7 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
       aria-label={ariaLabel}
       as={AriaSpan}
       describedBy={ariaDescribedBy}
+      labelledBy={label || ariaLabel ? undefined : ariaLabelledBy}
       ref={ref}
       {...checkboxProps}
       className={cn(

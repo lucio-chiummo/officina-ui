@@ -1,3 +1,4 @@
+import { useFieldLabel } from '@lib/fieldLabel';
 import { useMessages } from '@lib/i18n/context';
 import { fileUploadText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
@@ -28,6 +29,8 @@ export type FileUploadProps = Omit<DropzoneOptions, 'onDrop'> & {
   'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
+  'aria-labelledby'?: string;
   onBlur?: FocusEventHandler<HTMLDivElement>;
   onFocus?: FocusEventHandler<HTMLDivElement>;
 };
@@ -56,10 +59,12 @@ export function FileUpload({
   'aria-invalid': ariaInvalid,
   invalid = ariaInvalid,
   'aria-describedby': ariaDescribedBy,
+  'aria-labelledby': labelledBy,
   onBlur,
   onFocus,
   ...dropzone
 }: FileUploadProps) {
+  const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('fileUpload', fileUploadText);
   const activeLabel = activeLabelProp ?? t.drop;
   const ariaLabel = ariaLabelProp ?? t.label;
@@ -83,6 +88,7 @@ export function FileUpload({
         id={id}
         role="button"
         aria-label={ariaLabel}
+        aria-labelledby={ariaLabelProp ? undefined : ariaLabelledBy}
         aria-describedby={describedBy || undefined}
         aria-disabled={dropzone.disabled ? true : undefined}
         className={cn(

@@ -1,6 +1,7 @@
 import type { FocusEventHandler, ReactElement, ReactNode, Ref } from 'react';
 
 import { Radio, RadioGroup as HeadlessRadioGroup } from '@headlessui/react';
+import { useFieldLabel } from '@lib/fieldLabel';
 import { mirrorArrowKeys } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 import { AriaDiv } from '@lib/withAria';
@@ -41,6 +42,8 @@ export type RadioGroupProps<T = string> = {
   'aria-labelledby'?: string;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Same as `required`, but only for screen readers, as `Field` sets it. */
+  'aria-required'?: boolean;
   className?: string;
   onBlur?: FocusEventHandler<HTMLElement>;
   onFocus?: FocusEventHandler<HTMLElement>;
@@ -55,11 +58,12 @@ function RadioGroupInner<T = string>(
     variant = 'plain',
     name,
     id,
-    required,
+    'aria-required': ariaRequired,
+    required = ariaRequired,
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     'aria-label': ariaLabel,
-    'aria-labelledby': ariaLabelledby,
+    'aria-labelledby': labelledBy,
     'aria-describedby': ariaDescribedBy,
     className,
     onBlur,
@@ -67,6 +71,8 @@ function RadioGroupInner<T = string>(
   }: RadioGroupProps<T>,
   ref: Ref<HTMLElement>,
 ) {
+  const fieldLabel = useFieldLabel(id, undefined);
+  const ariaLabelledby = labelledBy ?? (ariaLabel ? undefined : fieldLabel);
   return (
     <HeadlessRadioGroup
       as={AriaDiv}

@@ -1,3 +1,4 @@
+import { useFieldLabel } from '@lib/fieldLabel';
 import { useMessages } from '@lib/i18n/context';
 import { ratingText } from '@lib/i18n/messages';
 import { directionOf } from '@lib/useDirection';
@@ -29,6 +30,8 @@ export type RatingProps = {
   'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
+  'aria-labelledby'?: string;
   onBlur?: FocusEventHandler<HTMLDivElement>;
   onFocus?: FocusEventHandler<HTMLDivElement>;
 };
@@ -60,11 +63,13 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': labelledBy,
     onBlur,
     onFocus,
   },
   ref,
 ) {
+  const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('rating', ratingText);
   const label = labelProp ?? t.label;
   const interactive = !readOnly && Boolean(onChange);
@@ -75,6 +80,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       id={id}
       role="slider"
       aria-label={label}
+      aria-labelledby={labelProp ? undefined : ariaLabelledBy}
       aria-valuemin={0}
       aria-valuemax={max}
       aria-valuenow={value}

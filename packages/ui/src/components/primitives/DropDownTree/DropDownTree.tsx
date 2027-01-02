@@ -1,3 +1,4 @@
+import { useFieldLabel } from '@lib/fieldLabel';
 import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
 import { useTree, type Tree } from '@lib/useTree';
@@ -36,6 +37,8 @@ export type DropDownTreeProps = {
   'aria-label'?: string;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
+  'aria-labelledby'?: string;
 };
 
 function findLabel(nodes: TreeNode[], id: string | undefined): ReactNode {
@@ -154,7 +157,9 @@ export function DropDownTree({
   invalid = ariaInvalid,
   'aria-label': ariaLabel,
   'aria-describedby': ariaDescribedBy,
+  'aria-labelledby': labelledBy,
 }: DropDownTreeProps) {
+  const ariaLabelledBy = useFieldLabel(idProp, labelledBy);
   const common = useMessages('common', commonText);
   const placeholder = placeholderProp ?? common.select;
   const generatedId = useId();
@@ -188,7 +193,13 @@ export function DropDownTree({
             // The label alone would hide the chosen node from screen readers.
             aria-label={ariaLabel}
             aria-labelledby={
-              ariaLabel ? `${id} ${id}-value` : label ? `${id}-label ${id}-value` : undefined
+              ariaLabel
+                ? `${id} ${id}-value`
+                : label
+                  ? `${id}-label ${id}-value`
+                  : ariaLabelledBy
+                    ? `${ariaLabelledBy} ${id}-value`
+                    : undefined
             }
             aria-describedby={ariaDescribedBy}
             className={cn(

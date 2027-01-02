@@ -1,3 +1,4 @@
+import { useFieldLabel } from '@lib/fieldLabel';
 import { useMessages } from '@lib/i18n/context';
 import { pinInputText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
@@ -21,6 +22,10 @@ export type PinInputProps = {
   /** Extra classes for the slot container. */
   className?: string;
   'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
+  'aria-labelledby'?: string;
+  /** Same as `required`, but only for screen readers, as `Field` sets it. */
+  'aria-required'?: boolean;
   /** Element id, applied to the underlying input. */
   id?: string;
   /** Form field name, for native form submission / form libraries. */
@@ -42,6 +47,8 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
     invalid = ariaInvalid,
     className,
     'aria-describedby': ariaDescribedby,
+    'aria-labelledby': labelledBy,
+    'aria-required': ariaRequired,
     id,
     name,
     required,
@@ -50,6 +57,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
   },
   ref,
 ) {
+  const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('pinInput', pinInputText);
   const label = labelProp ?? t.label;
   return (
@@ -63,7 +71,8 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
       disabled={disabled}
       required={required}
       aria-label={label}
-      aria-required={required ? true : undefined}
+      aria-labelledby={labelProp ? undefined : ariaLabelledBy}
+      aria-required={(required ?? ariaRequired) ? true : undefined}
       aria-invalid={invalid ? true : undefined}
       aria-describedby={ariaDescribedby}
       onBlur={onBlur}

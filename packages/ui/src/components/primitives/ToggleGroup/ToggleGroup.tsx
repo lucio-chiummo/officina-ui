@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { useFieldLabel } from '@lib/fieldLabel';
 import { onRadioGroupKeyDown } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 
@@ -10,37 +11,49 @@ export type ToggleOption<T extends string = string> = {
   disabled?: boolean;
 };
 
-export type ToggleGroupProps<T extends string = string> =
-  | {
-      /** Single-select mode — only one option active at a time. */
-      type: 'single';
-      /** The active option value (controlled). */
-      value: T;
-      /** Called with the newly selected value. */
-      onChange: (value: T) => void;
-      /** Toggle options to render. */
-      options: ToggleOption<T>[];
-      /** Extra classes for the toggle container. */
-      className?: string;
-      /** Accessible label for the group (maps to `aria-label`). */
-      ariaLabel?: string;
-    }
-  | {
-      /** Multi-select mode — any number of options active. */
-      type: 'multiple';
-      /** The active option values (controlled). */
-      value: T[];
-      /** Called with the next array of active values when any toggle flips. */
-      onChange: (value: T[]) => void;
-      /** Toggle options to render. */
-      options: ToggleOption<T>[];
-      /** Extra classes for the toggle container. */
-      className?: string;
-      /** Accessible label for the group (maps to `aria-label`). */
-      ariaLabel?: string;
-    };
+type GroupProps = {
+  /** Element id, applied to the group. */
+  id?: string;
+  /** Id(s) of element(s) describing the field (helper/error text). */
+  'aria-describedby'?: string;
+  /** Id of the element that labels the group. Not needed in a `Field`. */
+  'aria-labelledby'?: string;
+};
+
+export type ToggleGroupProps<T extends string = string> = GroupProps &
+  (
+    | {
+        /** Single-select mode — only one option active at a time. */
+        type: 'single';
+        /** The active option value (controlled). */
+        value: T;
+        /** Called with the newly selected value. */
+        onChange: (value: T) => void;
+        /** Toggle options to render. */
+        options: ToggleOption<T>[];
+        /** Extra classes for the toggle container. */
+        className?: string;
+        /** Accessible label for the group (maps to `aria-label`). */
+        ariaLabel?: string;
+      }
+    | {
+        /** Multi-select mode — any number of options active. */
+        type: 'multiple';
+        /** The active option values (controlled). */
+        value: T[];
+        /** Called with the next array of active values when any toggle flips. */
+        onChange: (value: T[]) => void;
+        /** Toggle options to render. */
+        options: ToggleOption<T>[];
+        /** Extra classes for the toggle container. */
+        className?: string;
+        /** Accessible label for the group (maps to `aria-label`). */
+        ariaLabel?: string;
+      }
+  );
 
 export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T>) {
+  const ariaLabelledBy = useFieldLabel(props.id, props['aria-labelledby']);
   const active = (value: T) =>
     props.type === 'single' ? props.value === value : props.value.includes(value);
   const toggle = (value: T) => {
@@ -57,7 +70,10 @@ export function ToggleGroup<T extends string = string>(props: ToggleGroupProps<T
     <div
       onKeyDown={props.type === 'single' ? onRadioGroupKeyDown : undefined}
       role={props.type === 'single' ? 'radiogroup' : 'group'}
+      id={props.id}
       aria-label={props.ariaLabel}
+      aria-labelledby={props.ariaLabel ? undefined : ariaLabelledBy}
+      aria-describedby={props['aria-describedby']}
       className={cn(
         'oui:inline-flex oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)]',
         props.className,

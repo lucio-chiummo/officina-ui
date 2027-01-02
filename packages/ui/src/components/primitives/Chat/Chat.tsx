@@ -1,6 +1,7 @@
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { chatText } from '@lib/i18n/messages';
 import { isComposing } from '@lib/keyboard';
+import { useHydrated } from '@lib/useHydrated';
 import { cn } from '@lib/utils/cn';
 import { Send } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -51,6 +52,7 @@ function Avatar({ children, name }: { children?: ReactNode; name?: string | unde
 
 function formatTime(ts: Date | string, locale: string | undefined): string {
   const d = ts instanceof Date ? ts : new Date(ts);
+  if (Number.isNaN(d.getTime())) return '';
   return d.toLocaleTimeString(locale ?? [], { hour: '2-digit', minute: '2-digit' });
 }
 
@@ -66,6 +68,7 @@ export function Chat({
 }: ChatProps) {
   const t = useMessages('chat', chatText);
   const { locale } = useOfficina();
+  const isHydrated = useHydrated();
   const placeholder = placeholderProp ?? t.placeholder;
   const [draft, setDraft] = useState('');
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -136,10 +139,15 @@ export function Chat({
                     >
                       {msg.content}
                     </div>
-                    {msg.timestamp && (
+                    {(msg.timestamp || msg.status === 'error') && (
                       <span className="oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
-                        {formatTime(msg.timestamp, locale)}
-                        {msg.status === 'error' && ` · ${t.failed}`}
+                        {[
+                          // The server would show the time of its own time zone.
+                          msg.timestamp && isHydrated && formatTime(msg.timestamp, locale),
+                          msg.status === 'error' && t.failed,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
                       </span>
                     )}
                   </div>

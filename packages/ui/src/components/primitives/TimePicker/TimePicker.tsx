@@ -1,7 +1,9 @@
+import { useFieldLabel } from '@lib/fieldLabel';
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { timePickerText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { Clock } from 'lucide-react';
+import { useId } from 'react';
 
 import { Button } from '../Button';
 import { NumberInput } from '../NumberInput';
@@ -24,6 +26,16 @@ export type TimePickerProps = {
   label?: string;
   /** Disable the control. */
   disabled?: boolean;
+  /** Id of the button, for a label on the page. */
+  id?: string;
+  /** Shows the field as invalid. Describe the error with `aria-describedby`. */
+  invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
+  /** Id(s) of element(s) describing the field (helper/error text). */
+  'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
+  'aria-labelledby'?: string;
 };
 
 function pad(value: number) {
@@ -46,10 +58,17 @@ export function TimePicker({
   hour12,
   label: labelProp,
   disabled,
+  id,
+  'aria-invalid': ariaInvalid,
+  invalid = ariaInvalid,
+  'aria-describedby': ariaDescribedBy,
+  'aria-labelledby': labelledBy,
 }: TimePickerProps) {
+  const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('timePicker', timePickerText);
   const label = labelProp ?? t.label;
   const { locale } = useOfficina();
+  const valueId = useId();
   const isAfternoon = value.hours >= 12;
   const shownHours = hour12 ? value.hours % 12 || 12 : value.hours;
   const display = `${pad(shownHours)}:${pad(value.minutes)}${showSeconds ? `:${pad(value.seconds ?? 0)}` : ''}${hour12 ? ` ${periodName(value.hours, locale)}` : ''}`;
@@ -58,12 +77,20 @@ export function TimePicker({
       trigger={
         <Button
           variant="secondary"
+          id={id}
           aria-label={`${label}: ${display}`}
-          className="oui:min-w-40 oui:justify-start oui:border-[var(--color-border-input)] oui:font-normal"
+          aria-labelledby={
+            !labelProp && ariaLabelledBy ? `${ariaLabelledBy} ${valueId}` : undefined
+          }
+          aria-describedby={ariaDescribedBy}
+          className={cn(
+            'oui:min-w-40 oui:justify-start oui:border-[var(--color-border-input)] oui:font-normal',
+            invalid && 'oui:border-[var(--color-danger)]',
+          )}
           {...(disabled !== undefined ? { disabled } : {})}
         >
           <Clock className="oui:size-4" />
-          {display}
+          <span id={valueId}>{display}</span>
         </Button>
       }
       className="oui:w-[min(360px,94vw)]"

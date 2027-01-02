@@ -29,6 +29,8 @@ export type PhoneInputProps = Pick<
   'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Same as `required`, but only for screen readers, as `Field` sets it. */
+  'aria-required'?: boolean;
   /** Accessible name of the number field, when no `<label>` points at it through `id`. */
   'aria-label'?: string;
 };
@@ -39,6 +41,7 @@ export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(functio
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     'aria-describedby': ariaDescribedby,
+    'aria-required': ariaRequired,
     'aria-label': ariaLabel,
     ...props
   },
@@ -69,6 +72,7 @@ export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(functio
           'aria-label': ariaLabel,
           'aria-invalid': invalid ? true : undefined,
           'aria-describedby': ariaDescribedby,
+          'aria-required': (props.required ?? ariaRequired) ? true : undefined,
         }}
         inputClassName="oui:!h-9 oui:!w-full oui:!border-0 oui:!bg-transparent oui:!text-sm oui:!text-[var(--color-fg-base)] oui:not-forced-colors:!outline-none oui:forced-colors:focus-visible:![outline:2px_solid_Highlight]"
         className={

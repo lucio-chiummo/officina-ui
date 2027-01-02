@@ -1,3 +1,4 @@
+import { useFieldLabel } from '@lib/fieldLabel';
 import { FormValue } from '@lib/FormValue';
 import { useMessages } from '@lib/i18n/context';
 import { colorPickerText, commonText } from '@lib/i18n/messages';
@@ -29,6 +30,8 @@ export type ColorPickerProps = {
   'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
+  'aria-labelledby'?: string;
   onBlur?: FocusEventHandler<HTMLButtonElement>;
   onFocus?: FocusEventHandler<HTMLButtonElement>;
 };
@@ -93,16 +96,19 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': labelledBy,
     onBlur,
     onFocus,
   },
   ref,
 ) {
   const t = useMessages('colorPicker', colorPickerText);
+  const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const common = useMessages('common', commonText);
   const generatedId = useId();
   const triggerId = id ?? generatedId;
-  const labelId = useId();
+  const ownLabelId = useId();
+  const labelId = label ? ownLabelId : ariaLabelledBy;
   return (
     <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
       {label ? (
@@ -121,7 +127,7 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
             id={triggerId}
             disabled={disabled}
             aria-describedby={ariaDescribedBy}
-            aria-labelledby={label ? `${labelId} ${triggerId}` : undefined}
+            aria-labelledby={labelId ? `${labelId} ${triggerId}` : undefined}
             onBlur={onBlur}
             onFocus={onFocus}
             className={cn(
