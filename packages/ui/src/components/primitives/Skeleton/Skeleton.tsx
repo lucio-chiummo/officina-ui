@@ -18,12 +18,18 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
 ) {
   if (variant === 'text' && lines > 1) {
     return (
-      <div ref={ref} className={cn('oui:space-y-2', className)} style={style} {...props}>
+      <div
+        ref={ref}
+        aria-hidden="true"
+        className={cn('oui:space-y-2', className)}
+        style={style}
+        {...props}
+      >
         {Array.from({ length: lines }, (_, index) => index + 1).map((lineNumber) => (
           <span
             key={`line-${String(lineNumber)}`}
             className="oui:block oui:h-3 oui:animate-pulse oui:rounded-[var(--radius-sm)] oui:bg-[var(--color-bg-muted)] oui:motion-reduce:animate-none"
-            style={{ width: lineNumber === lines ? '70%' : width }}
+            style={{ width: lineNumber === lines ? '70%' : width, height }}
           />
         ))}
       </div>

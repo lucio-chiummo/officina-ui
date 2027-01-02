@@ -314,6 +314,7 @@ export const de: OfficinaMessages = {
   mentionInput: { empty: 'Keine Treffer', label: 'Vorschläge zum Erwähnen' },
   modal: { close: 'Dialog schließen' },
   multiSelect: { selectAll: 'Alle auswählen' },
+  navigationMenu: { label: 'Hauptnavigation' },
   notificationCenter: {
     title: 'Benachrichtigungen',
     markAllRead: 'Alle als gelesen markieren',

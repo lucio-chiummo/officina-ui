@@ -57,7 +57,11 @@ export function TransferList({
           variant="secondary"
           aria-label={t.moveRight}
           onClick={() => {
-            onChange([...value, ...pickedAvailable]);
+            // The app can have moved some of them itself since they were picked.
+            const moved = pickedAvailable.filter((id) =>
+              available.some((item) => item.value === id),
+            );
+            if (moved.length > 0) onChange([...value, ...moved]);
             setPickedAvailable([]);
           }}
         >
@@ -68,7 +72,8 @@ export function TransferList({
           variant="secondary"
           aria-label={t.moveLeft}
           onClick={() => {
-            onChange(value.filter((item) => !pickedSelected.includes(item)));
+            const kept = value.filter((item) => !pickedSelected.includes(item));
+            if (kept.length < value.length) onChange(kept);
             setPickedSelected([]);
           }}
         >

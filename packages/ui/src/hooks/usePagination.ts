@@ -18,8 +18,10 @@ export function usePagination({ total, pageSize = 10, initialPage = 1 }: UsePagi
   const clampPage = useCallback((p: number) => clamp(p, 1, totalPages), [totalPages]);
 
   const goTo = useCallback((p: number) => setPage(clampPage(p)), [clampPage]);
-  const next = useCallback(() => setPage((p) => clampPage(p + 1)), [clampPage]);
-  const prev = useCallback(() => setPage((p) => clampPage(p - 1)), [clampPage]);
+  // Steps start from the page on screen: the stored one can lie past the end, and a step from
+  // there would change nothing.
+  const next = useCallback(() => setPage((p) => clampPage(clampPage(p) + 1)), [clampPage]);
+  const prev = useCallback(() => setPage((p) => clampPage(clampPage(p) - 1)), [clampPage]);
   const first = useCallback(() => setPage(1), []);
   const last = useCallback(() => setPage(totalPages), [totalPages]);
 

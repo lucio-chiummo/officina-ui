@@ -126,6 +126,7 @@
       "queryKey",
       "renderOption",
       "required",
+      "selectedOption",
       "size",
       "value"
     ],
@@ -176,6 +177,7 @@
       "xKey"
     ],
     "Barcode": [
+      "barWidth",
       "className",
       "height",
       "value"
@@ -328,6 +330,7 @@
       "emptyMessage",
       "inputRef",
       "invalid",
+      "isFiltered",
       "loading",
       "name",
       "onChange",
@@ -336,6 +339,7 @@
       "placeholder",
       "renderOption",
       "required",
+      "selectedOption",
       "size",
       "value"
     ],
@@ -916,6 +920,7 @@
       "value"
     ],
     "NavigationMenu": [
+      "aria-label",
       "className",
       "items"
     ],

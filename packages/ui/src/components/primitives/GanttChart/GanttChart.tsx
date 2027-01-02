@@ -26,6 +26,8 @@ export function GanttChart({ items, className }: GanttChartProps) {
       </div>
     );
   const start = min(items.map((item) => item.start));
+  const day = (date: Date) =>
+    format(date, 'MMM d', dateLocale ? { locale: dateLocale } : undefined);
   const totalDays = Math.max(...items.map((item) => differenceInCalendarDays(item.end, start))) + 1;
 
   return (
@@ -36,8 +38,7 @@ export function GanttChart({ items, className }: GanttChartProps) {
       )}
     >
       <div className="oui:mb-3 oui:text-xs oui:text-[var(--color-fg-muted)]">
-        {format(start, 'MMM d', dateLocale ? { locale: dateLocale } : undefined)} -{' '}
-        {t.days(totalDays)}
+        {day(start)} - {t.days(totalDays)}
       </div>
       <div className="oui:space-y-3">
         {items.map((item) => {
@@ -51,6 +52,8 @@ export function GanttChart({ items, className }: GanttChartProps) {
             >
               <span className="oui:truncate oui:text-sm oui:text-[var(--color-fg-base)]">
                 {item.label}
+                {/* The bar says this to people who see it. */}
+                <span className="oui:sr-only">{`, ${day(item.start)} – ${day(item.end)}`}</span>
               </span>
               <div className="oui:h-7 oui:rounded oui:bg-[var(--color-bg-muted)]">
                 <div

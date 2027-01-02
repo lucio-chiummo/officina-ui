@@ -84,14 +84,15 @@ export function Accordion({
     );
   }
 
+  // Only one can be open, so only the first of them.
+  const openId = items.find((item) => defaultOpenIds.includes(item.id))?.id;
+
   return (
     <div data-accordion className={rootClassName}>
       {items.map((item, index) => (
         <Disclosure
           key={item.id}
-          defaultOpen={
-            defaultOpenIds.includes(item.id) || (defaultOpenIds.length === 0 && index === 0)
-          }
+          defaultOpen={item.id === openId || (defaultOpenIds.length === 0 && index === 0)}
         >
           {({ open }) => (
             <div

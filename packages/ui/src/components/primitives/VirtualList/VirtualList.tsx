@@ -45,6 +45,9 @@ export function VirtualList<T>({
         {virtualizer.getVirtualItems().map((row) => (
           <div
             key={row.key}
+            // Rows can be taller than the estimate: without measuring, they would overlap.
+            ref={virtualizer.measureElement}
+            data-index={row.index}
             style={{
               position: 'absolute',
               top: 0,

@@ -1,16 +1,17 @@
 ---
 title: Barcode
-description: Renders a string as a vertical-bar barcode SVG for SKUs, tickets, or order ids.
+description: Renders a string as a scannable Code 128 barcode for SKUs, tickets, or order ids.
 status: beta
 ---
 
 import { BarcodeDemo } from '@/components/demos/misc-demo';
 
-`Barcode` turns a string into a vertical-bar SVG barcode — a decorative,
-scannable-style representation for SKUs, tickets, and order ids. Pass the `value`
-to encode and set `height` for the bar height in pixels (defaults to `72`). Note
-it renders a deterministic bit pattern of the input rather than a specific retail
-symbology like Code 128.
+`Barcode` draws its `value` as a [Code 128](https://en.wikipedia.org/wiki/Code_128) barcode
+that scanners can read, for SKUs, tickets, and order ids. The value can have letters without
+accents, digits, spaces, and ASCII punctuation; with any other character only the text is shown.
+Long values make wide codes, and long runs of digits take half the space. Set `height` and
+`barWidth` in pixels. In a place that is too narrow the bars shrink together, so try the code with
+your scanner at its real size.
 
 ## Example
 

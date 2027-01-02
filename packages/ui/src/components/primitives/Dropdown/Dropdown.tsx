@@ -81,7 +81,7 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
                     item.disabled && 'oui:opacity-40 oui:cursor-not-allowed',
                   );
                   return item.href ? (
-                    <a href={item.href} className={base}>
+                    <a href={item.href} onClick={item.onClick} className={base}>
                       {item.icon && (
                         <span className="oui:inline-flex oui:size-4 oui:shrink-0 oui:items-center oui:justify-center oui:[&>svg]:size-4">
                           {item.icon}

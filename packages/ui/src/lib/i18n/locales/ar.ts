@@ -316,6 +316,7 @@ export const ar: OfficinaMessages = {
   mentionInput: { empty: 'لا توجد نتائج مطابقة', label: 'اقتراحات للإشارة إليها' },
   modal: { close: 'إغلاق النافذة' },
   multiSelect: { selectAll: 'تحديد الكل' },
+  navigationMenu: { label: 'التنقل الرئيسي' },
   notificationCenter: {
     title: 'الإشعارات',
     markAllRead: 'تعليم الكل كمقروء',

@@ -1,4 +1,4 @@
-import { type RefObject, useEffect } from 'react';
+import { type RefObject, useEffect, useRef } from 'react';
 
 /** How long after a touch a browser can still send the mouse events it makes from it. */
 const TOUCH_ECHO_MS = 1000;
@@ -10,15 +10,19 @@ export function useClickOutside<T extends HTMLElement = HTMLElement>(
   handler: Handler,
   enabled = true,
 ) {
+  const handlerRef = useRef(handler);
+  handlerRef.current = handler;
+  // Outlives the effect: the handler often renders again between the two events of a tap.
+  const lastTouch = useRef(-Infinity);
+
   useEffect(() => {
     if (!enabled) return;
-    let lastTouch = -Infinity;
     const listener = (e: MouseEvent | TouchEvent) => {
       // A tap sends both events, and a handler that toggles must run once.
-      if (e.type === 'touchstart') lastTouch = e.timeStamp;
-      else if (e.timeStamp - lastTouch < TOUCH_ECHO_MS) return;
+      if (e.type === 'touchstart') lastTouch.current = e.timeStamp;
+      else if (e.timeStamp - lastTouch.current < TOUCH_ECHO_MS) return;
       if (!ref.current || ref.current.contains(e.target as Node)) return;
-      handler(e);
+      handlerRef.current(e);
     };
     document.addEventListener('mousedown', listener);
     document.addEventListener('touchstart', listener);
@@ -26,5 +30,5 @@ export function useClickOutside<T extends HTMLElement = HTMLElement>(
       document.removeEventListener('mousedown', listener);
       document.removeEventListener('touchstart', listener);
     };
-  }, [ref, handler, enabled]);
+  }, [ref, enabled]);
 }

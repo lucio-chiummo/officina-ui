@@ -3,6 +3,8 @@ import { sparklineText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { useId } from 'react';
 
+import { barHeights } from './barHeights';
+
 export type SparklineProps = {
   /** Series values to plot. */
   data: number[];
@@ -25,8 +27,10 @@ function linePath(data: number[], width: number, height: number, pad = 2): strin
   const min = Math.min(...data);
   const max = Math.max(...data);
   const span = max - min || 1;
-  const stepX = (width - pad * 2) / Math.max(data.length - 1, 1);
-  return data
+  // A line needs two points: a single value is a level line.
+  const points = data.length === 1 ? [data[0]!, data[0]!] : data;
+  const stepX = (width - pad * 2) / (points.length - 1);
+  return points
     .map((v, i) => {
       const x = pad + i * stepX;
       const y = pad + (1 - (v - min) / span) * (height - pad * 2);
@@ -52,6 +56,7 @@ export function Sparkline({
 
   if (variant === 'bars') {
     const max = Math.max(...data);
+    const heights = barHeights(data);
     return (
       <div
         className={cn('oui:flex oui:items-end oui:gap-0.5', className)}
@@ -65,7 +70,7 @@ export function Sparkline({
             key={i}
             className="oui:min-w-[3px] oui:flex-1 oui:rounded-sm"
             style={{
-              height: `${Math.max(Math.round((v / (max || 1)) * 100), 4)}%`,
+              height: `${Math.max(heights[i]!, 4)}%`,
               background: v === max ? color : `color-mix(in srgb, ${color} 35%, transparent)`,
             }}
           />
