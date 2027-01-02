@@ -14,6 +14,16 @@ function visible(nodes: Node[], expanded: Set<string>): string[] {
   ]);
 }
 
+/** The ids of the branches around a node, or `undefined` when it is not in the tree. */
+function parentsOf(nodes: Node[], id: string): string[] | undefined {
+  for (const node of nodes) {
+    if (node.id === id) return [];
+    const parents = parentsOf(node.children ?? [], id);
+    if (parents) return [node.id, ...parents];
+  }
+  return undefined;
+}
+
 /**
  * Open branches and keyboard access of a tree, as the WAI-ARIA Authoring Practices describe.
  * The tree is one tab stop. The elements with `itemProps` are its focusable rows: buttons,
@@ -32,6 +42,10 @@ export function useTree(nodes: Node[], defaultExpandedIds: string[], selectedId?
       if (!next.delete(id)) next.add(id);
       return next;
     });
+
+  /** Opens the branches around a node, so that it shows. */
+  const reveal = (id: string) =>
+    setExpanded((current) => new Set([...current, ...(parentsOf(nodes, id) ?? [])]));
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     const row = (event.target as Element).closest<HTMLElement>(ITEM);
@@ -64,6 +78,7 @@ export function useTree(nodes: Node[], defaultExpandedIds: string[], selectedId?
   return {
     expanded,
     toggle,
+    reveal,
     treeProps: {
       role: 'tree',
       onKeyDown,

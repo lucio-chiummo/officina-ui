@@ -120,7 +120,7 @@ describe('DropDownTree', () => {
     render(
       <DropDownTree label="Team" nodes={nodes} value={undefined} onChange={onChange} leafOnly />,
     );
-    await user.click(screen.getByRole('button', { name: 'Team' }));
+    await user.click(screen.getByRole('button', { name: 'Team Select…' }));
     (await screen.findByRole('treeitem', { name: 'Engineering' })).focus();
     await user.keyboard('{Enter}');
     expect(onChange).not.toHaveBeenCalled();
@@ -139,7 +139,7 @@ describe('DropDownTree', () => {
         defaultExpandedIds={['eng']}
       />,
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Team' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Team Backend' }));
     const picked = await screen.findByRole('treeitem', { name: 'Backend', selected: true });
     expect(picked).toHaveAttribute('tabindex', '0');
   });

@@ -1,10 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { AsyncSelect } from './AsyncSelect';
+import { DropDownTree } from './DropDownTree';
 import { MaskedInput } from './MaskedInput';
 import { Pagination } from './Pagination';
 import { DateTimePicker } from './TimePicker';
@@ -115,4 +116,21 @@ it('AsyncSelect searches once the person stops typing, and says when it fails', 
   await userEvent.type(screen.getByRole('combobox'), 'ada');
   expect(await screen.findByText('The search failed. Try again.')).toBeInTheDocument();
   expect(search.mock.calls).toEqual([['ada']]);
+});
+
+it('DropDownTree says what is chosen, and opens where it is', async () => {
+  const nodes = [
+    { id: 'eu', label: 'Europe', children: [{ id: 'it', label: 'Italy' }] },
+    { id: 'as', label: 'Asia' },
+  ];
+  const tree = { nodes, label: 'Region', onChange: () => {} };
+  const { rerender } = render(<DropDownTree {...tree} value="it" aria-describedby="hint" />);
+  const button = screen.getByRole('button', { name: 'Region Italy' });
+  expect(button).toHaveAttribute('aria-describedby', 'hint');
+  await userEvent.click(button);
+  const chosen = await screen.findByRole('treeitem', { name: 'Italy' });
+  expect(chosen).toHaveAttribute('aria-selected', 'true');
+  await waitFor(() => expect(chosen).toHaveFocus());
+  rerender(<DropDownTree {...tree} value={undefined} disabled />);
+  expect(document.querySelector('[aria-haspopup]')).toBeDisabled();
 });

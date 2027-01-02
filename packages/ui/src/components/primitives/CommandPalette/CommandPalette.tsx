@@ -116,8 +116,9 @@ export function CommandPalette({
                       value={item.id}
                       keywords={[item.label, ...(item.keywords ?? [])]}
                       onSelect={() => {
-                        item.perform();
+                        // First, so that the action can open it again or another dialog.
                         setOpen(false);
+                        item.perform();
                       }}
                       className="oui:flex oui:cursor-pointer oui:items-center oui:gap-2 oui:rounded-md oui:px-3 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:aria-selected:bg-[var(--color-bg-muted)] oui:aria-selected:outline-1 oui:aria-selected:-outline-offset-1 oui:aria-selected:outline-[var(--color-accent)]"
                     >
