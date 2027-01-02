@@ -445,6 +445,8 @@ export const savedViewsText = {
   pin: 'Pin view',
   unpin: 'Unpin view',
   defaultName: (n: number) => `View ${n}`,
+  loadFailed: 'Could not load the saved views',
+  saveFailed: 'Could not save the view',
 };
 
 export const scrollSpyText = { label: 'Page sections' };

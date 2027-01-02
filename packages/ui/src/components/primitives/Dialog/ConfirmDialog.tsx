@@ -1,7 +1,3 @@
-/**
- * ConfirmDialog — destructive-action confirmation.
- * Why: PLAN.md §9.5/§9.6 — typed-confirm pattern for delete-team / danger-zone.
- */
 import {
   Description,
   Dialog,
@@ -12,6 +8,7 @@ import {
 } from '@headlessui/react';
 import { useMessages } from '@lib/i18n/context';
 import { commonText, confirmDialogText } from '@lib/i18n/messages';
+import { useDoubleClickGuard } from '@lib/useDoubleClickGuard';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 
 import { Button } from '../Button';
@@ -37,6 +34,7 @@ export type ConfirmDialogProps = {
   destructive?: boolean;
 };
 
+/** Asks before an action that cannot be undone. People can have to type a name first. */
 export function ConfirmDialog({
   open,
   onClose,
@@ -53,6 +51,7 @@ export function ConfirmDialog({
   const confirmLabel = confirmLabelProp ?? confirm.confirm;
   const cancelLabel = cancelLabelProp ?? t.cancel;
   const [typed, setTyped] = useState('');
+  const { isSecondClick, reset: resetClicks } = useDoubleClickGuard();
   const closingRef = useRef(false);
   const ignoreInitialCloseRef = useRef(false);
   const enabled = typeToConfirm === undefined || typed === typeToConfirm;
@@ -70,12 +69,13 @@ export function ConfirmDialog({
   useEffect(() => {
     if (!open) return undefined;
     closingRef.current = false;
+    resetClicks();
     ignoreInitialCloseRef.current = true;
     const timer = window.setTimeout(() => {
       ignoreInitialCloseRef.current = false;
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [open]);
+  }, [open, resetClicks]);
 
   return (
     <Transition show={open} as={Fragment}>
@@ -134,7 +134,8 @@ export function ConfirmDialog({
                 <Button
                   variant={destructive ? 'danger' : 'primary'}
                   disabled={!enabled}
-                  onClick={() => {
+                  onClick={(event) => {
+                    if (isSecondClick(event)) return;
                     setTyped('');
                     onConfirm();
                   }}

@@ -1,8 +1,9 @@
 import { Button } from '@officina/ui/button';
 import { Combobox, type ComboboxOption } from '@officina/ui/combobox';
-import { cn, useMessages, savedViewsText } from '@officina/ui/internal';
+import { cn, useMessages, commonText, savedViewsText } from '@officina/ui/internal';
+import { toast } from '@officina/ui/toast';
 import { Copy, Pin, Save } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { SavedView } from '../filters-core';
 
@@ -11,7 +12,9 @@ import { useOptionalFiltersContext } from './FiltersContext';
 export type { SavedView } from '../filters-core';
 
 export type SavedViewsStorage = {
+  /** The stored views. People can save a view once it has answered. */
   load: () => Promise<SavedView[]>;
+  /** Replaces the stored views with these. */
   save: (views: SavedView[]) => Promise<void>;
 };
 
@@ -60,21 +63,21 @@ const stableStringify = (value: unknown) => JSON.stringify(value);
 
 const storageKeyFor = (urlKey: string) => `officina.filters.views.${urlKey}`;
 
-const loadLocalViews = (urlKey: string): SavedView[] => {
+const readViews = <T,>(key: string): T[] => {
   if (typeof window === 'undefined') return [];
   try {
     // Reading it fails too when the browser blocks storage.
-    const views: unknown = JSON.parse(window.localStorage.getItem(storageKeyFor(urlKey)) ?? '[]');
-    return Array.isArray(views) ? (views as SavedView[]) : [];
+    const views: unknown = JSON.parse(window.localStorage.getItem(key) ?? '[]');
+    return Array.isArray(views) ? (views as T[]) : [];
   } catch {
     return [];
   }
 };
 
-const saveLocalViews = (urlKey: string, views: SavedView[]) => {
+const writeViews = (key: string, views: unknown[]) => {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(storageKeyFor(urlKey), JSON.stringify(views));
+    window.localStorage.setItem(key, JSON.stringify(views));
   } catch {
     // Blocked or full: the views last until the page closes.
   }
@@ -108,17 +111,11 @@ function LegacySavedViews({
     }
   };
   useEffect(() => {
-    const raw = localStorage.getItem(storageKey);
-    if (!raw) return;
-    try {
-      setViews(JSON.parse(raw) as LegacySavedView[]);
-    } catch {
-      setViews([]);
-    }
+    setViews(readViews<LegacySavedView>(storageKey));
   }, [storageKey]);
   const persist = (next: LegacySavedView[]) => {
     setViews(next);
-    localStorage.setItem(storageKey, JSON.stringify(next));
+    writeViews(storageKey, next);
   };
   const options = useMemo<ComboboxOption<string>[]>(
     () => views.map((view) => ({ value: view.id, label: view.label })),
@@ -179,11 +176,16 @@ function ContextSavedViews({
   className,
 }: ContextSavedViewsProps) {
   const t = useMessages('savedViews', savedViewsText);
+  const common = useMessages('common', commonText);
   const saveLabel = saveLabelProp ?? t.saveAs;
   const updateLabel = updateLabelProp ?? t.update;
   const shareLabel = shareLabelProp ?? t.share;
   const filters = useOptionalFiltersContext();
   const [views, setViews] = useState<SavedView[]>([]);
+  /** Saving before that would replace the stored views, which are not known yet. */
+  const [isLoaded, setIsLoaded] = useState(false);
+  const latestText = useRef(t);
+  latestText.current = t;
   const [activeViewId, setActiveViewId] = useState<string | null>(null);
 
   if (!filters) {
@@ -192,10 +194,19 @@ function ContextSavedViews({
 
   useEffect(() => {
     let alive = true;
-    const load = storage ? storage.load() : Promise.resolve(loadLocalViews(urlKey));
-    void load.then((next) => {
-      if (alive) setViews(next);
-    });
+    const load = storage
+      ? storage.load()
+      : Promise.resolve(readViews<SavedView>(storageKeyFor(urlKey)));
+    load.then(
+      (next) => {
+        if (!alive) return;
+        setViews(next);
+        setIsLoaded(true);
+      },
+      () => {
+        if (alive) toast.error(latestText.current.loadFailed);
+      },
+    );
     return () => {
       alive = false;
     };
@@ -203,8 +214,8 @@ function ContextSavedViews({
 
   const persist = (next: SavedView[]) => {
     setViews(next);
-    if (storage) void storage.save(next);
-    else saveLocalViews(urlKey, next);
+    if (storage) storage.save(next).catch(() => toast.error(t.saveFailed));
+    else writeViews(storageKeyFor(urlKey), next);
   };
 
   const activeView = views.find((view) => view.id === activeViewId) ?? null;
@@ -249,7 +260,7 @@ function ContextSavedViews({
     if (next) onShare?.(next);
     const clipboard = typeof window === 'undefined' ? undefined : window.navigator.clipboard;
     if (!next || !clipboard?.writeText) return;
-    void clipboard.writeText(next);
+    clipboard.writeText(next).catch(() => toast.error(common.copyFailed));
   };
 
   const options = views.map<ComboboxOption<string>>((view) => ({
@@ -300,7 +311,7 @@ function ContextSavedViews({
           placeholder={t.label}
           aria-label={t.label}
         />
-        <Button variant="secondary" size="sm" onClick={saveAs}>
+        <Button variant="secondary" size="sm" onClick={saveAs} disabled={!isLoaded}>
           <Save className="oui:size-4" />
           {saveLabel}
         </Button>

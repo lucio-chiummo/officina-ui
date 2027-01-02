@@ -353,6 +353,8 @@ export const de: OfficinaMessages = {
     pin: 'Ansicht anheften',
     unpin: 'Ansicht lösen',
     defaultName: (n) => `Ansicht ${n}`,
+    loadFailed: 'Die gespeicherten Ansichten konnten nicht geladen werden',
+    saveFailed: 'Die Ansicht konnte nicht gespeichert werden',
   },
   scrollSpy: { label: 'Abschnitte der Seite' },
   slider: {

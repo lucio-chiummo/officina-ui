@@ -2575,7 +2575,7 @@
   "ConfirmDialog": {
    "name": "ConfirmDialog",
    "import": "@officina/ui/dialog",
-   "description": "Confirmation dialog for destructive actions, with optional type-to-confirm.",
+   "description": "Asks before an action that cannot be undone. People can have to type a name first.",
    "status": "stable",
    "page": "components/confirmdialog",
    "props": [
@@ -5557,7 +5557,7 @@
      "type": "boolean",
      "required": true,
      "defaultValue": null,
-     "description": "Whether more items remain to load."
+     "description": "Whether more items remain to load. Pass `false` after a failed load: otherwise it tries again at\nonce, and again."
     },
     {
      "name": "onLoadMore",

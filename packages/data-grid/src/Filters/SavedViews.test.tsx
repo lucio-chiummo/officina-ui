@@ -1,14 +1,15 @@
 import { de } from '@officina/ui/messages/de';
 import { OfficinaProvider } from '@officina/ui/officina-provider';
+import { toast } from '@officina/ui/toast';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { FilterFieldDef } from '../filters-core';
+import type { FilterFieldDef, SavedView } from '../filters-core';
 
 import { FilterBar } from './FilterBar';
 import { FiltersProvider } from './FiltersContext';
-import { SavedViews } from './SavedViews';
+import { SavedViews, type SavedViewsStorage } from './SavedViews';
 import { useFilters } from './useFilters';
 
 type Row = { name: string; plan: 'free' | 'pro' };
@@ -122,3 +123,60 @@ async function addNameFilterWithHarness(value: string, onShare?: (url: string) =
   render(<SavedViewsHarness {...(onShare ? { onShare } : {})} />);
   return addNameFilter(value);
 }
+
+describe('SavedViews with a storage of the app', () => {
+  const stored = { id: '1', name: 'Mine', state: [], pinned: true } as unknown as SavedView;
+  function Harness({ storage }: { storage: SavedViewsStorage }) {
+    const filters = useFilters<Row>({ fields, mode: 'client', urlKey: 'f' });
+    return (
+      <FiltersProvider value={filters}>
+        <SavedViews urlKey="f" storage={storage} />
+      </FiltersProvider>
+    );
+  }
+  const saveAs = () => screen.getByRole('button', { name: /save as/i });
+  afterEach(() => vi.restoreAllMocks());
+
+  it('cannot save before the stored views are there, which it would replace', async () => {
+    let answer: (views: SavedView[]) => void = () => {};
+    const storage = {
+      load: () => new Promise<SavedView[]>((resolve) => (answer = resolve)),
+      save: vi.fn(() => Promise.resolve()),
+    };
+    vi.spyOn(window, 'prompt').mockReturnValue('New');
+    render(<Harness storage={storage} />);
+    expect(saveAs()).toBeDisabled();
+    answer([stored]);
+    await waitFor(() => expect(saveAs()).toBeEnabled());
+    await userEvent.click(saveAs());
+    expect(storage.save).toHaveBeenCalledWith([stored, expect.objectContaining({ name: 'New' })]);
+  });
+
+  it('says when loading or saving fails', async () => {
+    const error = vi.spyOn(toast, 'error').mockReturnValue('');
+    const fail = () => Promise.reject(new Error('offline'));
+    const { unmount } = render(<Harness storage={{ load: fail, save: fail }} />);
+    await waitFor(() => expect(error).toHaveBeenCalledWith('Could not load the saved views'));
+    expect(saveAs()).toBeDisabled();
+    unmount();
+    vi.spyOn(window, 'prompt').mockReturnValue('New');
+    render(<Harness storage={{ load: () => Promise.resolve([]), save: fail }} />);
+    await waitFor(() => expect(saveAs()).toBeEnabled());
+    await userEvent.click(saveAs());
+    await waitFor(() => expect(error).toHaveBeenCalledWith('Could not save the view'));
+  });
+});
+
+it('SavedViews with a storageKey works when the browser blocks storage', async () => {
+  const blocked = () => {
+    throw new DOMException('blocked', 'SecurityError');
+  };
+  vi.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+  render(<SavedViews storageKey="k" value={null} onChange={() => {}} currentFilters={{ a: 1 }} />);
+  await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+  await userEvent.click(screen.getByRole('combobox'));
+  expect(screen.getByRole('option', { name: 'Save 1' })).toBeInTheDocument();
+  vi.restoreAllMocks();
+  window.history.replaceState(null, '', '/');
+});
