@@ -77,7 +77,7 @@ export function describeComponent(loaded: LoadedData, component: Component): str
 function findComponent(loaded: LoadedData, name: string): Component | undefined {
   const { components } = loaded.data;
   return (
-    components[name] ??
+    (Object.hasOwn(components, name) ? components[name] : undefined) ??
     Object.values(components).find((c) => c.name.toLowerCase() === name.trim().toLowerCase())
   );
 }

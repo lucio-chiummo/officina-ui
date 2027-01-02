@@ -41,6 +41,12 @@ describe('server', () => {
     for (const tool of tools) expect(tool.annotations?.readOnlyHint).toBe(true);
   });
 
+  it('does not take a name that every object has for a component', async () => {
+    const { text, isError } = await call('get_component', { name: 'constructor' });
+    expect(isError).toBe(true);
+    expect(text).toContain('No component is called "constructor"');
+  });
+
   it('finds components by what they do', async () => {
     const { text } = await call('search_components', { query: 'date range' });
     expect(text.split('\n').slice(0, 2).join('\n')).toContain('DateRangePicker');

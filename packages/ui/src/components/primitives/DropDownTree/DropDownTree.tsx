@@ -25,6 +25,17 @@ export type DropDownTreeProps = {
   defaultExpandedIds?: string[];
   /** Extra classes for the control wrapper. */
   className?: string;
+  /** Id of the button, for a label on the page. */
+  id?: string;
+  disabled?: boolean;
+  /** Marks the field invalid. */
+  invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
+  /** Name for screen readers, which also read the chosen node, when no label is visible. */
+  'aria-label'?: string;
+  /** Id(s) of element(s) describing the field (helper/error text). */
+  'aria-describedby'?: string;
 };
 
 function findLabel(nodes: TreeNode[], id: string | undefined): ReactNode {
@@ -137,10 +148,17 @@ export function DropDownTree({
   leafOnly = false,
   defaultExpandedIds = [],
   className,
+  id: idProp,
+  disabled,
+  'aria-invalid': ariaInvalid,
+  invalid = ariaInvalid,
+  'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
 }: DropDownTreeProps) {
   const common = useMessages('common', commonText);
   const placeholder = placeholderProp ?? common.select;
-  const id = useId();
+  const generatedId = useId();
+  const id = idProp ?? generatedId;
   const tree = useTree(nodes, defaultExpandedIds, value);
   const [open, setOpen] = useState(false);
   const display = useMemo(() => findLabel(nodes, value), [nodes, value]);
@@ -148,20 +166,39 @@ export function DropDownTree({
   return (
     <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
       {label ? (
-        <label htmlFor={id} className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
+        <label
+          id={`${id}-label`}
+          htmlFor={id}
+          className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
+        >
           {label}
         </label>
       ) : null}
       <Popover
         open={open}
-        onOpenChange={setOpen}
+        onOpenChange={(next) => {
+          if (next && value !== undefined) tree.reveal(value);
+          setOpen(next);
+        }}
         trigger={
           <button
             id={id}
             type="button"
-            className="oui:flex oui:h-9 oui:w-full oui:items-center oui:justify-between oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-start oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20"
+            disabled={disabled}
+            // The label alone would hide the chosen node from screen readers.
+            aria-label={ariaLabel}
+            aria-labelledby={
+              ariaLabel ? `${id} ${id}-value` : label ? `${id}-label ${id}-value` : undefined
+            }
+            aria-describedby={ariaDescribedBy}
+            className={cn(
+              'oui:flex oui:h-9 oui:w-full oui:items-center oui:justify-between oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-start oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20',
+              'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
+              invalid &&
+                'oui:border-[var(--color-danger)] oui:focus-visible:border-[var(--color-danger)] oui:focus-visible:ring-[var(--color-danger)]',
+            )}
           >
-            <span className={display ? '' : 'oui:text-[var(--color-fg-subtle)]'}>
+            <span id={`${id}-value`} className={display ? '' : 'oui:text-[var(--color-fg-subtle)]'}>
               {display ?? placeholder}
             </span>
             <ChevronDown
@@ -172,7 +209,7 @@ export function DropDownTree({
         }
         className="oui:max-h-72 oui:w-[min(320px,94vw)] oui:overflow-auto oui:p-1.5"
       >
-        <ul {...tree.treeProps} aria-label={label ?? common.options}>
+        <ul {...tree.treeProps} aria-label={ariaLabel ?? label ?? common.options}>
           {nodes.map((node) => (
             <Branch
               key={node.id}

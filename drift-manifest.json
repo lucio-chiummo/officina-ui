@@ -517,6 +517,8 @@
     ],
     "DropDownTree": [
       "defaultExpandedIds",
+      "disabled",
+      "invalid",
       "label",
       "leafOnly",
       "nodes",

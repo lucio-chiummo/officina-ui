@@ -3431,6 +3431,27 @@
         "description": "Id of the selected node, or `undefined` when empty (controlled)."
       },
       {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id(s) of element(s) describing the field (helper/error text)."
+      },
+      {
+        "name": "aria-invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Same as `invalid`, as `Field` and form libraries set it."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Name for screen readers, which also read the chosen node, when no label is visible."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -3443,6 +3464,27 @@
         "required": false,
         "defaultValue": "[]",
         "description": "Ids of branches expanded on first render."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Id of the button, for a label on the page."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Marks the field invalid."
       },
       {
         "name": "label",

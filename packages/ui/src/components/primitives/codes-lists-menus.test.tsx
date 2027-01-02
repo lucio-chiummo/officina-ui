@@ -265,6 +265,15 @@ describe('CommandPalette', () => {
     expect(second).toHaveBeenCalledTimes(1);
   });
 
+  it('stays open for an action that opens it again', async () => {
+    withLayout();
+    registerCommands([action('more', () => useCommandStore.getState().setOpen(true))]);
+    render(<CommandPalette />);
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    await userEvent.click(await screen.findByRole('option', { name: 'Open settings' }));
+    expect(useCommandStore.getState().open).toBe(true);
+  });
+
   it('leaves Ctrl+Shift+K to the browser', () => {
     render(<CommandPalette />);
     fireEvent.keyDown(window, { key: 'K', ctrlKey: true, shiftKey: true });
