@@ -8,7 +8,10 @@ import { useCountdown } from './useCountdown';
 import { useDisclosure } from './useDisclosure';
 import { useHotkeys } from './useHotkeys';
 import { useInfiniteScroll } from './useInfiniteScroll';
+import { useIntersection } from './useIntersection';
+import { useKeyPress } from './useKeyPress';
 import { useList } from './useList';
+import { usePagination } from './usePagination';
 import { useScrollLock } from './useScrollLock';
 
 afterEach(() => {
@@ -143,4 +146,64 @@ it('useList moves only items that exist', () => {
   expect(result.current.list).toEqual(['a', 'b', 'c']);
   act(() => result.current.move(0, 2));
   expect(result.current.list).toEqual(['b', 'c', 'a']);
+});
+
+it('useClickOutside runs once for a tap when the handler is new after each render', () => {
+  const inside = document.createElement('div');
+  document.body.append(inside);
+  const ref = { current: inside };
+  const handler = vi.fn();
+  const { rerender } = renderHook(() => useClickOutside(ref, () => void handler()));
+  const send = (type: string, timeStamp: number) => {
+    const event = new Event(type, { bubbles: true });
+    Object.defineProperty(event, 'timeStamp', { value: timeStamp });
+    document.body.dispatchEvent(event);
+  };
+  send('touchstart', 5000);
+  rerender();
+  send('mousedown', 5100);
+  expect(handler).toHaveBeenCalledTimes(1);
+});
+
+it('usePagination steps from the page on screen after the list became shorter', () => {
+  const { result, rerender } = renderHook(
+    ({ total }) => usePagination({ total, initialPage: 10 }),
+    {
+      initialProps: { total: 100 },
+    },
+  );
+  rerender({ total: 30 });
+  expect(result.current.page).toBe(3);
+  act(() => result.current.prev());
+  expect(result.current.page).toBe(2);
+});
+
+it('useKeyPress notices the release of a key after Shift', () => {
+  const { result } = renderHook(() => useKeyPress('?'));
+  const send = (type: string, key: string, code: string) =>
+    act(() => void window.dispatchEvent(new KeyboardEvent(type, { key, code })));
+  send('keydown', '?', 'Slash');
+  expect(result.current).toBe(true);
+  send('keyup', 'Shift', 'ShiftLeft');
+  expect(result.current).toBe(true);
+  send('keyup', '/', 'Slash');
+  expect(result.current).toBe(false);
+});
+
+it('useIntersection takes the last of several changes', () => {
+  let report: (entries: unknown[]) => void = () => {};
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      constructor(callback: typeof report) {
+        report = callback;
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+  const ref = { current: document.createElement('div') };
+  const { result } = renderHook(() => useIntersection(ref));
+  act(() => report([{ isIntersecting: true }, { isIntersecting: false }]));
+  expect(result.current?.isIntersecting).toBe(false);
 });

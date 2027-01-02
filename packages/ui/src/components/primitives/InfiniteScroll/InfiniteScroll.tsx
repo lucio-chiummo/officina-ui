@@ -1,7 +1,7 @@
 import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { Children, useEffect, useRef, type ReactNode } from 'react';
 
 export interface InfiniteScrollProps {
   /** Whether more items remain to load. */
@@ -33,19 +33,25 @@ export function InfiniteScroll({
   // An explicit null shows nothing.
   const loader = loaderProp === undefined ? t.loading : loaderProp;
   const sentinelRef = useRef<HTMLDivElement>(null);
+  // Most apps write the callback inline. Observing again reports the end of the list again, so
+  // doing that for each new callback would load a page on every render.
+  const onLoadMoreRef = useRef(onLoadMore);
+  onLoadMoreRef.current = onLoadMore;
+  // More items that leave the end in view must load the next page, also without `isLoading`.
+  const count = Children.count(children);
 
   useEffect(() => {
     const node = sentinelRef.current;
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting && hasMore && !isLoading) onLoadMore();
+        if (entry?.isIntersecting && hasMore && !isLoading) onLoadMoreRef.current();
       },
       { rootMargin: '240px' },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [hasMore, isLoading, onLoadMore]);
+  }, [hasMore, isLoading, count]);
 
   return (
     <div className={cn('oui:space-y-3', className)}>

@@ -13,6 +13,10 @@ that query); loading and empty states are handled for you. Use `minChars` to
 avoid firing requests on short input and `minCharsMessage` to prompt the user.
 It is controlled via `value`/`onChange` like a regular Combobox.
 
+The server decides what matches: every option it returns is shown, in its order. If
+the field starts with a `value`, pass its option as `selectedOption`, so that the
+label can be shown before the first search.
+
 ## Example
 
 <Demo>

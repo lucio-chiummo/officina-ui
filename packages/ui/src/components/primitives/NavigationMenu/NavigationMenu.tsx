@@ -1,3 +1,5 @@
+import { useMessages } from '@lib/i18n/context';
+import { navigationMenuText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import * as NavigationMenuPrimitive from '@radix-ui/react-navigation-menu';
 import { ChevronDown } from 'lucide-react';
@@ -12,12 +14,16 @@ export interface NavigationMenuItem {
 export interface NavigationMenuProps {
   /** Top-level menu entries, optionally with nested children. */
   items: NavigationMenuItem[];
+  /** Name for screen readers, to tell several menus on a page apart. Defaults to "Main". */
+  'aria-label'?: string;
   className?: string;
 }
 
-export function NavigationMenu({ items, className }: NavigationMenuProps) {
+export function NavigationMenu({ items, 'aria-label': ariaLabel, className }: NavigationMenuProps) {
+  const t = useMessages('navigationMenu', navigationMenuText);
   return (
     <NavigationMenuPrimitive.Root
+      aria-label={ariaLabel ?? t.label}
       className={cn(
         'oui:relative oui:z-10 oui:flex oui:max-w-max oui:flex-1 oui:items-center oui:justify-center',
         className,

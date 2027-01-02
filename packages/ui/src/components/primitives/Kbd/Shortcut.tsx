@@ -1,4 +1,5 @@
 import { cn } from '@lib/utils/cn';
+import { useSyncExternalStore } from 'react';
 
 import { Kbd } from './Kbd';
 
@@ -14,6 +15,14 @@ function isApple(): boolean {
   if (typeof navigator === 'undefined') return false;
   return /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
 }
+
+/** The last plus sign of "mod++" is the plus key. */
+function splitKeys(keys: string): string[] {
+  if (keys === '+') return ['+'];
+  return keys.endsWith('++') ? [...keys.slice(0, -2).split('+'), '+'] : keys.split('+');
+}
+
+const noChange = () => () => {};
 
 const APPLE: Record<string, string> = {
   mod: '⌘',
@@ -71,13 +80,16 @@ function format(token: string, apple: boolean): string {
  * `"mod+k"` as ⌘K on Apple platforms and Ctrl+K elsewhere.
  */
 export function Shortcut({ keys, withPlus = false, className }: ShortcutProps) {
-  const apple = isApple();
-  const tokens = Array.isArray(keys) ? keys : keys.split('+');
+  // The server cannot know the platform: both start with Ctrl, and Apple's keys follow at once.
+  const apple = useSyncExternalStore(noChange, isApple, () => false);
+  const tokens = Array.isArray(keys) ? keys : splitKeys(keys);
   const label = tokens.map((token) => format(token, apple)).join(apple ? '' : '+');
 
   return (
     <span
       className={cn('oui:inline-flex oui:items-center oui:gap-0.5', className)}
+      // Without a role, a span cannot have a name.
+      role="img"
       aria-label={label}
     >
       {tokens.map((token, index) => (

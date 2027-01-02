@@ -47,6 +47,11 @@ export type CodeBlockProps = {
   maxHeight?: number;
 };
 
+/** Drops empty lines around the code. The first line keeps its indentation, unlike with `trim`. */
+function trimLines(code: string) {
+  return code.replace(/^(?:[ \t]*\r?\n)+/, '').trimEnd();
+}
+
 export function CodeBlock({
   code,
   language = 'tsx',
@@ -61,17 +66,24 @@ export function CodeBlock({
           <CopyButton value={code} />
         </div>
       ) : null}
-      <Highlight theme={tokenTheme} code={code.trim()} language={language}>
+      <Highlight theme={tokenTheme} code={trimLines(code)} language={language}>
         {({ className, style, tokens, getLineProps, getTokenProps }) => (
           <pre
-            className={`${className} oui:overflow-auto oui:p-4 oui:text-xs`}
+            // Focusable, so keyboard users can scroll it with the arrow keys (WCAG 2.1.1).
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrollable region needs it
+            tabIndex={0}
+            className={`${className} oui:overflow-auto oui:p-4 oui:text-xs oui:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-inset`}
             style={{ ...style, maxHeight }}
           >
             {tokens.map((line, i) => (
               // eslint-disable-next-line react/no-array-index-key -- Prism returns positional token arrays.
               <div key={i} {...getLineProps({ line })}>
                 {showLineNumbers ? (
-                  <span className="oui:me-4 oui:text-[var(--color-fg-subtle)] oui:select-none">
+                  <span
+                    aria-hidden="true"
+                    className="oui:me-4 oui:inline-block oui:text-end oui:text-[var(--color-fg-subtle)] oui:select-none"
+                    style={{ minWidth: `${String(tokens.length).length}ch` }}
+                  >
                     {i + 1}
                   </span>
                 ) : null}

@@ -409,6 +409,8 @@ export const onboardingTourText = {
   progress: (step: string, total: string) => `${step} of ${total}`,
 };
 
+export const navigationMenuText = { label: 'Main' };
+
 export const numberInputText = { increment: 'Increment', decrement: 'Decrement' };
 
 export const paginationText = { label: 'Pagination', previous: 'Previous page', next: 'Next page' };
@@ -553,6 +555,7 @@ export const en = {
   mentionInput: mentionInputText,
   modal: modalText,
   multiSelect: multiSelectText,
+  navigationMenu: navigationMenuText,
   notificationCenter: notificationCenterText,
   numberInput: numberInputText,
   onboardingTour: onboardingTourText,

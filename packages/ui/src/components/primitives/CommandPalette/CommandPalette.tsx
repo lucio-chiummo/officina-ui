@@ -1,7 +1,7 @@
 import { Dialog as HeadlessDialog, DialogPanel, DialogTitle } from '@headlessui/react';
 import { useMessages } from '@lib/i18n/context';
 import { commandPaletteText } from '@lib/i18n/messages';
-import { Command } from 'cmdk';
+import { Command, defaultFilter } from 'cmdk';
 import { useEffect, type ReactNode } from 'react';
 import { create } from 'zustand';
 
@@ -34,7 +34,8 @@ export const useCommandStore = create<CommandStore>((set) => ({
     }));
     return () =>
       set((state) => ({
-        actions: state.actions.filter((item) => !actions.some((next) => next.id === item.id)),
+        // Not by id: another component can have registered the same one since.
+        actions: state.actions.filter((item) => !actions.includes(item)),
       }));
   },
 }));
@@ -56,7 +57,13 @@ export function CommandPalette({
   const { actions, open, setOpen } = useCommandStore();
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
-      if (event.key === 'k' && (event.metaKey || event.ctrlKey)) {
+      if (
+        // Upper case with Caps Lock. With Shift or Alt it is another shortcut, of the browser.
+        event.key.toLowerCase() === 'k' &&
+        (event.metaKey || event.ctrlKey) &&
+        !event.shiftKey &&
+        !event.altKey
+      ) {
         event.preventDefault();
         setOpen(!useCommandStore.getState().open);
       }
@@ -81,7 +88,11 @@ export function CommandPalette({
       <div className="oui:fixed oui:inset-0 oui:flex oui:items-start oui:justify-center oui:p-3 oui:pt-4 oui:sm:p-4 oui:sm:pt-24">
         <DialogPanel className="oui:w-full oui:max-w-lg oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]">
           <DialogTitle className="oui:sr-only">{label}</DialogTitle>
-          <Command label={label}>
+          <Command
+            label={label}
+            // The value is the id, which people do not search for.
+            filter={(_id, search, keywords = []) => defaultFilter(keywords.join(' '), search)}
+          >
             <Command.Input
               // eslint-disable-next-line jsx-a11y/no-autofocus -- people open it to type
               autoFocus
@@ -101,7 +112,9 @@ export function CommandPalette({
                   {items.map((item) => (
                     <Command.Item
                       key={item.id}
-                      value={`${item.label} ${item.keywords?.join(' ') ?? ''}`}
+                      // Two actions can have the same label.
+                      value={item.id}
+                      keywords={[item.label, ...(item.keywords ?? [])]}
                       onSelect={() => {
                         item.perform();
                         setOpen(false);

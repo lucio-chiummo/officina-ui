@@ -59,7 +59,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
         )}
         {...props}
       />
-      {showClear && value ? (
+      {showClear && value && !props.disabled && !props.readOnly ? (
         <button
           type="button"
           aria-label={clearLabel}

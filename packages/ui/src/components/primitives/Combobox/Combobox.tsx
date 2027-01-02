@@ -92,9 +92,15 @@ export function Combobox<T = string>({
   onFocus,
   className,
   inputRef,
+  selectedOption,
+  isFiltered = true,
 }: ComboboxProps<T> & {
   /** Ref forwarded to the underlying text input. */
   inputRef?: Ref<HTMLInputElement>;
+  /** The option of `value`, for when `options` does not have it. */
+  selectedOption?: ComboboxOption<T> | undefined;
+  /** Whether typing narrows `options`. Off when they already are the answer to the query. */
+  isFiltered?: boolean;
 }) {
   const t = useMessages('common', commonText);
   const combobox = useMessages('combobox', comboboxText);
@@ -102,10 +108,15 @@ export function Combobox<T = string>({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const rootRef = useRef<HTMLDivElement>(null);
-  const selected = options.find((option) => isSameValue(value, option.value));
+  const selected =
+    options.find((option) => isSameValue(value, option.value)) ??
+    (selectedOption && isSameValue(value, selectedOption.value) ? selectedOption : undefined);
   const filtered = useMemo(
-    () => (query ? matchSorter(options, query, { keys: ['label', 'description'] }) : options),
-    [options, query],
+    () =>
+      query && isFiltered
+        ? matchSorter(options, query, { keys: ['label', 'description'] })
+        : options,
+    [options, query, isFiltered],
   );
   const inputValue = open ? query : (selected?.label ?? '');
   const active = useActiveOption(filtered, open, id);

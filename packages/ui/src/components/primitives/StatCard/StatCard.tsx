@@ -2,6 +2,8 @@ import { cn } from '@lib/utils/cn';
 import { TrendingDown, TrendingUp, Minus } from 'lucide-react';
 import { type ReactNode } from 'react';
 
+import { barHeights } from '../Sparkline/barHeights';
+
 export type StatCardProps = {
   /** Metric name shown above the value. */
   label: string;
@@ -22,16 +24,18 @@ export type StatCardProps = {
 
 function Sparkline({ data }: { data: number[] }) {
   const max = Math.max(...data);
+  const heights = barHeights(data);
   return (
     <div className="oui:mt-2 oui:flex oui:h-8 oui:items-end oui:gap-0.5" aria-hidden="true">
       {data.map((v, i) => (
         <div
-          key={`${v}-${i > 0 ? data[i - 1] : 'start'}-${i < data.length - 1 ? data[i + 1] : 'end'}`}
+          // eslint-disable-next-line react/no-array-index-key -- static series, order is identity
+          key={i}
           className={cn(
             'oui:w-1.5 oui:rounded-sm oui:transition-[height]',
             v === max ? 'oui:bg-[var(--color-accent)]' : 'oui:bg-[var(--color-accent)]/35',
           )}
-          style={{ height: `${Math.round((v / max) * 100)}%` }}
+          style={{ height: `${heights[i]!}%` }}
         />
       ))}
     </div>
@@ -92,9 +96,7 @@ export function StatCard({
         </div>
       )}
 
-      {hint && !delta && (
-        <p className="oui:mt-1 oui:text-[11px] oui:text-[var(--color-fg-subtle)]">{hint}</p>
-      )}
+      {hint && <p className="oui:mt-1 oui:text-[11px] oui:text-[var(--color-fg-subtle)]">{hint}</p>}
 
       {sparkline && <Sparkline data={sparkline} />}
     </div>

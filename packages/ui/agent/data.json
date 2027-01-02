@@ -575,7 +575,7 @@
      "type": "number",
      "required": false,
      "defaultValue": "0.04",
-     "description": "Per-item enter delay for a cascading reveal."
+     "description": "Delay in seconds between items that are added together, for a cascading reveal."
     }
    ]
   },
@@ -786,14 +786,14 @@
      "type": "(query: string) => Promise<ComboboxOption<T>[]>",
      "required": true,
      "defaultValue": null,
-     "description": ""
+     "description": "Fetches the options for a query. All of them are shown, in this order."
     },
     {
      "name": "queryKey",
      "type": "(query: string) => unknown[]",
      "required": true,
      "defaultValue": null,
-     "description": ""
+     "description": "React Query cache key for a query."
     },
     {
      "name": "value",
@@ -863,14 +863,14 @@
      "type": "number",
      "required": false,
      "defaultValue": "1",
-     "description": ""
+     "description": "How many characters to type before `queryFn` runs. Defaults to 1."
     },
     {
      "name": "minCharsMessage",
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": ""
+     "description": "Message shown while the query is shorter than `minChars`."
     },
     {
      "name": "name",
@@ -899,6 +899,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Marks the field as required for validation styling and `aria-required`."
+    },
+    {
+     "name": "selectedOption",
+     "type": "ComboboxOption<T>",
+     "required": false,
+     "defaultValue": null,
+     "description": "The option of a `value` that is set from the start, so that the field can show its label."
     },
     {
      "name": "size",
@@ -1218,7 +1225,7 @@
   "Barcode": {
    "name": "Barcode",
    "import": "@officina/ui/barcode",
-   "description": "Renders a string as a vertical-bar barcode SVG for SKUs, tickets, or order ids.",
+   "description": "Renders a string as a scannable Code 128 barcode for SKUs, tickets, or order ids.",
    "status": "beta",
    "page": "components/barcode",
    "props": [
@@ -1227,7 +1234,14 @@
      "type": "string",
      "required": true,
      "defaultValue": null,
-     "description": "Value encoded as a barcode."
+     "description": "Text to encode as Code 128: letters without accents, digits, spaces and ASCII punctuation.\nWith any other character only the text is shown, without bars."
+    },
+    {
+     "name": "barWidth",
+     "type": "number",
+     "required": false,
+     "defaultValue": "2",
+     "description": "Width of the thinnest bar in pixels. Use whole numbers, for sharp edges. Defaults to 2."
     },
     {
      "name": "className",
@@ -2353,6 +2367,13 @@
      "description": "Marks the field invalid for validation styling and `aria-invalid`."
     },
     {
+     "name": "isFiltered",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": "true",
+     "description": "Whether typing narrows `options`. Off when they already are the answer to the query."
+    },
+    {
      "name": "loading",
      "type": "boolean",
      "required": false,
@@ -2393,6 +2414,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Marks the field as required for validation styling and `aria-required`."
+    },
+    {
+     "name": "selectedOption",
+     "type": "ComboboxOption<T>",
+     "required": false,
+     "defaultValue": null,
+     "description": "The option of `value`, for when `options` does not have it."
     },
     {
      "name": "size",
@@ -6750,6 +6778,13 @@
      "required": true,
      "defaultValue": null,
      "description": "Top-level menu entries, optionally with nested children."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Name for screen readers, to tell several menus on a page apart. Defaults to \"Main\"."
     },
     {
      "name": "className",
@@ -14459,7 +14494,7 @@
    "title": "AsyncSelect",
    "description": "Combobox that loads options remotely as you type, powered by a React Query fetcher.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/asyncselect",
-   "markdown": "`AsyncSelect` is a [`Combobox`](https://officina-ui-docs.vercel.app/docs/components/combobox) that fetches its\noptions from a server as the user types. You supply `queryFn` (returns a promise\nof `ComboboxOption`s for the query) and `queryKey` (the React Query cache key for\nthat query); loading and empty states are handled for you. Use `minChars` to\navoid firing requests on short input and `minCharsMessage` to prompt the user.\nIt is controlled via `value`/`onChange` like a regular Combobox.\n\n## Example\n\n```tsx\nimport { AsyncSelect } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction UserSearch() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <AsyncSelect\n      value={value}\n      onChange={setValue}\n      minChars={2}\n      placeholder=\"Search users…\"\n      queryKey={(query) => ['users', query]}\n      queryFn={async (query) => {\n        const res = await fetch(`/api/users?q=${query}`);\n        const users = await res.json();\n        return users.map((u) => ({ value: u.id, label: u.name }));\n      }}\n    />\n  );\n}\n```"
+   "markdown": "`AsyncSelect` is a [`Combobox`](https://officina-ui-docs.vercel.app/docs/components/combobox) that fetches its\noptions from a server as the user types. You supply `queryFn` (returns a promise\nof `ComboboxOption`s for the query) and `queryKey` (the React Query cache key for\nthat query); loading and empty states are handled for you. Use `minChars` to\navoid firing requests on short input and `minCharsMessage` to prompt the user.\nIt is controlled via `value`/`onChange` like a regular Combobox.\n\nThe server decides what matches: every option it returns is shown, in its order. If\nthe field starts with a `value`, pass its option as `selectedOption`, so that the\nlabel can be shown before the first search.\n\n## Example\n\n```tsx\nimport { AsyncSelect } from '@officina/ui';\nimport { useState } from 'react';\n\nfunction UserSearch() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <AsyncSelect\n      value={value}\n      onChange={setValue}\n      minChars={2}\n      placeholder=\"Search users…\"\n      queryKey={(query) => ['users', query]}\n      queryFn={async (query) => {\n        const res = await fetch(`/api/users?q=${query}`);\n        const users = await res.json();\n        return users.map((u) => ({ value: u.id, label: u.name }));\n      }}\n    />\n  );\n}\n```"
   },
   "components/avatar": {
    "title": "Avatar",
@@ -14505,9 +14540,9 @@
   },
   "components/barcode": {
    "title": "Barcode",
-   "description": "Renders a string as a vertical-bar barcode SVG for SKUs, tickets, or order ids.",
+   "description": "Renders a string as a scannable Code 128 barcode for SKUs, tickets, or order ids.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/barcode",
-   "markdown": "`Barcode` turns a string into a vertical-bar SVG barcode — a decorative,\nscannable-style representation for SKUs, tickets, and order ids. Pass the `value`\nto encode and set `height` for the bar height in pixels (defaults to `72`). Note\nit renders a deterministic bit pattern of the input rather than a specific retail\nsymbology like Code 128.\n\n## Example\n\n```tsx\nimport { Barcode } from '@officina/ui';\n\n<Barcode value=\"SKU-48823-A\" height={72} />;\n```"
+   "markdown": "`Barcode` draws its `value` as a [Code 128](https://en.wikipedia.org/wiki/Code_128) barcode\nthat scanners can read, for SKUs, tickets, and order ids. The value can have letters without\naccents, digits, spaces, and ASCII punctuation; with any other character only the text is shown.\nLong values make wide codes, and long runs of digits take half the space. Set `height` and\n`barWidth` in pixels. In a place that is too narrow the bars shrink together, so try the code with\nyour scanner at its real size.\n\n## Example\n\n```tsx\nimport { Barcode } from '@officina/ui';\n\n<Barcode value=\"SKU-48823-A\" height={72} />;\n```"
   },
   "components/bentocard": {
    "title": "BentoCard",

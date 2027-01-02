@@ -18,6 +18,8 @@ export function Separator({
     return (
       <div
         role="separator"
+        // Screen readers do not read the text inside a separator.
+        aria-label={label}
         className={cn('oui:flex oui:items-center oui:gap-3', className)}
         {...props}
       >

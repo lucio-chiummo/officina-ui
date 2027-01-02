@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
+import { CloseButton, Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { cn } from '@lib/utils/cn';
 
 export type MegamenuColumn = {
@@ -40,8 +40,10 @@ export function Megamenu({ trigger, columns, footer, className }: MegamenuProps)
               ) : null}
               <ul className="oui:space-y-1">
                 {col.items.map((item) => (
-                  <li key={item.href}>
-                    <a
+                  <li key={`${item.label}-${item.href}`}>
+                    {/* Closes the panel, which stays on screen when the link is on this page. */}
+                    <CloseButton
+                      as="a"
                       href={item.href}
                       className="oui:flex oui:items-start oui:gap-2 oui:rounded-md oui:p-2 oui:text-sm oui:hover:bg-[var(--color-bg-muted)]"
                     >
@@ -56,7 +58,7 @@ export function Megamenu({ trigger, columns, footer, className }: MegamenuProps)
                           </div>
                         ) : null}
                       </div>
-                    </a>
+                    </CloseButton>
                   </li>
                 ))}
               </ul>

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { cn } from '@lib/utils/cn';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
 export type AnimatedListProps<T> = {
   /** Items to render; add/remove drives enter/exit animations. */
@@ -14,7 +15,7 @@ export type AnimatedListProps<T> = {
   className?: string;
   /** Extra classes applied to each item wrapper. */
   itemClassName?: string;
-  /** Per-item enter delay for a cascading reveal. */
+  /** Delay in seconds between items that are added together, for a cascading reveal. */
   stagger?: number;
 };
 
@@ -32,22 +33,35 @@ export function AnimatedList<T>({
   stagger = 0.04,
 }: AnimatedListProps<T>) {
   const reduceMotion = useReducedMotion();
+  const keys = items.map(getKey);
+  const shown = useRef(new Set<string | number>());
+  useEffect(() => {
+    shown.current = new Set(keys);
+  });
+  // Only new items wait, for the ones added with them. By position in the whole list, one item
+  // at the end of a long list would take seconds to come, and to go.
+  const added = keys.filter((key) => !shown.current.has(key));
 
   return (
     <ul className={cn('oui:flex oui:flex-col oui:gap-2', className)}>
       <AnimatePresence initial={false}>
         {items.map((item, index) => (
           <motion.li
-            key={getKey(item, index)}
+            key={keys[index]}
             layout={!reduceMotion}
             initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
-            transition={{
-              duration: 0.22,
-              delay: reduceMotion ? 0 : index * stagger,
-              ease: [0.2, 0, 0, 1],
+            animate={{
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              transition: {
+                duration: 0.22,
+                delay: reduceMotion ? 0 : Math.max(added.indexOf(keys[index]!), 0) * stagger,
+                ease: [0.2, 0, 0, 1],
+              },
             }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
             className={cn('oui:min-w-0', itemClassName)}
           >
             {renderItem(item, index)}

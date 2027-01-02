@@ -36,7 +36,7 @@ export function SkeletonRow({ rows = 3, className }: SkeletonRowProps) {
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={`row-${String(i)}`}
-          className="oui:h-4 oui:animate-pulse oui:rounded oui:bg-[var(--color-bg-muted)]"
+          className="oui:h-4 oui:animate-pulse oui:rounded oui:bg-[var(--color-bg-muted)] oui:motion-reduce:animate-none"
           style={{ width: `${String(60 + ((i * 17) % 35))}%` }}
         />
       ))}

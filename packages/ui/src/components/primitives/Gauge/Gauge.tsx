@@ -74,6 +74,7 @@ export function Gauge({
         aria-valuenow={clamped}
         aria-valuemin={min}
         aria-valuemax={max}
+        aria-valuetext={formatValue?.(clamped)}
         aria-labelledby={label ? titleId : undefined}
         aria-label={label ? undefined : t.label}
       >
@@ -120,6 +121,7 @@ export function Gauge({
       aria-valuenow={clamped}
       aria-valuemin={min}
       aria-valuemax={max}
+      aria-valuetext={formatValue?.(clamped)}
       aria-labelledby={label ? titleId : undefined}
       aria-label={label ? undefined : t.label}
     >

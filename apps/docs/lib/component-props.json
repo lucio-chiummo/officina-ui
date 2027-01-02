@@ -526,7 +526,7 @@
         "type": "number",
         "required": false,
         "defaultValue": "0.04",
-        "description": "Per-item enter delay for a cascading reveal."
+        "description": "Delay in seconds between items that are added together, for a cascading reveal."
       }
     ]
   },
@@ -705,14 +705,14 @@
         "type": "(query: string) => Promise<ComboboxOption<T>[]>",
         "required": true,
         "defaultValue": null,
-        "description": ""
+        "description": "Fetches the options for a query. All of them are shown, in this order."
       },
       {
         "name": "queryKey",
         "type": "(query: string) => unknown[]",
         "required": true,
         "defaultValue": null,
-        "description": ""
+        "description": "React Query cache key for a query."
       },
       {
         "name": "value",
@@ -782,14 +782,14 @@
         "type": "number",
         "required": false,
         "defaultValue": "1",
-        "description": ""
+        "description": "How many characters to type before `queryFn` runs. Defaults to 1."
       },
       {
         "name": "minCharsMessage",
         "type": "string",
         "required": false,
         "defaultValue": null,
-        "description": ""
+        "description": "Message shown while the query is shorter than `minChars`."
       },
       {
         "name": "name",
@@ -818,6 +818,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Marks the field as required for validation styling and `aria-required`."
+      },
+      {
+        "name": "selectedOption",
+        "type": "ComboboxOption<T>",
+        "required": false,
+        "defaultValue": null,
+        "description": "The option of a `value` that is set from the start, so that the field can show its label."
       },
       {
         "name": "size",
@@ -1110,7 +1117,14 @@
         "type": "string",
         "required": true,
         "defaultValue": null,
-        "description": "Value encoded as a barcode."
+        "description": "Text to encode as Code 128: letters without accents, digits, spaces and ASCII punctuation.\nWith any other character only the text is shown, without bars."
+      },
+      {
+        "name": "barWidth",
+        "type": "number",
+        "required": false,
+        "defaultValue": "2",
+        "description": "Width of the thinnest bar in pixels. Use whole numbers, for sharp edges. Defaults to 2."
       },
       {
         "name": "className",
@@ -2126,6 +2140,13 @@
         "description": "Marks the field invalid for validation styling and `aria-invalid`."
       },
       {
+        "name": "isFiltered",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Whether typing narrows `options`. Off when they already are the answer to the query."
+      },
+      {
         "name": "loading",
         "type": "boolean",
         "required": false,
@@ -2166,6 +2187,13 @@
         "required": false,
         "defaultValue": null,
         "description": "Marks the field as required for validation styling and `aria-required`."
+      },
+      {
+        "name": "selectedOption",
+        "type": "ComboboxOption<T>",
+        "required": false,
+        "defaultValue": null,
+        "description": "The option of `value`, for when `options` does not have it."
       },
       {
         "name": "size",
@@ -5870,6 +5898,13 @@
         "required": true,
         "defaultValue": null,
         "description": "Top-level menu entries, optionally with nested children."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Name for screen readers, to tell several menus on a page apart. Defaults to \"Main\"."
       },
       {
         "name": "className",
