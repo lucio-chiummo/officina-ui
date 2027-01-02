@@ -301,6 +301,25 @@ describe('Form', () => {
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ name: 'Ada' }));
   });
 
+  it('calls onReset once, and resets fields that are not registered', async () => {
+    const onReset = vi.fn();
+    function WithOwnField() {
+      const form = useForm({ defaultValues: { name: 'Ada' } });
+      return (
+        <Form form={form} onSubmit={vi.fn()} onReset={onReset}>
+          <Input aria-label="Name" {...form.register('name')} />
+          <input aria-label="Own" defaultValue="old" />
+          <button type="reset">Reset</button>
+        </Form>
+      );
+    }
+    render(<WithOwnField />);
+    await userEvent.type(screen.getByLabelText('Own'), 'er');
+    await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.getByLabelText('Own')).toHaveValue('old');
+    expect(onReset).toHaveBeenCalledTimes(1);
+  });
+
   it('leaves the options of form.reset() alone', async () => {
     render(<Example onSubmit={vi.fn()} />);
     await userEvent.type(screen.getByLabelText('Name'), '!');

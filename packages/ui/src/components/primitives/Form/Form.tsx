@@ -31,6 +31,7 @@ export function Form<T extends FieldValues>({
 }: FormProps<T>) {
   // `form.reset()` resets the element too, so only the event after a click on the button counts.
   const isButtonReset = useRef(false);
+  const isResetting = useRef(false);
   return (
     <FormProvider {...form}>
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- only notices clicks on the reset button, also those of the keyboard */}
@@ -47,12 +48,16 @@ export function Form<T extends FieldValues>({
           });
         }}
         onReset={(event) => {
+          // The event of the `form.reset()` below: the app knows about this reset already.
+          if (isResetting.current) return;
           onReset?.(event);
           if (!isButtonReset.current || event.defaultPrevented) return;
           isButtonReset.current = false;
           // The browser only resets what is in the fields: the old values would still be sent.
           event.preventDefault();
+          isResetting.current = true;
           form.reset();
+          isResetting.current = false;
         }}
         onSubmit={(e) => {
           void form.handleSubmit(onSubmit)(e);
