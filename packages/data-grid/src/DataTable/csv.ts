@@ -7,7 +7,8 @@ import { formatExportValue, getExportHeader, normalizeExportColumns } from '../e
  * that start with a sign are not in danger.
  */
 const isFormula = (value: string): boolean =>
-  /^[=@\t\r]/.test(value) || (/^[+-]/.test(value) && !/^[+-][\d\s().,/-]*$/.test(value));
+  /^[=@\t\r]/.test(value) ||
+  (/^[+-]/.test(value) && !/^[+-][\d\s().,/-]*(e[+-]?\d+)?$/i.test(value));
 
 const escapeCell = (value: string): string =>
   /[",\n\r]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;

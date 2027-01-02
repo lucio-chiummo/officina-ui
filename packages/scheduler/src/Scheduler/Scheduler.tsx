@@ -61,7 +61,7 @@ export type SchedulerProps = {
    * here: it is the only way to move an event without dragging.
    */
   onEventClick?: (event: SchedulerEvent) => void;
-  /** Calendar view shown on first render. */
+  /** Calendar view shown on first render. Defaults to the week, or to the first of `views` without it. */
   defaultView?: View;
   /** Views the user can switch between. */
   views?: View[];
@@ -116,7 +116,9 @@ export function Scheduler({
   const t = useMessages('calendar', calendarText);
   const { dateLocale } = useOfficina();
   const { localizer, culture } = localizerFor(locale ?? dateLocale);
-  const [view, setView] = useState<View>(defaultView);
+  const [chosenView, setView] = useState<View>(defaultView);
+  // react-big-calendar crashes on a view that is not in `views`, such as the default one.
+  const view = views.includes(chosenView) ? chosenView : (views[0] ?? chosenView);
   const [date, setDate] = useState<Date>(validDate(defaultDate) ?? new Date());
 
   const change = useCallback(

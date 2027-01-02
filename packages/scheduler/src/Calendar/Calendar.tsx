@@ -6,6 +6,7 @@ import {
   Calendar as BigCalendar,
   type CalendarProps as BigCalendarProps,
   type Event,
+  type View,
 } from 'react-big-calendar';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 
@@ -31,6 +32,12 @@ export function Calendar({
   const t = useMessages('calendar', calendarText);
   const { dateLocale } = useOfficina();
   const { localizer, culture } = localizerFor(locale ?? dateLocale);
+  const { views, defaultView = 'month' } = props;
+  const names = (
+    Array.isArray(views)
+      ? views
+      : Object.entries(views ?? {}).flatMap(([name, shown]) => (shown ? [name] : []))
+  ) as View[];
   const isClickable = props.onSelectEvent !== undefined;
   const eventWrapper = useEventWrapper(components);
   const allComponents = useMemo(
@@ -61,6 +68,8 @@ export function Calendar({
         {...(props.defaultDate
           ? { defaultDate: validDate(new Date(props.defaultDate)) ?? new Date() }
           : {})}
+        // react-big-calendar crashes on a view that is not in `views`, such as its default one.
+        defaultView={names.includes(defaultView) ? defaultView : (names[0] ?? defaultView)}
         components={allComponents}
         onKeyPressEvent={(event, e) => {
           onKeyPressEvent?.(event, e);

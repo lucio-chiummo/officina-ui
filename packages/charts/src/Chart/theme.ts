@@ -124,6 +124,11 @@ export function sharedTooltip(t: Theme) {
 
 export function sharedLegend(t: Theme) {
   return {
+    // One row with arrows when it is too long: more rows would cover the chart.
+    type: 'scroll',
+    pageTextStyle: { color: t.fgMuted },
+    pageIconColor: t.fgMuted,
+    pageIconInactiveColor: t.border,
     bottom: 0,
     textStyle: { color: t.fgMuted, fontSize: 12 },
     icon: 'circle',

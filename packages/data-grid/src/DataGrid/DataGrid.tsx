@@ -7,17 +7,21 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
+  type Column,
   type ColumnDef,
   type Row,
+  type Table,
   type SortingState,
 } from '@tanstack/react-table';
 import { ChevronDown, ChevronUp, ChevronsUpDown } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 
 import type { FilterDialect, FilterFieldDef, FilterMode } from '../filters-core';
 
 import { FilterBar, FiltersProvider, useFilters } from '../Filters';
 import { usePageReset } from '../use-page-reset';
+import { useServerQuery } from '../use-server-query';
+import { isSearchable, useTableDefaults } from '../use-table-defaults';
 
 export type DataGridColumn<TData extends object> = ColumnDef<TData, unknown>;
 
@@ -41,6 +45,11 @@ export type DataGridProps<TData extends object> = {
   editableColumns?: string[];
   /** Called when an editable cell is committed. `rowIndex` is the row's index in `data`. */
   onCellChange?: (rowIndex: number, columnId: string, value: string) => void;
+  /**
+   * The id of a row, such as `(row) => row.id`. Set it when rows can be added, removed or reordered
+   * while someone edits a cell: without it, the field stays at the same position in `data`.
+   */
+  getRowId?: (row: TData) => string;
   /** Row height/padding density. */
   density?: 'comfortable' | 'compact';
   /** Controlled global search term. */
@@ -54,7 +63,7 @@ export type DataGridProps<TData extends object> = {
   className?: string;
 };
 
-type EditingCell = { rowId: string; columnId: string } | null;
+type EditingCell<TData> = { rowId: string; columnId: string; row: TData } | null;
 
 function SortIcon({ sorted }: { sorted: false | 'asc' | 'desc' }) {
   if (sorted === 'asc') return <ChevronUp className="oui:size-3.5 oui:shrink-0" />;
@@ -81,8 +90,10 @@ function EditableCell({
     ref.current?.focus();
   }, []);
 
+  /** What the field started with: a refresh may put another row, or another value, under it. */
+  const [initial] = useState(value);
   // Only a change: looking at a cell must not turn a number or nothing into text.
-  const commit = (next: string) => (next === value ? onAbort() : onCommit(next));
+  const commit = (next: string) => (next === initial ? onAbort() : onCommit(next));
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if ((e.key !== 'Enter' && e.key !== 'Escape') || isComposing(e)) return;
@@ -99,7 +110,7 @@ function EditableCell({
   return (
     <input
       ref={ref}
-      defaultValue={value}
+      defaultValue={initial}
       aria-label={label}
       onBlur={(e) => {
         if (!isDone.current) commit(e.currentTarget.value);
@@ -130,12 +141,14 @@ function DataGridBase<TData extends object>({
   stickyHeader = false,
   className,
   filterKey,
+  getRowId,
 }: DataGridBaseProps<TData>) {
   const t = useMessages('common', commonText);
   const [sorting, setSorting] = useState<SortingState>([]);
-  const [editing, setEditing] = useState<EditingCell>(null);
+  const [editing, setEditing] = useState<EditingCell<TData>>(null);
 
-  const table = useReactTable({
+  const defaults = useTableDefaults<TData>();
+  const table: Table<TData> = useReactTable<TData>({
     data,
     columns,
     state: { sorting, globalFilter },
@@ -145,14 +158,18 @@ function DataGridBase<TData extends object>({
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     autoResetPageIndex: false,
+    ...defaults,
+    ...(getRowId ? { getRowId } : {}),
+    getColumnCanGlobalFilter: (column) => isSearchable(table, column),
     initialState: { pagination: { pageSize } },
   });
-  usePageReset(table, sorting, globalFilter, filterKey);
+  usePageReset(table, pageSize, sorting, globalFilter, filterKey);
 
-  const isEditable = useCallback(
-    (columnId: string) => editableColumns?.includes(columnId) ?? false,
-    [editableColumns],
-  );
+  /** The name that `editableColumns` has for a column. Its id has no dots: "owner_name". */
+  const editableName = ({ id, columnDef }: Column<TData>) =>
+    editableColumns?.find(
+      (name) => name === id || ('accessorKey' in columnDef && name === columnDef.accessorKey),
+    );
 
   const cellValue = (row: Row<TData>, columnId: string): string => {
     const v = row.getValue(columnId);
@@ -181,7 +198,8 @@ function DataGridBase<TData extends object>({
               {hg.headers.map((header) => (
                 <th
                   key={header.id}
-                  scope="col"
+                  colSpan={header.colSpan}
+                  scope={header.colSpan > 1 ? 'colgroup' : 'col'}
                   aria-sort={
                     header.column.getIsSorted() === 'asc'
                       ? 'ascending'
@@ -220,7 +238,8 @@ function DataGridBase<TData extends object>({
               {row.getVisibleCells().map((cell) => {
                 const isEditingThis =
                   editing?.rowId === row.id && editing.columnId === cell.column.id;
-                const canEdit = isEditable(cell.column.id);
+                const name = editableName(cell.column);
+                const canEdit = name !== undefined;
 
                 return (
                   <td
@@ -236,12 +255,20 @@ function DataGridBase<TData extends object>({
                       ? {
                           tabIndex: 0,
                           onDoubleClick: () =>
-                            setEditing({ rowId: row.id, columnId: cell.column.id }),
+                            setEditing({
+                              rowId: row.id,
+                              columnId: cell.column.id,
+                              row: row.original,
+                            }),
                           onKeyDown: (event: KeyboardEvent<HTMLTableCellElement>) => {
                             if (event.target !== event.currentTarget) return;
                             if (event.key !== 'Enter' && event.key !== 'F2') return;
                             event.preventDefault();
-                            setEditing({ rowId: row.id, columnId: cell.column.id });
+                            setEditing({
+                              rowId: row.id,
+                              columnId: cell.column.id,
+                              row: row.original,
+                            });
                           },
                         }
                       : {})}
@@ -251,7 +278,13 @@ function DataGridBase<TData extends object>({
                         label={headerLabel(cell.column.columnDef.header, cell.column.id)}
                         value={cellValue(row, cell.column.id)}
                         onCommit={(next) => {
-                          onCellChange?.(row.index, cell.column.id, next);
+                          // Without `getRowId`, rows that are added move the field to another row.
+                          const index = editing ? data.indexOf(editing.row) : -1;
+                          onCellChange?.(
+                            index < 0 ? row.index : index,
+                            name ?? cell.column.id,
+                            next,
+                          );
                           setEditing(null);
                         }}
                         onAbort={() => setEditing(null)}
@@ -320,10 +353,7 @@ function DataGridWithFilters<TData extends object>({
     [controls, data, mode],
   );
 
-  useEffect(() => {
-    if (mode !== 'server') return;
-    onServerQueryChange?.(controls.queryParams);
-  }, [controls.queryParams, controls.queryString, mode, onServerQueryChange]);
+  useServerQuery(controls, onServerQueryChange);
 
   return (
     <FiltersProvider value={controls}>

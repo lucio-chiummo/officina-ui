@@ -672,7 +672,9 @@ export function GaugeChart({
 }: GaugeChartProps) {
   const t = useChartTheme();
   // 0 of 0 is NaN, as when nothing has loaded yet.
-  const shown = value || 0;
+  // And 100 / 3 has more digits than fit: two decimals, or more for a small scale.
+  const decimals = Math.min(Math.max(4 - Math.ceil(Math.log10(Math.abs(max - min) || 1)), 2), 20);
+  const shown = Number((value || 0).toFixed(decimals));
   const gaugeColor = color ?? t.accent;
   const option = {
     series: [
@@ -889,6 +891,8 @@ export function TreemapChart({
         label: { show: true, color: '#fff', fontSize: 12 },
         breadcrumb: { show: false },
         roam: false,
+        // A click would move the map out of view, and nothing leads back.
+        nodeClick: false,
       },
     ],
   };
@@ -1099,6 +1103,7 @@ export function CandlestickChart({
   'aria-label': ariaLabel,
 }: CandlestickChartProps) {
   const t = useChartTheme();
+  const text = useMessages('chart', chartText);
   const dates = data.map((d) => d.date);
   const candles = data.map((d) => [d.open, d.close, d.low, d.high]);
   const volumes = data.map((d, i) => ({
@@ -1129,7 +1134,8 @@ export function CandlestickChart({
     yAxis: (hasVolume ? [0, 1] : [0]).map((gridIndex) => ({
       type: 'value',
       gridIndex,
-      scale: true,
+      // Bars start at zero, or the smallest volume has none.
+      scale: gridIndex === 0,
       axisLine: { show: false },
       axisTick: { show: false },
       splitLine: gridIndex === 0 ? { lineStyle: { color: t.border } } : { show: false },
@@ -1153,6 +1159,15 @@ export function CandlestickChart({
     series: [
       {
         type: 'candlestick',
+        // For the tooltip, which is in English otherwise. The first one is the date.
+        dimensions: [
+          null,
+          { name: 'open', displayName: text.open },
+          { name: 'close', displayName: text.close },
+          { name: 'lowest', displayName: text.low },
+          { name: 'highest', displayName: text.high },
+        ],
+        encode: { tooltip: ['open', 'close', 'lowest', 'highest'] },
         data: candles,
         itemStyle: {
           color: t.success,
@@ -1165,6 +1180,7 @@ export function CandlestickChart({
         ? [
             {
               type: 'bar',
+              name: text.volume,
               xAxisIndex: 1,
               yAxisIndex: 1,
               data: volumes,
@@ -1182,7 +1198,7 @@ export function CandlestickChart({
       className={className}
       option={option}
       zoomDates={showZoom && dates}
-      table={(text) => ({
+      table={() => ({
         columns: [
           text.date,
           text.open,

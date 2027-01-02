@@ -133,7 +133,7 @@ const groupToGraphqlWhere = (group: FilterGroup): Record<string, unknown> => {
     if (isGroup(node)) {
       branches.push(groupToGraphqlWhere(node));
     } else {
-      branches.push(entry(node.field, entry(node.op, node.value)));
+      branches.push(entry(node.field, entry(node.op, isNullaryOp(node.op) ? true : node.value)));
     }
   }
   const key = group.combinator === 'AND' ? '_and' : '_or';

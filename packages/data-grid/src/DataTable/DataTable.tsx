@@ -15,14 +15,17 @@ import {
   type ColumnDef,
   type RowSelectionState,
   type SortingState,
+  type Table,
 } from '@tanstack/react-table';
-import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useId, useMemo, useState, type ReactNode } from 'react';
 
 import type { ExportColumn } from '../export/types';
 import type { FilterDialect, FilterFieldDef, FilterMode } from '../filters-core';
 
 import { FilterBar, FiltersProvider, useFilters } from '../Filters';
 import { usePageReset } from '../use-page-reset';
+import { useServerQuery } from '../use-server-query';
+import { isSearchable, useTableDefaults } from '../use-table-defaults';
 import { ExportToolbar, type ExportFormat } from './ExportToolbar';
 
 export type DataTableFilters<TData extends object> = {
@@ -196,7 +199,8 @@ function DataTableBase<TData extends object>({
   const rowsOf = (selection: RowSelectionState) =>
     allData.filter((row, index) => selection[rowId(row, index)]);
 
-  const table = useReactTable<TData>({
+  const defaults = useTableDefaults<TData>();
+  const table: Table<TData> = useReactTable<TData>({
     data,
     getRowId: (row, index, parent) =>
       parent ? `${parent.id}.${String(index)}` : rowId(row, index),
@@ -214,18 +218,31 @@ function DataTableBase<TData extends object>({
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     autoResetPageIndex: false,
+    ...defaults,
+    getColumnCanGlobalFilter: (column) => isSearchable(table, column),
     initialState: { pagination: { pageSize } },
   });
-  usePageReset(table, sorting, globalFilter, filterKey);
+  usePageReset(table, pageSize, sorting, globalFilter, filterKey);
 
   const padCell =
     density === 'compact' ? 'oui:px-3 oui:py-1.5 oui:text-xs' : 'oui:px-4 oui:py-3 oui:text-sm';
   const exportColumns = exportable?.columns ?? getExportColumns(columns);
   const exportFormats = exportable?.formats ?? ['csv', 'xlsx', 'json', 'pdf'];
   const exportScope = exportable?.scope ?? 'visible';
+  /** As the table sorts them. Rows that the search hides have no place there and come last. */
+  const inOrder = (rows: TData[]) => {
+    if (sorting.length === 0) return rows;
+    const places = new Map(table.getSortedRowModel().rows.map((row, i) => [row.original, i]));
+    const place = (row: TData) => places.get(row) ?? places.size;
+    return [...rows].sort((a, b) => place(a) - place(b));
+  };
   const visibleRows = table.getRowModel().rows.map((row) => row.original);
   const exportData =
-    exportScope === 'selected' ? rowsOf(rowSelection) : exportScope === 'all' ? data : visibleRows;
+    exportScope === 'selected'
+      ? inOrder(rowsOf(rowSelection))
+      : exportScope === 'all'
+        ? inOrder(data)
+        : visibleRows;
 
   return (
     <div
@@ -264,7 +281,8 @@ function DataTableBase<TData extends object>({
                   return (
                     <th
                       key={header.id}
-                      scope="col"
+                      colSpan={header.colSpan}
+                      scope={header.colSpan > 1 ? 'colgroup' : 'col'}
                       aria-sort={
                         sort === 'asc' ? 'ascending' : sort === 'desc' ? 'descending' : undefined
                       }
@@ -290,13 +308,13 @@ function DataTableBase<TData extends object>({
           <tbody>
             {isLoading ? (
               <tr>
-                <td colSpan={tableColumns.length} className={padCell}>
+                <td colSpan={table.getVisibleLeafColumns().length} className={padCell}>
                   <SkeletonRow rows={5} />
                 </td>
               </tr>
             ) : table.getRowModel().rows.length === 0 ? (
               <tr>
-                <td colSpan={tableColumns.length} className="oui:p-8">
+                <td colSpan={table.getVisibleLeafColumns().length} className="oui:p-8">
                   <EmptyState
                     title={emptyTitle}
                     {...(emptyDescription ? { description: emptyDescription } : {})}
@@ -406,10 +424,7 @@ function DataTableWithFilters<TData extends object>({
     [controls, data, mode],
   );
 
-  useEffect(() => {
-    if (mode !== 'server') return;
-    onServerQueryChange?.(controls.queryParams);
-  }, [controls.queryParams, controls.queryString, mode, onServerQueryChange]);
+  useServerQuery(controls, onServerQueryChange);
 
   return (
     <FiltersProvider value={controls}>
