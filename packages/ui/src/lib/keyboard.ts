@@ -107,6 +107,14 @@ export function onMenuKeyDown(event: KeyboardEvent<HTMLElement>) {
 }
 
 /**
+ * Whether the key belongs to an input method, such as the Enter that accepts a Japanese word.
+ * Safari ends the composition before that key, and marks it with the key code 229 only.
+ */
+export function isComposing({ nativeEvent }: KeyboardEvent) {
+  return nativeEvent.isComposing || nativeEvent.keyCode === 229;
+}
+
+/**
  * Keeps a key for the element that handled it, so that Escape closes a list and not also the
  * dialog around it. Dialogs listen on the document, where React may listen too.
  */

@@ -25,6 +25,8 @@ export type RatingProps = {
   id?: string;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
   onBlur?: FocusEventHandler<HTMLDivElement>;
@@ -55,7 +57,8 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     size = 'md',
     className,
     id,
-    invalid,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
     onBlur,
     onFocus,
@@ -87,12 +90,16 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
         const rtl = directionOf(event.currentTarget) === 'rtl';
         const up = rtl ? 'ArrowLeft' : 'ArrowRight';
         const down = rtl ? 'ArrowRight' : 'ArrowLeft';
-        if (event.key === up || event.key === 'ArrowUp') onChange(Math.min(max, value + precision));
-        if (event.key === down || event.key === 'ArrowDown')
-          onChange(Math.max(0, value - precision));
-        if (event.key === 'Home' || event.key === 'Backspace' || event.key === 'Delete')
-          onChange(0);
-        if (event.key === 'End') onChange(max);
+        let next: number;
+        if (event.key === up || event.key === 'ArrowUp') next = Math.min(max, value + precision);
+        else if (event.key === down || event.key === 'ArrowDown')
+          next = Math.max(0, value - precision);
+        else if (['Home', 'Backspace', 'Delete'].includes(event.key)) next = 0;
+        else if (event.key === 'End') next = max;
+        else return;
+        // These keys scroll the page too.
+        event.preventDefault();
+        onChange(next);
       }}
       className={cn(
         'oui:inline-flex oui:gap-1 oui:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]',

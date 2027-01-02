@@ -127,7 +127,7 @@ export interface TreemapNode {
 }
 
 export interface WaterfallChartProps extends ChartNameProps {
-  /** Steps; `type` controls running-total vs delta rendering. */
+  /** Steps; `type` `total` draws the whole amount from zero, `decrease` goes down even when the value has no minus sign. */
   data: { name: string; value: number; type?: 'increase' | 'decrease' | 'total' }[];
   /** Chart height in pixels. */
   height?: number;
@@ -172,7 +172,7 @@ function ChartFrame({
     | 'candlestick';
   name: string | undefined;
   table: (t: typeof chartText) => ChartTable;
-  option: unknown;
+  option: Record<string, unknown>;
   /** The dates along the axis of a chart with a zoom slider, which ECharts gives no keys. */
   zoomDates?: string[] | false;
 }) {
@@ -189,7 +189,7 @@ function ChartFrame({
       style={{ height }}
     >
       <div role="img" aria-label={label} className="oui:size-full">
-        <EChartsCanvas option={option} {...(zoomDates && zoom.canvasProps)} />
+        <EChartsCanvas option={withIds(option)} {...(zoomDates && zoom.canvasProps)} />
       </div>
       {zoomDates && zoomDates.length > 1 ? (
         <ZoomSliders dates={zoomDates} range={zoom.range} onChange={zoom.show} />
@@ -355,6 +355,24 @@ function treemapRows(nodes: TreemapNode[], path = ''): ReactNode[][] {
   ]);
 }
 
+/** Parts that go away when the next option does not have them. ECharts would keep them. */
+const REPLACED = ['series', 'grid', 'xAxis', 'yAxis', 'dataZoom'];
+
+/** With an id for each of those parts, so that the ones that stay animate and keep their zoom. */
+function withIds(option: Record<string, unknown>) {
+  const result: Record<string, unknown> = { ...option, animation: !prefersReducedMotion() };
+  for (const key of REPLACED) {
+    const parts = [option[key] ?? []].flat() as object[];
+    result[key] = parts.map((part, i) => ({ id: `${key}-${String(i)}`, ...part }));
+  }
+  return result;
+}
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const echartsStyle = { height: '100%', width: '100%' };
 
 const ReactECharts = lazy(async () => {
@@ -378,7 +396,13 @@ function EChartsCanvas({
 
   return (
     <Suspense fallback={placeholder}>
-      <ReactECharts echarts={echarts} option={option} style={echartsStyle} {...handlers} />
+      <ReactECharts
+        echarts={echarts}
+        option={option}
+        replaceMerge={REPLACED}
+        style={echartsStyle}
+        {...handlers}
+      />
     </Suspense>
   );
 }
@@ -400,7 +424,7 @@ export function LineChart({
       showLegend,
     ),
     tooltip: { trigger: 'axis', ...sharedTooltip(t) },
-    legend: showLegend ? sharedLegend(t) : undefined,
+    legend: showLegend ? sharedLegend(t) : { show: false },
     series: series.map((s, i) => ({
       name: s.name ?? s.dataKey,
       type: 'line',
@@ -440,7 +464,7 @@ export function BarChart({
       showLegend,
     ),
     tooltip: { trigger: 'axis', ...sharedTooltip(t) },
-    legend: showLegend ? sharedLegend(t) : undefined,
+    legend: showLegend ? sharedLegend(t) : { show: false },
     series: series.map((s, i) => ({
       name: s.name ?? s.dataKey,
       type: 'bar',
@@ -481,7 +505,7 @@ export function AreaChart({
       showLegend,
     ),
     tooltip: { trigger: 'axis', ...sharedTooltip(t) },
-    legend: showLegend ? sharedLegend(t) : undefined,
+    legend: showLegend ? sharedLegend(t) : { show: false },
     series: series.map((s, i) => {
       const color = s.color ?? t.palette[i % t.palette.length];
       return {
@@ -525,7 +549,7 @@ export function StackedBarChart({
       showLegend,
     ),
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, ...sharedTooltip(t) },
-    legend: showLegend ? sharedLegend(t) : undefined,
+    legend: showLegend ? sharedLegend(t) : { show: false },
     series: series.map((s, i) => ({
       name: s.name ?? s.dataKey,
       type: 'bar',
@@ -717,8 +741,8 @@ export function HeatmapChart({
       axisLabel: { color: t.fgMuted, fontSize: 11 },
     },
     visualMap: {
-      min: 0,
-      max: Math.max(...data.map((d) => d[2])),
+      min: Math.min(0, ...data.map((d) => d[2])),
+      max: Math.max(0, ...data.map((d) => d[2])),
       calculable: false,
       show: false,
       inRange: { color: [colorWithAlpha(t.accent, 0.13), t.accent] },
@@ -756,8 +780,18 @@ export function ScatterChart({
   const option = {
     tooltip: {
       trigger: 'item',
-      formatter: (p: { data: number[] }) =>
-        `${xLabel ?? 'X'}: ${p.data[0]}<br/>${yLabel ?? 'Y'}: ${p.data[1]}`,
+      // ECharts shows it as HTML.
+      formatter: ({ dataIndex }: { dataIndex: number }) => {
+        const point = data[dataIndex];
+        if (!point) return '';
+        return [
+          ...(point.name === undefined ? [] : [point.name]),
+          `${xLabel ?? 'X'}: ${String(point.x)}`,
+          `${yLabel ?? 'Y'}: ${String(point.y)}`,
+        ]
+          .map((line) => echarts.format.encodeHTML(line))
+          .join('<br/>');
+      },
       ...sharedTooltip(t),
     },
     grid: { top: 12, right: 18, bottom: 36, left: 48 },
@@ -780,11 +814,7 @@ export function ScatterChart({
     series: [
       {
         type: 'scatter',
-        data: data.map((d) => [d.x, d.y]),
-        symbolSize: (d: number[]) => {
-          const item = data.find((p) => p.x === d[0] && p.y === d[1]);
-          return item?.size ?? 8;
-        },
+        data: data.map((d) => ({ value: [d.x, d.y], symbolSize: d.size ?? 8 })),
         itemStyle: { color: t.accent, opacity: 0.8 },
       },
     ],
@@ -873,12 +903,15 @@ export function TreemapChart({
 }
 
 export function WaterfallChart({
-  data,
+  data: steps,
   height = 280,
   className,
   'aria-label': ariaLabel,
 }: WaterfallChartProps) {
   const t = useChartTheme();
+
+  // A decrease goes down, with or without a minus sign.
+  const data = steps.map((d) => (d.type === 'decrease' ? { ...d, value: -Math.abs(d.value) } : d));
 
   const bases: number[] = [];
   const deltas: number[] = [];
@@ -887,6 +920,8 @@ export function WaterfallChart({
     if (d.type === 'total') {
       bases.push(0);
       deltas.push(d.value);
+      // The next steps go on from here.
+      running = d.value;
     } else {
       bases.push(d.value < 0 ? running + d.value : running);
       deltas.push(Math.abs(d.value));
@@ -900,7 +935,18 @@ export function WaterfallChart({
   });
 
   const option = {
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, ...sharedTooltip(t) },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      // By itself it would list the invisible bar too, and every step without its sign.
+      formatter: ([bar]: { dataIndex: number }[]) => {
+        const step = bar && data[bar.dataIndex];
+        if (!step) return '';
+        const value = echarts.format.addCommas(step.value);
+        return `${echarts.format.encodeHTML(step.name)}: <b>${value}</b>`;
+      },
+      ...sharedTooltip(t),
+    },
     grid: { top: 12, right: 18, bottom: 36, left: 44 },
     xAxis: {
       type: 'category',
@@ -920,6 +966,8 @@ export function WaterfallChart({
       {
         type: 'bar',
         stack: 'waterfall',
+        // A step that crosses zero starts below it.
+        stackStrategy: 'all',
         itemStyle: { color: 'transparent', borderColor: 'transparent' },
         data: bases,
         silent: true,
@@ -927,6 +975,7 @@ export function WaterfallChart({
       {
         type: 'bar',
         stack: 'waterfall',
+        stackStrategy: 'all',
         barMaxWidth: 40,
         data: deltas.map((v, i) => ({
           value: v,

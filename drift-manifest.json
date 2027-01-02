@@ -258,7 +258,8 @@
       "label",
       "name",
       "onChange",
-      "required"
+      "required",
+      "value"
     ],
     "CheckboxGroup": [
       "disabled",

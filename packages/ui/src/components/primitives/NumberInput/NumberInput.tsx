@@ -41,6 +41,8 @@ export type NumberInputProps = {
   name?: string;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
   onBlur?: FocusEventHandler<HTMLInputElement>;
@@ -69,7 +71,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     ariaLabel,
     id,
     name,
-    invalid,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
     onBlur,
     onFocus,

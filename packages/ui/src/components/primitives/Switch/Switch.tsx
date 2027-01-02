@@ -16,6 +16,8 @@ export type SwitchProps = {
   required?: boolean;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Form field name, for native form submission / form libraries. */
   name?: string;
   /** Visible label rendered beside the switch. */
@@ -42,7 +44,8 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
     onChange,
     disabled,
     required,
-    invalid,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
     name,
     label,
     description,

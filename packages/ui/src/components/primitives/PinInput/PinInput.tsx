@@ -16,6 +16,8 @@ export type PinInputProps = {
   disabled?: boolean;
   /** Mark the field invalid for validation styling. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Extra classes for the slot container. */
   className?: string;
   'aria-describedby'?: string;
@@ -36,7 +38,8 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
     length = 6,
     label: labelProp,
     disabled,
-    invalid,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
     className,
     'aria-describedby': ariaDescribedby,
     id,

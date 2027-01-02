@@ -37,20 +37,20 @@ export function AnimatedNumber({
     const controls = animate(previous.current, value, {
       duration,
       ease: 'easeOut',
-      onUpdate: (latest) => setDisplay(latest),
+      onUpdate: (latest) => {
+        // Where the next animation starts when the value changes before this one ends.
+        previous.current = latest;
+        setDisplay(latest);
+      },
     });
-    previous.current = value;
     return () => controls.stop();
   }, [value, duration, reduceMotion]);
 
   return (
-    <span
-      {...props}
-      className={cn('oui:tabular-nums', className)}
-      aria-label={format(value)}
-      role="status"
-    >
-      {format(display)}
+    <span {...props} className={cn('oui:tabular-nums', className)} role="status">
+      {/* Only the value itself is announced, not every step on the way to it. */}
+      <span aria-hidden="true">{format(display)}</span>
+      <span className="oui:sr-only">{format(value)}</span>
     </span>
   );
 }

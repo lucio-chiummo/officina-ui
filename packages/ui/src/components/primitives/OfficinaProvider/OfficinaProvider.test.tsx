@@ -76,6 +76,6 @@ describe('OfficinaProvider', () => {
         <AnimatedNumber value={1234567} duration={0} />
       </OfficinaProvider>,
     );
-    expect(screen.getByLabelText('1.234.567')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('1.234.567');
   });
 });

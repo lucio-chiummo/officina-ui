@@ -11,7 +11,7 @@ import {
   type View,
 } from 'react-big-calendar';
 import withDragAndDropModule, {
-  type withDragAndDropProps,
+  type EventInteractionArgs,
 } from 'react-big-calendar/lib/addons/dragAndDrop';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import 'react-big-calendar/lib/addons/dragAndDrop/styles.css';
@@ -25,6 +25,9 @@ import {
   useEventWrapper,
 } from '../keyboard';
 import { localizerFor } from '../localizer';
+
+/** How long an all-day event is once it is dropped on a time. */
+const HOUR = 3_600_000;
 
 const withDragAndDrop = interopDefault(withDragAndDropModule);
 
@@ -115,10 +118,11 @@ export function Scheduler({
   const [view, setView] = useState<View>(defaultView);
   const [date, setDate] = useState<Date>(defaultDate ?? new Date());
 
-  const moveOrResize = useCallback<
-    NonNullable<withDragAndDropProps<SchedulerEvent, SchedulerResource>['onEventDrop']>
-  >(
-    ({ event, start, end, resourceId }) => {
+  const change = useCallback(
+    (
+      { event, start, end, resourceId }: EventInteractionArgs<SchedulerEvent>,
+      more: (existing: SchedulerEvent) => Partial<SchedulerEvent> = () => ({}),
+    ) => {
       onEventsChange(
         events.map((existing) =>
           existing.id === event.id
@@ -127,6 +131,7 @@ export function Scheduler({
                 start: new Date(start),
                 end: new Date(end),
                 ...(resourceId != null ? { resourceId: String(resourceId) } : {}),
+                ...more(existing),
               }
             : existing,
         ),
@@ -134,6 +139,19 @@ export function Scheduler({
     },
     [events, onEventsChange],
   );
+
+  const move = (args: EventInteractionArgs<SchedulerEvent>) =>
+    change(args, ({ allDay, start, end }) => {
+      // The month view has one place for both kinds of events.
+      if (view === 'month') return {};
+      if (allDay && !args.isAllDay) {
+        const from = new Date(args.start).getTime();
+        return { allDay: false, end: new Date(from + HOUR) };
+      }
+      // Events of several days are at the top too, and keep their times there.
+      const isShort = start && end && start.toDateString() === end.toDateString();
+      return args.isAllDay && !allDay && isShort ? { allDay: true } : {};
+    });
 
   const eventPropGetter = useCallback((event: SchedulerEvent) => {
     if (!event.color) return {};
@@ -215,8 +233,8 @@ export function Scheduler({
         selectable={!readOnly && Boolean(onSlotSelect)}
         resizable={!readOnly}
         draggableAccessor={() => !readOnly}
-        onEventDrop={moveOrResize}
-        onEventResize={moveOrResize}
+        onEventDrop={move}
+        onEventResize={(args) => change(args)}
         onSelectSlot={
           onSlotSelect
             ? (slot) => {

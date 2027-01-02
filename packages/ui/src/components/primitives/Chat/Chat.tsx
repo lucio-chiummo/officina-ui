@@ -1,5 +1,6 @@
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { chatText } from '@lib/i18n/messages';
+import { isComposing } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 import { Send } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -176,7 +177,7 @@ export function Chat({
           disabled={disabled}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
+            if (e.key === 'Enter' && !e.shiftKey && !isComposing(e)) {
               e.preventDefault();
               submit();
             }

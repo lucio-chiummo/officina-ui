@@ -112,6 +112,8 @@ export function useChartTheme(): Theme {
 
 export function sharedTooltip(t: Theme) {
   return {
+    // The frame of the chart cuts off what leaves it.
+    confine: true,
     backgroundColor: t.bg,
     borderColor: t.border,
     borderRadius: 8,
