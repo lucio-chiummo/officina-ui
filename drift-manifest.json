@@ -114,8 +114,10 @@
     ],
     "AsyncSelect": [
       "clearable",
+      "debounceMs",
       "disabled",
       "emptyMessage",
+      "errorMessage",
       "invalid",
       "minChars",
       "minCharsMessage",
@@ -428,6 +430,7 @@
       "enableRowSelection",
       "exportable",
       "filters",
+      "getRowId",
       "globalFilter",
       "isLoading",
       "onRowClick",
@@ -469,6 +472,10 @@
       "value"
     ],
     "DateTimePicker": [
+      "disabled",
+      "invalid",
+      "label",
+      "name",
       "onChange",
       "placeholder",
       "value"

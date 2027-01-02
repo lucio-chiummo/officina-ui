@@ -209,6 +209,7 @@ export const comboboxText = {
   clearSelection: 'Clear selection',
   /** In `AsyncSelect`, before it searches. */
   minChars: (count: number) => `Type at least ${count} characters`,
+  searchFailed: 'The search failed. Try again.',
 };
 
 export const commandPaletteText = {

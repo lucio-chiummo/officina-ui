@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { cn } from '@lib/utils/cn';
+import { forwardRef, useMemo, type FocusEventHandler } from 'react';
 
 import { DatePicker } from '../DatePicker';
 import { TimePicker, type TimeValue } from './TimePicker';
@@ -10,36 +11,61 @@ export type DateTimePickerProps = {
   onChange: (value: Date | undefined) => void;
   /** Placeholder text when nothing is selected. */
   placeholder?: string;
+  /** Field label shown above the date. */
+  label?: string;
+  /** Extra classes for the wrapper. */
+  className?: string;
+  /** Id of the date button, for a label on the page. */
+  id?: string;
+  /** Name of the date button, for form libraries. */
+  name?: string;
+  disabled?: boolean;
+  /** Marks the date invalid. */
+  invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
+  /** Name of the date for screen readers, when no label is visible. */
+  'aria-label'?: string;
+  /** Id(s) of element(s) describing the field (helper/error text). */
+  'aria-describedby'?: string;
+  onBlur?: FocusEventHandler<HTMLButtonElement>;
+  onFocus?: FocusEventHandler<HTMLButtonElement>;
 };
 
-export function DateTimePicker({ value, onChange, placeholder }: DateTimePickerProps) {
-  const time = useMemo<TimeValue>(
-    () => ({ hours: value?.getHours() ?? 0, minutes: value?.getMinutes() ?? 0 }),
-    [value],
-  );
-  return (
-    <div className="oui:flex oui:flex-wrap oui:items-start oui:gap-2">
-      <DatePicker
-        value={value}
-        onChange={(date) => {
-          if (!date) onChange(undefined);
-          else {
-            const next = new Date(date);
-            next.setHours(time.hours, time.minutes, 0, 0);
-            onChange(next);
-          }
-        }}
-        className="oui:min-w-52 oui:flex-1"
-        {...(placeholder ? { placeholder } : {})}
-      />
-      <TimePicker
-        value={time}
-        onChange={(next) => {
-          const date = value ? new Date(value) : new Date();
-          date.setHours(next.hours, next.minutes, next.seconds ?? 0, 0);
-          onChange(date);
-        }}
-      />
-    </div>
-  );
-}
+/** A date and a time as one value. The ref and the field props go to the button of the date. */
+export const DateTimePicker = forwardRef<HTMLButtonElement, DateTimePickerProps>(
+  function DateTimePicker({ value, onChange, className, disabled, ...field }, ref) {
+    const time = useMemo<TimeValue>(
+      () => ({ hours: value?.getHours() ?? 0, minutes: value?.getMinutes() ?? 0 }),
+      [value],
+    );
+    return (
+      <div className={cn('oui:flex oui:flex-wrap oui:items-end oui:gap-2', className)}>
+        <DatePicker
+          ref={ref}
+          {...field}
+          {...(disabled !== undefined ? { disabled } : {})}
+          value={value}
+          onChange={(date) => {
+            if (!date) onChange(undefined);
+            else {
+              const next = new Date(date);
+              next.setHours(time.hours, time.minutes, 0, 0);
+              onChange(next);
+            }
+          }}
+          className="oui:min-w-52 oui:flex-1"
+        />
+        <TimePicker
+          value={time}
+          onChange={(next) => {
+            const date = value ? new Date(value) : new Date();
+            date.setHours(next.hours, next.minutes, next.seconds ?? 0, 0);
+            onChange(date);
+          }}
+          {...(disabled !== undefined ? { disabled } : {})}
+        />
+      </div>
+    );
+  },
+);

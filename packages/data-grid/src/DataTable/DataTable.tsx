@@ -16,12 +16,13 @@ import {
   type RowSelectionState,
   type SortingState,
 } from '@tanstack/react-table';
-import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 
 import type { ExportColumn } from '../export/types';
 import type { FilterDialect, FilterFieldDef, FilterMode } from '../filters-core';
 
 import { FilterBar, FiltersProvider, useFilters } from '../Filters';
+import { usePageReset } from '../use-page-reset';
 import { ExportToolbar, type ExportFormat } from './ExportToolbar';
 
 export type DataTableFilters<TData extends object> = {
@@ -47,8 +48,13 @@ export type DataTableProps<TData extends object> = {
   density?: 'comfortable' | 'compact';
   /** When set, table renders a checkbox column and reports row selection. */
   enableRowSelection?: boolean;
-  /** Called with the selected rows when selection changes. */
+  /** Called with the selected rows when selection changes, also those that a filter hides. */
   onRowSelectionChange?: (rows: TData[]) => void;
+  /**
+   * The id of a row, such as `(row) => row.id`. Set it when rows can be added, removed or reordered
+   * while some are selected: without it, the selection stays at the same positions in `data`.
+   */
+  getRowId?: (row: TData) => string;
   /** Called when a row is clicked. */
   onRowClick?: (row: TData) => void;
   /** Controlled global search term. */
@@ -71,24 +77,48 @@ function getExportColumns<TData extends object>(
   columns: ColumnDef<TData, unknown>[],
 ): ExportColumn<TData>[] {
   return columns.flatMap((column) => {
-    const candidate = column as {
+    const { accessorKey, accessorFn, ...candidate } = column as {
+      id?: string;
       accessorKey?: string;
+      accessorFn?: (row: TData, index: number) => unknown;
       header?: ReactNode | ((props: unknown) => ReactNode);
+      columns?: ColumnDef<TData, unknown>[];
     };
-    if (!candidate.accessorKey) return [];
+    if (candidate.columns) return getExportColumns(candidate.columns);
+    const header =
+      typeof candidate.header === 'string' || typeof candidate.header === 'number'
+        ? String(candidate.header)
+        : undefined;
+    const key = accessorKey ?? (accessorFn ? (candidate.id ?? header) : undefined);
+    if (!key) return [];
     return [
       {
-        header:
-          typeof candidate.header === 'string' || typeof candidate.header === 'number'
-            ? String(candidate.header)
-            : candidate.accessorKey,
-        key: candidate.accessorKey as keyof TData & string,
+        header: header ?? key,
+        key: key as keyof TData & string,
+        ...(accessorFn ? { value: (row: TData) => accessorFn(row, 0) } : {}),
+        // As in the table, "owner.name" is the name in the owner.
+        ...(accessorKey?.includes('.')
+          ? {
+              value: (row: TData) =>
+                accessorKey
+                  .split('.')
+                  .reduce<unknown>(
+                    (value, part) => (value as Record<string, unknown> | undefined)?.[part],
+                    row,
+                  ),
+            }
+          : {}),
       },
     ];
   });
 }
 
-type DataTableBaseProps<TData extends object> = Omit<DataTableProps<TData>, 'filters'>;
+type DataTableBaseProps<TData extends object> = Omit<DataTableProps<TData>, 'filters'> & {
+  /** All rows, when `data` has only those that the filters let through. */
+  allData?: TData[];
+  /** The filters as text. Another text means other filters. */
+  filterKey?: string;
+};
 
 function DataTableBase<TData extends object>({
   data,
@@ -105,6 +135,9 @@ function DataTableBase<TData extends object>({
   toolbar,
   exportable,
   className,
+  getRowId,
+  allData = data,
+  filterKey,
 }: DataTableBaseProps<TData>) {
   const t = useMessages('dataTable', dataTableText);
   const common = useMessages('common', commonText);
@@ -122,6 +155,9 @@ function DataTableBase<TData extends object>({
               header: ({ table }) => (
                 <input
                   aria-label={t.selectAll}
+                  ref={(element) => {
+                    if (element) element.indeterminate = table.getIsSomePageRowsSelected();
+                  }}
                   checked={table.getIsAllPageRowsSelected()}
                   className="oui:size-4 oui:rounded oui:border-[var(--color-border-strong)]"
                   type="checkbox"
@@ -148,39 +184,48 @@ function DataTableBase<TData extends object>({
     [columns, enableRowSelection, t, tableId],
   );
 
+  // The position among all rows: a filter moves the others up, and the selection must not follow.
+  const positions = useMemo(
+    () => (allData === data ? null : new Map(allData.map((row, index) => [row, index]))),
+    [allData, data],
+  );
+  const rowId = useCallback(
+    (row: TData, index: number) => getRowId?.(row) ?? String(positions?.get(row) ?? index),
+    [getRowId, positions],
+  );
+  const rowsOf = (selection: RowSelectionState) =>
+    allData.filter((row, index) => selection[rowId(row, index)]);
+
   const table = useReactTable<TData>({
     data,
+    getRowId: (row, index, parent) =>
+      parent ? `${parent.id}.${String(index)}` : rowId(row, index),
     columns: tableColumns,
     state: { sorting, rowSelection, ...(globalFilter !== undefined ? { globalFilter } : {}) },
     onSortingChange: setSorting,
     onRowSelectionChange: (updater) => {
       const next = typeof updater === 'function' ? updater(rowSelection) : updater;
       setRowSelection(next);
-      if (onRowSelectionChange) {
-        const rows = Object.keys(next)
-          .filter((id) => next[id])
-          .map((id) => data[Number(id)])
-          .filter((r): r is TData => r !== undefined);
-        onRowSelectionChange(rows);
-      }
+      onRowSelectionChange?.(rowsOf(next));
     },
     enableRowSelection: enableRowSelection ?? false,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
+    autoResetPageIndex: false,
     initialState: { pagination: { pageSize } },
   });
+  usePageReset(table, sorting, globalFilter, filterKey);
 
   const padCell =
     density === 'compact' ? 'oui:px-3 oui:py-1.5 oui:text-xs' : 'oui:px-4 oui:py-3 oui:text-sm';
   const exportColumns = exportable?.columns ?? getExportColumns(columns);
   const exportFormats = exportable?.formats ?? ['csv', 'xlsx', 'json', 'pdf'];
   const exportScope = exportable?.scope ?? 'visible';
-  const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
   const visibleRows = table.getRowModel().rows.map((row) => row.original);
   const exportData =
-    exportScope === 'selected' ? selectedRows : exportScope === 'all' ? data : visibleRows;
+    exportScope === 'selected' ? rowsOf(rowSelection) : exportScope === 'all' ? data : visibleRows;
 
   return (
     <div
@@ -370,6 +415,8 @@ function DataTableWithFilters<TData extends object>({
     <FiltersProvider value={controls}>
       <DataTableBase
         data={visibleData}
+        allData={data}
+        filterKey={controls.encodedUrl}
         toolbar={toolbar ?? <FilterBar />}
         {...(onRowClick ? { onRowClick } : {})}
         {...props}

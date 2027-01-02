@@ -107,6 +107,7 @@ function EnumValueEditor<TRow>({
         comboOptions.find((option) => valuesEqual(option.value, condition.value))?.value ?? null
       }
       onChange={(value) => onChange({ value: value ?? '' })}
+      aria-label={t.valueOf(field.label)}
       placeholder={t.value}
       size="sm"
     />
@@ -133,6 +134,7 @@ function DateValueEditor<TRow>({
           <Button
             key={option.value}
             variant={condition.value === option.value ? 'soft' : 'ghost'}
+            aria-pressed={condition.value === option.value}
             size="xs"
             onClick={() => onChange({ value: option.value })}
           >
@@ -276,6 +278,7 @@ function ValueEditor<TRow>({
       <TagInput
         value={asStringArray(condition.value)}
         onChange={(value) => onChange({ value })}
+        aria-label={t.valueOf(field.label)}
         placeholder={t.addValues}
       />
     );
@@ -330,6 +333,7 @@ export function FilterBuilder<TRow = unknown>({
             value: defaultValueForOperator(op, nextField),
           });
         }}
+        aria-label={t.field}
         placeholder={t.field}
         size="sm"
         clearable={false}
@@ -346,6 +350,7 @@ export function FilterBuilder<TRow = unknown>({
           if (!op) return;
           onChange(condition.id, { op, value: defaultValueForOperator(op, field) });
         }}
+        aria-label={t.operator}
         placeholder={t.operator}
         size="sm"
         clearable={false}

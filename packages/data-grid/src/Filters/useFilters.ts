@@ -98,7 +98,8 @@ const writeUrlState = (urlKey: string, state: FilterState): void => {
   else params.delete(urlKey);
   const qs = params.toString();
   const next = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
-  window.history.replaceState(null, '', next);
+  // Routers keep their own state there.
+  window.history.replaceState(window.history.state, '', next);
 };
 
 const formatValue = <TRow>(

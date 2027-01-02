@@ -130,3 +130,32 @@ it('FilterBar keeps the focus when all filters go', async () => {
   await userEvent.click(await screen.findByRole('button', { name: 'Clear all' }));
   await waitFor(() => expect(screen.getByRole('button', { name: 'Add filter' })).toHaveFocus());
 });
+
+it('FilterBuilder names every control of a condition', () => {
+  const choices = [
+    {
+      id: 'plan',
+      label: 'Plan',
+      type: 'enum' as const,
+      options: [{ value: 'pro', label: 'Pro' }],
+    },
+    { id: 'tags', label: 'Tags', type: 'string' as const, operators: ['in' as const] },
+    { id: 'day', label: 'Day', type: 'date' as const },
+  ];
+  const show = (condition: Omit<FilterCondition, 'id'>) => (
+    <FilterBuilder
+      condition={{ id: 'c', ...condition }}
+      fields={choices}
+      onChange={vi.fn()}
+      onRemove={vi.fn()}
+    />
+  );
+  const { rerender } = render(show({ field: 'plan', op: 'eq', value: 'pro' }));
+  const names = () => screen.getAllByRole('combobox').map((box) => box.getAttribute('aria-label'));
+  expect(names()).toEqual(['Field', 'Operator', 'Plan value']);
+  rerender(show({ field: 'tags', op: 'in', value: [] }));
+  expect(screen.getByLabelText('Tags value')).toBeInTheDocument();
+  rerender(show({ field: 'day', op: 'relative', value: '7d' }));
+  expect(screen.getByRole('button', { name: '7 days' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: 'Today' })).toHaveAttribute('aria-pressed', 'false');
+});

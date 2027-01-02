@@ -69,9 +69,13 @@ export function Wizard({
   const nextLabel = nextLabelProp ?? t.next;
   const backLabel = backLabelProp ?? t.back;
   const completeLabel = completeLabelProp ?? t.finish;
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [wantedIndex, setCurrentIndex] = useState(0);
+  // The app can remove steps, also the one that is open.
+  const currentIndex = Math.max(0, Math.min(wantedIndex, steps.length - 1));
   const [busy, setBusy] = useState(false);
   const isBusy = useRef(false);
+  const latest = useRef({ steps, onComplete });
+  latest.current = { steps, onComplete };
   const rootRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const shownIndex = useRef(currentIndex);
@@ -99,7 +103,7 @@ export function Wizard({
   const back = useCallback(() => {
     if (isBusy.current) return;
     steps[currentIndex]?.onBack?.();
-    setCurrentIndex((i) => Math.max(0, i - 1));
+    setCurrentIndex(Math.max(0, currentIndex - 1));
   }, [currentIndex, steps]);
 
   const next = useCallback(async () => {
@@ -117,12 +121,10 @@ export function Wizard({
         setBusy(false);
       }
     }
-    if (isLast) {
-      onComplete?.();
-    } else {
-      setCurrentIndex((i) => i + 1);
-    }
-  }, [currentIndex, isLast, onComplete, steps]);
+    // `onNext` can have added or removed the steps after this one.
+    if (currentIndex >= latest.current.steps.length - 1) latest.current.onComplete?.();
+    else setCurrentIndex(currentIndex + 1);
+  }, [currentIndex, steps]);
 
   const api: WizardStepApi = {
     next,

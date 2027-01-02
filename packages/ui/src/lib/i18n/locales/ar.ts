@@ -177,6 +177,7 @@ export const ar: OfficinaMessages = {
     toggle: 'فتح القائمة أو إغلاقها',
     clearSelection: 'إلغاء الاختيار',
     minChars: (count) => `الحد الأدنى لعدد الأحرف: ${count}`,
+    searchFailed: 'فشل البحث. حاول مرة أخرى.',
   },
   commandPalette: {
     label: 'لوحة الأوامر',
