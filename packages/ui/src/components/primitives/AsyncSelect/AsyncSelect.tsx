@@ -9,7 +9,10 @@ export type AsyncSelectProps<T = string> = Omit<
   ComboboxProps<T>,
   'options' | 'loading' | 'onInputChange'
 > & {
-  /** Milliseconds without typing before it searches. */
+  /**
+   * Milliseconds without typing before it searches.
+   * @default 200
+   */
   debounceMs?: number;
   /** Shown when the search fails. */
   errorMessage?: string;
@@ -17,7 +20,10 @@ export type AsyncSelectProps<T = string> = Omit<
   queryKey: (query: string) => unknown[];
   /** Fetches the options for a query. All of them are shown, in this order. */
   queryFn: (query: string) => Promise<ComboboxOption<T>[]>;
-  /** How many characters to type before `queryFn` runs. Defaults to 1. */
+  /**
+   * How many characters to type before `queryFn` runs. Defaults to 1.
+   * @default 1
+   */
   minChars?: number;
   /** Message shown while the query is shorter than `minChars`. */
   minCharsMessage?: string;

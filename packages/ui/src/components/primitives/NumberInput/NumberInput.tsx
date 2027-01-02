@@ -17,7 +17,10 @@ export type NumberInputProps = {
   min?: number;
   /** Maximum allowed value. */
   max?: number;
-  /** Increment/decrement step. Defaults to 1. */
+  /**
+   * Increment/decrement step. Defaults to 1.
+   * @default 1
+   */
   step?: number;
   /** Number of decimal places to enforce. */
   precision?: number;

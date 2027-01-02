@@ -409,3 +409,12 @@ it('TagInput drops its error when the text changes', async () => {
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   expect(field).not.toHaveAttribute('aria-invalid');
 });
+
+it('FileUpload opens the file dialog with Enter', async () => {
+  const open = vi.spyOn(HTMLInputElement.prototype, 'click').mockImplementation(() => {});
+  render(<FileUpload onFiles={vi.fn()} />);
+  screen.getByRole('button').focus();
+  await userEvent.keyboard('{Enter}');
+  await waitFor(() => expect(open).toHaveBeenCalledTimes(1));
+  open.mockRestore();
+});

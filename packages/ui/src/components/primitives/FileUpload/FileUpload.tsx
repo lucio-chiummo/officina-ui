@@ -3,8 +3,10 @@ import { useMessages } from '@lib/i18n/context';
 import { fileUploadText } from '@lib/i18n/messages';
 import { useFieldsetDisabled } from '@lib/useFieldsetDisabled';
 import { cn } from '@lib/utils/cn';
-import { useId, useRef, type RefObject, type FocusEventHandler } from 'react';
+import { useId, useMemo, useRef, type RefObject, type FocusEventHandler } from 'react';
 import { useDropzone, type DropzoneOptions } from 'react-dropzone';
+
+import { composeRefs } from '../_internal/floating';
 
 export type FileUploadProps = Omit<DropzoneOptions, 'onDrop'> & {
   /** Called with the accepted files. Not called when every file was rejected. */
@@ -73,10 +75,10 @@ export function FileUpload({
   const label = labelProp ?? t.prompt;
   const hintId = useId();
   const describedBy = [hint ? hintId : '', ariaDescribedBy].filter(Boolean).join(' ');
-  const rootRef = useRef<HTMLDivElement>(null);
-  const isFieldsetDisabled = useFieldsetDisabled(rootRef);
+  const ownRef = useRef<HTMLElement>(null);
+  const isFieldsetDisabled = useFieldsetDisabled(ownRef);
   const isDisabled = isFieldsetDisabled || Boolean(disabled);
-  const { getRootProps, getInputProps, inputRef, isDragActive } = useDropzone({
+  const { getRootProps, getInputProps, inputRef, rootRef, isDragActive } = useDropzone({
     ...dropzone,
     disabled: isDisabled,
     onDrop: (files, _, event) => {
@@ -85,12 +87,15 @@ export function FileUpload({
     },
   });
 
+  // Not ours alone: react-dropzone needs its own for the keyboard.
+  const setRef = useMemo(() => composeRefs(rootRef, ownRef), [rootRef]);
+
   return (
     <>
       {/* The drop zone is the control people reach: naming both would announce it twice. */}
       <input {...getInputProps({ name, required, disabled: isDisabled, 'aria-hidden': true })} />
       <div
-        {...getRootProps({ onBlur, onFocus, ref: rootRef })}
+        {...getRootProps({ onBlur, onFocus, ref: setRef })}
         id={id}
         role="button"
         aria-label={ariaLabel}

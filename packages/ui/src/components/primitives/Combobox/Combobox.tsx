@@ -47,11 +47,17 @@ export type ComboboxProps<T = string> = {
   onInputChange?: (q: string) => void;
   /** Custom renderer for an option row. */
   renderOption?: (option: ComboboxOption<T>) => ReactNode;
-  /** Control size. */
+  /**
+   * Control size.
+   * @default md
+   */
   size?: 'sm' | 'md';
   /** Disables the input and prevents selection. */
   disabled?: boolean;
-  /** Show a clear button to reset the selection. */
+  /**
+   * Show a clear button to reset the selection.
+   * @default true
+   */
   clearable?: boolean;
   /** Form field name. The form sends the value of the option, not its label. */
   name?: string;
@@ -80,7 +86,10 @@ type InternalProps<T> = {
   inputRef?: Ref<HTMLInputElement>;
   /** The option of `value`, for when `options` does not have it. */
   selectedOption?: ComboboxOption<T> | undefined;
-  /** Whether typing narrows `options`. Off when they already are the answer to the query. */
+  /**
+   * Whether typing narrows `options`. Off when they already are the answer to the query.
+   * @default true
+   */
   isFiltered?: boolean;
   /** Called when the typed text goes away without typing, as the list closes. */
   onQueryReset?: (() => void) | undefined;
