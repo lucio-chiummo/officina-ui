@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { Drawer, Sheet } from '../Dialog';
+import { ConfirmDialog, Drawer, Sheet } from '../Dialog';
 import { Modal } from './Modal';
 
 function Harness() {
@@ -55,4 +56,75 @@ describe('Drawer and Sheet', () => {
     );
     expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
   });
+});
+
+describe('A dialog on top of a Modal', () => {
+  it('keeps Tab to itself', async () => {
+    const modals = (isAsking: boolean) => (
+      <>
+        <Modal open onClose={vi.fn()} title="Order">
+          <button type="button">Save</button>
+        </Modal>
+        <Modal open={isAsking} onClose={vi.fn()} title="Discard?">
+          <button type="button">Keep</button>
+          <button type="button">Discard</button>
+        </Modal>
+      </>
+    );
+    const { rerender } = render(modals(false));
+    rerender(modals(true));
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Keep' })).toHaveFocus();
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Discard' })).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(screen.getByRole('button', { name: 'Keep' })).toHaveFocus();
+
+    rerender(modals(false));
+    screen.getByRole('button', { name: 'Save' }).focus();
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Close modal' })).toHaveFocus();
+  });
+
+  it('is the one that Escape closes, also when it is a ConfirmDialog', async () => {
+    const onModalClose = vi.fn();
+    const onConfirmClose = vi.fn();
+    const dialogs = (isAsking: boolean) => (
+      <>
+        <Modal open onClose={onModalClose} title="Order">
+          <button type="button">Save</button>
+        </Modal>
+        <ConfirmDialog
+          open={isAsking}
+          onClose={onConfirmClose}
+          onConfirm={vi.fn()}
+          title="Discard?"
+          description="Your changes are lost."
+        />
+      </>
+    );
+    const { rerender } = render(dialogs(false));
+    rerender(dialogs(true));
+    const cancel = await screen.findByRole('button', { name: 'Cancel' });
+    act(() => cancel.focus());
+    await userEvent.keyboard('{Escape}');
+    expect(onConfirmClose).toHaveBeenCalled();
+    expect(onModalClose).not.toHaveBeenCalled();
+  });
+});
+
+it('Modal keeps Tab inside when it starts with radio buttons', async () => {
+  render(
+    <Modal open onClose={vi.fn()}>
+      <input type="radio" name="size" aria-label="Small" />
+      <input type="radio" name="size" aria-label="Large" defaultChecked />
+      <button type="button">Save</button>
+    </Modal>,
+  );
+  const large = screen.getByRole('radio', { name: 'Large' });
+  expect(large).toHaveFocus();
+  await userEvent.tab({ shift: true });
+  expect(screen.getByRole('button', { name: 'Save' })).toHaveFocus();
+  await userEvent.tab();
+  expect(large).toHaveFocus();
 });
