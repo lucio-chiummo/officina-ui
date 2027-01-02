@@ -35,7 +35,8 @@ const openDialogs: HTMLElement[] = [];
 
 /**
  * Focus for a modal dialog (WCAG 2.4.3, WAI-ARIA dialog pattern): moves focus
- * into it when it opens, unless a field in it has `autoFocus`, keeps Tab and Shift+Tab inside it, and gives focus back
+ * into it when it opens, unless a field in it has `autoFocus`, keeps Tab and
+ * Shift+Tab inside it, and gives focus back
  * to where it was when it closes. The container needs `tabIndex={-1}`, for
  * dialogs with nothing focusable inside.
  *
