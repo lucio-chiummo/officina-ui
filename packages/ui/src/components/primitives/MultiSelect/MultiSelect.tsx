@@ -1,4 +1,5 @@
 import { activeOptionClass } from '@lib/activeOption';
+import { FormValue } from '@lib/FormValue';
 import { useMessages } from '@lib/i18n/context';
 import { commonText, multiSelectText } from '@lib/i18n/messages';
 import { isComposing, keepKey } from '@lib/keyboard';
@@ -49,7 +50,7 @@ export type MultiSelectProps<T = string> = {
   className?: string;
   /** Element id, applied to the trigger button. */
   id?: string;
-  /** Form field name, for native form submission / form libraries. */
+  /** Form field name. The form sends one entry for each selected value. */
   name?: string;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
@@ -167,7 +168,6 @@ function MultiSelectInner<T = string>(
       <button
         ref={ref}
         id={id}
-        name={name}
         type="button"
         disabled={disabled}
         aria-haspopup="listbox"
@@ -301,6 +301,8 @@ function MultiSelectInner<T = string>(
           </div>
         </div>
       ) : null}
+      {/* Last, because the search field is found as the first input. */}
+      <FormValue name={name} values={value} disabled={disabled} />
     </div>
   );
 }

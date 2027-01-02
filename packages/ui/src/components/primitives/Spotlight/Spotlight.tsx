@@ -1,3 +1,4 @@
+import { useScrollLock } from '@hooks/useScrollLock';
 import { useMessages } from '@lib/i18n/context';
 import { commonText, spotlightText } from '@lib/i18n/messages';
 import { useDialogFocus } from '@lib/useDialogFocus';
@@ -35,6 +36,7 @@ export function Spotlight({
   const [dialog, setDialog] = useState<HTMLDivElement | null>(null);
   useDialogFocus(dialog, open);
   useEscape(open, () => onOpenChange(false));
+  useScrollLock(open);
 
   if (!open) return null;
   return (

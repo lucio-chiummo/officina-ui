@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ConfirmDialog, Drawer, Sheet } from '../Dialog';
+import { Spotlight } from '../Spotlight';
 import { Modal } from './Modal';
 
 function Harness() {
@@ -127,4 +128,24 @@ it('Modal keeps Tab inside when it starts with radio buttons', async () => {
   expect(screen.getByRole('button', { name: 'Save' })).toHaveFocus();
   await userEvent.tab();
   expect(large).toHaveFocus();
+});
+
+it.each([
+  [
+    'Modal',
+    (open: boolean) => (
+      <Modal open={open} onClose={vi.fn()}>
+        Text
+      </Modal>
+    ),
+  ],
+  [
+    'Spotlight',
+    (open: boolean) => <Spotlight open={open} onOpenChange={vi.fn()} value="" onChange={vi.fn()} />,
+  ],
+])('The page does not scroll behind an open %s', (_, dialog) => {
+  const { rerender } = render(dialog(true));
+  expect(document.body.style.overflow).toBe('hidden');
+  rerender(dialog(false));
+  expect(document.body.style.overflow).toBe('');
 });

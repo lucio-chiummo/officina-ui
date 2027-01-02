@@ -1,4 +1,6 @@
+import { FormValue } from '@lib/FormValue';
 import { cn } from '@lib/utils/cn';
+import { format } from 'date-fns';
 import { forwardRef, useMemo, type FocusEventHandler } from 'react';
 
 import { DatePicker } from '../DatePicker';
@@ -17,7 +19,7 @@ export type DateTimePickerProps = {
   className?: string;
   /** Id of the date button, for a label on the page. */
   id?: string;
-  /** Name of the date button, for form libraries. */
+  /** Form field name. The form sends the local date and time, as `2026-01-31T09:30`. */
   name?: string;
   disabled?: boolean;
   /** Marks the date invalid. */
@@ -34,13 +36,18 @@ export type DateTimePickerProps = {
 
 /** A date and a time as one value. The ref and the field props go to the button of the date. */
 export const DateTimePicker = forwardRef<HTMLButtonElement, DateTimePickerProps>(
-  function DateTimePicker({ value, onChange, className, disabled, ...field }, ref) {
+  function DateTimePicker({ value, onChange, className, disabled, name, ...field }, ref) {
     const time = useMemo<TimeValue>(
       () => ({ hours: value?.getHours() ?? 0, minutes: value?.getMinutes() ?? 0 }),
       [value],
     );
     return (
       <div className={cn('oui:flex oui:flex-wrap oui:items-end oui:gap-2', className)}>
+        <FormValue
+          name={name}
+          values={[value && format(value, "yyyy-MM-dd'T'HH:mm")]}
+          disabled={disabled}
+        />
         <DatePicker
           ref={ref}
           {...field}
