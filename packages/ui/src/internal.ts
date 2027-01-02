@@ -8,6 +8,8 @@ export { cn } from '@lib/utils/cn';
 export { interopDefault } from '@lib/utils/interop-default';
 export { uniqueKeys } from '@lib/utils/unique-keys';
 export { hostOf, isAllowedUrl } from '@lib/utils/safe-url';
+export { LocalText } from '@lib/LocalText';
+export { useHydrated } from '@lib/useHydrated';
 export { DayPicker } from '@lib/DayPicker';
 export { dayPickerClassNames } from '@primitives/DatePicker/dayPickerStyles';
 export { useThemeStore } from '@stores/theme.store';

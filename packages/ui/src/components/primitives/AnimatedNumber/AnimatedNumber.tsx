@@ -1,4 +1,5 @@
 import { useOfficina } from '@lib/i18n/context';
+import { LocalText } from '@lib/LocalText';
 import { cn } from '@lib/utils/cn';
 import { animate, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from 'react';
@@ -49,8 +50,8 @@ export function AnimatedNumber({
   return (
     <span {...props} className={cn('oui:tabular-nums', className)} role="status">
       {/* Only the value itself is announced, not every step on the way to it. */}
-      <span aria-hidden="true">{format(display)}</span>
-      <span className="oui:sr-only">{format(value)}</span>
+      <LocalText aria-hidden="true">{format(display)}</LocalText>
+      <LocalText className="oui:sr-only">{format(value)}</LocalText>
     </span>
   );
 }

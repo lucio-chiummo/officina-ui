@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Badge } from '@officina/ui/badge';
 import { Button } from '@officina/ui/button';
-import { useMessages, commonText, filtersText } from '@officina/ui/internal';
+import { LocalText, useMessages, commonText, filtersText } from '@officina/ui/internal';
 import { Popover } from '@officina/ui/popover';
 import { Filter } from 'lucide-react';
 
@@ -44,7 +44,7 @@ export function FilterPopover({
       trigger={
         <Button variant="secondary" size="sm" className="oui:max-w-60 oui:justify-start">
           {icon ?? <Filter className="oui:size-4" />}
-          <span className="oui:truncate">{label}</span>
+          <LocalText className="oui:truncate">{label}</LocalText>
           {activeCount > 0 ? <Badge tone="info">{activeCount}</Badge> : null}
         </Button>
       }

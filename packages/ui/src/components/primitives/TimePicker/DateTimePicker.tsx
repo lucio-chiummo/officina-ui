@@ -1,4 +1,5 @@
 import { FormValue } from '@lib/FormValue';
+import { useHydrated } from '@lib/useHydrated';
 import { cn } from '@lib/utils/cn';
 import { format } from 'date-fns';
 import { forwardRef, useMemo, type FocusEventHandler } from 'react';
@@ -39,6 +40,7 @@ export type DateTimePickerProps = {
 /** A date and a time as one value. The ref and the field props go to the button of the date. */
 export const DateTimePicker = forwardRef<HTMLButtonElement, DateTimePickerProps>(
   function DateTimePicker({ value, onChange, className, disabled, name, ...field }, ref) {
+    const isHydrated = useHydrated();
     const time = useMemo<TimeValue>(
       () => ({ hours: value?.getHours() ?? 0, minutes: value?.getMinutes() ?? 0 }),
       [value],
@@ -66,6 +68,8 @@ export const DateTimePicker = forwardRef<HTMLButtonElement, DateTimePickerProps>
           className="oui:min-w-52 oui:flex-1"
         />
         <TimePicker
+          // The name of its button has the time of the server until then.
+          key={String(isHydrated)}
           value={time}
           onChange={(next) => {
             const date = value ? new Date(value) : new Date();

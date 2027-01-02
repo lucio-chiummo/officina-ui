@@ -2,6 +2,7 @@ import { useFieldLabel } from '@lib/fieldLabel';
 import { FormValue } from '@lib/FormValue';
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { timePickerText } from '@lib/i18n/messages';
+import { LocalText } from '@lib/LocalText';
 import { cn } from '@lib/utils/cn';
 import { Clock } from 'lucide-react';
 import { useId } from 'react';
@@ -102,7 +103,7 @@ export function TimePicker({
             {...(disabled !== undefined ? { disabled } : {})}
           >
             <Clock className="oui:size-4" />
-            <span id={valueId}>{display}</span>
+            <LocalText id={valueId}>{display}</LocalText>
           </Button>
         }
         className="oui:w-[min(360px,94vw)]"

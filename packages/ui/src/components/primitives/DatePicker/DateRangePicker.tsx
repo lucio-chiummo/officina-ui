@@ -4,6 +4,7 @@ import type { DateRange } from 'react-day-picker';
 import { DayPicker } from '@lib/DayPicker';
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { datePickerText } from '@lib/i18n/messages';
+import { LocalText } from '@lib/LocalText';
 import { cn } from '@lib/utils/cn';
 import { format } from 'date-fns';
 import { Calendar } from 'lucide-react';
@@ -118,9 +119,9 @@ export function DateRangePicker({
           )}
         >
           <Calendar className="oui:size-4" />
-          <span className="oui:truncate">
+          <LocalText className="oui:truncate">
             {formatRange(value, placeholder ?? t.rangePlaceholder, locale)}
-          </span>
+          </LocalText>
         </Button>
       }
       className="oui:max-w-[96vw] oui:p-0"
