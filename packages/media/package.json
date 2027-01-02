@@ -1,6 +1,6 @@
 {
   "name": "@officina/media",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Video player, image lightbox and image cropper for Officina UI.",
   "license": "Apache-2.0",
   "type": "module",

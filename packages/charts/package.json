@@ -1,6 +1,6 @@
 {
   "name": "@officina/charts",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Line, bar, pie and other charts for Officina UI, built on ECharts.",
   "license": "Apache-2.0",
   "type": "module",
