@@ -195,6 +195,7 @@ export const de: OfficinaMessages = {
       `${days} T. ${hours} Std. ${minutes} Min. ${seconds} Sek.`,
   },
   dataTable: {
+    exportFailed: 'Export fehlgeschlagen',
     empty: 'Keine Ergebnisse',
     selectAll: 'Alle Zeilen auswählen',
     selectRow: 'Zeile auswählen',

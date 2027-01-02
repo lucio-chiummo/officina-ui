@@ -197,6 +197,7 @@ export const ar: OfficinaMessages = {
     left: (days, hours, minutes, seconds) => `${days} ي ${hours} س ${minutes} د ${seconds} ث`,
   },
   dataTable: {
+    exportFailed: 'تعذّر التصدير',
     empty: 'لا توجد نتائج',
     selectAll: 'تحديد كل الصفوف',
     selectRow: 'تحديد الصف',

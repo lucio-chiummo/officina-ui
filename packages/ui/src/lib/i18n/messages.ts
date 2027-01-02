@@ -236,6 +236,7 @@ export const countdownText = {
 };
 
 export const dataTableText = {
+  exportFailed: 'Could not export',
   empty: 'No results',
   selectAll: 'Select all rows',
   selectRow: 'Select row',

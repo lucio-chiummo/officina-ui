@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Button } from '@officina/ui/button';
 import { Dropdown } from '@officina/ui/dropdown';
-import { useOptionalTranslation } from '@officina/ui/internal';
+import { dataTableText, useMessages, useOptionalTranslation } from '@officina/ui/internal';
 import { Download, FileJson, FileSpreadsheet, FileText } from 'lucide-react';
 import { useState } from 'react';
 
@@ -40,6 +40,7 @@ export function ExportToolbar<T extends object>({
   columns,
 }: ExportToolbarProps<T>) {
   const t = useOptionalTranslation();
+  const text = useMessages('dataTable', dataTableText);
   const [hasFailed, setHasFailed] = useState(false);
   const disabled = !data.length || !columns.length;
 
@@ -87,7 +88,7 @@ export function ExportToolbar<T extends object>({
       />
       {hasFailed ? (
         <span role="alert" className="oui:text-xs oui:text-[var(--color-danger-fg)]">
-          {t('dataTable.exportFailed', 'Could not export')}
+          {text.exportFailed}
         </span>
       ) : null}
     </>
