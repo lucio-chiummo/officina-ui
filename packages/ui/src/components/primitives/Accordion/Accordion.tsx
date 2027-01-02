@@ -13,7 +13,10 @@ export interface AccordionItem {
 export interface AccordionProps {
   /** Panel definitions. */
   items: AccordionItem[];
-  /** Ids of panels open on first render. */
+  /**
+   * Ids of panels open on first render. Without it, a single-open accordion opens the first one:
+   * pass an empty list to start with all of them closed.
+   */
   defaultOpenIds?: string[];
   /** Allow more than one panel open at a time. */
   allowMultiple?: boolean;
@@ -22,7 +25,7 @@ export interface AccordionProps {
 
 export function Accordion({
   items,
-  defaultOpenIds = [],
+  defaultOpenIds,
   allowMultiple = true,
   className,
 }: AccordionProps) {
@@ -35,7 +38,7 @@ export function Accordion({
     return (
       <div className={rootClassName}>
         {items.map((item) => (
-          <Disclosure key={item.id} defaultOpen={defaultOpenIds.includes(item.id)}>
+          <Disclosure key={item.id} defaultOpen={defaultOpenIds?.includes(item.id) ?? false}>
             {({ open }) => (
               <div
                 className={cn(
@@ -85,15 +88,14 @@ export function Accordion({
   }
 
   // Only one can be open, so only the first of them.
-  const openId = items.find((item) => defaultOpenIds.includes(item.id))?.id;
+  const openId = (
+    defaultOpenIds ? items.find((item) => defaultOpenIds.includes(item.id)) : items[0]
+  )?.id;
 
   return (
     <div data-accordion className={rootClassName}>
-      {items.map((item, index) => (
-        <Disclosure
-          key={item.id}
-          defaultOpen={item.id === openId || (defaultOpenIds.length === 0 && index === 0)}
-        >
+      {items.map((item) => (
+        <Disclosure key={item.id} defaultOpen={item.id === openId}>
           {({ open }) => (
             <div
               className={cn(

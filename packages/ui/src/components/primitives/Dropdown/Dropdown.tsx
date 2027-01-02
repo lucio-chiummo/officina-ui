@@ -8,6 +8,7 @@ import {
   MenuSeparator,
 } from '@headlessui/react';
 import { cn } from '@lib/utils/cn';
+import { uniqueKeys } from '@lib/utils/unique-keys';
 import { Fragment, type ReactNode } from 'react';
 
 export type DropdownItem = {
@@ -36,7 +37,16 @@ export type DropdownProps = {
   className?: string;
 };
 
+/** Two items can have the same label, such as two people with the same name. */
+function withKeys(items: DropdownItem[]) {
+  const keys = uniqueKeys(items.map((item) => item.label));
+  return items.map((item, index) => [keys[index], item] as const);
+}
+
 export function Dropdown({ trigger, sections, align = 'end', className }: DropdownProps) {
+  const sectionKeys = uniqueKeys(
+    sections.map(({ heading, items }) => heading ?? items.map((item) => item.label).join('-')),
+  );
   return (
     <Menu as="div" className={cn('oui:relative oui:inline-block', className)}>
       <MenuButton as={Fragment}>{trigger}</MenuButton>
@@ -53,17 +63,15 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
         transition
       >
         {sections.map((section, si) => (
-          <MenuSection
-            key={section.heading ?? `section-${section.items.map((item) => item.label).join('-')}`}
-          >
+          <MenuSection key={sectionKeys[si]}>
             {section.heading && (
               <MenuHeading className="oui:px-2.5 oui:py-1.5 oui:text-[10px] oui:font-semibold oui:tracking-wider oui:text-[var(--color-fg-subtle)] oui:uppercase">
                 {section.heading}
               </MenuHeading>
             )}
-            {section.items.map((item) => (
+            {withKeys(section.items).map(([key, item]) => (
               <MenuItem
-                key={item.label}
+                key={key}
                 {...(item.disabled !== undefined ? { disabled: item.disabled } : {})}
               >
                 {({ focus }) => {

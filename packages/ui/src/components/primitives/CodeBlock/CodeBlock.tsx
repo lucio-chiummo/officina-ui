@@ -59,14 +59,15 @@ export function CodeBlock({
   showCopy = true,
   maxHeight,
 }: CodeBlockProps) {
+  const shown = trimLines(code);
   return (
     <div className="oui:overflow-hidden oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)]">
       {showCopy ? (
         <div className="oui:flex oui:justify-end oui:border-b oui:border-[var(--color-border)] oui:p-2">
-          <CopyButton value={code} />
+          <CopyButton value={shown} />
         </div>
       ) : null}
-      <Highlight theme={tokenTheme} code={trimLines(code)} language={language}>
+      <Highlight theme={tokenTheme} code={shown} language={language}>
         {({ className, style, tokens, getLineProps, getTokenProps }) => (
           <pre
             // Focusable, so keyboard users can scroll it with the arrow keys (WCAG 2.1.1).

@@ -88,8 +88,8 @@
         "name": "defaultOpenIds",
         "type": "string[]",
         "required": false,
-        "defaultValue": "[]",
-        "description": "Ids of panels open on first render."
+        "defaultValue": null,
+        "description": "Ids of panels open on first render. Without it, a single-open accordion opens the first one:\npass an empty list to start with all of them closed."
       }
     ]
   },
