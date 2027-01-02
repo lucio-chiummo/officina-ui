@@ -12,7 +12,7 @@ export type OfficinaProviderProps = {
   locale?: string;
   /** date-fns locale for date pickers and calendars, such as `de` from `date-fns/locale/de`. Defaults to US English. */
   dateLocale?: Locale;
-  /** Nonce for the `<style>` tags that `Editor` and `CodeEditor` insert, when a content security policy requires one. */
+  /** Nonce for the `<style>` tags that `Editor`, `CodeEditor` and `Scrollbar` insert, when a content security policy requires one. */
   nonce?: string;
 };
 

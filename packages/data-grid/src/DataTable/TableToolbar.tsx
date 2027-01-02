@@ -1,10 +1,19 @@
 import type { ReactNode } from 'react';
 
+import { commonText, useMessages } from '@officina/ui/internal';
 import { SearchInput } from '@officina/ui/search-input';
 
 export type TableToolbarProps = {
-  /** Built-in search box config; omit to hide the search input. */
-  search?: { value: string; onChange: (value: string) => void; placeholder?: string };
+  /**
+   * Built-in search box config; omit to hide the search input. Its accessible name is `aria-label`,
+   * or else the placeholder, or else "Search".
+   */
+  search?: {
+    value: string;
+    onChange: (value: string) => void;
+    placeholder?: string;
+    'aria-label'?: string;
+  };
   /** Filter controls rendered in the toolbar's filter slot. */
   filters?: ReactNode;
   /** Bulk-action controls shown when rows are selected. */
@@ -22,6 +31,7 @@ export function TableToolbar({
   columnsToggle,
   rightSlot,
 }: TableToolbarProps) {
+  const t = useMessages('common', commonText);
   return (
     <div className="oui:flex oui:flex-col oui:gap-3 oui:border-b oui:border-[var(--color-border-subtle)] oui:pb-3 oui:sm:flex-row oui:sm:items-center oui:sm:justify-between">
       <div className="oui:flex oui:min-w-0 oui:flex-1 oui:flex-wrap oui:items-center oui:gap-2">
@@ -31,6 +41,7 @@ export function TableToolbar({
             value={search.value}
             onChange={search.onChange}
             placeholder={search.placeholder}
+            aria-label={search['aria-label'] || search.placeholder || t.search}
           />
         ) : null}
         {filters}

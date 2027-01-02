@@ -1,3 +1,4 @@
+import { commonText, useMessages } from '@officina/ui/internal';
 import { SearchInput } from '@officina/ui/search-input';
 
 export type SearchFilterProps = {
@@ -11,6 +12,8 @@ export type SearchFilterProps = {
   debounceMs?: number;
   /** Placeholder text for the search input. */
   placeholder?: string;
+  /** Accessible name of the field. Defaults to the placeholder, or else to "Search". */
+  'aria-label'?: string;
   /** Extra classes for the input wrapper. */
   className?: string;
 };
@@ -21,12 +24,15 @@ export function SearchFilter({
   onDebouncedChange,
   debounceMs,
   placeholder,
+  'aria-label': ariaLabel,
   className,
 }: SearchFilterProps) {
+  const t = useMessages('common', commonText);
   return (
     <SearchInput
       value={value}
       onChange={onChange}
+      aria-label={ariaLabel || placeholder || t.search}
       {...(onDebouncedChange ? { onDebouncedChange } : {})}
       {...(debounceMs !== undefined ? { debounceMs } : {})}
       {...(placeholder ? { placeholder } : {})}

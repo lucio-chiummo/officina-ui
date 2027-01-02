@@ -8,7 +8,6 @@ import { useMessages, useOfficina } from '@lib/i18n/context';
 import { datePickerText } from '@lib/i18n/messages';
 import { LocalText } from '@lib/LocalText';
 import { cn } from '@lib/utils/cn';
-import 'react-day-picker/style.css';
 import { validDate, validRange } from '@lib/utils/valid-date';
 import { format } from 'date-fns';
 import { forwardRef, useId, type FocusEventHandler } from 'react';

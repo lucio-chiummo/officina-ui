@@ -3,7 +3,21 @@ import { useMessages } from '@lib/i18n/context';
 import { pinInputText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
 import { OTPInput } from 'input-otp';
-import { forwardRef, type FocusEventHandler } from 'react';
+import { forwardRef, useInsertionEffect, type FocusEventHandler } from 'react';
+
+/**
+ * input-otp adds a <style> tag without a nonce, unless an element has this id. Its rules are in
+ * pin-input.css instead, which a strict content security policy allows.
+ */
+function useNoStyleTag() {
+  // Before the effect of OTPInput that looks for it.
+  useInsertionEffect(() => {
+    if (document.getElementById('input-otp-style')) return;
+    const marker = document.createElement('meta');
+    marker.id = 'input-otp-style';
+    document.head.append(marker);
+  }, []);
+}
 
 export type PinInputProps = {
   /** Current code value. */
@@ -57,6 +71,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
   },
   ref,
 ) {
+  useNoStyleTag();
   const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('pinInput', pinInputText);
   const label = labelProp ?? t.label;
@@ -68,6 +83,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
       value={value}
       onChange={onChange}
       maxLength={length}
+      noScriptCSSFallback={null}
       // Codes are often written in groups, as "123 456" or "123-456".
       pasteTransformer={(text) => text.replace(/[\s\p{Pd}]/gu, '')}
       disabled={disabled}

@@ -2,7 +2,6 @@ import { useMessages } from '@lib/i18n/context';
 import { onboardingTourText } from '@lib/i18n/messages';
 import { driver, type Config, type DriveStep } from 'driver.js';
 import { useEffect, useRef } from 'react';
-import 'driver.js/dist/driver.css';
 
 export interface OnboardingTourProps {
   /** Ordered tour steps, each targeting an element with content. Read when the tour starts. */

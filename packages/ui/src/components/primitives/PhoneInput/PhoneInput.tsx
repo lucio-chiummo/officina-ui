@@ -8,7 +8,8 @@ import {
   type PhoneInputProps as BasePhoneInputProps,
   type PhoneInputRefType,
 } from 'react-international-phone';
-import 'react-international-phone/style.css';
+
+import { flags } from './flags';
 
 export type PhoneInputProps = Pick<
   BasePhoneInputProps,
@@ -70,6 +71,7 @@ export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(functio
         {...props}
         // The library takes no null, which form libraries use for an empty field.
         value={value ?? ''}
+        flags={flags}
         inputProps={{
           id,
           // On the input itself: the wrapper is not what assistive technology focuses.

@@ -8,7 +8,6 @@ import {
   type Event,
   type View,
 } from 'react-big-calendar';
-import 'react-big-calendar/lib/css/react-big-calendar.css';
 
 import { AgendaEventButton, CalendarFrame, onEventKeyDown, useEventWrapper } from '../keyboard';
 import { localizerFor } from '../localizer';

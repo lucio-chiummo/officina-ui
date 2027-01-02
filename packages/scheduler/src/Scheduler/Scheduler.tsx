@@ -1,4 +1,5 @@
 import type { Locale } from 'date-fns';
+import type { EventInteractionArgs } from 'react-big-calendar/lib/addons/dragAndDrop';
 
 import { validDate } from '@officina/ui/internal';
 import { cn, interopDefault, useMessages, useOfficina, calendarText } from '@officina/ui/internal';
@@ -11,11 +12,8 @@ import {
   type Messages,
   type View,
 } from 'react-big-calendar';
-import withDragAndDropModule, {
-  type EventInteractionArgs,
-} from 'react-big-calendar/lib/addons/dragAndDrop';
-import 'react-big-calendar/lib/css/react-big-calendar.css';
-import 'react-big-calendar/lib/addons/dragAndDrop/styles.css';
+// With the file name: Node does not import folders.
+import withDragAndDropModule from 'react-big-calendar/lib/addons/dragAndDrop/index.js';
 
 import { endOfMoved, LONG_PRESS, useDragging } from '../drag';
 import {

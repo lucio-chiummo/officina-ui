@@ -36,7 +36,5 @@ export default defineConfig({
   // would be stripped by the treeshake pass.
   esbuildOptions(options) {
     options.alias = alias;
-    // Dependency CSS imports stay external for the consumer's bundler.
-    options.loader = { ...options.loader, '.css': 'empty' };
   },
 });

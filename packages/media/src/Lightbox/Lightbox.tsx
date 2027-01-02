@@ -1,7 +1,6 @@
 import { lightboxText, useMessages } from '@officina/ui/internal';
 import { useState } from 'react';
 import Lightbox, { type SlideImage } from 'yet-another-react-lightbox';
-import 'yet-another-react-lightbox/styles.css';
 
 type ImageLightboxProps = {
   /** Whether the lightbox is open (controlled). */

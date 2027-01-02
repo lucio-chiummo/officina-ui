@@ -10,7 +10,17 @@
 @layer theme, base, components.officina-base, components.officina, components.officina-density, components.officina-preferences, utilities;
 
 @import './tokens.css';
+/*
+ * Styles of the libraries inside the components, outside any layer as they ship them. They are here
+ * and not imported by the components, because Node cannot load CSS when it renders on the server.
+ */
 @import 'overlayscrollbars/styles/overlayscrollbars.css';
+@import 'react-day-picker/style.css';
+@import 'react-international-phone/style.css';
+@import 'driver.js/dist/driver.css';
+@import './pin-input.css';
+@import '../../media/src/vendor.css';
+@import '../../scheduler/src/vendor.css';
 @import 'tailwindcss/theme.css' layer(theme) prefix(oui);
 @import './reset.css' layer(base);
 @import './density.css';

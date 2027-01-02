@@ -3,7 +3,6 @@ import type { DateRange } from 'react-day-picker';
 
 import { DayPicker } from '@lib/DayPicker';
 import { useOfficina } from '@lib/i18n/context';
-import 'react-day-picker/style.css';
 import { cn } from '@lib/utils/cn';
 import { validDate, validRange } from '@lib/utils/valid-date';
 

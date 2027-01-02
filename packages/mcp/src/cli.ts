@@ -17,15 +17,35 @@ import { loadData } from './data.js';
 import { createServer } from './server.js';
 import { installSkill } from './skill.js';
 
-const { values, positionals } = parseArgs({
-  allowPositionals: true,
-  options: {
-    project: { type: 'string' },
-    dir: { type: 'string' },
-    help: { type: 'boolean', short: 'h' },
-    version: { type: 'boolean', short: 'v' },
-  },
-});
+const USAGE = [
+  'Usage:',
+  '  officina-mcp [--project <dir>]                  Run the MCP server over stdio',
+  '  officina-mcp skill [--project <dir>] [--dir <folder>]',
+  '                                                  Copy the agent skill into <folder>',
+  '                                                  (default: .claude/skills)',
+  '',
+].join('\n');
+
+function readArguments() {
+  try {
+    return parseArgs({
+      allowPositionals: true,
+      options: {
+        project: { type: 'string' },
+        dir: { type: 'string' },
+        help: { type: 'boolean', short: 'h' },
+        version: { type: 'boolean', short: 'v' },
+      },
+    });
+  } catch (error) {
+    // Node adds advice after the first sentence, about arguments this command does not take.
+    const [problem] = (error as Error).message.split(/\.?\s*\n|\. /);
+    process.stderr.write(`officina-mcp: ${problem}\n\n${USAGE}`);
+    process.exit(1);
+  }
+}
+
+const { values, positionals } = readArguments();
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
   version: string;
@@ -34,12 +54,7 @@ const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url),
 if (values.help) {
   process.stdout.write(
     [
-      'Usage:',
-      '  officina-mcp [--project <dir>]                  Run the MCP server over stdio',
-      '  officina-mcp skill [--project <dir>] [--dir <folder>]',
-      '                                                  Copy the agent skill into <folder>',
-      '                                                  (default: .claude/skills)',
-      '',
+      USAGE,
       'Add the server to your agent, for example:',
       '  claude mcp add officina -- npx -y @officina/mcp',
       '',

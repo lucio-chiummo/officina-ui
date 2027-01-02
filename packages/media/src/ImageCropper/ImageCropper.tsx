@@ -1,7 +1,6 @@
 import { Button } from '@officina/ui/button';
 import { useMessages, imageCropperText } from '@officina/ui/internal';
 import { useEffect, useRef, useState } from 'react';
-import 'react-image-crop/dist/ReactCrop.css';
 import ReactCrop, { centerCrop, makeAspectCrop, type PercentCrop } from 'react-image-crop';
 
 import { cropImage } from './cropImage';
