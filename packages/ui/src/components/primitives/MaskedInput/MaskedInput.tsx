@@ -34,6 +34,8 @@ export type MaskedInputProps = {
   /** Accessible name when no visible label is present. */
   'aria-label'?: string;
   'aria-describedby'?: string;
+  /** Same as `required`, but only for screen readers, as `Field` sets it. */
+  'aria-required'?: boolean;
 };
 
 const TOKEN_PATTERNS: Record<string, RegExp> = {
@@ -72,6 +74,7 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     required,
+    'aria-required': ariaRequired,
     id: idProp,
     name,
     onBlur,
@@ -121,7 +124,7 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
         required={required}
         aria-label={ariaLabel ?? label}
         aria-invalid={invalid ? true : undefined}
-        aria-required={required ? true : undefined}
+        aria-required={(required ?? ariaRequired) ? true : undefined}
         aria-describedby={ariaDescribedby}
         maxLength={mask.length}
         className={cn(

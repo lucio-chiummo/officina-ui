@@ -61,6 +61,8 @@ export type ComboboxProps<T = string> = {
   'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Same as `required`, but only for screen readers, as `Field` sets it. */
+  'aria-required'?: boolean;
   /** Accessible name, when no `<label>` points at the input through `id`. */
   'aria-label'?: string;
   onBlur?: FocusEventHandler<HTMLInputElement>;
@@ -88,6 +90,7 @@ export function Combobox<T = string>({
   name,
   id,
   required,
+  'aria-required': ariaRequired,
   'aria-invalid': ariaInvalid,
   invalid = ariaInvalid,
   'aria-describedby': ariaDescribedBy,
@@ -155,7 +158,7 @@ export function Combobox<T = string>({
           disabled={disabled}
           // The text is empty while the list is open, also when an option is chosen.
           required={required && (value === null || value === undefined)}
-          aria-required={required ? true : undefined}
+          aria-required={(required ?? ariaRequired) ? true : undefined}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={ariaDescribedBy}
           aria-label={ariaLabel}

@@ -824,6 +824,13 @@
      "description": "Accessible name, when no `<label>` points at the input through `id`."
     },
     {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -1766,6 +1773,20 @@
      "description": "Name for screen readers, in place of the visible `label`."
     },
     {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
+    },
+    {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+    },
+    {
      "name": "checked",
      "type": "boolean",
      "required": false,
@@ -2240,6 +2261,13 @@
      "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -2365,6 +2393,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Accessible name, when no `<label>` points at the input through `id`."
+    },
+    {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
     },
     {
      "name": "className",
@@ -2849,6 +2884,13 @@
      "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+    },
+    {
      "name": "ariaLabel",
      "type": "string",
      "required": false,
@@ -3181,6 +3223,13 @@
      "description": "Name for screen readers, which also read the chosen date. Use it when the label on the page is\nnot the `label` of this component."
     },
     {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
@@ -3254,6 +3303,7 @@
       "aria-describedby",
       "aria-invalid",
       "aria-label",
+      "aria-labelledby",
       "className",
       "disabled",
       "id",
@@ -3277,6 +3327,7 @@
       "aria-describedby",
       "aria-invalid",
       "aria-label",
+      "aria-labelledby",
       "className",
       "disabled",
       "id",
@@ -3455,6 +3506,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Name of the date for screen readers, when no label is visible."
+    },
+    {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
     },
     {
      "name": "className",
@@ -3796,6 +3854,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Name for screen readers, which also read the chosen node, when no label is visible."
+    },
+    {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
     },
     {
      "name": "className",
@@ -4269,6 +4334,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
     },
     {
      "name": "ariaLabel",
@@ -6019,6 +6091,13 @@
      "description": "Accessible name when no visible label is present."
     },
     {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+    },
+    {
      "name": "disabled",
      "type": "boolean",
      "required": false,
@@ -6181,11 +6260,25 @@
      "description": "Id of an element that describes the field, such as help text."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Marks the field invalid, as `Field` and form libraries set it."
+    },
+    {
      "name": "aria-label",
      "type": "string",
      "required": false,
      "defaultValue": null,
      "description": "Accessible name, when no `<label>` points at the field."
+    },
+    {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Marks the field required for screen readers, as `Field` sets it."
     },
     {
      "name": "id",
@@ -6800,6 +6893,13 @@
      "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`."
+    },
+    {
      "name": "chipsClassName",
      "type": "string",
      "required": false,
@@ -7166,6 +7266,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
     },
     {
      "name": "ariaLabel",
@@ -7712,6 +7819,13 @@
      "description": "Accessible name of the number field, when no `<label>` points at it through `id`."
     },
     {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+    },
+    {
      "name": "id",
      "type": "string",
      "required": false,
@@ -7813,6 +7927,20 @@
      "required": false,
      "defaultValue": null,
      "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
+    },
+    {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
     },
     {
      "name": "className",
@@ -8387,6 +8515,13 @@
      "description": "Id of the element that labels the group."
     },
     {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+    },
+    {
      "name": "columns",
      "type": "1 | 2 | 3 | 4",
      "required": false,
@@ -8490,6 +8625,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Id of the element that labels the group."
+    },
+    {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
     },
     {
      "name": "id",
@@ -8627,6 +8769,20 @@
      "description": "Id(s) of element(s) describing the field (helper/error text)."
     },
     {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
+    },
+    {
      "name": "disabled",
      "type": "boolean",
      "required": false,
@@ -8730,6 +8886,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
     },
     {
      "name": "id",
@@ -9613,6 +9776,13 @@
      "description": "Same as `invalid`, as `Field` and form libraries set it."
     },
     {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
+    },
+    {
      "name": "disabled",
      "type": "boolean",
      "required": false,
@@ -10303,6 +10473,13 @@
      "description": "Append a native color input for arbitrary values."
     },
     {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
      "name": "aria-label",
      "type": "string",
      "required": false,
@@ -10310,11 +10487,25 @@
      "description": "Accessible label for the swatch group."
     },
     {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the group. Not needed in a `Field`."
+    },
+    {
      "name": "className",
      "type": "string",
      "required": false,
      "defaultValue": null,
      "description": "Extra classes for the picker container."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Element id, applied to the group."
     },
     {
      "name": "size",
@@ -10359,6 +10550,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Id of an external element labelling the switch."
+    },
+    {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
     },
     {
      "name": "checked",
@@ -10734,6 +10932,13 @@
      "description": "Accessible name, when no `<label>` points at the input through `id`."
     },
     {
+     "name": "aria-required",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `required`, but only for screen readers, as `Field` sets it."
+    },
+    {
      "name": "delimiter",
      "type": "RegExp",
      "required": false,
@@ -10916,6 +11121,27 @@
      "description": "Selected time ({ hours, minutes, seconds? })."
     },
     {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Same as `invalid`, as `Field` and form libraries set it."
+    },
+    {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the field. Not needed in a `Field`. The own label comes first."
+    },
+    {
      "name": "disabled",
      "type": "boolean",
      "required": false,
@@ -10928,6 +11154,20 @@
      "required": false,
      "defaultValue": null,
      "description": "Show a 12-hour clock with AM and PM. The value stays 0 to 23."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the button, for a label on the page."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "defaultValue": null,
+     "description": "Shows the field as invalid. Describe the error with `aria-describedby`."
     },
     {
      "name": "label",
@@ -11026,6 +11266,20 @@
      "description": "The active option value (controlled).\nThe active option values (controlled)."
     },
     {
+     "name": "aria-describedby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id(s) of element(s) describing the field (helper/error text)."
+    },
+    {
+     "name": "aria-labelledby",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Id of the element that labels the group. Not needed in a `Field`."
+    },
+    {
      "name": "ariaLabel",
      "type": "string",
      "required": false,
@@ -11038,6 +11292,13 @@
      "required": false,
      "defaultValue": null,
      "description": "Extra classes for the toggle container."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "defaultValue": null,
+     "description": "Element id, applied to the group."
     }
    ]
   },

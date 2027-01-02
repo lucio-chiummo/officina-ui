@@ -1456,6 +1456,7 @@
     "TimePicker": [
       "disabled",
       "hour12",
+      "invalid",
       "label",
       "onChange",
       "showSeconds",

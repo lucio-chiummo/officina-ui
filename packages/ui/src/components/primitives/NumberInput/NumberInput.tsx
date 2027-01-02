@@ -45,6 +45,8 @@ export type NumberInputProps = {
   'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Same as `required`, but only for screen readers, as `Field` sets it. */
+  'aria-required'?: boolean;
   onBlur?: FocusEventHandler<HTMLInputElement>;
   onFocus?: FocusEventHandler<HTMLInputElement>;
 };
@@ -67,6 +69,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     size = 'md',
     disabled,
     required,
+    'aria-required': ariaRequired,
     className,
     ariaLabel,
     id,
@@ -133,7 +136,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         aria-valuemax={max}
         aria-valuenow={shown ?? undefined}
         aria-invalid={invalid ? true : undefined}
-        aria-required={required ? true : undefined}
+        aria-required={(required ?? ariaRequired) ? true : undefined}
         aria-describedby={ariaDescribedBy}
         value={shown ?? ''}
         min={min}

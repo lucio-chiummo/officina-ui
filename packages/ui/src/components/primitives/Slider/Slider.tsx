@@ -1,3 +1,4 @@
+import { useFieldLabel } from '@lib/fieldLabel';
 import { useMessages } from '@lib/i18n/context';
 import { sliderText } from '@lib/i18n/messages';
 import { useDirection } from '@lib/useDirection';
@@ -36,6 +37,8 @@ export type SliderProps = {
   'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
+  'aria-labelledby'?: string;
   onBlur?: FocusEventHandler<HTMLSpanElement>;
   onFocus?: FocusEventHandler<HTMLSpanElement>;
 };
@@ -56,11 +59,13 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': labelledBy,
     onBlur,
     onFocus,
   },
   ref,
 ) {
+  const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('slider', sliderText);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const direction = useDirection(wrapperRef);
@@ -106,8 +111,15 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
           <RadixSlider.Thumb
             // eslint-disable-next-line react/no-array-index-key -- thumb count is fixed by parent state
             key={i}
-            id={i === 0 ? sliderId : undefined}
+            id={i === 0 ? sliderId : `${sliderId}-${String(i + 1)}`}
             aria-label={label ? (value.length > 1 ? t.thumbOf(label, i + 1) : label) : t.thumb}
+            aria-labelledby={
+              label || !ariaLabelledBy
+                ? undefined
+                : value.length > 1
+                  ? `${ariaLabelledBy} ${i === 0 ? sliderId : `${sliderId}-${String(i + 1)}`}`
+                  : ariaLabelledBy
+            }
             aria-valuetext={formatValue?.(current)}
             aria-invalid={invalid ? true : undefined}
             aria-describedby={ariaDescribedBy}

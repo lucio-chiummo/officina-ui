@@ -1,4 +1,5 @@
 import { activeOptionClass } from '@lib/activeOption';
+import { useFieldLabel } from '@lib/fieldLabel';
 import { FormValue } from '@lib/FormValue';
 import { useMessages } from '@lib/i18n/context';
 import { commonText, multiSelectText } from '@lib/i18n/messages';
@@ -11,6 +12,7 @@ import {
   forwardRef,
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -58,6 +60,8 @@ export type MultiSelectProps<T = string> = {
   'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. */
+  'aria-labelledby'?: string;
   onBlur?: FocusEventHandler<HTMLButtonElement>;
   onFocus?: FocusEventHandler<HTMLButtonElement>;
 };
@@ -82,11 +86,13 @@ function MultiSelectInner<T = string>(
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': labelledBy,
     onBlur,
     onFocus,
   }: MultiSelectProps<T>,
   ref: Ref<HTMLButtonElement>,
 ) {
+  const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('common', commonText);
   const multi = useMessages('multiSelect', multiSelectText);
   const emptyMessage = emptyMessageProp ?? t.noResults;
@@ -94,6 +100,7 @@ function MultiSelectInner<T = string>(
   const clearAllLabel = clearAllLabelProp ?? t.clearAll;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const valueId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const filtered = useMemo(
     () => (query ? matchSorter(options, query, { keys: ['label'] }) : options),
@@ -172,6 +179,8 @@ function MultiSelectInner<T = string>(
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
+        // The label alone would hide the selected options from screen readers.
+        aria-labelledby={ariaLabelledBy ? `${ariaLabelledBy} ${valueId}` : undefined}
         aria-describedby={ariaDescribedBy}
         onFocus={onFocus}
         // Safari gives buttons no focus on click, so it is set below.
@@ -193,6 +202,7 @@ function MultiSelectInner<T = string>(
         )}
       >
         <span
+          id={valueId}
           className={cn(
             'oui:flex oui:min-w-0 oui:flex-1 oui:flex-wrap oui:gap-1 oui:py-1',
             chipsClassName,

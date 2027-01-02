@@ -1,3 +1,4 @@
+import { useFieldLabel } from '@lib/fieldLabel';
 import { useMessages } from '@lib/i18n/context';
 import { sliderText } from '@lib/i18n/messages';
 import { useDirection } from '@lib/useDirection';
@@ -30,8 +31,12 @@ export type RangeSliderProps = {
   disabled?: boolean;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
+  'aria-labelledby'?: string;
   onBlur?: FocusEventHandler<HTMLSpanElement>;
   onFocus?: FocusEventHandler<HTMLSpanElement>;
 };
@@ -50,18 +55,23 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
     id,
     name,
     disabled,
-    invalid,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': labelledByProp,
     onBlur,
     onFocus,
   },
   ref,
 ) {
+  const ariaLabelledBy = useFieldLabel(id, labelledByProp);
   const t = useMessages('slider', sliderText);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const direction = useDirection(wrapperRef);
   const generatedId = useId();
   const sliderId = id ?? generatedId;
+  const labelledBy = (thumbId: string) =>
+    label || !ariaLabelledBy ? undefined : `${ariaLabelledBy} ${thumbId}`;
   const fmt = formatValue ?? ((n: number) => String(n));
   return (
     <div ref={wrapperRef} className={cn('oui:flex oui:flex-col oui:gap-2', className)}>
@@ -102,6 +112,7 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
         <RadixSlider.Thumb
           id={sliderId}
           aria-label={label ? t.minimumOf(label) : t.minimum}
+          aria-labelledby={labelledBy(sliderId)}
           aria-valuetext={formatValue?.(value[0])}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={ariaDescribedBy}
@@ -113,7 +124,9 @@ export const RangeSlider = forwardRef<HTMLSpanElement, RangeSliderProps>(functio
           )}
         />
         <RadixSlider.Thumb
+          id={`${sliderId}-2`}
           aria-label={label ? t.maximumOf(label) : t.maximum}
+          aria-labelledby={labelledBy(`${sliderId}-2`)}
           aria-valuetext={formatValue?.(value[1])}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={ariaDescribedBy}

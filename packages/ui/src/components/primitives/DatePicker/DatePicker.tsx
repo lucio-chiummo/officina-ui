@@ -2,6 +2,7 @@ import type { Locale } from 'date-fns';
 import type { DateRange } from 'react-day-picker';
 
 import { DayPicker } from '@lib/DayPicker';
+import { useFieldLabel } from '@lib/fieldLabel';
 import { FormValue } from '@lib/FormValue';
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { datePickerText } from '@lib/i18n/messages';
@@ -39,6 +40,8 @@ type SharedProps = {
   'aria-label'?: string;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
+  'aria-labelledby'?: string;
   onBlur?: FocusEventHandler<HTMLButtonElement>;
   onFocus?: FocusEventHandler<HTMLButtonElement>;
 };
@@ -79,6 +82,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
     const locale = props.locale ?? dateLocale;
     const generatedId = useId();
     const id = props.id ?? generatedId;
+    const ariaLabelledBy = useFieldLabel(props.id, props['aria-labelledby']);
     const display =
       props.mode === 'range'
         ? props.value?.from
@@ -119,7 +123,9 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
                   ? `${id} ${id}-value`
                   : props.label
                     ? `${id}-label ${id}-value`
-                    : undefined
+                    : ariaLabelledBy
+                      ? `${ariaLabelledBy} ${id}-value`
+                      : undefined
               }
               aria-describedby={props['aria-describedby']}
               onBlur={props.onBlur}

@@ -1,8 +1,16 @@
+import { FieldLabelContext } from '@lib/fieldLabel';
 import { cn } from '@lib/utils/cn';
 /**
  * Field — labeled form-control wrapper. Reads errors from RHF context by name.
  */
-import { cloneElement, isValidElement, useId, type ReactElement, type ReactNode } from 'react';
+import {
+  cloneElement,
+  isValidElement,
+  useId,
+  useMemo,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { get, useFormContext, type FieldError } from 'react-hook-form';
 
 type FieldProps = {
@@ -30,6 +38,12 @@ type FieldProps = {
       }) => ReactNode);
 };
 
+/** Browsers focus only native fields from a label, not the thumb of a slider or a drop zone. */
+function focusControl(id: string) {
+  const control = document.getElementById(id);
+  if (control && !('labels' in control)) control.focus();
+}
+
 export function Field({
   id: providedId,
   name,
@@ -43,6 +57,8 @@ export function Field({
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const errorId = `${id}-error`;
+  const labelId = `${id}-label`;
+  const fieldLabel = useMemo(() => ({ id, labelId }), [id, labelId]);
   const hintId = `${id}-hint`;
   const ctx = useFormContext();
   // Not `errors[name]`: fields in objects and lists have names such as "address.city".
@@ -61,7 +77,13 @@ export function Field({
 
   return (
     <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
-      <label htmlFor={id} className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- the control itself is reached with Tab */}
+      <label
+        id={labelId}
+        htmlFor={id}
+        onClick={() => focusControl(id)}
+        className="oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]"
+      >
         {label}
         {required ? (
           <span className="oui:ms-1 oui:text-[var(--color-danger)]" aria-hidden="true">
@@ -69,21 +91,23 @@ export function Field({
           </span>
         ) : null}
       </label>
-      {typeof children === 'function'
-        ? children({
-            id,
-            'aria-invalid': Boolean(errorMessage),
-            'aria-describedby': describedBy,
-            ...requiredProps,
-          })
-        : isValidElement(children)
-          ? cloneElement(children as ReactElement<Record<string, unknown>>, {
+      <FieldLabelContext.Provider value={fieldLabel}>
+        {typeof children === 'function'
+          ? children({
               id,
               'aria-invalid': Boolean(errorMessage),
-              'aria-describedby': cn(childDescribedBy, describedBy) || undefined,
+              'aria-describedby': describedBy,
               ...requiredProps,
             })
-          : children}
+          : isValidElement(children)
+            ? cloneElement(children as ReactElement<Record<string, unknown>>, {
+                id,
+                'aria-invalid': Boolean(errorMessage),
+                'aria-describedby': cn(childDescribedBy, describedBy) || undefined,
+                ...requiredProps,
+              })
+            : children}
+      </FieldLabelContext.Provider>
       {hint && !errorMessage ? (
         <p id={hintId} className="oui:text-xs oui:text-[var(--color-fg-muted)]">
           {hint}

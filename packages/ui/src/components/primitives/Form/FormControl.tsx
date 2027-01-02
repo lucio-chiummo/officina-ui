@@ -1,8 +1,10 @@
+import { FieldLabelContext } from '@lib/fieldLabel';
 import { cn } from '@lib/utils/cn';
 import {
   createContext,
   useContext,
   useId,
+  useMemo,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from 'react';
@@ -70,6 +72,7 @@ export function FormControl({
 }: FormControlProps) {
   const generatedId = useId();
   const controlId = id ?? generatedId;
+  const fieldLabel = useMemo(() => ({ id: controlId, labelId: `${controlId}-label` }), [controlId]);
   const descriptionId = `${controlId}-description`;
   const errorId = `${controlId}-error`;
 
@@ -95,7 +98,9 @@ export function FormControl({
         data-disabled={disabled ? '' : undefined}
         className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}
       >
-        {typeof children === 'function' ? children(field) : children}
+        <FieldLabelContext.Provider value={fieldLabel}>
+          {typeof children === 'function' ? children(field) : children}
+        </FieldLabelContext.Provider>
       </div>
     </FormControlContext.Provider>
   );
@@ -112,6 +117,7 @@ export function FormLabel({ className, children, required, htmlFor, ...props }: 
   const target = htmlFor ?? ctx?.id;
   return (
     <label
+      {...(ctx ? { id: `${ctx.id}-label` } : {})}
       {...props}
       {...(target ? { htmlFor: target } : {})}
       className={cn(

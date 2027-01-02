@@ -27,6 +27,10 @@ export type MentionInputProps = {
   'aria-label'?: string;
   /** Id of an element that describes the field, such as help text. */
   'aria-describedby'?: string;
+  /** Marks the field invalid, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
+  /** Marks the field required for screen readers, as `Field` sets it. */
+  'aria-required'?: boolean;
 };
 
 export function MentionInput({
@@ -37,6 +41,8 @@ export function MentionInput({
   id,
   'aria-label': ariaLabel,
   'aria-describedby': ariaDescribedBy,
+  'aria-invalid': ariaInvalid,
+  'aria-required': ariaRequired,
 }: MentionInputProps) {
   const t = useMessages('mentionInput', mentionInputText);
   const fieldRef = useRef<HTMLTextAreaElement>(null);
@@ -79,6 +85,8 @@ export function MentionInput({
         id={id}
         aria-label={ariaLabel}
         aria-describedby={ariaDescribedBy}
+        aria-invalid={ariaInvalid ? true : undefined}
+        aria-required={ariaRequired ? true : undefined}
         aria-autocomplete="list"
         aria-controls={active.controls}
         aria-activedescendant={active.activeId}

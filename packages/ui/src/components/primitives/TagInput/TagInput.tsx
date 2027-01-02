@@ -38,6 +38,8 @@ export type TagInputProps = {
   'aria-invalid'?: boolean;
   /** Id(s) of element(s) describing the field (helper/error text). */
   'aria-describedby'?: string;
+  /** Same as `required`, but only for screen readers, as `Field` sets it. */
+  'aria-required'?: boolean;
   /** Accessible name, when no `<label>` points at the input through `id`. */
   'aria-label'?: string;
   onBlur?: FocusEventHandler<HTMLInputElement>;
@@ -58,6 +60,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
     name,
     disabled,
     required,
+    'aria-required': ariaRequired,
     'aria-invalid': ariaInvalid,
     invalid = ariaInvalid,
     'aria-describedby': ariaDescribedBy,
@@ -167,7 +170,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
           disabled={disabled}
           // The browser only sees this field, which is empty once the tags are there.
           required={required && value.length === 0}
-          aria-required={required ? true : undefined}
+          aria-required={(required ?? ariaRequired) ? true : undefined}
           aria-invalid={invalid || error ? true : undefined}
           aria-describedby={cn(ariaDescribedBy, error && errorId) || undefined}
           aria-label={ariaLabel}
