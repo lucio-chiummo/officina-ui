@@ -29,7 +29,17 @@ import { FiltersProvider, FilterBar, SavedViews, useFilters } from '@officina/da
 function Toolbar() {
   const filters = useFilters({
     mode: 'client',
-    fields: [{ id: 'status', label: 'Status', type: 'enum' }],
+    fields: [
+      {
+        id: 'status',
+        label: 'Status',
+        type: 'enum',
+        options: [
+          { value: 'active', label: 'Active' },
+          { value: 'archived', label: 'Archived' },
+        ],
+      },
+    ],
   });
   return (
     <FiltersProvider value={filters}>

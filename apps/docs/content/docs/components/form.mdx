@@ -13,6 +13,10 @@ read state and errors from context. It renders a `<form noValidate>` and wires
 `onSubmit` through `form.handleSubmit`, so your handler only runs once
 validation passes.
 
+`useForm` comes from `react-hook-form`: [install it](/docs/peer-dependencies#packages-for-your-own-code)
+in your app. `Field` shows the error of its `name`, but does not connect the control.
+Pass `{...form.register('name')}` to the control, or its value is not submitted.
+
 ## Example
 
 <Demo>
@@ -20,7 +24,7 @@ validation passes.
 </Demo>
 
 ```tsx
-import { Form, Field, Input } from '@officina/ui';
+import { Button, Form, Field, Input } from '@officina/ui';
 import { useForm } from 'react-hook-form';
 
 function ProfileForm() {
@@ -28,8 +32,9 @@ function ProfileForm() {
   return (
     <Form form={form} onSubmit={(values) => console.log(values)}>
       <Field name="workspace" label="Workspace">
-        <Input />
+        <Input {...form.register('workspace')} />
       </Field>
+      <Button type="submit">Save</Button>
     </Form>
   );
 }

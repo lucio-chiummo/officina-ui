@@ -547,22 +547,51 @@ export function SignaturePadDemo() {
 }
 
 export function FileUploadDemo() {
-  return <FileUpload onFiles={() => {}} />;
+  const [files, setFiles] = useState<File[]>([]);
+  return (
+    <>
+      <FileUpload onFiles={setFiles} />
+      {files.length > 0 ? (
+        <div className="w-full space-y-2">
+          {files.map((file) => (
+            <FileItem
+              key={`${file.name}-${file.lastModified}`}
+              name={file.name}
+              size={file.size}
+              onRemove={() => setFiles((current) => current.filter((other) => other !== file))}
+            />
+          ))}
+        </div>
+      ) : null}
+    </>
+  );
 }
 
 export function FileItemDemo() {
+  const [isGuideShown, setIsGuideShown] = useState(true);
+  const [isExportShown, setIsExportShown] = useState(true);
+  const [hasFailed, setHasFailed] = useState(true);
   return (
     <div className="w-full space-y-2">
-      <FileItem name="brand-guidelines.pdf" size={2_400_000} status="success" onRemove={() => {}} />
+      {isGuideShown ? (
+        <FileItem
+          name="brand-guidelines.pdf"
+          size={2_400_000}
+          status="success"
+          onRemove={() => setIsGuideShown(false)}
+        />
+      ) : null}
       <FileItem name="hero-image.png" size={840_000} status="uploading" progress={62} />
-      <FileItem
-        name="export.csv"
-        size={12_000}
-        status="error"
-        error="Upload failed — file too large"
-        onRetry={() => {}}
-        onRemove={() => {}}
-      />
+      {isExportShown ? (
+        <FileItem
+          name="export.csv"
+          size={12_000}
+          status={hasFailed ? 'error' : 'success'}
+          error="Upload failed — connection lost"
+          onRetry={() => setHasFailed(false)}
+          onRemove={() => setIsExportShown(false)}
+        />
+      ) : null}
     </div>
   );
 }

@@ -22,6 +22,45 @@ Officina packages only need React.
 pnpm add @officina/data-grid @tanstack/react-table
 ```
 
+`AsyncSelect` reads its `QueryClient` from a `QueryClientProvider`, so your app needs
+one around it.
+
+## Packages for your own code
+
+Import only what your own `package.json` lists. Some examples on this site use
+packages that come with Officina, but that your app has to install to import them:
+
+| Package           | What for                                              |
+| ----------------- | ----------------------------------------------------- |
+| `react-hook-form` | `useForm`, for [`Form`](/docs/components/form)        |
+| `date-fns`        | Locales for dates, as in [Languages](/docs/languages) |
+| `sonner@1`        | `Toaster`, which shows [toasts](#toasts)              |
+| `lucide-react`    | Icons                                                 |
+
+```bash
+pnpm add react-hook-form date-fns sonner@1 lucide-react
+```
+
+### Toasts
+
+The `toast` function, and the message of `CopyButton` when copying fails, only show
+when your app renders the `Toaster` of `sonner` once. Use version 1, as Officina does:
+
+```tsx
+import { toast } from '@officina/ui/toast';
+import { Button } from '@officina/ui/button';
+import { Toaster } from 'sonner';
+
+export function App() {
+  return (
+    <>
+      <Button onClick={() => toast.success('Saved')}>Save</Button>
+      <Toaster />
+    </>
+  );
+}
+```
+
 ## Why all of them are required
 
 The main `@officina/ui` entry imports both TanStack libraries, so bundlers

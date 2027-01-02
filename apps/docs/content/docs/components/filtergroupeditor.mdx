@@ -29,7 +29,15 @@ import { FiltersProvider, FilterGroupEditor, useFilters } from '@officina/data-g
 <FiltersProvider value={filters}>
   <FilterGroupEditor
     fields={[
-      { id: 'status', label: 'Status', type: 'enum' },
+      {
+        id: 'status',
+        label: 'Status',
+        type: 'enum',
+        options: [
+          { value: 'active', label: 'Active' },
+          { value: 'archived', label: 'Archived' },
+        ],
+      },
       { id: 'amount', label: 'Amount', type: 'number' },
     ]}
     maxDepth={2}

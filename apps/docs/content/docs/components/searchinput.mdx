@@ -26,6 +26,7 @@ function Example() {
   const [query, setQuery] = useState('');
   return (
     <SearchInput
+      aria-label="Search"
       value={query}
       onChange={setQuery}
       onDebouncedChange={(q) => runSearch(q)}

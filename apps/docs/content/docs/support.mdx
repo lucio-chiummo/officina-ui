@@ -6,7 +6,8 @@ description: Which versions get fixes, how breaking changes are announced, and w
 ## Versions
 
 Officina UI follows [semantic versioning](https://semver.org). All `@officina`
-packages share one version: install and upgrade them together.
+packages for your app share one version: install and upgrade them together.
+`@officina/mcp` has its own.
 
 - **Until 1.0**, minor versions (0.4, 0.5) may contain breaking changes. Each one
   is listed in the changelog with what to do, and a codemod when one helps. Fixes,
@@ -29,7 +30,7 @@ Every component page shows one of three labels. They are also in the data for
 | **Experimental** | Decorative, or without an accessible standard to follow yet. May change or be removed in a minor version.                                                                                                     |
 
 The parts of a component, such as `CardHeader`, have the label of its page.
-`OfficinaProvider` and the `toast` function are stable. Charts stay beta until
+`OfficinaProvider` and the [`toast` function](/docs/peer-dependencies#toasts) are stable. Charts stay beta until
 each has an alternative that screen readers can read.
 
 ## Browsers

@@ -19,10 +19,11 @@ what `FilterBar` shows above the add-filter control).
 </Demo>
 
 ```tsx
-import { FilterChips, useFilters } from '@officina/data-grid';
+import { FilterChips, useFiltersContext } from '@officina/data-grid';
 
+// Inside the FiltersProvider that the filter controls use.
 function ActiveFilters() {
-  const filters = useFilters({ mode: 'client', fields });
+  const filters = useFiltersContext();
   return <FilterChips chips={filters.chips} onClearAll={filters.clear} />;
 }
 ```

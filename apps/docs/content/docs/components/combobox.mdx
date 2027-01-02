@@ -12,7 +12,7 @@ is navigable with the arrow keys, `Enter`, and `Escape`. It is controlled:
 changes. Each option is a `ComboboxOption` (`value`, `label`, optional
 `description`/`icon`). Filtering is built in, but pass `onInputChange` to drive
 remote search, and use `renderOption` for custom rows, `clearable` for a clear
-button, and `loading` to show a fetching state.
+button, and `loading` to show a fetching state. A `ref` goes to the text field.
 
 ## Example
 
@@ -31,6 +31,7 @@ function FruitPicker() {
       value={value}
       onChange={setValue}
       clearable
+      aria-label="Fruit"
       placeholder="Search fruit…"
       options={[
         { value: 'apple', label: 'Apple' },

@@ -23,9 +23,11 @@ the available `views`, supply `resources` for lane-based scheduling, or set
 import { Scheduler, type SchedulerEvent } from '@officina/scheduler';
 import { useState } from 'react';
 
+const todayAt = (hour: number) => new Date(new Date().setHours(hour, 0, 0, 0));
+
 function Calendar() {
   const [events, setEvents] = useState<SchedulerEvent[]>([
-    { id: 'evt-1', title: 'Design review', start: new Date(), end: new Date() },
+    { id: 'evt-1', title: 'Design review', start: todayAt(10), end: todayAt(11) },
   ]);
   return (
     <Scheduler

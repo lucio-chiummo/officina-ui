@@ -11,7 +11,10 @@ the bottom on mobile and centers at the bottom with a max width on desktop. Pass
 `actions` as a list of entries, each with a `label`, an `onSelect` handler, and
 optional `icon`, `tone` (`'default'` or `'danger'`), and `disabled`. It is a
 portaled modal that dismisses on `Escape`, backdrop click, the cancel button, or
-after an action runs. Controlled via `open`/`onClose`.
+when an action is picked. Controlled via `open`/`onClose`.
+
+Picking an action calls `onClose` first and then its `onSelect`, so an action can open
+the sheet again, with other actions.
 
 ## Example
 

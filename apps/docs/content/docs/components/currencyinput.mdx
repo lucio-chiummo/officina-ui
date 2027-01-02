@@ -24,7 +24,7 @@ import { useState } from 'react';
 
 function Example() {
   const [amount, setAmount] = useState<number | null>(19.99);
-  return <CurrencyInput value={amount} onChange={setAmount} currency="USD" />;
+  return <CurrencyInput value={amount} onChange={setAmount} currency="USD" ariaLabel="Price" />;
 }
 ```
 

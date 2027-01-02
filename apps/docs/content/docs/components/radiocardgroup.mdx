@@ -27,6 +27,7 @@ function RolePicker() {
   const [role, setRole] = useState('editor');
   return (
     <RadioCardGroup
+      aria-label="Role"
       value={role}
       onChange={setRole}
       columns={2}

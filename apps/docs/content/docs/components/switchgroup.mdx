@@ -26,6 +26,7 @@ function Example() {
   const [value, setValue] = useState<string[]>(['marketing']);
   return (
     <SwitchGroup
+      aria-label="Emails"
       value={value}
       onChange={setValue}
       options={[

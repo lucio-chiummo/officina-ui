@@ -17,6 +17,9 @@ The server decides what matches: every option it returns is shown, in its order.
 the field starts with a `value`, pass its option as `selectedOption`, so that the
 label can be shown before the first search.
 
+It needs a `QueryClientProvider` from `@tanstack/react-query` around it, once in your
+app. A `ref` goes to the text field.
+
 ## Example
 
 <Demo>
@@ -34,10 +37,11 @@ function UserSearch() {
       value={value}
       onChange={setValue}
       minChars={2}
+      aria-label="User"
       placeholder="Search users…"
       queryKey={(query) => ['users', query]}
       queryFn={async (query) => {
-        const res = await fetch(`/api/users?q=${query}`);
+        const res = await fetch(`/api/users?q=${encodeURIComponent(query)}`);
         const users = await res.json();
         return users.map((u) => ({ value: u.id, label: u.name }));
       }}

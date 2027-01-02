@@ -14,6 +14,11 @@ skeletons (`isLoading`), empty states, and a toolbar/export slot. Reach for it
 whenever the dataset is dynamic or large; use the `Table` primitives only for
 small, fully hand-controlled markup.
 
+Cells with `null` or `undefined` sort together, after the others in ascending order.
+
+With `filters` in `server` mode, `onServerQueryChange` receives the query once at the
+start and then only when it is another one, so you can keep it in state.
+
 ## Example
 
 <Demo>

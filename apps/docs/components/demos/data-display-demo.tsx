@@ -40,7 +40,7 @@ import {
 } from '@officina/ui';
 import { Scheduler } from '@officina/scheduler';
 import { Home, KeyRound, Mail, Settings } from 'lucide-react';
-import { type ComponentProps, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 
 export function ListDemo() {
   return (
@@ -235,10 +235,31 @@ export function TransferListDemo() {
 }
 
 export function InfiniteScrollDemo() {
+  const [count, setCount] = useState(10);
+  const [isLoading, setIsLoading] = useState(false);
+  useEffect(() => {
+    if (!isLoading) return;
+    const timer = setTimeout(() => {
+      setCount((current) => current + 10);
+      setIsLoading(false);
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [isLoading]);
   return (
-    <InfiniteScroll hasMore onLoadMore={() => {}} loader="Waiting for next page">
-      <div className="border-fd-border rounded-md border p-3 text-sm">Feed item</div>
-    </InfiniteScroll>
+    <div tabIndex={0} role="region" aria-label="Feed" className="h-64 w-full overflow-y-auto p-1">
+      <InfiniteScroll
+        hasMore={count < 40}
+        isLoading={isLoading}
+        onLoadMore={() => setIsLoading(true)}
+        end="No more items"
+      >
+        {Array.from({ length: count }, (_, index) => (
+          <div key={index} className="border-fd-border rounded-md border p-3 text-sm">
+            Feed item {index + 1}
+          </div>
+        ))}
+      </InfiniteScroll>
+    </div>
   );
 }
 

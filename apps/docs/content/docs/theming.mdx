@@ -21,6 +21,17 @@ the defaults:
 }
 ```
 
+Your value then applies in the dark theme and with more contrast too. Give dark its
+own accent: the text on it is white in light and nearly black in dark. Variants such as `--color-accent-hover` and
+`--color-accent-fg` have their own values and do not follow `--color-accent`:
+
+```css
+[data-theme='dark'] {
+  --color-accent: #a78bfa;
+  --color-accent-hover: #c4b5fd;
+}
+```
+
 ## Common token groups
 
 | Group  | Examples                                                                 |
@@ -76,7 +87,7 @@ document.documentElement.dataset.contrast = more ? 'more' : 'normal';
 ## Compact density
 
 For dense screens, such as back offices, set `data-density="compact"` on `<html>`
-or a container. Buttons, inputs and textareas become one size smaller.
+or a container. Buttons, inputs, selects and textareas become one size smaller.
 
 ## Design tokens for other tools
 

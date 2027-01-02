@@ -25,7 +25,7 @@ import { useState } from 'react';
 function CountrySelect() {
   const [value, setValue] = useState('us');
   return (
-    <Select value={value} onChange={(e) => setValue(e.target.value)}>
+    <Select aria-label="Country" value={value} onChange={(e) => setValue(e.target.value)}>
       <option value="us">United States</option>
       <option value="it">Italy</option>
       <option value="jp">Japan</option>

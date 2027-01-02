@@ -10,7 +10,8 @@ import { FieldDemo } from '@/components/demos/forms-demo';
 message, and handles the accessibility wiring (`id`, `aria-invalid`,
 `aria-describedby`) for you. Inside a `Form`, pass `name` and it reads the
 matching validation error straight from React Hook Form context; you can also
-pass an `error` string manually to override it. The child can be a regular
+pass an `error` string manually to override it. `name` only finds the error: connect the
+control to the form with `form.register`. The child can be a regular
 element (it gets cloned with the resolved ARIA props) or a render function that
 receives those props.
 

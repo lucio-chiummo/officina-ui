@@ -21,23 +21,34 @@ like the model name.
 
 ```tsx
 import { AIPrompt } from '@officina/ui';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 function Assistant() {
   const [busy, setBusy] = useState(false);
   const [output, setOutput] = useState<React.ReactNode>(null);
+  const request = useRef<AbortController | undefined>(undefined);
+
+  const ask = async (prompt: string) => {
+    const controller = new AbortController();
+    request.current = controller;
+    setBusy(true);
+    try {
+      setOutput(await runModel(prompt, controller.signal));
+    } catch {
+      if (!controller.signal.aborted) setOutput('Something went wrong. Try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <AIPrompt
       busy={busy}
-      onStop={() => setBusy(false)}
+      onStop={() => request.current?.abort()}
       suggestions={['Summarize this report', 'Draft a follow-up email']}
       hint="gpt-style model"
       output={output ?? undefined}
-      onSubmit={async (prompt) => {
-        setBusy(true);
-        setOutput(await runModel(prompt));
-        setBusy(false);
-      }}
+      onSubmit={ask}
     />
   );
 }

@@ -77,7 +77,9 @@ export function SheetDemo() {
         Open sheet
       </Button>
       <Sheet open={open} onClose={() => setOpen(false)} title="Sheet">
-        <p className="text-fd-muted-foreground text-sm">Compact side action panel.</p>
+        <p className="text-fd-muted-foreground text-sm">
+          Slides up from the bottom on a phone, and opens in the center on larger screens.
+        </p>
       </Sheet>
     </>
   );

@@ -115,13 +115,18 @@ export function LoadingStateDemo() {
 }
 
 export function ErrorStateDemo() {
+  const [isLoading, setIsLoading] = useState(false);
+  const retry = () => {
+    setIsLoading(true);
+    setTimeout(() => setIsLoading(false), 1000);
+  };
   return (
     <div className="grid w-full gap-4">
       <ErrorState message="Could not load preview data." />
       <ErrorState
         message="Request timed out."
         retry={
-          <Button size="sm" variant="secondary">
+          <Button size="sm" variant="secondary" isLoading={isLoading} onClick={retry}>
             Retry
           </Button>
         }

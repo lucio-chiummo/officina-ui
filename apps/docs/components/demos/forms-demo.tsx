@@ -19,8 +19,13 @@ import { useForm } from 'react-hook-form';
 
 export function FormDemo() {
   const form = useForm({ defaultValues: { workspace: '', plan: 'starter' } });
+  const [saved, setSaved] = useState<string>();
   return (
-    <Form form={form} onSubmit={() => {}} className="grid w-full gap-3">
+    <Form
+      form={form}
+      onSubmit={({ workspace }) => setSaved(workspace)}
+      className="grid w-full gap-3"
+    >
       <Field name="workspace" label="Workspace" hint="RHF-backed field wrapper">
         <Input {...form.register('workspace', { required: 'Enter a name.' })} />
       </Field>
@@ -33,6 +38,11 @@ export function FormDemo() {
       <Button size="sm" type="submit">
         Save
       </Button>
+      {saved ? (
+        <p role="status" className="text-sm">
+          Saved {saved}.
+        </p>
+      ) : null}
     </Form>
   );
 }

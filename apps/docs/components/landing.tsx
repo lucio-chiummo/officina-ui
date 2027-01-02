@@ -59,11 +59,11 @@ const componentNames = [
   'Combobox',
   'CommandPalette',
   'KanbanBoard',
-  'Chart',
+  'LineChart',
   'DatePicker',
-  'Dialog',
+  'Modal',
   'Tabs',
-  'Toast',
+  'Toolbar',
   'Tooltip',
   'TreeView',
   'VirtualList',
@@ -355,7 +355,7 @@ function FinalCta() {
       </h2>
       <p className="text-fd-muted-foreground mx-auto mt-2 max-w-md text-sm">
         Install the package, drop in the tokens, and start composing — every component ships with
-        live, editable examples.
+        live examples.
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <CtaLink href="/docs">Read the docs</CtaLink>

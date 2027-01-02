@@ -24,7 +24,9 @@ import { useState } from 'react';
 
 function Example() {
   const [phone, setPhone] = useState('');
-  return <PhoneInput value={phone} onChange={setPhone} defaultCountry="us" />;
+  return (
+    <PhoneInput value={phone} onChange={setPhone} defaultCountry="us" aria-label="Phone number" />
+  );
 }
 ```
 

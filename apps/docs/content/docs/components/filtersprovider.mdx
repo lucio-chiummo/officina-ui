@@ -25,7 +25,17 @@ import { FiltersProvider, FilterBar, useFilters } from '@officina/data-grid';
 function PeopleFilters() {
   const filters = useFilters({
     mode: 'client',
-    fields: [{ id: 'role', label: 'Role', type: 'enum' }],
+    fields: [
+      {
+        id: 'role',
+        label: 'Role',
+        type: 'enum',
+        options: [
+          { value: 'admin', label: 'Admin' },
+          { value: 'member', label: 'Member' },
+        ],
+      },
+    ],
   });
   return (
     <FiltersProvider value={filters}>

@@ -112,13 +112,25 @@ import '@officina/ui/styles.css';
 
 ### Vite
 
-No configuration needed. Import the stylesheets in `main.tsx` before your own
+An app that runs in the browser only needs no configuration. Import the stylesheets in `main.tsx` before your own
 CSS so your overrides win:
 
 ```tsx
 import '@officina/ui/tokens.css';
 import '@officina/ui/styles.css';
 import './index.css';
+```
+
+If Vite also renders your app on the server, as in Remix, React Router or TanStack
+Start, add the packages to `ssr.noExternal`. Some of their files import CSS, which
+Node cannot load by itself:
+
+```ts title="vite.config.ts"
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  ssr: { noExternal: [/^@officina\//] },
+});
 ```
 
 ### Strict content security policies
@@ -134,6 +146,10 @@ import { OfficinaProvider } from '@officina/ui/officina-provider';
   <App />
 </OfficinaProvider>;
 ```
+
+If you render on the server, also allow style attributes with
+`style-src-attr 'unsafe-inline'`. React writes the `style` of a component into the
+HTML, such as the width of a `Progress` bar, and the browser drops it otherwise.
 
 ### Tailwind CSS
 

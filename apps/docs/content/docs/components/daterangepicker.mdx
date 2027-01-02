@@ -24,12 +24,14 @@ import { useState } from 'react';
 
 function ReportRange() {
   const [range, setRange] = useState<DateRange>({ from: undefined, to: undefined });
+  const weekAgo = new Date();
+  weekAgo.setDate(weekAgo.getDate() - 6);
   return (
     <DateRangePicker
       value={range}
       onChange={setRange}
       placeholder="Select a range"
-      presets={[{ label: 'Last 7 days', range: { from: new Date(), to: new Date() } }]}
+      presets={[{ label: 'Last 7 days', range: { from: weekAgo, to: new Date() } }]}
     />
   );
 }

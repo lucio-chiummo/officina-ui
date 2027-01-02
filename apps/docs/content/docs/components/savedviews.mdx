@@ -11,7 +11,7 @@ between saved presets, and share them by URL. In its primary mode it reads the
 live filter state from `FiltersProvider` and serializes it under `urlKey`,
 persisting views to `localStorage` by default (override with a `storage`
 adapter). Render it inside a filter bar so people can return to a configuration
-in one click.
+in one click. Sharing copies the link, and also passes it to `onShare`.
 
 ## Example
 
@@ -23,7 +23,7 @@ in one click.
 import { FiltersProvider, SavedViews } from '@officina/data-grid';
 
 <FiltersProvider value={filters}>
-  <SavedViews urlKey="status" onShare={(url) => navigator.clipboard.writeText(url)} />
+  <SavedViews urlKey="status" />
 </FiltersProvider>;
 ```
 

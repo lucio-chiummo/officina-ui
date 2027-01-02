@@ -566,12 +566,20 @@ export function FilterBuilderDemo() {
     op: 'eq',
     value: 'Pro',
   });
+  const [isShown, setIsShown] = useState(true);
+  if (!isShown) {
+    return (
+      <Button size="sm" variant="secondary" onClick={() => setIsShown(true)}>
+        Add condition
+      </Button>
+    );
+  }
   return (
     <FilterBuilder
       condition={condition}
       fields={filterFields}
       onChange={(_id, patch) => setCondition((prev) => ({ ...prev, ...patch }))}
-      onRemove={() => {}}
+      onRemove={() => setIsShown(false)}
     />
   );
 }

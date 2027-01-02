@@ -31,6 +31,7 @@ function CommentBox() {
   const [value, setValue] = useState('');
   return (
     <MentionInput
+      aria-label="Comment"
       value={value}
       onChange={setValue}
       placeholder="Write a comment… use @ to mention someone"

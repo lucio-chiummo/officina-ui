@@ -14,6 +14,9 @@ whose row index refers to your `data`, and `Escape` cancels. It adds a sticky he
 pagination (`pageSize`, 50 rows by default). Choose `DataGrid` when users edit values directly in the
 table; choose `DataTable` for read-heavy lists with selection and export.
 
+Pass `getRowId` when rows can be added, removed or reordered while someone edits a
+cell. Without it, the field stays at the same position in `data`.
+
 ## Example
 
 <Demo>
@@ -23,6 +26,7 @@ table; choose `DataTable` for read-heavy lists with selection and export.
 ```tsx
 import { DataGrid } from '@officina/data-grid';
 import type { ColumnDef } from '@tanstack/react-table';
+import { useState } from 'react';
 
 type Row = { sku: string; price: number };
 
@@ -31,18 +35,34 @@ const columns: ColumnDef<Row>[] = [
   { accessorKey: 'price', header: 'Price' },
 ];
 
-function PriceGrid({ rows }: { rows: Row[] }) {
+function PriceGrid({ initialRows }: { initialRows: Row[] }) {
+  const [rows, setRows] = useState(initialRows);
   return (
     <DataGrid
       data={rows}
       columns={columns}
+      getRowId={(row) => row.sku}
       editableColumns={['price']}
       stickyHeader
-      onCellChange={(rowIndex, columnId, value) => console.log(rowIndex, columnId, value)}
+      onCellChange={(rowIndex, columnId, value) =>
+        setRows((current) =>
+          current.map((row, index) =>
+            index === rowIndex && columnId === 'price' ? { ...row, price: Number(value) } : row,
+          ),
+        )
+      }
     />
   );
 }
 ```
+
+## Keyboard
+
+| Key           | What it does                                                |
+| ------------- | ----------------------------------------------------------- |
+| `Enter`, `F2` | On a cell that can be edited, start editing.                |
+| `Enter`       | While editing, save. Focus stays on the cell.               |
+| `Escape`      | While editing, keep the old value. Focus stays on the cell. |
 
 ## API
 

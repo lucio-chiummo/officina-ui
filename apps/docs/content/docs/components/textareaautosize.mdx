@@ -26,6 +26,7 @@ function Example() {
   const [value, setValue] = useState('');
   return (
     <TextareaAutosize
+      aria-label="Message"
       minRows={2}
       maxRows={8}
       placeholder="Write a message…"

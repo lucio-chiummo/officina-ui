@@ -49,15 +49,15 @@ export function NavigationMenuDemo() {
   return (
     <NavigationMenu
       items={[
-        { label: 'Dashboard', href: '/dashboard' },
+        { label: 'Dashboard', href: '/docs' },
         {
           label: 'Products',
           content: (
             <div className="grid gap-2 text-sm">
-              <a className="hover:bg-fd-muted rounded-md p-2" href="/products">
+              <a className="hover:bg-fd-muted rounded-md p-2" href="/docs/components">
                 Catalog
               </a>
-              <a className="hover:bg-fd-muted rounded-md p-2" href="/products/new">
+              <a className="hover:bg-fd-muted rounded-md p-2" href="/docs/installation">
                 New product
               </a>
             </div>
@@ -94,8 +94,8 @@ export function MegamenuDemo() {
         {
           heading: 'Commerce',
           items: [
-            { label: 'Catalog', description: 'Products and variants', href: '/products' },
-            { label: 'Orders', description: 'Fulfillment workflow', href: '/orders' },
+            { label: 'Catalog', description: 'Products and variants', href: '/docs/components' },
+            { label: 'Orders', description: 'Fulfillment workflow', href: '/docs/installation' },
           ],
         },
       ]}
@@ -176,6 +176,17 @@ export function StepperDemo() {
 }
 
 export function WizardDemo() {
+  const [isDone, setIsDone] = useState(false);
+  if (isDone) {
+    return (
+      <div className="flex items-center gap-3 text-sm">
+        <p role="status">Workspace created.</p>
+        <Button size="sm" variant="secondary" onClick={() => setIsDone(false)}>
+          Start again
+        </Button>
+      </div>
+    );
+  }
   return (
     <Wizard
       steps={[
@@ -190,7 +201,7 @@ export function WizardDemo() {
           content: <p className="text-fd-muted-foreground text-sm">Pick tokens.</p>,
         },
       ]}
-      onComplete={() => {}}
+      onComplete={() => setIsDone(true)}
     />
   );
 }

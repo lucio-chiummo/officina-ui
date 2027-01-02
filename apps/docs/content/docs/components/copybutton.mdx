@@ -7,9 +7,10 @@ status: stable
 import { CopyButtonDemo } from '@/components/demos/buttons-demo';
 
 `CopyButton` writes its `value` to the clipboard on click, then swaps its icon
-and label to a confirmation (`copiedLabel`) for about a second before reverting.
+and label to a confirmation (`copiedLabel`) for a second and a half before reverting.
 Use it next to API keys, share links, code snippets, or IDs. If the clipboard
-write fails it raises a toast; it forwards `Button` props except `onClick`,
+write fails it raises a toast, which shows when your app renders a
+[`Toaster`](/docs/peer-dependencies#toasts). It forwards `Button` props except `onClick`,
 which it owns.
 
 ## Example

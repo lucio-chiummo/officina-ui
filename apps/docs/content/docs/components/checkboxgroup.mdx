@@ -26,6 +26,7 @@ function Example() {
   const [value, setValue] = useState<string[]>(['email']);
   return (
     <CheckboxGroup
+      aria-label="Notifications"
       value={value}
       onChange={setValue}
       options={[

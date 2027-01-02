@@ -28,6 +28,7 @@ function ProductPicker() {
   const [value, setValue] = useState<string | null>(null);
   return (
     <MultiColumnCombobox
+      label="Product"
       value={value}
       onChange={setValue}
       displayKey="name"
