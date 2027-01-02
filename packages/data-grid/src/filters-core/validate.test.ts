@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { FilterFieldDef, FilterState } from './types';
-
+import { isGroup, type FilterFieldDef, type FilterGroup, type FilterState } from './types';
 import { countActiveConditions, isStateEmpty, MAX_NESTING_DEPTH, validateState } from './validate';
 
 const fields: FilterFieldDef[] = [
@@ -52,30 +51,27 @@ describe('validateState', () => {
     expect(validateState(state, fields).root.conditions).toHaveLength(0);
   });
 
+  /** Groups inside each other, with a condition on each level. */
+  const nest = (levels: number): FilterGroup => ({
+    id: `g${levels}`,
+    combinator: levels % 2 ? 'AND' : 'OR',
+    conditions: [
+      { id: `c${levels}`, field: 'name', op: 'eq', value: String(levels) },
+      ...(levels > 1 ? [nest(levels - 1)] : []),
+    ],
+  });
+  const depthOf = (group: FilterGroup): number =>
+    1 + Math.max(0, ...group.conditions.map((node) => (isGroup(node) ? depthOf(node) : 0)));
+
+  it('keeps the logic of groups inside groups', () => {
+    const root = nest(4);
+    expect(validateState({ root }, fields)).toEqual({ root });
+  });
+
   it(`flattens groups deeper than depth ${MAX_NESTING_DEPTH}`, () => {
-    const state: FilterState = {
-      root: {
-        id: 'r',
-        combinator: 'AND',
-        conditions: [
-          {
-            id: 'g1',
-            combinator: 'OR',
-            conditions: [
-              {
-                id: 'g2',
-                combinator: 'AND',
-                conditions: [{ id: 'c', field: 'name', op: 'eq', value: 'a' }],
-              },
-            ],
-          },
-        ],
-      },
-    };
-    const v = validateState(state, fields);
-    const inner = v.root.conditions[0] as { conditions: unknown[] };
-    expect(inner.conditions).toHaveLength(1);
-    expect((inner.conditions[0] as { field?: string }).field).toBe('name');
+    const { root } = validateState({ root: nest(MAX_NESTING_DEPTH + 1) }, fields);
+    expect(depthOf(root)).toBe(MAX_NESTING_DEPTH);
+    expect(countActiveConditions({ root })).toBe(MAX_NESTING_DEPTH + 1);
   });
 
   it('returns empty root for null state', () => {

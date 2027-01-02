@@ -13,6 +13,10 @@ users nest conditions into AND/OR groups (up to `maxDepth`), combining multiple
 limit. The panel is lazy-loaded; `FilterBar` reveals it automatically once a
 group exists.
 
+On the server, use the `rsql` or `graphql-where` dialect of `useFilters` for
+nested groups. The `rest` dialect is a flat list of parameters: it sends every
+condition, but of the groups only whether the outer one is AND or OR.
+
 ## Example
 
 <Demo>
