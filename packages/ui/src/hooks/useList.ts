@@ -20,10 +20,10 @@ export function useList<T>(initial: T[] = []) {
   const move = useCallback(
     (from: number, to: number) =>
       setList((l) => {
+        // A negative position would count from the end, and -1 often means "not found".
+        if (from < 0 || from >= l.length || to < 0) return l;
         const next = [...l];
-        const [item] = next.splice(from, 1);
-        if (item === undefined) return l;
-        next.splice(to, 0, item);
+        next.splice(to, 0, ...next.splice(from, 1));
         return next;
       }),
     [],

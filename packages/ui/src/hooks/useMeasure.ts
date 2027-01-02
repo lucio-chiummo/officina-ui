@@ -13,6 +13,12 @@ interface Rect {
 
 const defaultRect: Rect = { width: 0, height: 0, top: 0, left: 0, bottom: 0, right: 0, x: 0, y: 0 };
 
+/** A plain object: the fields of a DOMRect get lost when it is copied with `...`. */
+function rectOf(element: Element): Rect {
+  const { width, height, top, left, bottom, right, x, y } = element.getBoundingClientRect();
+  return { width, height, top, left, bottom, right, x, y };
+}
+
 export function useMeasure<T extends HTMLElement = HTMLElement>() {
   const ref = useRef<T>(null);
   const [rect, setRect] = useState<Rect>(defaultRect);
@@ -22,20 +28,10 @@ export function useMeasure<T extends HTMLElement = HTMLElement>() {
     if (!el) return;
     const observer = new ResizeObserver(([entry]) => {
       if (!entry) return;
-      const r = entry.target.getBoundingClientRect();
-      setRect({
-        width: r.width,
-        height: r.height,
-        top: r.top,
-        left: r.left,
-        bottom: r.bottom,
-        right: r.right,
-        x: r.x,
-        y: r.y,
-      });
+      setRect(rectOf(entry.target));
     });
     observer.observe(el);
-    setRect(el.getBoundingClientRect());
+    setRect(rectOf(el));
     return () => observer.disconnect();
   }, []);
 
