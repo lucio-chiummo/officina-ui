@@ -4,8 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { toCsv } from '../DataTable';
 import { exportJson } from './json';
 import { exportPdf } from './pdf';
-import { stableStringify } from './types';
-import { buildXlsx, exportXlsx } from './xlsx';
+import { exportRows, exportTable, stableStringify } from './types';
+import { buildSheet, buildXlsx, exportXlsx } from './xlsx';
 
 const mocks = vi.hoisted(() => ({
   autoTable: vi.fn(),
@@ -56,6 +56,28 @@ describe('export helpers', () => {
     expect(sheet).toContain('<c r="B2"><v>12.5</v></c>');
     expect(sheet).toContain('<c r="C2" t="b"><v>1</v></c>');
     expect(sheet).not.toContain('r="D2"');
+  });
+
+  it('keeps the order of the columns, and columns with the same header', () => {
+    const years = [{ name: 'Rome', now: 3, before: 2, other: 1 }];
+    const columns = [
+      { key: 'name', header: 'City' },
+      { key: 'now', header: '2026' },
+      { key: 'before', header: '2025' },
+      { key: 'other', header: '2025' },
+    ] as const;
+
+    // An object would put the years first, in their own order.
+    const table = exportTable(years, [...columns]);
+    expect(table).toEqual([
+      ['City', '2026', '2025', '2025'],
+      ['Rome', 3, 2, 1],
+    ]);
+    const sheet = strFromU8(unzipSync(buildSheet(table))['xl/worksheets/sheet1.xml']);
+    expect(sheet).toContain('<c r="D2"><v>1</v></c>');
+    expect(exportRows(years, [...columns])).toEqual([
+      { City: 'Rome', '2026': 3, '2025': 2, '2025 (2)': 1 },
+    ]);
   });
 
   it('strips characters that would make the XLSX unreadable', () => {

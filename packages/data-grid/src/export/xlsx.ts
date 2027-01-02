@@ -2,7 +2,7 @@ import { strToU8, zipSync } from 'fflate';
 
 import type { ExportCellValue, ExportColumn } from './types';
 
-import { exportRows } from './types';
+import { exportTable } from './types';
 
 /**
  * Minimal XLSX writer: one sheet of strings, numbers and booleans. It only
@@ -52,13 +52,14 @@ function cellXml(value: ExportCellValue | undefined, ref: string): string {
   return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(String(value))}</t></is></c>`;
 }
 
-/** Builds the bytes of an .xlsx file whose first row holds the headers. */
+/** Builds the bytes of an .xlsx file whose first row holds the names of the fields. */
 export function buildXlsx(rows: Record<string, ExportCellValue>[]): Uint8Array<ArrayBuffer> {
   const headers = [...new Set(rows.flatMap((row) => Object.keys(row)))];
-  const table: (ExportCellValue | undefined)[][] = [
-    headers,
-    ...rows.map((row) => headers.map((header) => row[header])),
-  ];
+  return buildSheet([headers, ...rows.map((row) => headers.map((header) => row[header]))]);
+}
+
+/** Builds the bytes of an .xlsx file from rows of cells, headers first. */
+export function buildSheet(table: (ExportCellValue | undefined)[][]): Uint8Array<ArrayBuffer> {
   const sheetData = table
     .map((cells, r) => {
       const xml = cells.map((cell, c) => cellXml(cell, `${columnName(c)}${r + 1}`)).join('');
@@ -86,7 +87,7 @@ export function exportXlsx<T extends object>(
   filename: string,
   columns: ExportColumn<T>[],
 ): void {
-  const blob = new Blob([buildXlsx(exportRows(data, columns))], { type: XLSX_MIME });
+  const blob = new Blob([buildSheet(exportTable(data, columns))], { type: XLSX_MIME });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;

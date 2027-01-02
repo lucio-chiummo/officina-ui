@@ -21,12 +21,10 @@ export function useDisclosure(options: UseDisclosureOptions = {}) {
   }, [onClose]);
 
   const toggle = useCallback(() => {
-    setIsOpen((prev) => {
-      if (prev) onClose?.();
-      else onOpen?.();
-      return !prev;
-    });
-  }, [onOpen, onClose]);
+    // Not in an updater: React runs those twice in strict mode.
+    if (isOpen) close();
+    else open();
+  }, [isOpen, open, close]);
 
   return { isOpen, open, close, toggle };
 }

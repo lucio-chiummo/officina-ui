@@ -52,16 +52,38 @@ export function serializeExportValue(value: unknown): ExportCellValue {
   return stableStringify(value);
 }
 
+/** Names for the fields of an object, which cannot hold two with the same one. */
+function uniqueNames(names: string[]): string[] {
+  const used = new Set<string>();
+  return names.map((name) => {
+    let unique = name;
+    for (let n = 2; used.has(unique); n += 1) unique = `${name} (${n})`;
+    used.add(unique);
+    return unique;
+  });
+}
+
+/** Headers and cells in the order of the columns. Two columns can have the same header. */
+export function exportTable<T extends object>(
+  rows: T[],
+  columns: ExportColumn<T>[],
+): ExportCellValue[][] {
+  return [
+    columns.map((column) => getExportHeader(column)),
+    ...rows.map((row) =>
+      columns.map((column) => serializeExportValue(getExportValue(row, column))),
+    ),
+  ];
+}
+
 export function exportRows<T extends object>(
   rows: T[],
   columns: ExportColumn<T>[],
 ): Record<string, ExportCellValue>[] {
+  const names = uniqueNames(columns.map((column) => getExportHeader(column)));
   return rows.map((row) =>
     Object.fromEntries(
-      columns.map((column) => [
-        getExportHeader(column),
-        serializeExportValue(getExportValue(row, column)),
-      ]),
+      columns.map((column, i) => [names[i], serializeExportValue(getExportValue(row, column))]),
     ),
   );
 }

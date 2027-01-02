@@ -5614,7 +5614,7 @@
         "type": "\"fadeIn\" | \"fadeInUp\" | \"scaleIn\" | \"slideInRight\"",
         "required": false,
         "defaultValue": "fadeIn",
-        "description": "Named animation preset (fadeIn, slideUp, …). Defaults to \"fadeIn\"."
+        "description": "Named animation preset. Defaults to \"fadeIn\"."
       }
     ]
   },
@@ -6806,18 +6806,25 @@
     "description": "",
     "props": [
       {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "defaultValue": null,
+        "description": "Content to render somewhere else in the page."
+      },
+      {
         "name": "container",
         "type": "Element | DocumentFragment | null",
         "required": false,
         "defaultValue": null,
-        "description": ""
+        "description": "Where to render it. Defaults to the end of the page."
       },
       {
         "name": "disabled",
         "type": "boolean",
         "required": false,
         "defaultValue": null,
-        "description": ""
+        "description": "Render the content in place."
       }
     ]
   },
@@ -8082,7 +8089,7 @@
         "type": "(dataUrl: string) => void",
         "required": true,
         "defaultValue": null,
-        "description": "Called with a PNG data URL whenever the signature changes."
+        "description": "Called after each stroke with a PNG data URL: dark ink on a transparent background, in every\ntheme. Called with an empty string when the signature is cleared."
       },
       {
         "name": "aria-label",
@@ -9263,14 +9270,14 @@
         "type": "number",
         "required": false,
         "defaultValue": "8",
-        "description": ""
+        "description": "Lines shown before the text scrolls. Defaults to 8."
       },
       {
         "name": "minRows",
         "type": "number",
         "required": false,
         "defaultValue": "2",
-        "description": ""
+        "description": "Lines shown when there is less text. Defaults to 2."
       }
     ]
   },

@@ -22,7 +22,8 @@ export const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps
     const normalized = Math.max(0, Math.min(value, max));
     const radius = (size - thickness) / 2;
     const circumference = 2 * Math.PI * radius;
-    const offset = circumference - (normalized / max) * circumference;
+    const share = max > 0 ? normalized / max : 0;
+    const offset = circumference - share * circumference;
 
     return (
       <div
@@ -60,7 +61,7 @@ export const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps
           />
         </svg>
         <span className="oui:absolute oui:text-sm oui:font-semibold">
-          {Math.round((normalized / max) * 100)}%
+          {Math.round(share * 100)}%
         </span>
       </div>
     );

@@ -3,9 +3,12 @@ import { StrictMode } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import { useAsync } from './useAsync';
+import { useClickOutside } from './useClickOutside';
 import { useCountdown } from './useCountdown';
+import { useDisclosure } from './useDisclosure';
 import { useHotkeys } from './useHotkeys';
 import { useInfiniteScroll } from './useInfiniteScroll';
+import { useList } from './useList';
 import { useScrollLock } from './useScrollLock';
 
 afterEach(() => {
@@ -103,4 +106,41 @@ it('useInfiniteScroll loads again when a page does not fill the screen', () => {
   rerender({ loading: false });
   // A new observation reports the element even when it did not move.
   expect(observe).toHaveBeenCalledTimes(1);
+});
+
+it('useClickOutside runs once for a tap, and again for a later click', () => {
+  const handler = vi.fn();
+  const inside = document.createElement('div');
+  document.body.append(inside);
+  renderHook(() => useClickOutside({ current: inside }, handler));
+  const send = (type: string, timeStamp: number) => {
+    const event = new Event(type, { bubbles: true });
+    Object.defineProperty(event, 'timeStamp', { value: timeStamp });
+    document.body.dispatchEvent(event);
+  };
+  send('touchstart', 5000);
+  send('mousedown', 5300);
+  expect(handler).toHaveBeenCalledTimes(1);
+  send('mousedown', 9000);
+  expect(handler).toHaveBeenCalledTimes(2);
+});
+
+it('useDisclosure calls back once in strict mode', () => {
+  const onOpen = vi.fn();
+  const onClose = vi.fn();
+  const { result } = renderHook(() => useDisclosure({ onOpen, onClose }), { wrapper: StrictMode });
+  act(() => result.current.toggle());
+  expect(result.current.isOpen).toBe(true);
+  act(() => result.current.toggle());
+  expect(result.current.isOpen).toBe(false);
+  expect(onOpen).toHaveBeenCalledTimes(1);
+  expect(onClose).toHaveBeenCalledTimes(1);
+});
+
+it('useList moves only items that exist', () => {
+  const { result } = renderHook(() => useList(['a', 'b', 'c']));
+  act(() => result.current.move(-1, 0));
+  expect(result.current.list).toEqual(['a', 'b', 'c']);
+  act(() => result.current.move(0, 2));
+  expect(result.current.list).toEqual(['b', 'c', 'a']);
 });

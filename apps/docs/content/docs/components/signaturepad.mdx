@@ -1,15 +1,16 @@
 ---
 title: SignaturePad
-description: Canvas where users draw a signature, emitted as a PNG data URL on every stroke.
+description: Canvas where users draw a signature, emitted as a PNG data URL after every stroke.
 status: experimental
 ---
 
 import { SignaturePadDemo } from '@/components/demos/inputs-demo';
 
 `SignaturePad` is a pointer-driven canvas for capturing a hand-drawn signature
-or sketch. As the user draws, `onChange` fires with the current canvas content
-as a PNG data URL, which you can store or submit. A clear button resets the
-canvas; relabel it with `clearLabel`.
+or sketch. After each stroke, `onChange` fires with the signature as a PNG data
+URL, which you can store or submit. The ink in the picture is dark on a
+transparent background, also when the page is dark. A clear button resets the
+canvas and calls `onChange` with an empty string; relabel it with `clearLabel`.
 
 ## Example
 
