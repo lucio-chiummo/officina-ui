@@ -16,7 +16,13 @@ import {
 import { useEscape } from '@lib/useEscape';
 import { cloneElement, useId, useState, type ReactElement, type ReactNode } from 'react';
 
-import { composeRefs, getElementRef, portalRoot, toPlacement } from '../_internal/floating';
+import {
+  composeRefs,
+  fitWindow,
+  getElementRef,
+  portalRoot,
+  toPlacement,
+} from '../_internal/floating';
 
 export type HoverCardProps = {
   /** Element that reveals the card on hover/focus. */
@@ -37,7 +43,7 @@ export function HoverCard({ trigger, children, side = 'bottom' }: HoverCardProps
     onOpenChange: setOpen,
     placement: toPlacement(side, 'center'),
     whileElementsMounted: autoUpdate,
-    middleware: [offset(6), flip(), shift({ padding: 8 })],
+    middleware: [offset(6), flip(), shift({ padding: 8 }), fitWindow],
   });
   useEscape(open, () => {
     const hasFocus = refs.floating.current?.contains(document.activeElement);
@@ -78,10 +84,12 @@ export function HoverCard({ trigger, children, side = 'bottom' }: HoverCardProps
               {...getFloatingProps({
                 'aria-labelledby': triggerId,
                 className:
-                  'oui:z-[9999] oui:max-w-xs oui:rounded-[var(--radius-sm)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-tooltip-bg)] oui:px-2 oui:py-1 oui:text-[var(--color-tooltip-fg)] oui:shadow-[var(--shadow-lg)]',
+                  'oui:z-[9999] oui:max-w-[min(20rem,calc(100vw-1rem))] oui:rounded-[var(--radius-sm)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-tooltip-bg)] oui:px-2 oui:py-1 oui:text-[var(--color-tooltip-fg)] oui:shadow-[var(--shadow-lg)]',
               })}
             >
-              <div className="oui:w-72 oui:p-1 oui:text-sm oui:font-medium">{children}</div>
+              <div className="oui:w-72 oui:max-w-full oui:p-1 oui:text-sm oui:font-medium">
+                {children}
+              </div>
             </div>
           </FloatingFocusManager>
         </FloatingPortal>

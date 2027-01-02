@@ -86,10 +86,11 @@ export function CommandPalette({
         aria-hidden="true"
       />
       <div className="oui:fixed oui:inset-0 oui:flex oui:items-start oui:justify-center oui:p-3 oui:pt-4 oui:sm:p-4 oui:sm:pt-24">
-        <DialogPanel className="oui:w-full oui:max-w-lg oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]">
+        <DialogPanel className="oui:flex oui:max-h-full oui:w-full oui:max-w-lg oui:flex-col oui:overflow-hidden oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]">
           <DialogTitle className="oui:sr-only">{label}</DialogTitle>
           <Command
             label={label}
+            className="oui:flex oui:min-h-0 oui:flex-col"
             // The value is the id, which people do not search for.
             filter={(_id, search, keywords = []) => defaultFilter(keywords.join(' '), search)}
           >
@@ -97,9 +98,9 @@ export function CommandPalette({
               // eslint-disable-next-line jsx-a11y/no-autofocus -- people open it to type
               autoFocus
               placeholder={placeholder}
-              className="oui:w-full oui:border-b oui:border-[var(--color-border)] oui:bg-transparent oui:px-3 oui:py-3 oui:text-sm oui:text-[var(--color-fg-base)] oui:outline-none oui:placeholder:text-[var(--color-fg-subtle)]"
+              className="oui:w-full oui:shrink-0 oui:border-b oui:border-[var(--color-border)] oui:bg-transparent oui:px-3 oui:py-3 oui:text-sm oui:text-[var(--color-fg-base)] oui:outline-none oui:placeholder:text-[var(--color-fg-subtle)]"
             />
-            <Command.List className="oui:max-h-80 oui:overflow-y-auto oui:p-2">
+            <Command.List className="oui:max-h-80 oui:min-h-0 oui:overflow-y-auto oui:p-2">
               <Command.Empty className="oui:px-3 oui:py-6 oui:text-center oui:text-sm oui:text-[var(--color-fg-muted)]">
                 {t.empty}
               </Command.Empty>

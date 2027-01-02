@@ -61,12 +61,12 @@ export function Modal({ children, className, description, onClose, open, title }
           ref={setDialog}
           tabIndex={-1}
           className={cn(
-            'oui:max-h-[calc(100dvh-2rem)] oui:w-full oui:max-w-lg oui:overflow-hidden oui:rounded-xl oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-xl)]',
+            'oui:flex oui:max-h-[calc(100dvh-2rem)] oui:w-full oui:max-w-lg oui:flex-col oui:overflow-hidden oui:rounded-xl oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-xl)]',
             className,
           )}
         >
           {(title || description) && (
-            <header className="oui:flex oui:items-start oui:justify-between oui:gap-4 oui:border-b oui:border-[var(--color-border)] oui:px-4 oui:py-3">
+            <header className="oui:flex oui:max-h-[50dvh] oui:shrink-0 oui:items-start oui:justify-between oui:gap-4 oui:overflow-y-auto oui:border-b oui:border-[var(--color-border)] oui:px-4 oui:py-3">
               <div className="oui:min-w-0">
                 {title ? (
                   <h2
@@ -90,7 +90,7 @@ export function Modal({ children, className, description, onClose, open, title }
               </Button>
             </header>
           )}
-          <div className="oui:max-h-[calc(100dvh-8rem)] oui:overflow-y-auto oui:p-4">
+          <div className="oui:max-h-[calc(100dvh-8rem)] oui:min-h-0 oui:overflow-y-auto oui:p-4">
             {children}
           </div>
         </div>

@@ -5,6 +5,7 @@ import {
   flip,
   offset,
   shift,
+  size,
   useFloating as useFloatingBase,
   type Placement,
   type UseFloatingReturn,
@@ -47,6 +48,23 @@ export function portalRoot(element: Element | null): { root?: HTMLElement } {
   const dialog = element?.closest<HTMLElement>('[role="dialog"]');
   return dialog?.hasAttribute('data-officina-modal') ? { root: dialog } : {};
 }
+
+/** Scrolls a panel that is taller than the room in the window, such as a calendar when zoomed in. */
+export const fitWindow = size({
+  padding: 8,
+  apply({ availableHeight, elements: { floating } }) {
+    const border = floating.offsetHeight - floating.clientHeight;
+    const isTooTall = floating.scrollHeight + border > availableHeight;
+    // What the classes say, without our own limit. Measure nothing between here and setting the
+    // limit again: a layout without it would scroll the panel back to the top.
+    floating.style.maxHeight = '';
+    const own = Number.parseFloat(getComputedStyle(floating).maxHeight);
+    floating.style.overflowY = isTooTall ? 'auto' : '';
+    if (isTooTall && !(own < availableHeight)) {
+      floating.style.maxHeight = `${String(Math.floor(availableHeight))}px`;
+    }
+  },
+});
 
 export function useOfficinaFloating({
   side = 'bottom',

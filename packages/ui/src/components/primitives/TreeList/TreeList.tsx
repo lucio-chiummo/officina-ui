@@ -136,7 +136,7 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                 scope="col"
                 style={column.width ? { width: column.width } : undefined}
                 className={cn(
-                  'oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-2 oui:text-[11px] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-muted)] oui:uppercase',
+                  'oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-2 oui:text-[0.6875rem] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-muted)] oui:uppercase',
                   column.align === 'right' ? 'oui:text-end' : 'oui:text-start',
                 )}
               >
@@ -211,7 +211,7 @@ export function TreeList<R extends TreeListRow = TreeListRow>({
                                 )}
                               </button>
                             ) : (
-                              <span className="oui:w-[18px]" aria-hidden="true" />
+                              <span className="oui:w-[1.125rem]" aria-hidden="true" />
                             )}
                             {content}
                           </span>

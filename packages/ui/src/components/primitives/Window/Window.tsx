@@ -73,6 +73,8 @@ export function Window({
   const t = useMessages('window', windowText);
   const [position, setPosition] = useState(initialPosition);
   const [size, setSize] = useState(initialSize);
+  const latestSize = useRef(size);
+  latestSize.current = size;
   const [maximized, setMaximized] = useState(false);
   const dragState = useRef<{
     mode: 'move' | 'resize';
@@ -110,6 +112,21 @@ export function Window({
     if (!open) endDrag();
     return endDrag;
   }, [open, endDrag]);
+
+  // All of it is in view when it opens, and stays so when the window of the browser gets smaller, as
+  // with zoom: otherwise its buttons could be out of reach.
+  useEffect(() => {
+    if (!open) return undefined;
+    const fit = () => {
+      setPosition(({ x, y }) => ({
+        x: Math.max(Math.min(x, window.innerWidth - latestSize.current.width), 0),
+        y: Math.max(Math.min(y, window.innerHeight - latestSize.current.height), 0),
+      }));
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [open]);
 
   const startDrag = (mode: 'move' | 'resize') => (event: ReactPointerEvent) => {
     // The other mouse buttons do not drag.
@@ -167,7 +184,7 @@ export function Window({
   if (!open) return null;
 
   const frame = maximized
-    ? { top: 0, left: 0, width: '100vw', height: '100vh' }
+    ? { top: 0, left: 0, width: '100%', height: '100dvh' }
     : { top: position.y, left: position.x, width: size.width, height: size.height };
 
   return (
@@ -179,7 +196,7 @@ export function Window({
         aria-modal="false"
         aria-label={typeof title === 'string' ? title : t.label}
         className={cn(
-          'oui:fixed oui:flex oui:flex-col oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)] oui:outline-none',
+          'oui:fixed oui:flex oui:max-h-[100dvh] oui:max-w-[100vw] oui:flex-col oui:overflow-hidden oui:rounded-lg oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:shadow-[var(--shadow-lg)] oui:outline-none',
           className,
         )}
         style={{ ...frame, zIndex }}

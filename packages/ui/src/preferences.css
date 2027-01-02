@@ -52,3 +52,32 @@
     }
   }
 }
+
+/*
+ * Paper: nothing scrolls or floats there, and a `fixed` element would print on every page, over the
+ * text. So dialogs, windows and bars take their place in the page, with all of their content. The
+ * `!important` is for sizes and positions in a `style` attribute.
+ */
+@layer components.officina-preferences {
+  @media print {
+    :where(.oui\:fixed) {
+      position: relative;
+      inset: auto !important;
+      max-width: 100%;
+      transform: none;
+    }
+    :where(.oui\:fixed[role='dialog'], .oui\:fixed:is([role='dialog'], .oui\:inset-0) > *) {
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible;
+    }
+    :where(.oui\:fixed [class*='oui:overflow-y-auto']) {
+      max-height: none;
+      overflow: visible;
+    }
+    /* Browsers leave background colors out. Here they are what the element says. */
+    :where([class*='oui:']):is([role='progressbar'], [role='meter'], [role='switch']) {
+      print-color-adjust: exact;
+    }
+  }
+}

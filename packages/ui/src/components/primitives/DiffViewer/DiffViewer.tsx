@@ -43,7 +43,7 @@ export function DiffViewer({ oldValue, newValue }: DiffViewerProps) {
   return (
     <div className="oui:overflow-hidden oui:rounded-[var(--radius-lg)] oui:border oui:border-[var(--color-border)] oui:font-mono oui:text-xs">
       <table className="oui:w-full oui:table-fixed oui:border-collapse">
-        <thead className="oui:border-b oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:text-[10px] oui:tracking-wide oui:text-[var(--color-fg-subtle)] oui:uppercase">
+        <thead className="oui:border-b oui:border-[var(--color-border)] oui:bg-[var(--color-bg-muted)] oui:text-[0.625rem] oui:tracking-wide oui:text-[var(--color-fg-subtle)] oui:uppercase">
           <tr>
             <th scope="col" className="oui:px-3 oui:py-1 oui:text-start oui:font-semibold">
               {t.before}

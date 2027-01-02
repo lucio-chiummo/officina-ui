@@ -1,8 +1,9 @@
 import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
+import { useDismissed } from '@lib/useDismissed';
 import { cn } from '@lib/utils/cn';
 import { AlertCircle, AlertTriangle, CheckCircle, Info, X } from 'lucide-react';
-import { useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
 export type InlineNoticeTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 
@@ -50,7 +51,7 @@ export function InlineNotice({
   ...props
 }: InlineNoticeProps) {
   const t = useMessages('common', commonText);
-  const [dismissed, setDismissed] = useState(false);
+  const [dismissed, setDismissed] = useDismissed(tone, children);
   if (dismissed) return null;
 
   const Icon = ICONS[tone];
@@ -73,14 +74,17 @@ export function InlineNotice({
           {showIcon}
         </span>
       ) : null}
-      <span className="oui:min-w-0 oui:flex-1">{children}</span>
-      {action ? <span className="oui:shrink-0">{action}</span> : null}
+      {/* The action goes below a text that would get too narrow next to it. */}
+      <span className="oui:flex oui:min-w-0 oui:flex-1 oui:flex-wrap oui:items-center oui:gap-2">
+        <span className="oui:min-w-0 oui:flex-1 oui:basis-32">{children}</span>
+        {action ? <span className="oui:max-w-full oui:shrink-0">{action}</span> : null}
+      </span>
       {dismissible ? (
         <button
           type="button"
           aria-label={t.dismiss}
           onClick={() => {
-            setDismissed(true);
+            setDismissed();
             onDismiss?.();
           }}
           className="oui:shrink-0 oui:rounded oui:opacity-70 oui:transition-opacity oui:hover:opacity-100 oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"

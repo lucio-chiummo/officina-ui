@@ -111,7 +111,7 @@ export function ListSubheader({ className, ...props }: ComponentPropsWithoutRef<
     <li
       {...props}
       className={cn(
-        'oui:px-2.5 oui:py-1 oui:text-[10px] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-subtle)] oui:uppercase',
+        'oui:px-2.5 oui:py-1 oui:text-[0.625rem] oui:font-semibold oui:tracking-wide oui:text-[var(--color-fg-subtle)] oui:uppercase',
         className,
       )}
     />

@@ -25,7 +25,7 @@ export const FloatingActionButton = forwardRef<HTMLButtonElement, FloatingAction
         size={size}
         {...props}
         className={cn(
-          'oui:fixed oui:z-40 oui:rounded-full oui:shadow-[var(--shadow-lg)]',
+          'oui:fixed oui:z-40 oui:rounded-full oui:shadow-[var(--shadow-lg)] oui:print:hidden',
           placementMap[placement],
           className,
         )}

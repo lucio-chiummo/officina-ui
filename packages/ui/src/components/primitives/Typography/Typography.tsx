@@ -47,8 +47,8 @@ const typographyVariants = cva('oui:min-w-0 oui:text-[var(--color-fg-base)]', {
       title: 'oui:text-base oui:font-semibold oui:tracking-tight',
       body: 'oui:text-sm',
       'body-sm': 'oui:text-xs',
-      caption: 'oui:text-[11px]',
-      overline: 'oui:text-[10px] oui:font-semibold oui:uppercase oui:tracking-wide',
+      caption: 'oui:text-[0.6875rem]',
+      overline: 'oui:text-[0.625rem] oui:font-semibold oui:uppercase oui:tracking-wide',
       code: 'oui:font-mono oui:text-xs',
     },
     weight: {

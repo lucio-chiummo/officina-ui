@@ -140,7 +140,7 @@ export function Chat({
                       {msg.content}
                     </div>
                     {(msg.timestamp || msg.status === 'error') && (
-                      <span className="oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
+                      <span className="oui:text-[0.625rem] oui:text-[var(--color-fg-subtle)]">
                         {[
                           // The server would show the time of its own time zone.
                           msg.timestamp && isHydrated && formatTime(msg.timestamp, locale),

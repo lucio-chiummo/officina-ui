@@ -26,7 +26,10 @@ function Sparkline({ data }: { data: number[] }) {
   const max = Math.max(...data);
   const heights = barHeights(data);
   return (
-    <div className="oui:mt-2 oui:flex oui:h-8 oui:items-end oui:gap-0.5" aria-hidden="true">
+    <div
+      className="oui:mt-2 oui:flex oui:h-8 oui:items-end oui:gap-0.5 oui:[print-color-adjust:exact]"
+      aria-hidden="true"
+    >
       {data.map((v, i) => (
         <div
           // eslint-disable-next-line react/no-array-index-key -- static series, order is identity
@@ -64,13 +67,13 @@ export function StatCard({
       )}
     >
       <div className="oui:flex oui:items-start oui:justify-between oui:gap-2">
-        <p className="oui:min-w-0 oui:text-[10px] oui:font-semibold oui:tracking-wider oui:text-[var(--color-fg-subtle)] oui:uppercase">
+        <p className="oui:min-w-0 oui:text-[0.625rem] oui:font-semibold oui:tracking-wider oui:text-[var(--color-fg-subtle)] oui:uppercase">
           {label}
         </p>
         {icon && <span className="oui:shrink-0 oui:text-[var(--color-fg-subtle)]">{icon}</span>}
       </div>
 
-      <p className="oui:mt-1 oui:text-[26px] oui:leading-none oui:font-bold oui:tracking-tight oui:text-[var(--color-fg-base)]">
+      <p className="oui:mt-1 oui:text-[1.625rem] oui:leading-none oui:font-bold oui:tracking-tight oui:text-[var(--color-fg-base)]">
         {value}
       </p>
 
@@ -81,7 +84,7 @@ export function StatCard({
           {!isUp && !isDown && <Minus className="oui:size-3 oui:text-[var(--color-fg-subtle)]" />}
           <span
             className={cn(
-              'oui:text-[11px] oui:font-semibold',
+              'oui:text-[0.6875rem] oui:font-semibold',
               isUp && 'oui:text-[var(--color-success)]',
               isDown && 'oui:text-[var(--color-danger)]',
               !isUp && !isDown && 'oui:text-[var(--color-fg-subtle)]',
@@ -91,12 +94,16 @@ export function StatCard({
             {delta}%
           </span>
           {deltaLabel && (
-            <span className="oui:text-[11px] oui:text-[var(--color-fg-subtle)]">{deltaLabel}</span>
+            <span className="oui:text-[0.6875rem] oui:text-[var(--color-fg-subtle)]">
+              {deltaLabel}
+            </span>
           )}
         </div>
       )}
 
-      {hint && <p className="oui:mt-1 oui:text-[11px] oui:text-[var(--color-fg-subtle)]">{hint}</p>}
+      {hint && (
+        <p className="oui:mt-1 oui:text-[0.6875rem] oui:text-[var(--color-fg-subtle)]">{hint}</p>
+      )}
 
       {sparkline && <Sparkline data={sparkline} />}
     </div>

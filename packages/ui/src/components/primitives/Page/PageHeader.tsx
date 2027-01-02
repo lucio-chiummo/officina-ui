@@ -39,7 +39,9 @@ export function PageHeader({
           ) : null}
         </div>
         {actions ? (
-          <div className="oui:flex oui:shrink-0 oui:items-center oui:gap-2">{actions}</div>
+          <div className="oui:flex oui:max-w-full oui:shrink-0 oui:flex-wrap oui:items-center oui:gap-2">
+            {actions}
+          </div>
         ) : null}
       </div>
     </header>

@@ -32,7 +32,10 @@ export type StatusDotProps = ComponentPropsWithoutRef<'span'> & {
 export function StatusDot({ tone = 'neutral', pulse, className, ...props }: StatusDotProps) {
   return (
     <span
-      className={cn('oui:relative oui:inline-flex oui:size-2 oui:shrink-0', className)}
+      className={cn(
+        'oui:relative oui:inline-flex oui:size-2 oui:shrink-0 oui:[print-color-adjust:exact]',
+        className,
+      )}
       {...props}
     >
       {pulse ? (

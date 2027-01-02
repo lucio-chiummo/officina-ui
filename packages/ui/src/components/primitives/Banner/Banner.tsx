@@ -64,11 +64,14 @@ export function Banner({
       )}
     >
       <span className="oui:mt-0.5 oui:shrink-0">{icon ?? icons[tone]}</span>
-      <div className="oui:min-w-0 oui:flex-1">
-        {title ? <p className="oui:font-semibold">{title}</p> : null}
-        <div>{children}</div>
+      {/* The actions go below a text that would get too narrow next to them. */}
+      <div className="oui:flex oui:min-w-0 oui:flex-1 oui:flex-wrap oui:items-start oui:gap-3">
+        <div className="oui:min-w-0 oui:flex-1 oui:basis-32">
+          {title ? <p className="oui:font-semibold">{title}</p> : null}
+          <div>{children}</div>
+        </div>
+        {actions ? <div className="oui:max-w-full oui:shrink-0">{actions}</div> : null}
       </div>
-      {actions ? <div className="oui:shrink-0">{actions}</div> : null}
       {onDismiss ? (
         <button
           type="button"

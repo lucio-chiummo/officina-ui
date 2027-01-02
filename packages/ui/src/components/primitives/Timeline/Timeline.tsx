@@ -52,7 +52,11 @@ function Marker({
   if (!item.icon)
     return (
       <span
-        className={cn('oui:size-3 oui:rounded-full', TONE_DOT[tone] ?? TONE_DOT.neutral, dotClass)}
+        className={cn(
+          'oui:size-3 oui:rounded-full oui:[print-color-adjust:exact]',
+          TONE_DOT[tone] ?? TONE_DOT.neutral,
+          dotClass,
+        )}
       />
     );
   return (

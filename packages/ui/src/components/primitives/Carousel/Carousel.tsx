@@ -104,7 +104,7 @@ export function Carousel({
       ) : null}
 
       {showDots ? (
-        <div className="oui:mt-2 oui:flex oui:justify-center">
+        <div className="oui:mt-2 oui:flex oui:flex-wrap oui:justify-center">
           {Array.from({ length: stops }, (_, i) => (
             <button
               key={i}

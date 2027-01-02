@@ -130,7 +130,7 @@ export function ConfirmDialog({
                   />
                 </label>
               ) : null}
-              <div className="oui:mt-6 oui:flex oui:justify-end oui:gap-2">
+              <div className="oui:mt-6 oui:flex oui:flex-wrap oui:justify-end oui:gap-2">
                 {/* Focus starts on the answer that changes nothing. */}
                 <Button
                   variant="secondary"

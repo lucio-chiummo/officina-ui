@@ -99,7 +99,10 @@ export function Shortcut({ keys, withPlus = false, className }: ShortcutProps) {
           className="oui:inline-flex oui:items-center oui:gap-0.5"
         >
           {withPlus && index > 0 ? (
-            <span aria-hidden="true" className="oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
+            <span
+              aria-hidden="true"
+              className="oui:text-[0.625rem] oui:text-[var(--color-fg-subtle)]"
+            >
               +
             </span>
           ) : null}

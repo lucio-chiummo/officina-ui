@@ -2,7 +2,7 @@ import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
 import { mirrorArrowKeys } from '@lib/keyboard';
 import { cn } from '@lib/utils/cn';
 import { uniqueKeys } from '@lib/utils/unique-keys';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 export type TabItem = {
   /** Tells the tabs apart, so that one keeps its content when its label changes. Default: the label. */
@@ -58,9 +58,23 @@ export function Tabs({
     setOwn({ index: ownIndex, key: keys[ownIndex] });
   }
 
+  // With more tabs than fit, the selected one can be out of sight. Not `scrollIntoView`, which would
+  // scroll the page as well.
+  const shownIndex = selectedIndex ?? ownIndex;
+  const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    const tab = list?.children[shownIndex];
+    if (!list || !tab) return;
+    const room = list.getBoundingClientRect();
+    const { left, right } = tab.getBoundingClientRect();
+    if (left < room.left) list.scrollLeft += left - room.left;
+    else if (right > room.right) list.scrollLeft += right - room.right;
+  }, [shownIndex]);
+
   return (
     <TabGroup
-      selectedIndex={selectedIndex ?? ownIndex}
+      selectedIndex={shownIndex}
       onChange={(index) => {
         setOwn({ index, key: keys[index] });
         onChange?.(index);
@@ -68,6 +82,7 @@ export function Tabs({
       className={cn('oui:w-full', className)}
     >
       <TabList
+        ref={listRef}
         onKeyDownCapture={mirrorArrowKeys}
         className={cn(
           // More tabs than fit scroll sideways. Clipped, so lines and focus rings stay inside.
@@ -111,7 +126,7 @@ export function Tabs({
             ) : null}
             {item.label}
             {item.badge != null && (
-              <span className="oui:inline-flex oui:min-w-[18px] oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:px-1.5 oui:py-0.5 oui:text-[10px] oui:font-semibold oui:text-[var(--color-fg-muted)]">
+              <span className="oui:inline-flex oui:min-w-[1.125rem] oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:px-1.5 oui:py-0.5 oui:text-[0.625rem] oui:font-semibold oui:text-[var(--color-fg-muted)]">
                 {item.badge}
               </span>
             )}

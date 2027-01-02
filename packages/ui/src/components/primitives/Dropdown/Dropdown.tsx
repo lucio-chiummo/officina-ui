@@ -100,7 +100,7 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
           <MenuItems
             anchor={{ to: `bottom ${align}`, gap: 6 }}
             className={cn(
-              'oui:z-[9997] oui:min-w-[180px] oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)]',
+              'oui:z-[9997] oui:min-w-[11.25rem] oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)]',
               'oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)]',
               'oui:focus:outline-none',
               'oui:transition-opacity oui:duration-[var(--motion-base)] oui:ease-[var(--ease-standard)]',
@@ -111,7 +111,7 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
             {sections.map((section, si) => (
               <MenuSection key={sectionKeys[si]}>
                 {section.heading && (
-                  <MenuHeading className="oui:px-2.5 oui:py-1.5 oui:text-[10px] oui:font-semibold oui:tracking-wider oui:text-[var(--color-fg-subtle)] oui:uppercase">
+                  <MenuHeading className="oui:px-2.5 oui:py-1.5 oui:text-[0.625rem] oui:font-semibold oui:tracking-wider oui:text-[var(--color-fg-subtle)] oui:uppercase">
                     {section.heading}
                   </MenuHeading>
                 )}
@@ -158,7 +158,7 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
                           )}
                           <span className="oui:flex-1">{item.label}</span>
                           {item.shortcut && (
-                            <span className="oui:font-mono oui:text-[10px] oui:opacity-60">
+                            <span className="oui:font-mono oui:text-[0.625rem] oui:opacity-60">
                               {item.shortcut}
                             </span>
                           )}
@@ -172,7 +172,7 @@ export function Dropdown({ trigger, sections, align = 'end', className }: Dropdo
                           )}
                           <span className="oui:flex-1 oui:text-start">{item.label}</span>
                           {item.shortcut && (
-                            <span className="oui:font-mono oui:text-[10px] oui:opacity-60">
+                            <span className="oui:font-mono oui:text-[0.625rem] oui:opacity-60">
                               {item.shortcut}
                             </span>
                           )}

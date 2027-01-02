@@ -26,7 +26,7 @@ export function PageSection({
       )}
     >
       {(title || actions) && (
-        <div className="oui:mb-4 oui:flex oui:items-start oui:justify-between oui:gap-3">
+        <div className="oui:mb-4 oui:flex oui:items-start oui:justify-between oui:gap-3 oui:max-sm:flex-wrap">
           <div>
             {title ? (
               <h2 className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">

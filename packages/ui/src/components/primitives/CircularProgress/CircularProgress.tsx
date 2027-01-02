@@ -38,7 +38,7 @@ export const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={normalized}
-        aria-label={label}
+        aria-label={label ?? props['aria-label']}
       >
         <svg width={size} height={size} aria-hidden="true" className="oui:-rotate-90">
           <circle

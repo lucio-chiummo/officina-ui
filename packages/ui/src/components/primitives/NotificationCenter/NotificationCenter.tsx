@@ -18,7 +18,7 @@ import { cn } from '@lib/utils/cn';
 import { Bell, Check } from 'lucide-react';
 import { useId, useState, type ReactNode } from 'react';
 
-import { portalRoot } from '../_internal/floating';
+import { fitWindow, portalRoot } from '../_internal/floating';
 
 export type Notification = {
   id: string;
@@ -102,7 +102,7 @@ export function NotificationCenter({
   const { refs, floatingStyles, context } = useFloating({
     open,
     onOpenChange: setOpen,
-    middleware: [offset(8), flip(), shift({ padding: 8 })],
+    middleware: [offset(8), flip(), shift({ padding: 8 }), fitWindow],
     whileElementsMounted: autoUpdate,
     placement: 'bottom-end',
   });
@@ -130,7 +130,7 @@ export function NotificationCenter({
       >
         <Bell className="oui:size-5" />
         {unreadCount > 0 && (
-          <span className="oui:absolute oui:end-1 oui:top-1 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-accent)] oui:text-[10px] oui:leading-none oui:font-bold oui:text-[var(--color-accent-contrast)]">
+          <span className="oui:absolute oui:end-1 oui:top-1 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-accent)] oui:text-[0.625rem] oui:leading-none oui:font-bold oui:text-[var(--color-accent-contrast)]">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -155,7 +155,7 @@ export function NotificationCenter({
                     {label}
                   </h2>
                   {unreadCount > 0 && (
-                    <span className="oui:flex oui:h-5 oui:items-center oui:rounded-full oui:bg-[var(--color-accent)] oui:px-1.5 oui:text-[10px] oui:font-bold oui:text-[var(--color-accent-contrast)]">
+                    <span className="oui:flex oui:h-5 oui:items-center oui:rounded-full oui:bg-[var(--color-accent)] oui:px-1.5 oui:text-[0.625rem] oui:font-bold oui:text-[var(--color-accent-contrast)]">
                       {unreadCount}
                     </span>
                   )}
@@ -227,7 +227,7 @@ export function NotificationCenter({
                                   {n.unread && <span className="oui:sr-only"> {t.isUnread}</span>}
                                 </p>
                                 {time !== undefined && (
-                                  <span className="oui:shrink-0 oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
+                                  <span className="oui:shrink-0 oui:text-[0.625rem] oui:text-[var(--color-fg-subtle)]">
                                     {relativeTime(time, t)}
                                   </span>
                                 )}
@@ -238,7 +238,7 @@ export function NotificationCenter({
                                 </p>
                               )}
                               {n.meta && (
-                                <div className="oui:mt-1 oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
+                                <div className="oui:mt-1 oui:text-[0.625rem] oui:text-[var(--color-fg-subtle)]">
                                   {n.meta}
                                 </div>
                               )}

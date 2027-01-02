@@ -66,7 +66,9 @@ export function Meter({
   const fallbackLabel = ariaLabel ?? (typeof valueLabel === 'string' ? valueLabel : undefined);
 
   return (
-    <div className={cn('oui:flex oui:flex-col oui:gap-1.5', className)}>
+    <div
+      className={cn('oui:flex oui:flex-col oui:gap-1.5 oui:[print-color-adjust:exact]', className)}
+    >
       {label || valueLabel ? (
         <div className="oui:flex oui:items-baseline oui:justify-between oui:gap-2 oui:text-sm">
           {label ? (

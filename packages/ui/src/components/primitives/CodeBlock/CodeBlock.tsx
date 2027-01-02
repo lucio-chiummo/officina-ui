@@ -73,7 +73,7 @@ export function CodeBlock({
             // Focusable, so keyboard users can scroll it with the arrow keys (WCAG 2.1.1).
             // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrollable region needs it
             tabIndex={0}
-            className={`${className} oui:overflow-auto oui:p-4 oui:text-xs oui:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-inset`}
+            className={`${className} oui:overflow-auto oui:p-4 oui:text-xs oui:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:ring-inset oui:print:!max-h-none oui:print:overflow-visible oui:print:whitespace-pre-wrap`}
             style={{ ...style, maxHeight }}
           >
             {tokens.map((line, i) => (

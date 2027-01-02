@@ -33,24 +33,27 @@ export function NotificationCard({
       <div className="oui:flex oui:size-9 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-[var(--radius-full)] oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]">
         {icon ?? <Bell className="oui:size-4" />}
       </div>
-      <div className="oui:min-w-0 oui:flex-1">
-        <div className="oui:flex oui:items-center oui:gap-2">
-          {unread ? (
-            <span className="oui:size-2 oui:rounded-full oui:bg-[var(--color-accent)]" />
+      {/* The actions go below a text that would get too narrow next to them. */}
+      <div className="oui:flex oui:min-w-0 oui:flex-1 oui:flex-wrap oui:gap-3">
+        <div className="oui:min-w-0 oui:flex-1 oui:basis-32">
+          <div className="oui:flex oui:items-center oui:gap-2">
+            {unread ? (
+              <span className="oui:size-2 oui:shrink-0 oui:rounded-full oui:bg-[var(--color-accent)]" />
+            ) : null}
+            <h3 className="oui:truncate oui:text-sm oui:font-semibold oui:tracking-tight oui:text-[var(--color-fg-base)]">
+              {title}
+              {unread ? <span className="oui:sr-only"> {t.isUnread}</span> : null}
+            </h3>
+          </div>
+          {description ? (
+            <p className="oui:mt-1 oui:text-xs oui:text-[var(--color-fg-muted)]">{description}</p>
           ) : null}
-          <h3 className="oui:truncate oui:text-sm oui:font-semibold oui:tracking-tight oui:text-[var(--color-fg-base)]">
-            {title}
-            {unread ? <span className="oui:sr-only"> {t.isUnread}</span> : null}
-          </h3>
+          {meta ? (
+            <div className="oui:mt-2 oui:text-xs oui:text-[var(--color-fg-subtle)]">{meta}</div>
+          ) : null}
         </div>
-        {description ? (
-          <p className="oui:mt-1 oui:text-xs oui:text-[var(--color-fg-muted)]">{description}</p>
-        ) : null}
-        {meta ? (
-          <div className="oui:mt-2 oui:text-xs oui:text-[var(--color-fg-subtle)]">{meta}</div>
-        ) : null}
+        {actions}
       </div>
-      {actions}
     </article>
   );
 }

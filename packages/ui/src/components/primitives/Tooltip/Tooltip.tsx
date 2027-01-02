@@ -14,6 +14,7 @@ import {
   useInteractions,
   useRole,
 } from '@floating-ui/react';
+import { useEscape } from '@lib/useEscape';
 import { cn } from '@lib/utils/cn';
 import {
   cloneElement,
@@ -76,7 +77,10 @@ export function Tooltip({
     handleClose: safePolygon(),
   });
   const focus = useFocus(floating.context, { enabled: !disabled });
-  const dismiss = useDismiss(floating.context);
+  const dismiss = useDismiss(floating.context, { escapeKey: false });
+  // Only the tooltip closes, not a dialog around it (WCAG 1.4.13). The reason keeps it closed while
+  // the pointer or the focus stays on the trigger.
+  useEscape(open && !disabled, () => floating.context.onOpenChange(false, undefined, 'escape-key'));
   const role = useRole(floating.context, { role: 'tooltip' });
   const { getReferenceProps, getFloatingProps } = useInteractions([hover, focus, dismiss, role]);
   const trigger = isValidElement(children)
@@ -110,7 +114,7 @@ export function Tooltip({
             style={floating.floatingStyles}
             {...getFloatingProps({
               className: cn(
-                'oui:z-[9999] oui:max-w-xs oui:rounded-[var(--radius-sm)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-tooltip-bg)] oui:px-2 oui:py-1',
+                'oui:z-[9999] oui:max-w-[min(20rem,calc(100vw-1rem))] oui:rounded-[var(--radius-sm)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-tooltip-bg)] oui:px-2 oui:py-1',
                 'oui:text-xs oui:font-medium oui:text-[var(--color-tooltip-fg)] oui:shadow-[var(--shadow-lg)]',
                 'oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)]',
               ),

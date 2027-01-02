@@ -23,6 +23,14 @@ export interface InfiniteScrollProps {
   className?: string;
 }
 
+/** The length of the longest list in the content, which can have elements of its own around the items. */
+function longestList(root: Element) {
+  let longest = 0;
+  for (const element of root.querySelectorAll('*'))
+    longest = Math.max(longest, element.childElementCount);
+  return longest;
+}
+
 export function InfiniteScroll({
   hasMore,
   isLoading,
@@ -42,19 +50,39 @@ export function InfiniteScroll({
   onLoadMoreRef.current = onLoadMore;
   // More items that leave the end in view must load the next page, also without `isLoading`.
   const count = Children.count(children);
+  const observerRef = useRef<IntersectionObserver>(undefined);
+  /** The length when the last load started, while the end is in view. */
+  const lengthAtLoad = useRef<number>(undefined);
 
   useEffect(() => {
     const node = sentinelRef.current;
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting && hasMore && !isLoading) onLoadMoreRef.current();
+        lengthAtLoad.current = undefined;
+        if (!entry?.isIntersecting || !hasMore || isLoading) return;
+        lengthAtLoad.current = node.parentElement ? longestList(node.parentElement) : 0;
+        onLoadMoreRef.current();
       },
       { rootMargin: '240px' },
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    observerRef.current = observer;
+    return () => {
+      observer.disconnect();
+      lengthAtLoad.current = undefined;
+    };
   }, [hasMore, isLoading, count]);
+
+  // The same for items in an element of their own, such as a `ul`, where `count` does not change.
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node?.parentElement || lengthAtLoad.current === undefined) return;
+    if (longestList(node.parentElement) <= lengthAtLoad.current) return;
+    lengthAtLoad.current = undefined;
+    observerRef.current?.unobserve(node);
+    observerRef.current?.observe(node);
+  });
 
   return (
     <div className={cn('oui:space-y-3', className)}>

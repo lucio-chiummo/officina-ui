@@ -111,7 +111,11 @@ function TransferColumn({
       <div className="oui:border-b oui:border-[var(--color-border)] oui:px-3 oui:py-2 oui:text-sm oui:font-medium oui:text-[var(--color-fg-base)]">
         {label}
       </div>
-      <div className="oui:max-h-72 oui:overflow-auto oui:p-2" role="group" aria-label={label}>
+      <div
+        className="oui:max-h-72 oui:overflow-auto oui:p-2 oui:print:max-h-none oui:print:overflow-visible"
+        role="group"
+        aria-label={label}
+      >
         {items.map((item) => (
           <label
             key={item.value}

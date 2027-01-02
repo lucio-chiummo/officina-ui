@@ -51,7 +51,7 @@ export function CopyField({
   const { copied, copy } = useCopyToClipboard(1500);
 
   return (
-    <div className={cn('oui:flex oui:flex-col oui:gap-1', className)}>
+    <div className={cn('oui:flex oui:max-w-full oui:min-w-0 oui:flex-col oui:gap-1', className)}>
       {label ? (
         <span
           id={`${id}-label`}

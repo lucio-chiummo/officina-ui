@@ -36,7 +36,7 @@ function buildPages(page: number, total: number, siblings: number): (number | 'e
 }
 
 const btnBase =
-  'oui:inline-flex oui:size-8 oui:items-center oui:justify-center oui:rounded-md oui:border oui:text-xs oui:font-medium oui:transition-colors oui:duration-[var(--duration-fast)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none';
+  'oui:inline-flex oui:h-8 oui:min-w-8 oui:items-center oui:justify-center oui:px-0.5 oui:rounded-md oui:border oui:text-xs oui:font-medium oui:transition-colors oui:duration-[var(--duration-fast)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none';
 const btnDefault =
   'oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:text-[var(--color-fg-muted)] oui:hover:bg-[var(--color-bg-muted)] oui:hover:text-[var(--color-fg-base)]';
 const btnActive =

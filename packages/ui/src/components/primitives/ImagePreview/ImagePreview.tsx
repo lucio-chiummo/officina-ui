@@ -68,7 +68,7 @@ export function ImagePreview({
         <div className="oui:absolute oui:inset-0 oui:flex oui:flex-col oui:items-center oui:justify-center oui:gap-1 oui:bg-[var(--color-bg-base)]/65">
           <Spinner size="sm" />
           {progress !== undefined ? (
-            <span className="oui:text-[10px] oui:font-medium oui:text-[var(--color-fg-muted)]">
+            <span className="oui:text-[0.625rem] oui:font-medium oui:text-[var(--color-fg-muted)]">
               {Math.round(progress)}%
             </span>
           ) : null}
@@ -82,7 +82,7 @@ export function ImagePreview({
             <button
               type="button"
               onClick={onRetry}
-              className="oui:inline-flex oui:items-center oui:gap-1 oui:text-[10px] oui:font-semibold oui:hover:underline oui:focus-visible:outline-none"
+              className="oui:inline-flex oui:items-center oui:gap-1 oui:text-[0.625rem] oui:font-semibold oui:hover:underline oui:focus-visible:outline-none"
             >
               <RotateCw className="oui:size-3" />
               {common.retry}
@@ -103,7 +103,7 @@ export function ImagePreview({
       ) : null}
 
       {name ? (
-        <span className="oui:absolute oui:inset-x-0 oui:bottom-0 oui:truncate oui:bg-gradient-to-t oui:from-black/55 oui:to-transparent oui:px-1.5 oui:py-1 oui:text-[10px] oui:font-medium oui:text-white">
+        <span className="oui:absolute oui:inset-x-0 oui:bottom-0 oui:truncate oui:bg-gradient-to-t oui:from-black/55 oui:to-transparent oui:px-1.5 oui:py-1 oui:text-[0.625rem] oui:font-medium oui:text-white">
           {name}
         </span>
       ) : null}

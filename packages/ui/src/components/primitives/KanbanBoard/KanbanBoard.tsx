@@ -112,7 +112,7 @@ export function KanbanBoard({ columns, cards, onMoveCard, className }: KanbanBoa
     >
       <div
         className={cn(
-          'oui:flex oui:gap-4 oui:overflow-x-auto oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-4',
+          'oui:flex oui:gap-4 oui:overflow-x-auto oui:rounded-lg oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-4 oui:print:flex-wrap',
           className,
         )}
       >

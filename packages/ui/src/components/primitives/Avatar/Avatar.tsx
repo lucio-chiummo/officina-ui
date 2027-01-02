@@ -40,8 +40,8 @@ const avatarVariants = cva(
   {
     variants: {
       size: {
-        xs: 'oui:size-5 oui:text-[9px]',
-        sm: 'oui:size-7 oui:text-[11px]',
+        xs: 'oui:size-5 oui:text-[0.5625rem]',
+        sm: 'oui:size-7 oui:text-[0.6875rem]',
         md: 'oui:size-9 oui:text-sm',
         lg: 'oui:size-12 oui:text-base',
         xl: 'oui:size-16 oui:text-xl',
@@ -178,7 +178,7 @@ export function AvatarStack({
             avatarVariants({ size }),
             // After the variants, whose white text is for coloured initials.
             'oui:text-[var(--color-fg-muted)]',
-            'oui:text-[10px]',
+            'oui:text-[0.625rem]',
           )}
         >
           +{overflow}
@@ -236,7 +236,7 @@ export function AvatarGroup({
             avatarVariants({ size }),
             // After the variants, whose white text is for coloured initials.
             'oui:text-[var(--color-fg-muted)]',
-            'oui:text-[10px]',
+            'oui:text-[0.625rem]',
           )}
         >
           +{overflow}

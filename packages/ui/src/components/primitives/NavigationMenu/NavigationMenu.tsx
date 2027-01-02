@@ -31,7 +31,7 @@ export function NavigationMenu({ items, 'aria-label': ariaLabel, className }: Na
         className,
       )}
     >
-      <NavigationMenuPrimitive.List className="oui:flex oui:items-center oui:gap-1">
+      <NavigationMenuPrimitive.List className="oui:flex oui:flex-wrap oui:items-center oui:gap-1">
         {items.map((item, index) => (
           <NavigationMenuPrimitive.Item key={keys[index]}>
             {item.content ? (

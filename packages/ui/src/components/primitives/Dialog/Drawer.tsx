@@ -89,7 +89,7 @@ export function Drawer({ open, onClose, title, description, children, width = 'm
                 WIDTH[width],
               )}
             >
-              <header className="oui:flex oui:items-start oui:justify-between oui:gap-4 oui:border-b oui:border-[var(--color-border)] oui:px-6 oui:py-4">
+              <header className="oui:flex oui:max-h-[50dvh] oui:shrink-0 oui:items-start oui:justify-between oui:gap-4 oui:overflow-y-auto oui:border-b oui:border-[var(--color-border)] oui:px-6 oui:py-4">
                 <div className="oui:min-w-0">
                   <DialogTitle className="oui:text-base oui:font-semibold oui:text-[var(--color-fg-base)]">
                     {title}

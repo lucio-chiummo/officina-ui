@@ -18,7 +18,7 @@ const badgeVariants = cva(
         accent: 'oui:bg-[var(--color-accent-muted)] oui:text-[var(--color-accent-fg)]',
       },
       size: {
-        sm: 'oui:px-2 oui:py-0.5 oui:text-[10px]',
+        sm: 'oui:px-2 oui:py-0.5 oui:text-[0.625rem]',
         md: 'oui:px-2.5 oui:py-0.5 oui:text-xs',
       },
     },

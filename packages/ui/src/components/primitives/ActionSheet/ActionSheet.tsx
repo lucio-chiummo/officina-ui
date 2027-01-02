@@ -59,7 +59,7 @@ export function ActionSheet({
           )}
         >
           {(title ?? description) ? (
-            <div className="oui:border-b oui:border-[var(--color-border)] oui:px-4 oui:py-3 oui:text-center">
+            <div className="oui:max-h-[40dvh] oui:shrink-0 oui:overflow-y-auto oui:border-b oui:border-[var(--color-border)] oui:px-4 oui:py-3 oui:text-center">
               {title ? (
                 <DialogTitle className="oui:text-sm oui:font-semibold oui:text-[var(--color-fg-base)]">
                   {title}

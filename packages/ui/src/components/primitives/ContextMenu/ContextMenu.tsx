@@ -47,6 +47,15 @@ export function ContextMenu({
     if (hadFocus && returnFocusTo.current instanceof HTMLElement) returnFocusTo.current.focus();
   };
 
+  // The point was chosen with a guess of the size, which long labels and large text exceed.
+  useEffect(() => {
+    const menu = ref.current?.getBoundingClientRect();
+    if (!menu || !point) return;
+    const x = Math.max(8, Math.min(point.x, window.innerWidth - menu.width - 8));
+    const y = Math.max(8, Math.min(point.y, window.innerHeight - menu.height - 8));
+    if (x !== point.x || y !== point.y) setPoint({ x, y });
+  }, [point]);
+
   useEffect(() => {
     if (!isOpen) return;
     // The menu itself takes focus, as when a menu of the system opens: the arrow keys go to an item.
@@ -106,7 +115,7 @@ export function ContextMenu({
                     close();
                   } else onMenuKeyDown(event);
                 }}
-                className="oui:fixed oui:z-[9998] oui:min-w-44 oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none"
+                className="oui:fixed oui:z-[9998] oui:max-h-[calc(100dvh-1rem)] oui:w-max oui:max-w-[calc(100vw-1rem)] oui:min-w-44 oui:overflow-y-auto oui:rounded-[var(--radius-md)] oui:border oui:border-[var(--color-border-strong)] oui:bg-[var(--color-bg-base)] oui:p-1 oui:shadow-[var(--shadow-xl)] oui:transition-opacity oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none"
                 style={{ left: point.x, top: point.y }}
               >
                 {items.map((item, index) => (

@@ -10,7 +10,7 @@ import {
 import { cn } from '@lib/utils/cn';
 import { useEffect, type ReactNode } from 'react';
 
-import { portalRoot } from '../_internal/floating';
+import { fitWindow, portalRoot } from '../_internal/floating';
 
 export type PopperProps = {
   /** Element to position the floating content against. */
@@ -32,7 +32,7 @@ export function Popper({
   placement = 'bottom-start',
 }: PopperProps) {
   const { refs, floatingStyles } = useFloating({
-    middleware: [offset(8), flip(), shift({ padding: 8 })],
+    middleware: [offset(8), flip(), shift({ padding: 8 }), fitWindow],
     open,
     placement,
     whileElementsMounted: autoUpdate,
@@ -50,7 +50,7 @@ export function Popper({
         ref={refs.setFloating}
         style={floatingStyles}
         className={cn(
-          'oui:z-[9998] oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:text-sm oui:text-[var(--color-fg-base)] oui:shadow-[var(--shadow-lg)]',
+          'oui:z-[9998] oui:max-w-[calc(100vw-1rem)] oui:rounded-md oui:border oui:border-[var(--color-border)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:text-sm oui:text-[var(--color-fg-base)] oui:shadow-[var(--shadow-lg)]',
           className,
         )}
       >
