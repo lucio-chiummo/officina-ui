@@ -4,7 +4,10 @@ import { cn } from '@lib/utils/cn';
 import { Children, useEffect, useRef, type ReactNode } from 'react';
 
 export interface InfiniteScrollProps {
-  /** Whether more items remain to load. */
+  /**
+   * Whether more items remain to load. Pass `false` after a failed load: otherwise it tries again at
+   * once, and again.
+   */
   hasMore: boolean;
   /** True while a load is in flight — suppresses duplicate `onLoadMore` calls. */
   isLoading?: boolean;

@@ -197,6 +197,7 @@ export const ar: OfficinaMessages = {
     left: (days, hours, minutes, seconds) => `${days} ي ${hours} س ${minutes} د ${seconds} ث`,
   },
   dataTable: {
+    exportFailed: 'تعذّر التصدير',
     empty: 'لا توجد نتائج',
     selectAll: 'تحديد كل الصفوف',
     selectRow: 'تحديد الصف',
@@ -355,6 +356,8 @@ export const ar: OfficinaMessages = {
     pin: 'تثبيت طريقة العرض',
     unpin: 'إلغاء تثبيت طريقة العرض',
     defaultName: (n) => `طريقة عرض ${n}`,
+    loadFailed: 'تعذّر تحميل طرق العرض المحفوظة',
+    saveFailed: 'تعذّر حفظ طريقة العرض',
   },
   scrollSpy: { label: 'أقسام الصفحة' },
   slider: {

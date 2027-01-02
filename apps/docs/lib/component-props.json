@@ -2337,7 +2337,7 @@
   },
   "ConfirmDialog": {
     "name": "ConfirmDialog",
-    "description": "",
+    "description": "Asks before an action that cannot be undone. People can have to type a name first.",
     "props": [
       {
         "name": "description",
@@ -5083,7 +5083,7 @@
         "type": "boolean",
         "required": true,
         "defaultValue": null,
-        "description": "Whether more items remain to load."
+        "description": "Whether more items remain to load. Pass `false` after a failed load: otherwise it tries again at\nonce, and again."
       },
       {
         "name": "onLoadMore",

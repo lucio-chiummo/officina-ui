@@ -236,6 +236,7 @@ export const countdownText = {
 };
 
 export const dataTableText = {
+  exportFailed: 'Could not export',
   empty: 'No results',
   selectAll: 'Select all rows',
   selectRow: 'Select row',
@@ -445,6 +446,8 @@ export const savedViewsText = {
   pin: 'Pin view',
   unpin: 'Unpin view',
   defaultName: (n: number) => `View ${n}`,
+  loadFailed: 'Could not load the saved views',
+  saveFailed: 'Could not save the view',
 };
 
 export const scrollSpyText = { label: 'Page sections' };
