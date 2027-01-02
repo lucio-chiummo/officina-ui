@@ -18,6 +18,8 @@ export const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(function I
       {...props}
       className={cn(
         'oui:flex oui:min-h-9 oui:items-stretch oui:overflow-hidden oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:text-sm oui:focus-within:ring-2 oui:focus-within:ring-[var(--color-accent)]',
+        // The input in it has no border of its own.
+        'oui:has-aria-[invalid=true]:border-[var(--color-danger)] oui:has-aria-[invalid=true]:focus-within:ring-[var(--color-danger)]',
         className,
       )}
     >

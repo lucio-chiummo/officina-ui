@@ -1,11 +1,14 @@
 import { useFieldLabel } from '@lib/fieldLabel';
 import { useMessages } from '@lib/i18n/context';
 import { sliderText } from '@lib/i18n/messages';
+import { passFocusOn } from '@lib/passFocusOn';
 import { useDirection } from '@lib/useDirection';
 import { useFieldsetDisabled } from '@lib/useFieldsetDisabled';
 import { cn } from '@lib/utils/cn';
 import * as RadixSlider from '@radix-ui/react-slider';
-import { forwardRef, useId, useRef, type FocusEventHandler } from 'react';
+import { forwardRef, useId, useMemo, useRef, type FocusEventHandler } from 'react';
+
+import { composeRefs } from '../_internal/floating';
 
 type SliderValueChange = {
   bivarianceHack(value: number[]): void;
@@ -44,9 +47,10 @@ export type SliderProps = {
   onFocus?: FocusEventHandler<HTMLSpanElement>;
 };
 
+/** The ref goes to the slider. Its `focus()` focuses the first thumb. */
 export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
   {
-    value,
+    value: valueProp,
     onValueChange,
     min = 0,
     max = 100,
@@ -66,6 +70,9 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
   },
   ref,
 ) {
+  // Form libraries give nothing for a field without a default value.
+  const value = (valueProp as number[] | null | undefined) ?? [min];
+  const setRef = useMemo(() => composeRefs(passFocusOn, ref), [ref]);
   const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('slider', sliderText);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -96,7 +103,7 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(function Slider(
         </div>
       ) : null}
       <RadixSlider.Root
-        ref={ref}
+        ref={setRef}
         {...(name !== undefined ? { name } : {})}
         {...(disabled !== undefined ? { disabled } : {})}
         dir={direction}

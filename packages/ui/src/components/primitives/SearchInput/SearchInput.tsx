@@ -24,7 +24,7 @@ export type SearchInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'onCh
 
 export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(function SearchInput(
   {
-    value,
+    value: valueProp,
     onChange,
     onDebouncedChange,
     debounceMs = 200,
@@ -37,6 +37,8 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
   },
   ref,
 ) {
+  // Form libraries give nothing for an empty field, and React would leave the old text in it.
+  const value = (valueProp as string | null | undefined) ?? '';
   const t = useMessages('common', commonText);
   const clearLabel = clearLabelProp ?? t.clear;
   const debounced = useDebouncedCallback((next: string) => onDebouncedChange?.(next), debounceMs);
@@ -55,6 +57,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
         aria-invalid={invalid ? true : undefined}
         className={cn(
           'oui:block oui:h-9 oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:ps-9 oui:pe-9 oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:border-[var(--color-accent)] oui:focus:ring-2 oui:focus:ring-[var(--color-accent)]/20',
+          'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
           invalid &&
             'oui:border-[var(--color-danger)] oui:focus:border-[var(--color-danger)] oui:focus:ring-[var(--color-danger)]',
         )}

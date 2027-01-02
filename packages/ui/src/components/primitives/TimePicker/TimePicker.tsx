@@ -5,7 +5,7 @@ import { timePickerText } from '@lib/i18n/messages';
 import { LocalText } from '@lib/LocalText';
 import { cn } from '@lib/utils/cn';
 import { Clock } from 'lucide-react';
-import { useId, useState } from 'react';
+import { forwardRef, useId, useState, type FocusEventHandler } from 'react';
 
 import { Button } from '../Button';
 import { NumberInput, type NumberInputProps } from '../NumberInput';
@@ -40,6 +40,8 @@ export type TimePickerProps = {
   'aria-describedby'?: string;
   /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
   'aria-labelledby'?: string;
+  onBlur?: FocusEventHandler<HTMLButtonElement>;
+  onFocus?: FocusEventHandler<HTMLButtonElement>;
 };
 
 function pad(value: number) {
@@ -61,7 +63,7 @@ function TimePart({
   onChange,
   ...props
 }: Omit<NumberInputProps, 'value' | 'onChange'> & {
-  value: number;
+  value: number | null;
   onChange: (value: number) => void;
 }) {
   const [isEmpty, setIsEmpty] = useState(false);
@@ -79,20 +81,29 @@ function TimePart({
   );
 }
 
-export function TimePicker({
-  value,
-  onChange,
-  showSeconds,
-  hour12,
-  label: labelProp,
-  disabled,
-  id,
-  name,
-  'aria-invalid': ariaInvalid,
-  invalid = ariaInvalid,
-  'aria-describedby': ariaDescribedBy,
-  'aria-labelledby': labelledBy,
-}: TimePickerProps) {
+/** The ref goes to the button. */
+export const TimePicker = forwardRef<HTMLButtonElement, TimePickerProps>(function TimePicker(
+  {
+    value: valueProp,
+    onChange,
+    showSeconds,
+    hour12,
+    label: labelProp,
+    disabled,
+    id,
+    name,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
+    'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': labelledBy,
+    onBlur,
+    onFocus,
+  },
+  ref,
+) {
+  // Form libraries give nothing for a field without a default value.
+  const isEmpty = !(valueProp as TimeValue | null | undefined);
+  const value = isEmpty ? { hours: 0, minutes: 0 } : valueProp;
   const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('timePicker', timePickerText);
   const label = labelProp ?? t.label;
@@ -100,19 +111,24 @@ export function TimePicker({
   const valueId = useId();
   const isAfternoon = value.hours >= 12;
   const shownHours = hour12 ? value.hours % 12 || 12 : value.hours;
-  const display = `${pad(shownHours)}:${pad(value.minutes)}${showSeconds ? `:${pad(value.seconds ?? 0)}` : ''}${hour12 ? ` ${periodName(value.hours, locale)}` : ''}`;
+  const display = isEmpty
+    ? `--:--${showSeconds ? ':--' : ''}`
+    : `${pad(shownHours)}:${pad(value.minutes)}${showSeconds ? `:${pad(value.seconds ?? 0)}` : ''}${hour12 ? ` ${periodName(value.hours, locale)}` : ''}`;
   return (
     <>
       <FormValue
         name={name}
         values={[
-          `${pad(value.hours)}:${pad(value.minutes)}${showSeconds ? `:${pad(value.seconds ?? 0)}` : ''}`,
+          isEmpty
+            ? ''
+            : `${pad(value.hours)}:${pad(value.minutes)}${showSeconds ? `:${pad(value.seconds ?? 0)}` : ''}`,
         ]}
         disabled={disabled}
       />
       <Popover
         trigger={
           <Button
+            ref={ref}
             variant="secondary"
             id={id}
             aria-label={`${label}: ${display}`}
@@ -120,6 +136,8 @@ export function TimePicker({
               !labelProp && ariaLabelledBy ? `${ariaLabelledBy} ${valueId}` : undefined
             }
             aria-describedby={ariaDescribedBy}
+            onBlur={onBlur}
+            onFocus={onFocus}
             className={cn(
               'oui:min-w-40 oui:justify-start oui:border-[var(--color-border-input)] oui:font-normal',
               invalid && 'oui:border-[var(--color-danger)]',
@@ -143,7 +161,7 @@ export function TimePicker({
             )}
           >
             <TimePart
-              value={shownHours}
+              value={isEmpty ? null : shownHours}
               onChange={(hours) =>
                 onChange({
                   ...value,
@@ -156,7 +174,7 @@ export function TimePicker({
               {...(disabled !== undefined ? { disabled } : {})}
             />
             <TimePart
-              value={value.minutes}
+              value={isEmpty ? null : value.minutes}
               onChange={(minutes) => onChange({ ...value, minutes })}
               min={0}
               max={59}
@@ -165,7 +183,7 @@ export function TimePicker({
             />
             {showSeconds ? (
               <TimePart
-                value={value.seconds ?? 0}
+                value={isEmpty ? null : (value.seconds ?? 0)}
                 onChange={(seconds) => onChange({ ...value, seconds })}
                 min={0}
                 max={59}
@@ -180,7 +198,7 @@ export function TimePicker({
                 <ToggleButton
                   key={String(afternoon)}
                   size="sm"
-                  pressed={isAfternoon === afternoon}
+                  pressed={!isEmpty && isAfternoon === afternoon}
                   onPressedChange={() =>
                     onChange({ ...value, hours: (value.hours % 12) + (afternoon ? 12 : 0) })
                   }
@@ -195,4 +213,4 @@ export function TimePicker({
       </Popover>
     </>
   );
-}
+});

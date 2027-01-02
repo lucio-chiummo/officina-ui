@@ -5,7 +5,14 @@ import { commonText } from '@lib/i18n/messages';
 import { useTree, type Tree } from '@lib/useTree';
 import { cn } from '@lib/utils/cn';
 import { ChevronDown, ChevronRight, Check } from 'lucide-react';
-import { useId, useMemo, useState, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useId,
+  useMemo,
+  useState,
+  type FocusEventHandler,
+  type ReactNode,
+} from 'react';
 
 import { Popover } from '../Popover';
 import { type TreeNode } from '../TreeView';
@@ -42,6 +49,8 @@ export type DropDownTreeProps = {
   'aria-describedby'?: string;
   /** Id of the element that labels the field. Not needed in a `Field`. The own label comes first. */
   'aria-labelledby'?: string;
+  onBlur?: FocusEventHandler<HTMLButtonElement>;
+  onFocus?: FocusEventHandler<HTMLButtonElement>;
 };
 
 function findLabel(nodes: TreeNode[], id: string | undefined): ReactNode {
@@ -144,25 +153,30 @@ function Branch({
   );
 }
 
-/** Select-style trigger opening a tree picker — for hierarchical taxonomies. */
-export function DropDownTree({
-  nodes,
-  value,
-  onChange,
-  label,
-  placeholder: placeholderProp,
-  leafOnly = false,
-  defaultExpandedIds = [],
-  className,
-  id: idProp,
-  name,
-  disabled,
-  'aria-invalid': ariaInvalid,
-  invalid = ariaInvalid,
-  'aria-label': ariaLabel,
-  'aria-describedby': ariaDescribedBy,
-  'aria-labelledby': labelledBy,
-}: DropDownTreeProps) {
+/** Select-style trigger opening a tree picker — for hierarchical taxonomies. The ref goes to the trigger. */
+export const DropDownTree = forwardRef<HTMLButtonElement, DropDownTreeProps>(function DropDownTree(
+  {
+    nodes,
+    value,
+    onChange,
+    label,
+    placeholder: placeholderProp,
+    leafOnly = false,
+    defaultExpandedIds = [],
+    className,
+    id: idProp,
+    name,
+    disabled,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
+    'aria-label': ariaLabel,
+    'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': labelledBy,
+    onBlur,
+    onFocus,
+  },
+  ref,
+) {
   const ariaLabelledBy = useFieldLabel(idProp, labelledBy);
   const common = useMessages('common', commonText);
   const placeholder = placeholderProp ?? common.select;
@@ -192,6 +206,7 @@ export function DropDownTree({
         }}
         trigger={
           <button
+            ref={ref}
             id={id}
             type="button"
             disabled={disabled}
@@ -207,6 +222,8 @@ export function DropDownTree({
                     : undefined
             }
             aria-describedby={ariaDescribedBy}
+            onBlur={onBlur}
+            onFocus={onFocus}
             className={cn(
               'oui:flex oui:h-9 oui:w-full oui:items-center oui:justify-between oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-3 oui:py-2 oui:text-start oui:text-sm oui:text-[var(--color-fg-base)] oui:transition-[border-color,box-shadow] oui:duration-[var(--motion-fast)] oui:focus:outline-none oui:focus-visible:border-[var(--color-accent)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]/20',
               'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
@@ -247,4 +264,4 @@ export function DropDownTree({
       </Popover>
     </div>
   );
-}
+});

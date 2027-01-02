@@ -1,6 +1,7 @@
 import { useMessages } from '@lib/i18n/context';
 import { phoneInputText } from '@lib/i18n/messages';
 import { keepKey } from '@lib/keyboard';
+import { cn } from '@lib/utils/cn';
 import { forwardRef, useEffect, useRef, type KeyboardEvent } from 'react';
 import {
   PhoneInput as InternationalPhoneInput,
@@ -43,6 +44,7 @@ export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(functio
     'aria-describedby': ariaDescribedby,
     'aria-required': ariaRequired,
     'aria-label': ariaLabel,
+    value,
     ...props
   },
   ref,
@@ -66,6 +68,8 @@ export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(functio
       <InternationalPhoneInput
         ref={ref}
         {...props}
+        // The library takes no null, which form libraries use for an empty field.
+        value={value ?? ''}
         inputProps={{
           id,
           // On the input itself: the wrapper is not what assistive technology focuses.
@@ -75,11 +79,13 @@ export const PhoneInput = forwardRef<PhoneInputRefType, PhoneInputProps>(functio
           'aria-required': (props.required ?? ariaRequired) ? true : undefined,
         }}
         inputClassName="oui:!h-9 oui:!w-full oui:!border-0 oui:!bg-transparent oui:!text-sm oui:!text-[var(--color-fg-base)] oui:not-forced-colors:!outline-none oui:forced-colors:focus-visible:![outline:2px_solid_Highlight]"
-        className={
+        className={cn(
+          'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!bg-[var(--color-bg-base)]',
+          props.disabled && 'oui:cursor-not-allowed oui:opacity-50',
           invalid
-            ? 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-danger)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!ring-2 oui:focus-within:!ring-[var(--color-danger)]'
-            : 'oui:!flex oui:!h-9 oui:!rounded-md oui:!border oui:!border-[var(--color-border-strong)] oui:!bg-[var(--color-bg-base)] oui:focus-within:!border-[var(--color-accent)] oui:focus-within:!ring-3 oui:focus-within:!ring-[var(--color-accent)]/15'
-        }
+            ? 'oui:!border-[var(--color-danger)] oui:focus-within:!ring-2 oui:focus-within:!ring-[var(--color-danger)]'
+            : 'oui:!border-[var(--color-border-input)] oui:focus-within:!border-[var(--color-accent)] oui:focus-within:!ring-3 oui:focus-within:!ring-[var(--color-accent)]/15',
+        )}
         countrySelectorStyleProps={{
           buttonClassName:
             'oui:!h-9 oui:!border-0 oui:!bg-transparent oui:hover:!bg-[var(--color-bg-muted)]',

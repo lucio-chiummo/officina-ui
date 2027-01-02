@@ -2,6 +2,7 @@ import { useMessages } from '@lib/i18n/context';
 import { numberInputText } from '@lib/i18n/messages';
 import { clamp } from '@lib/utils/clamp';
 import { cn } from '@lib/utils/cn';
+import { readCommaNumber } from '@lib/utils/read-comma-number';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { forwardRef, useState, type FocusEventHandler, type KeyboardEvent } from 'react';
 
@@ -159,6 +160,13 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         style={room}
         onKeyDown={keyDown}
         onChange={(event) => type(event.target.value)}
+        onPaste={(event) => {
+          const pasted = readCommaNumber(event.clipboardData.getData('text'));
+          // The browser only takes a decimal point. It would leave the comma out of "12,50".
+          if (pasted === null) return;
+          event.preventDefault();
+          type(pasted);
+        }}
         onBlur={(event) => {
           settle();
           onBlur?.(event);

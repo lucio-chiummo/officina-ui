@@ -85,7 +85,7 @@ function HexField({ value, onChange }: Pick<ColorPickerProps, 'value' | 'onChang
 
 export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(function ColorPicker(
   {
-    value,
+    value: valueProp,
     onChange,
     presets = DEFAULT_PRESETS,
     label,
@@ -102,6 +102,8 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
   },
   ref,
 ) {
+  // Form libraries give nothing for a field without a default value.
+  const value = (valueProp as string | null | undefined) ?? '';
   const t = useMessages('colorPicker', colorPickerText);
   const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const common = useMessages('common', commonText);

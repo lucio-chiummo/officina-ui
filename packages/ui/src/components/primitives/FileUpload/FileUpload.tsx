@@ -3,7 +3,7 @@ import { useMessages } from '@lib/i18n/context';
 import { fileUploadText } from '@lib/i18n/messages';
 import { useFieldsetDisabled } from '@lib/useFieldsetDisabled';
 import { cn } from '@lib/utils/cn';
-import { useId, useMemo, useRef, type RefObject, type FocusEventHandler } from 'react';
+import { forwardRef, useId, useMemo, useRef, type RefObject, type FocusEventHandler } from 'react';
 import { useDropzone, type DropzoneOptions } from 'react-dropzone';
 
 import { composeRefs } from '../_internal/floating';
@@ -49,25 +49,29 @@ function keepForForm(input: RefObject<HTMLInputElement | null>, files: File[], i
   input.current.files = transfer.files;
 }
 
-export function FileUpload({
-  onFiles,
-  activeLabel: activeLabelProp,
-  ariaLabel: ariaLabelProp,
-  hint,
-  label: labelProp,
-  className,
-  id,
-  name,
-  required,
-  'aria-invalid': ariaInvalid,
-  invalid = ariaInvalid,
-  'aria-describedby': ariaDescribedBy,
-  'aria-labelledby': labelledBy,
-  onBlur,
-  onFocus,
-  disabled,
-  ...dropzone
-}: FileUploadProps) {
+/** The ref goes to the drop zone. */
+export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function FileUpload(
+  {
+    onFiles,
+    activeLabel: activeLabelProp,
+    ariaLabel: ariaLabelProp,
+    hint,
+    label: labelProp,
+    className,
+    id,
+    name,
+    required,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
+    'aria-describedby': ariaDescribedBy,
+    'aria-labelledby': labelledBy,
+    onBlur,
+    onFocus,
+    disabled,
+    ...dropzone
+  },
+  ref,
+) {
   const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('fileUpload', fileUploadText);
   const activeLabel = activeLabelProp ?? t.drop;
@@ -75,7 +79,7 @@ export function FileUpload({
   const label = labelProp ?? t.prompt;
   const hintId = useId();
   const describedBy = [hint ? hintId : '', ariaDescribedBy].filter(Boolean).join(' ');
-  const ownRef = useRef<HTMLElement>(null);
+  const ownRef = useRef<HTMLDivElement>(null);
   const isFieldsetDisabled = useFieldsetDisabled(ownRef);
   const isDisabled = isFieldsetDisabled || Boolean(disabled);
   const { getRootProps, getInputProps, inputRef, rootRef, isDragActive } = useDropzone({
@@ -88,7 +92,10 @@ export function FileUpload({
   });
 
   // Not ours alone: react-dropzone needs its own for the keyboard.
-  const setRef = useMemo(() => composeRefs(rootRef, ownRef), [rootRef]);
+  const setRef = useMemo(
+    () => composeRefs<HTMLDivElement>(rootRef as RefObject<HTMLDivElement | null>, ownRef, ref),
+    [rootRef, ref],
+  );
 
   return (
     <>
@@ -126,4 +133,4 @@ export function FileUpload({
       </div>
     </>
   );
-}
+});

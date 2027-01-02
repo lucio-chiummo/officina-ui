@@ -231,6 +231,7 @@ function ComboboxInner<T = string>(
           className={cn(
             'oui:block oui:w-full oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:pe-16 oui:text-[var(--color-fg-base)]',
             'oui:placeholder:text-[var(--color-fg-subtle)] oui:focus:border-[var(--color-accent)] oui:focus:ring-3 oui:focus:ring-[var(--color-accent)]/15 oui:focus:outline-none',
+            'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
             'oui:aria-[invalid=true]:border-[var(--color-danger)] oui:aria-[invalid=true]:focus:ring-2 oui:aria-[invalid=true]:focus:ring-[var(--color-danger)]',
             size === 'sm' ? 'oui:h-8 oui:px-2 oui:text-xs' : 'oui:h-9 oui:px-3 oui:text-sm',
           )}
@@ -272,7 +273,7 @@ function ComboboxInner<T = string>(
                 rootRef.current?.querySelector('input')?.focus();
               }
             }}
-            className="oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:hover:text-[var(--color-fg-base)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none"
+            className="oui:rounded oui:p-1 oui:text-[var(--color-fg-subtle)] oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)] oui:focus-visible:outline-none oui:enabled:hover:text-[var(--color-fg-base)] oui:disabled:cursor-not-allowed oui:disabled:opacity-50"
           >
             <ChevronDown className="oui:size-4" />
           </button>

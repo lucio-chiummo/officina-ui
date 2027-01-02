@@ -48,7 +48,7 @@ export type TagInputProps = {
 
 export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function TagInput(
   {
-    value,
+    value: valueProp,
     onChange,
     placeholder,
     maxTags,
@@ -70,6 +70,8 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
   },
   ref,
 ) {
+  // Form libraries give nothing for a field without a default value.
+  const value = (valueProp as string[] | null | undefined) ?? [];
   const t = useMessages('common', commonText);
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | null>(null);

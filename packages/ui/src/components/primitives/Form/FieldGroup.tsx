@@ -1,6 +1,16 @@
+import { useFieldLabel } from '@lib/fieldLabel';
+import { passFocusOn } from '@lib/passFocusOn';
 import { cn } from '@lib/utils/cn';
-import { useId } from 'react';
+import {
+  forwardRef,
+  useId,
+  useMemo,
+  type FocusEventHandler,
+  type ReactElement,
+  type Ref,
+} from 'react';
 
+import { composeRefs } from '../_internal/floating';
 import { Checkbox } from '../Checkbox';
 import { RadioGroup, type RadioGroupProps, type RadioOption } from '../RadioGroup';
 import { Switch } from '../Switch';
@@ -19,31 +29,53 @@ export type CheckboxGroupProps = {
   value: string[];
   /** Called with the next array of selected values when any box toggles. */
   onChange: (value: string[]) => void;
-  /** Stacking direction of the checkboxes. Defaults to `'vertical'`. */
+  /**
+   * Stacking direction of the checkboxes. Defaults to `'vertical'`.
+   * @default vertical
+   */
   orientation?: 'vertical' | 'horizontal';
   /** Disables every checkbox in the group. */
   disabled?: boolean;
-  /** Marks the group invalid for validation styling (sets `data-invalid`). */
+  /** Marks the checkboxes invalid for validation styling and `aria-invalid`. */
   invalid?: boolean;
+  /** Same as `invalid`, as `Field` and form libraries set it. */
+  'aria-invalid'?: boolean;
   /** Shared form field name applied to each checkbox. */
   name?: string;
   /** Extra classes for the group container. */
   className?: string;
+  /** Element id, applied to the group. */
+  id?: string;
   'aria-label'?: string;
+  /** Id of the element that labels the group. Not needed in a `Field`. */
   'aria-labelledby'?: string;
+  /** Id(s) of element(s) describing the field (helper/error text). */
+  'aria-describedby'?: string;
+  onBlur?: FocusEventHandler<HTMLDivElement>;
+  onFocus?: FocusEventHandler<HTMLDivElement>;
 };
 
-export function CheckboxGroup({
-  options,
-  value,
-  onChange,
-  orientation = 'vertical',
-  disabled,
-  invalid,
-  name,
-  className,
-  ...aria
-}: CheckboxGroupProps) {
+/** The ref goes to the group. Its `focus()` focuses the first checkbox. */
+export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function CheckboxGroup(
+  {
+    options,
+    value: valueProp,
+    onChange,
+    orientation,
+    disabled,
+    'aria-invalid': ariaInvalid,
+    invalid = ariaInvalid,
+    name,
+    className,
+    'aria-labelledby': labelledBy,
+    ...aria
+  },
+  ref,
+) {
+  // Form libraries give nothing for a field without a default value.
+  const value = (valueProp as string[] | null | undefined) ?? [];
+  const ariaLabelledBy = useFieldLabel(aria.id, labelledBy);
+  const setRef = useMemo(() => composeRefs(passFocusOn, ref), [ref]);
   const toggle = (optionValue: string, checked: boolean) => {
     if (checked) {
       if (!value.includes(optionValue)) onChange([...value, optionValue]);
@@ -55,11 +87,13 @@ export function CheckboxGroup({
   return (
     <div
       {...aria}
+      ref={setRef}
       role="group"
+      aria-labelledby={aria['aria-label'] ? labelledBy : ariaLabelledBy}
       data-invalid={invalid ? '' : undefined}
       className={cn(
         'oui:flex oui:gap-3',
-        orientation === 'vertical' ? 'oui:flex-col' : 'oui:flex-row oui:flex-wrap oui:gap-x-6',
+        orientation === 'horizontal' ? 'oui:flex-row oui:flex-wrap oui:gap-x-6' : 'oui:flex-col',
         className,
       )}
     >
@@ -72,12 +106,13 @@ export function CheckboxGroup({
           label={option.label}
           {...(option.description ? { description: option.description } : {})}
           value={option.value}
+          {...(invalid !== undefined ? { invalid } : {})}
           {...(name ? { name, id: `${name}-${option.value}` } : {})}
         />
       ))}
     </div>
   );
-}
+});
 
 export type SwitchGroupOption = {
   value: string;
@@ -99,21 +134,36 @@ export type SwitchGroupProps = {
   bordered?: boolean;
   /** Extra classes for the group container. */
   className?: string;
+  /** Element id, applied to the group. */
+  id?: string;
   /** Accessible label for the group. */
   'aria-label'?: string;
-  /** Id of an element labelling the group. */
+  /** Id of an element labelling the group. Not needed in a `Field`. */
   'aria-labelledby'?: string;
+  /** Id(s) of element(s) describing the field (helper/error text). */
+  'aria-describedby'?: string;
+  onBlur?: FocusEventHandler<HTMLDivElement>;
+  onFocus?: FocusEventHandler<HTMLDivElement>;
 };
 
-export function SwitchGroup({
-  options,
-  value,
-  onChange,
-  disabled,
-  bordered = true,
-  className,
-  ...aria
-}: SwitchGroupProps) {
+/** The ref goes to the group. Its `focus()` focuses the first switch. */
+export const SwitchGroup = forwardRef<HTMLDivElement, SwitchGroupProps>(function SwitchGroup(
+  {
+    options,
+    value: valueProp,
+    onChange,
+    disabled,
+    bordered = true,
+    className,
+    'aria-labelledby': labelledBy,
+    ...aria
+  },
+  ref,
+) {
+  // Form libraries give nothing for a field without a default value.
+  const value = (valueProp as string[] | null | undefined) ?? [];
+  const ariaLabelledBy = useFieldLabel(aria.id, labelledBy);
+  const setRef = useMemo(() => composeRefs(passFocusOn, ref), [ref]);
   const groupId = useId();
   const toggle = (optionValue: string, checked: boolean) => {
     if (checked) {
@@ -126,7 +176,9 @@ export function SwitchGroup({
   return (
     <div
       {...aria}
+      ref={setRef}
       role="group"
+      aria-labelledby={aria['aria-label'] ? labelledBy : ariaLabelledBy}
       className={cn(
         'oui:flex oui:flex-col',
         bordered
@@ -168,7 +220,7 @@ export function SwitchGroup({
       })}
     </div>
   );
-}
+});
 
 export type RadioCardOption<T = string> = RadioOption<T>;
 
@@ -179,27 +231,40 @@ const cardColumns = {
   4: 'oui:grid-cols-1 oui:sm:grid-cols-2 oui:xl:grid-cols-4',
 } as const;
 
-export type RadioCardGroupProps<T = string> = Omit<RadioGroupProps<T>, 'variant'> & {
+export type RadioCardGroupProps<T = string> = Omit<
+  RadioGroupProps<T>,
+  'variant' | 'orientation'
+> & {
+  /**
+   * Layout direction of the cards.
+   * @default horizontal
+   */
+  orientation?: 'horizontal' | 'vertical';
   /** Lay cards out as a fixed-column grid instead of wrapping rows. */
   columns?: keyof typeof cardColumns;
 };
+
+// Not with a `displayName` set below it, which would keep this in every app that imports `Input`.
+const ForwardedRadioCardGroup = forwardRef(function RadioCardGroup<T = string>(
+  { columns, orientation, className, ...props }: RadioCardGroupProps<T>,
+  ref: Ref<HTMLElement>,
+) {
+  const gridClass = columns ? cn('oui:!grid oui:!flex-none', cardColumns[columns]) : undefined;
+  return (
+    <RadioGroup
+      ref={ref}
+      {...props}
+      variant="card"
+      orientation={orientation ?? 'horizontal'}
+      className={cn(gridClass, className)}
+    />
+  );
+});
 
 /**
  * Single-choice card selector for plans, roles, layouts, or preferences.
  * Thin preset over {@link RadioGroup} locked to the `card` variant.
  */
-export function RadioCardGroup<T = string>({
-  columns,
-  className,
-  ...props
-}: RadioCardGroupProps<T>) {
-  const gridClass = columns ? cn('oui:!grid oui:!flex-none', cardColumns[columns]) : undefined;
-  return (
-    <RadioGroup
-      {...props}
-      variant="card"
-      orientation={props.orientation ?? 'horizontal'}
-      className={cn(gridClass, className)}
-    />
-  );
-}
+export const RadioCardGroup = ForwardedRadioCardGroup as <T = string>(
+  props: RadioCardGroupProps<T> & { ref?: Ref<HTMLElement> },
+) => ReactElement;

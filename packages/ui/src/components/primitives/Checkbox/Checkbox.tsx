@@ -110,7 +110,8 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
         'oui:data-[checked]:border-[var(--color-accent)] oui:data-[checked]:bg-[var(--color-accent)] oui:forced-colors:data-[checked]:bg-[Highlight]',
         'oui:data-[indeterminate]:border-[var(--color-accent)] oui:data-[indeterminate]:bg-[var(--color-accent)] oui:forced-colors:data-[indeterminate]:bg-[Highlight]',
         'oui:aria-[invalid=true]:border-[var(--color-danger)]',
-        'oui:disabled:cursor-not-allowed oui:disabled:opacity-50',
+        // Not `disabled:`, which only matches native fields, and this is a span.
+        'oui:data-[disabled]:cursor-not-allowed oui:data-[disabled]:opacity-50',
         className,
       )}
     >

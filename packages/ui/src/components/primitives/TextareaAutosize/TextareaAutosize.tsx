@@ -52,6 +52,22 @@ export const TextareaAutosize = forwardRef<HTMLTextAreaElement, TextareaAutosize
       resize();
     }, [resize, value]);
 
+    // An uncontrolled field gets its first text back, without an event of its own.
+    useEffect(() => {
+      const form = ref.current?.form;
+      if (!form) return;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      // The event comes before the fields change.
+      const onReset = () => {
+        timer = setTimeout(resize);
+      };
+      form.addEventListener('reset', onReset);
+      return () => {
+        clearTimeout(timer);
+        form.removeEventListener('reset', onReset);
+      };
+    }, [resize]);
+
     // Text wraps differently when the field gets wider or narrower.
     useEffect(() => {
       const node = ref.current;

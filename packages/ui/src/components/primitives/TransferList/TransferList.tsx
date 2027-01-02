@@ -115,7 +115,7 @@ function TransferColumn({
         {items.map((item) => (
           <label
             key={item.value}
-            className="oui:flex oui:cursor-pointer oui:items-center oui:gap-2 oui:rounded oui:px-2 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)]"
+            className="oui:flex oui:cursor-pointer oui:items-center oui:gap-2 oui:rounded oui:px-2 oui:py-2 oui:text-sm oui:text-[var(--color-fg-base)] oui:hover:bg-[var(--color-bg-muted)] oui:has-disabled:cursor-not-allowed oui:has-disabled:opacity-50"
           >
             <input
               type="checkbox"

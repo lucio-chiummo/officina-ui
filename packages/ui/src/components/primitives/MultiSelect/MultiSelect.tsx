@@ -69,7 +69,7 @@ export type MultiSelectProps<T = string> = {
 function MultiSelectInner<T = string>(
   {
     options,
-    value,
+    value: valueProp,
     onChange,
     placeholder,
     emptyMessage: emptyMessageProp,
@@ -92,6 +92,8 @@ function MultiSelectInner<T = string>(
   }: MultiSelectProps<T>,
   ref: Ref<HTMLButtonElement>,
 ) {
+  // Form libraries give nothing for a field without a default value.
+  const value = (valueProp as T[] | null | undefined) ?? [];
   const ariaLabelledBy = useFieldLabel(id, labelledBy);
   const t = useMessages('common', commonText);
   const multi = useMessages('multiSelect', multiSelectText);

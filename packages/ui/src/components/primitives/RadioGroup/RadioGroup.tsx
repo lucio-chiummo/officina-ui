@@ -3,6 +3,7 @@ import type { FocusEventHandler, ReactElement, ReactNode, Ref } from 'react';
 import { Radio, RadioGroup as HeadlessRadioGroup } from '@headlessui/react';
 import { useFieldLabel } from '@lib/fieldLabel';
 import { mirrorArrowKeys } from '@lib/keyboard';
+import { passFocusOn } from '@lib/passFocusOn';
 import { useFieldsetDisabled } from '@lib/useFieldsetDisabled';
 import { cn } from '@lib/utils/cn';
 import { AriaDiv } from '@lib/withAria';
@@ -31,6 +32,8 @@ export type RadioGroupProps<T = string> = {
   /** Plain radios or selectable cards. */
   variant?: 'plain' | 'card';
   name?: string;
+  /** Disables every option. */
+  disabled?: boolean;
   /** Element id, e.g. for wiring to a `FormControl` / external `<label>`. */
   id?: string;
   /** Marks the field as required for validation styling and `aria-required`. */
@@ -60,6 +63,7 @@ function RadioGroupInner<T = string>(
     orientation = 'vertical',
     variant = 'plain',
     name,
+    disabled,
     id,
     'aria-required': ariaRequired,
     required = ariaRequired,
@@ -76,7 +80,7 @@ function RadioGroupInner<T = string>(
 ) {
   const fieldLabel = useFieldLabel(id, undefined);
   const ownRef = useRef<HTMLElement>(null);
-  const setRef = useMemo(() => composeRefs(ref, ownRef), [ref]);
+  const setRef = useMemo(() => composeRefs(passFocusOn, ref, ownRef), [ref]);
   const isFieldsetDisabled = useFieldsetDisabled(ownRef);
   const ariaLabelledby = labelledBy ?? (ariaLabel ? undefined : fieldLabel);
   return (
@@ -86,7 +90,7 @@ function RadioGroupInner<T = string>(
       labelledBy={ariaLabelledby}
       describedBy={ariaDescribedBy}
       ref={setRef}
-      {...(isFieldsetDisabled ? { disabled: true } : {})}
+      {...(isFieldsetDisabled || disabled ? { disabled: true } : {})}
       onKeyDownCapture={mirrorArrowKeys}
       value={value}
       onChange={onChange}
@@ -109,13 +113,19 @@ function RadioGroupInner<T = string>(
           value={option.value}
           {...(option.disabled !== undefined ? { disabled: option.disabled } : {})}
           className={cn(
-            'oui:group oui:flex oui:min-h-16 oui:cursor-pointer oui:items-start oui:gap-2 oui:rounded-[var(--radius-md)] oui:text-sm oui:transition-[background-color,border-color,box-shadow,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none oui:disabled:cursor-not-allowed oui:disabled:opacity-45 oui:data-[focus]:ring-2 oui:data-[focus]:ring-[var(--color-accent)] oui:data-[focus]:ring-offset-2 oui:data-[focus]:ring-offset-[var(--color-bg-base)]',
+            'oui:group oui:flex oui:min-h-16 oui:cursor-pointer oui:items-start oui:gap-2 oui:rounded-[var(--radius-md)] oui:text-sm oui:transition-[background-color,border-color,box-shadow,color] oui:duration-[var(--motion-fast)] oui:ease-[var(--ease-standard)] oui:outline-none oui:data-[disabled]:cursor-not-allowed oui:data-[disabled]:opacity-45 oui:data-[focus]:ring-2 oui:data-[focus]:ring-[var(--color-accent)] oui:data-[focus]:ring-offset-2 oui:data-[focus]:ring-offset-[var(--color-bg-base)]',
             variant === 'card'
               ? 'oui:min-w-48 oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:p-3 oui:hover:border-[var(--color-border)] oui:data-[checked]:border-[var(--color-accent)] oui:data-[checked]:bg-[var(--color-accent)]/5 oui:data-[checked]:ring-2 oui:data-[checked]:ring-[var(--color-accent)]/20'
               : 'oui:p-1',
+            variant === 'card' && invalid && 'oui:border-[var(--color-danger)]',
           )}
         >
-          <span className="oui:mt-0.5 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:border oui:border-[var(--color-border-input)] oui:group-data-[checked]:border-[var(--color-accent)] oui:group-data-[checked]:bg-[var(--color-accent)] oui:forced-colors:group-data-[checked]:bg-[Highlight]">
+          <span
+            className={cn(
+              'oui:mt-0.5 oui:flex oui:size-4 oui:items-center oui:justify-center oui:rounded-full oui:border oui:border-[var(--color-border-input)] oui:group-data-[checked]:border-[var(--color-accent)] oui:group-data-[checked]:bg-[var(--color-accent)] oui:forced-colors:group-data-[checked]:bg-[Highlight]',
+              invalid && 'oui:border-[var(--color-danger)]',
+            )}
+          >
             <span className="oui:hidden oui:size-1.5 oui:rounded-full oui:bg-[var(--color-bg-base)] oui:group-data-[checked]:block oui:forced-colors:bg-[HighlightText]" />
           </span>
           {option.icon ? (
@@ -145,6 +155,7 @@ function RadioGroupInner<T = string>(
 const ForwardedRadioGroup = forwardRef(RadioGroupInner);
 ForwardedRadioGroup.displayName = 'RadioGroup';
 
+/** The ref goes to the group. Its `focus()` focuses the option that the Tab key reaches. */
 export const RadioGroup = ForwardedRadioGroup as <T = string>(
   props: RadioGroupProps<T> & { ref?: Ref<HTMLElement> },
 ) => ReactElement;

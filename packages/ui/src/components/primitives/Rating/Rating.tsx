@@ -23,6 +23,7 @@ export type RatingProps = {
   label?: string;
   /** Render as a non-interactive display. */
   readOnly?: boolean;
+  disabled?: boolean;
   /** Star size. */
   size?: 'sm' | 'md' | 'lg';
   className?: string;
@@ -57,12 +58,13 @@ function inFirstHalf(event: MouseEvent<HTMLElement>): boolean {
 
 export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   {
-    value,
+    value: valueProp,
     onChange,
     max = 5,
     precision = 1,
     label: labelProp,
     readOnly,
+    disabled,
     size = 'md',
     className,
     id,
@@ -81,7 +83,10 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   const label = labelProp ?? t.label;
   const ownRef = useRef<HTMLDivElement>(null);
   const setRef = useMemo(() => composeRefs(ref, ownRef), [ref]);
-  const isDisabled = useFieldsetDisabled(ownRef);
+  const isFieldsetDisabled = useFieldsetDisabled(ownRef);
+  const isDisabled = isFieldsetDisabled || Boolean(disabled);
+  // Form libraries give nothing, or NaN, for an empty field.
+  const value = valueProp || 0;
   const interactive = !readOnly && !isDisabled && Boolean(onChange);
 
   return (
@@ -120,6 +125,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       }}
       className={cn(
         'oui:inline-flex oui:gap-1 oui:outline-none oui:focus-visible:ring-2 oui:focus-visible:ring-[var(--color-accent)]',
+        isDisabled && 'oui:cursor-not-allowed oui:opacity-50',
         invalid && 'oui:rounded oui:focus-visible:ring-[var(--color-danger)]',
         className,
       )}
@@ -142,7 +148,11 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
             }}
             className={cn(
               'oui:relative oui:text-[var(--color-warning)]',
-              interactive ? 'oui:cursor-pointer' : 'oui:cursor-default',
+              interactive
+                ? 'oui:cursor-pointer'
+                : isDisabled
+                  ? 'oui:cursor-not-allowed'
+                  : 'oui:cursor-default',
             )}
             tabIndex={-1}
           >
@@ -155,7 +165,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
           </button>
         );
       })}
-      <FormValue name={name} values={[value]} />
+      <FormValue name={name} values={[value]} disabled={disabled} />
     </div>
   );
 });

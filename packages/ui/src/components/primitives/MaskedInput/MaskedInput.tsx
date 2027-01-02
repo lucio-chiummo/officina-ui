@@ -74,7 +74,7 @@ export function applyMask(raw: string, mask: string): string {
 export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(function MaskedInput(
   {
     mask,
-    value,
+    value: valueProp,
     onChange,
     label,
     placeholder,
@@ -93,6 +93,8 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
   },
   ref,
 ) {
+  // Form libraries give nothing for an empty field, and React would leave the old text in it.
+  const value = (valueProp as string | null | undefined) ?? '';
   const generatedId = useId();
   const id = idProp ?? generatedId;
 
