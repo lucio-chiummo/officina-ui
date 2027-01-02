@@ -9,6 +9,13 @@ import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { useEffect, useRef } from 'react';
 
+/** People write `example.com`, which a browser takes for a page of this site. */
+function toHref(address: string): string {
+  if (/^[^\s@:/?#]+@[^\s@:/?#]+\.[^\s@:/?#]+$/.test(address)) return `mailto:${address}`;
+  const isDomain = /^([\p{L}\p{N}-]+\.)+\p{L}{2,}(:\d+)?([/?#]|$)/u.test(address);
+  return isDomain ? `https://${address}` : address;
+}
+
 type EditorProps = {
   /** Editor content as an HTML string (controlled). */
   value: string;
@@ -151,8 +158,27 @@ export function Editor({ value, onChange, placeholder, className }: EditorProps)
             if (url === null) return;
             // The whole link, wherever the cursor is in it. Without an address it is a link no more.
             const chain = editor.chain().focus().extendMarkRange('link');
-            if (url.trim()) chain.setLink({ href: url.trim() }).run();
-            else chain.unsetLink().run();
+            const address = url.trim();
+            if (!address) {
+              chain.unsetLink().run();
+              return;
+            }
+            const link = { href: toHref(address) };
+            if (!editor.can().setLink(link)) return;
+            if (!editor.state.selection.empty || editor.isActive('link')) {
+              chain.setLink(link).run();
+              return;
+            }
+            // Nothing is selected, so the address is the text. What is typed next is not a link.
+            const { from } = editor.state.selection;
+            const to = from + address.length;
+            chain
+              .insertContent({ type: 'text', text: address })
+              .setTextSelection({ from, to })
+              .setLink(link)
+              .setTextSelection(to)
+              .unsetMark('link')
+              .run();
           }}
         >
           {t.link}

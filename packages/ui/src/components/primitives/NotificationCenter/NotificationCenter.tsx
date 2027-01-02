@@ -51,9 +51,14 @@ export type NotificationCenterProps = {
   className?: string;
 };
 
-function relativeTime(ts: Date | string, t: typeof notificationCenterText): string {
-  const d = ts instanceof Date ? ts : new Date(ts);
-  const diff = Math.floor((Date.now() - d.getTime()) / 1000);
+/** Milliseconds since 1970, or undefined without a date that can be read. */
+function timeOf({ timestamp }: Notification): number | undefined {
+  const time = timestamp ? new Date(timestamp).getTime() : NaN;
+  return Number.isNaN(time) ? undefined : time;
+}
+
+function relativeTime(time: number, t: typeof notificationCenterText): string {
+  const diff = Math.floor((Date.now() - time) / 1000);
   if (diff < 60) return t.justNow;
   if (diff < 3600) return t.minutesAgo(Math.floor(diff / 60));
   if (diff < 86400) return t.hoursAgo(Math.floor(diff / 3600));
@@ -62,12 +67,9 @@ function relativeTime(ts: Date | string, t: typeof notificationCenterText): stri
 
 function sortByTimestamp(notifications: Notification[]): Notification[] {
   return [...notifications].sort((a, b) => {
-    if (!a.timestamp && !b.timestamp) return 0;
-    if (!a.timestamp) return 1;
-    if (!b.timestamp) return -1;
-    const da = a.timestamp instanceof Date ? a.timestamp : new Date(a.timestamp);
-    const db = b.timestamp instanceof Date ? b.timestamp : new Date(b.timestamp);
-    return db.getTime() - da.getTime();
+    const [first, second] = [timeOf(a), timeOf(b)];
+    if (first === undefined) return second === undefined ? 0 : 1;
+    return second === undefined ? -1 : second - first;
   });
 }
 
@@ -194,54 +196,56 @@ export function NotificationCenter({
                   </div>
                 ) : (
                   <ul>
-                    {visible.map((n) => (
-                      <li
-                        key={n.id}
-                        className="oui:border-b oui:border-[var(--color-border)] oui:last:border-0"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onMarkRead?.(n.id);
-                            n.onClick?.();
-                          }}
-                          className={cn(
-                            'oui:flex oui:w-full oui:gap-3 oui:px-4 oui:py-3 oui:text-start oui:-outline-offset-2 oui:outline-[var(--color-accent)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:outline-2',
-                            n.unread && 'oui:bg-[var(--color-accent-muted)]/20',
-                          )}
+                    {visible
+                      .map((n) => ({ n, time: timeOf(n) }))
+                      .map(({ n, time }) => (
+                        <li
+                          key={n.id}
+                          className="oui:border-b oui:border-[var(--color-border)] oui:last:border-0"
                         >
-                          <div className="oui:relative oui:mt-0.5 oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]">
-                            {n.icon ?? <Bell className="oui:size-4" />}
-                            {n.unread && (
-                              <span className="oui:absolute oui:-end-0.5 oui:-top-0.5 oui:size-2 oui:rounded-full oui:bg-[var(--color-accent)] oui:ring-2 oui:ring-[var(--color-bg-base)]" />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onMarkRead?.(n.id);
+                              n.onClick?.();
+                            }}
+                            className={cn(
+                              'oui:flex oui:w-full oui:gap-3 oui:px-4 oui:py-3 oui:text-start oui:-outline-offset-2 oui:outline-[var(--color-accent)] oui:transition-colors oui:hover:bg-[var(--color-bg-muted)] oui:focus-visible:outline-2',
+                              n.unread && 'oui:bg-[var(--color-accent-muted)]/20',
                             )}
-                          </div>
-                          <div className="oui:min-w-0 oui:flex-1">
-                            <div className="oui:flex oui:items-start oui:justify-between oui:gap-2">
-                              <p className="oui:text-sm oui:leading-snug oui:font-medium oui:text-[var(--color-fg-base)]">
-                                {n.title}
-                                {n.unread && <span className="oui:sr-only"> {t.isUnread}</span>}
-                              </p>
-                              {n.timestamp && (
-                                <span className="oui:shrink-0 oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
-                                  {relativeTime(n.timestamp, t)}
-                                </span>
+                          >
+                            <div className="oui:relative oui:mt-0.5 oui:flex oui:size-8 oui:shrink-0 oui:items-center oui:justify-center oui:rounded-full oui:bg-[var(--color-bg-muted)] oui:text-[var(--color-fg-muted)]">
+                              {n.icon ?? <Bell className="oui:size-4" />}
+                              {n.unread && (
+                                <span className="oui:absolute oui:-end-0.5 oui:-top-0.5 oui:size-2 oui:rounded-full oui:bg-[var(--color-accent)] oui:ring-2 oui:ring-[var(--color-bg-base)]" />
                               )}
                             </div>
-                            {n.description && (
-                              <p className="oui:mt-0.5 oui:line-clamp-2 oui:text-xs oui:text-[var(--color-fg-muted)]">
-                                {n.description}
-                              </p>
-                            )}
-                            {n.meta && (
-                              <div className="oui:mt-1 oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
-                                {n.meta}
+                            <div className="oui:min-w-0 oui:flex-1">
+                              <div className="oui:flex oui:items-start oui:justify-between oui:gap-2">
+                                <p className="oui:text-sm oui:leading-snug oui:font-medium oui:text-[var(--color-fg-base)]">
+                                  {n.title}
+                                  {n.unread && <span className="oui:sr-only"> {t.isUnread}</span>}
+                                </p>
+                                {time !== undefined && (
+                                  <span className="oui:shrink-0 oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
+                                    {relativeTime(time, t)}
+                                  </span>
+                                )}
                               </div>
-                            )}
-                          </div>
-                        </button>
-                      </li>
-                    ))}
+                              {n.description && (
+                                <p className="oui:mt-0.5 oui:line-clamp-2 oui:text-xs oui:text-[var(--color-fg-muted)]">
+                                  {n.description}
+                                </p>
+                              )}
+                              {n.meta && (
+                                <div className="oui:mt-1 oui:text-[10px] oui:text-[var(--color-fg-subtle)]">
+                                  {n.meta}
+                                </div>
+                              )}
+                            </div>
+                          </button>
+                        </li>
+                      ))}
                   </ul>
                 )}
               </div>

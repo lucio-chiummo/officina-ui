@@ -1,7 +1,7 @@
 import { useMessages } from '@lib/i18n/context';
 import { fileUploadText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
-import { useId, type FocusEventHandler } from 'react';
+import { useId, type RefObject, type FocusEventHandler } from 'react';
 import { useDropzone, type DropzoneOptions } from 'react-dropzone';
 
 export type FileUploadProps = Omit<DropzoneOptions, 'onDrop'> & {
@@ -18,7 +18,7 @@ export type FileUploadProps = Omit<DropzoneOptions, 'onDrop'> & {
   className?: string;
   /** Element id, applied to the focusable drop zone. */
   id?: string;
-  /** Form field name, applied to the underlying file input. */
+  /** Form field name. The form sends the accepted files of the last choice or drop. */
   name?: string;
   /** Marks the underlying file input as required for native form validation. */
   required?: boolean;
@@ -31,6 +31,17 @@ export type FileUploadProps = Omit<DropzoneOptions, 'onDrop'> & {
   onBlur?: FocusEventHandler<HTMLDivElement>;
   onFocus?: FocusEventHandler<HTMLDivElement>;
 };
+
+/** Gives a form the accepted files: it does not get dropped ones, and would send rejected ones. */
+function keepForForm(input: RefObject<HTMLInputElement | null>, files: File[], isDrop: boolean) {
+  // A drop that is rejected leaves the files of before.
+  if (!input.current || (isDrop && files.length === 0) || typeof DataTransfer === 'undefined') {
+    return;
+  }
+  const transfer = new DataTransfer();
+  for (const file of files) transfer.items.add(file);
+  input.current.files = transfer.files;
+}
 
 export function FileUpload({
   onFiles,
@@ -55,9 +66,10 @@ export function FileUpload({
   const label = labelProp ?? t.prompt;
   const hintId = useId();
   const describedBy = [hint ? hintId : '', ariaDescribedBy].filter(Boolean).join(' ');
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+  const { getRootProps, getInputProps, inputRef, isDragActive } = useDropzone({
     ...dropzone,
-    onDrop: (files) => {
+    onDrop: (files, _, event) => {
+      keepForForm(inputRef, files, 'dataTransfer' in event);
       if (files.length > 0) onFiles(files);
     },
   });

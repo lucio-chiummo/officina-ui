@@ -114,3 +114,25 @@ it('ImageLightbox speaks the language of the provider', async () => {
   expect(screen.getByRole('button', { name: 'Weiter' })).toBeInTheDocument();
   expect(screen.getByRole('group', { name: '1 von 2' })).toBeInTheDocument();
 });
+
+it('ImageLightbox stays on its slide when the page around it renders again', async () => {
+  const gallery = (count: number, startIndex = 0) => (
+    <ImageLightbox
+      open
+      onClose={vi.fn()}
+      startIndex={startIndex}
+      slides={Array.from({ length: count }, (_, index) => ({ src: `${index}.png` }))}
+    />
+  );
+  const current = () =>
+    document.querySelector('.yarl__slide_current img')?.getAttribute('src') ?? '';
+  const { rerender } = render(gallery(3));
+  await userEvent.click(await screen.findByRole('button', { name: 'Next' }));
+  await waitFor(() => expect(current()).toBe('1.png'));
+  rerender(gallery(3));
+  expect(current()).toBe('1.png');
+  rerender(gallery(4));
+  expect(current()).toBe('1.png');
+  rerender(gallery(4, 2));
+  expect(current()).toBe('2.png');
+});

@@ -4345,7 +4345,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": "Form field name, applied to the underlying file input."
+     "description": "Form field name. The form sends the accepted files of the last choice or drop."
     },
     {
      "name": "noClick",
@@ -15137,7 +15137,7 @@
    "title": "FileUpload",
    "description": "Click-or-drag dropzone that validates and hands selected files to your upload logic.",
    "url": "https://officina-ui-docs.vercel.app/docs/components/fileupload",
-   "markdown": "`FileUpload` is a dropzone (built on react-dropzone) where users click or drag\nfiles in; the accepted `File[]` is passed to `onFiles` for you to upload. It is\ntransport-free — you own the actual upload and progress UI (pair it with\n[`FileItem`](https://officina-ui-docs.vercel.app/docs/components/fileitem)). Restrict input with `accept`,\n`maxFiles`, `maxSize`/`minSize`, and surface guidance with `label` and `hint`;\nrejections and errors are reported via `onDropRejected` and `onError`.\n\n## Example\n\n```tsx\nimport { FileUpload } from '@officina/ui';\n\nfunction AvatarUpload() {\n  return (\n    <FileUpload\n      label=\"Drop an image or click to browse\"\n      hint=\"PNG or JPG, up to 5 MB\"\n      accept={{ 'image/*': ['.png', '.jpg', '.jpeg'] }}\n      maxFiles={1}\n      maxSize={5 * 1024 * 1024}\n      onFiles={(files) => console.log('upload', files)}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key              | What it does          |\n| ---------------- | --------------------- |\n| `Enter`, `Space` | Open the file dialog. |"
+   "markdown": "`FileUpload` is a dropzone (built on react-dropzone) where users click or drag\nfiles in; the accepted `File[]` is passed to `onFiles` for you to upload. It is\ntransport-free — you own the actual upload and progress UI (pair it with\n[`FileItem`](https://officina-ui-docs.vercel.app/docs/components/fileitem)). Restrict input with `accept`,\n`maxFiles`, `maxSize`/`minSize`, and surface guidance with `label` and `hint`;\nrejections and errors are reported via `onDropRejected` and `onError`.\nInside a form, give it a `name`: the form then sends the accepted files of the last\nchoice or drop.\n\n## Example\n\n```tsx\nimport { FileUpload } from '@officina/ui';\n\nfunction AvatarUpload() {\n  return (\n    <FileUpload\n      label=\"Drop an image or click to browse\"\n      hint=\"PNG or JPG, up to 5 MB\"\n      accept={{ 'image/*': ['.png', '.jpg', '.jpeg'] }}\n      maxFiles={1}\n      maxSize={5 * 1024 * 1024}\n      onFiles={(files) => console.log('upload', files)}\n    />\n  );\n}\n```\n\n## Keyboard\n\n| Key              | What it does          |\n| ---------------- | --------------------- |\n| `Enter`, `Space` | Open the file dialog. |"
   },
   "components/filterbar": {
    "title": "FilterBar",
