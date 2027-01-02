@@ -3965,7 +3965,7 @@
         "type": "string",
         "required": false,
         "defaultValue": null,
-        "description": "Form field name, applied to the underlying file input."
+        "description": "Form field name. The form sends the accepted files of the last choice or drop."
       },
       {
         "name": "noClick",

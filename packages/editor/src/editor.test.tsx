@@ -53,3 +53,30 @@ it('says how to leave CodeEditor, because Tab indents', async () => {
   rerender(<CodeEditor value="const answer = 42;" readOnly />);
   expect(screen.queryByText(/^Press Escape/)).not.toBeInTheDocument();
 });
+
+it.each([
+  ['example.com/a', 'https://example.com/a'],
+  ['example.com:8080', 'https://example.com:8080'],
+  ['ada@example.com', 'mailto:ada@example.com'],
+  ['http://example.com', 'http://example.com'],
+  ['/docs', '/docs'],
+  ['#top', '#top'],
+])('Editor adds the link %s where the cursor is', async (typed, href) => {
+  vi.spyOn(window, 'prompt').mockReturnValue(typed);
+  const onChange = vi.fn<(html: string) => void>();
+  render(<Editor value="" onChange={onChange} />);
+  await userEvent.click(await screen.findByRole('button', { name: 'Link' }));
+  const link = await screen.findByText(typed);
+  expect(link).toHaveAttribute('href', href);
+  expect(screen.getByRole('button', { name: 'Link' })).toHaveAttribute('aria-pressed', 'false');
+  vi.restoreAllMocks();
+});
+
+it('Editor adds nothing for an address that runs code', async () => {
+  vi.spyOn(window, 'prompt').mockReturnValue('javascript:alert(1)');
+  const onChange = vi.fn();
+  render(<Editor value="" onChange={onChange} />);
+  await userEvent.click(await screen.findByRole('button', { name: 'Link' }));
+  expect(onChange).not.toHaveBeenCalled();
+  vi.restoreAllMocks();
+});

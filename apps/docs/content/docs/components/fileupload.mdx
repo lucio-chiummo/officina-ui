@@ -12,6 +12,8 @@ transport-free — you own the actual upload and progress UI (pair it with
 [`FileItem`](/docs/components/fileitem)). Restrict input with `accept`,
 `maxFiles`, `maxSize`/`minSize`, and surface guidance with `label` and `hint`;
 rejections and errors are reported via `onDropRejected` and `onError`.
+Inside a form, give it a `name`: the form then sends the accepted files of the last
+choice or drop.
 
 ## Example
 
