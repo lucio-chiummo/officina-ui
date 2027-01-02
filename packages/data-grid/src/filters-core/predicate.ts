@@ -61,27 +61,16 @@ const evalDate = (time: unknown, op: FilterCondition['op'], target: unknown): bo
   return last !== undefined && time >= first[0] && time <= last[1];
 };
 
-const evalCondition = <TRow>(row: TRow, cond: FilterCondition, fields: FieldMap<TRow>): boolean => {
-  const field = fields.get(cond.field);
-  if (!field) return true;
-  const raw = readValue(row, field);
-
-  if (isNullaryOp(cond.op)) {
-    const empty =
-      raw == null ||
-      (typeof raw === 'string' && raw.length === 0) ||
-      (Array.isArray(raw) && raw.length === 0);
-    return cond.op === 'isEmpty' ? empty : !empty;
-  }
-
-  const v = toComparable(raw, field.type);
+/** Whether a single value meets a condition that has a value of its own. */
+const evalValue = (raw: unknown, cond: FilterCondition, type: FilterFieldDef['type']): boolean => {
+  const v = toComparable(raw, type);
   const target = cond.value;
 
   switch (cond.op) {
     case 'eq':
-      return v === toComparable(target, field.type);
+      return v === toComparable(target, type);
     case 'neq':
-      return v !== toComparable(target, field.type);
+      return v !== toComparable(target, type);
     case 'contains':
       return typeof v === 'string' && typeof target === 'string'
         ? v.toLowerCase().includes(target.toLowerCase())
@@ -99,14 +88,14 @@ const evalCondition = <TRow>(row: TRow, cond: FilterCondition, fields: FieldMap<
         ? v.toLowerCase().endsWith(target.toLowerCase())
         : false;
     case 'in':
-      return Array.isArray(target) && target.some((t) => toComparable(t, field.type) === v);
+      return Array.isArray(target) && target.some((t) => toComparable(t, type) === v);
     case 'notIn':
-      return !Array.isArray(target) || !target.some((t) => toComparable(t, field.type) === v);
+      return !Array.isArray(target) || !target.some((t) => toComparable(t, type) === v);
     case 'gt':
     case 'gte':
     case 'lt':
     case 'lte': {
-      const t = toComparable(target, field.type);
+      const t = toComparable(target, type);
       if (typeof v !== 'number' || typeof t !== 'number') return false;
       if (cond.op === 'gt') return v > t;
       if (cond.op === 'gte') return v >= t;
@@ -115,9 +104,9 @@ const evalCondition = <TRow>(row: TRow, cond: FilterCondition, fields: FieldMap<
     }
     case 'between': {
       if (!Array.isArray(target) || target.length !== 2) return false;
-      if (field.type === 'date') return evalDate(v, cond.op, target);
-      const lo = toComparable(target[0], field.type);
-      const hi = toComparable(target[1], field.type);
+      if (type === 'date') return evalDate(v, cond.op, target);
+      const lo = toComparable(target[0], type);
+      const hi = toComparable(target[1], type);
       if (typeof v !== 'number' || typeof lo !== 'number' || typeof hi !== 'number') return false;
       return v >= lo && v <= hi;
     }
@@ -137,6 +126,31 @@ const evalCondition = <TRow>(row: TRow, cond: FilterCondition, fields: FieldMap<
     default:
       return true;
   }
+};
+
+const evalCondition = <TRow>(row: TRow, cond: FilterCondition, fields: FieldMap<TRow>): boolean => {
+  const field = fields.get(cond.field);
+  if (!field) return true;
+  const raw = readValue(row, field);
+
+  if (isNullaryOp(cond.op)) {
+    const empty =
+      raw == null ||
+      (typeof raw === 'string' && raw.length === 0) ||
+      (Array.isArray(raw) && raw.length === 0);
+    return cond.op === 'isEmpty' ? empty : !empty;
+  }
+
+  if (Array.isArray(raw)) {
+    // A cell with several values, such as tags, is what any of them is.
+    const some = (op: FilterCondition['op']) =>
+      raw.some((value) => evalValue(value, { ...cond, op }, field.type));
+    if (cond.op === 'neq') return !some('eq');
+    if (cond.op === 'notIn') return !some('in');
+    if (cond.op === 'notContains') return !some('contains');
+    return some(cond.op);
+  }
+  return evalValue(raw, cond, field.type);
 };
 
 const evalGroup = <TRow>(row: TRow, group: FilterGroup, fields: FieldMap<TRow>): boolean => {

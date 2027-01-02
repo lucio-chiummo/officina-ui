@@ -227,6 +227,26 @@ describe('group combinators', () => {
     ).toEqual(['Bob', 'Carol']);
   });
 
+  it('compares every value of a cell that holds a list', () => {
+    const people = [
+      { name: 'Ada', tags: ['Math', 'Code'] },
+      { name: 'Bob', tags: ['Art'] },
+      { name: 'Cy', tags: [] },
+    ];
+    const tags: FilterFieldDef<(typeof people)[number]>[] = [
+      { id: 'tags', label: 'Tags', type: 'enum' },
+    ];
+    const text = [{ ...tags[0], type: 'string' as const }];
+    const names = (op: string, value: unknown, fields = tags) =>
+      filterRows(people, state({ field: 'tags', op, value }), fields).map((row) => row.name);
+    expect(names('in', ['Code', 'Art'])).toEqual(['Ada', 'Bob']);
+    expect(names('notIn', ['Code'])).toEqual(['Bob', 'Cy']);
+    expect(names('eq', 'Math')).toEqual(['Ada']);
+    expect(names('neq', 'Math')).toEqual(['Bob', 'Cy']);
+    expect(names('contains', 'ma', text as typeof tags)).toEqual(['Ada']);
+    expect(names('notContains', 'ma', text as typeof tags)).toEqual(['Bob', 'Cy']);
+  });
+
   it('nested group: (plan=pro) AND (age<30 OR active=false)', () => {
     const s: FilterState = {
       root: {

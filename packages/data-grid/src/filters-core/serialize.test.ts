@@ -51,6 +51,13 @@ describe('serialize', () => {
     expect(fromUrl(bad)).toBeNull();
   });
 
+  it('rejects a link whose root is not a group, or has an unknown combinator', () => {
+    for (const r of [{}, { f: 'name', o: 'eq' }, { c: 'NOT', x: [] }]) {
+      const link = Buffer.from(JSON.stringify({ _v: 'v1', r })).toString('base64url');
+      expect(fromUrl(link)).toBeNull();
+    }
+  });
+
   it('round-trips 20 generated states', () => {
     const ops = ['eq', 'contains', 'gt', 'in'] as const;
     for (let i = 0; i < 20; i++) {

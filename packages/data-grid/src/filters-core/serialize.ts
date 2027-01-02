@@ -24,6 +24,7 @@ const fromCompactNode = (
   freshId: () => string,
 ): FilterCondition | FilterGroup => {
   if ('c' in node && 'x' in node) {
+    if (node.c !== 'AND' && node.c !== 'OR') throw new Error('Unknown combinator');
     return {
       id: node.i ?? freshId(),
       combinator: node.c,
@@ -72,8 +73,9 @@ export function fromUrl(encoded: string, idFn: () => string = fallbackId): Filte
     const json = b64urlDecode(encoded);
     const parsed = JSON.parse(json) as CompactState;
     if (!parsed || parsed._v !== VERSION || !parsed.r) return null;
-    const root = fromCompactNode(parsed.r, idFn) as FilterGroup;
-    return { root };
+    const root = fromCompactNode(parsed.r, idFn);
+    // Anyone can write a link.
+    return isGroup(root) ? { root } : null;
   } catch {
     return null;
   }

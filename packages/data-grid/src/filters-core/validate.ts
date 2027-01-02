@@ -8,7 +8,8 @@ import {
   type FilterState,
 } from './types';
 
-export const MAX_NESTING_DEPTH = 2;
+/** Far more than people build. Deeper groups, which only a link can hold, lose their own logic. */
+export const MAX_NESTING_DEPTH = 10;
 
 type FieldMap<TRow> = Map<string, FilterFieldDef<TRow>>;
 

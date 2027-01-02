@@ -172,3 +172,10 @@ it('SavedViews works when the browser blocks storage', () => {
   );
   expect(screen.getByRole('combobox', { name: 'Saved views' })).toBeInTheDocument();
 });
+
+it('shows every row for a broken filter link', () => {
+  const link = btoa(JSON.stringify({ _v: 'v1', r: {} })).replace(/=/g, '');
+  window.history.replaceState(null, '', `/?f=${link}`);
+  render(<DataTable data={rows} columns={columns} filters={filters} />);
+  expect(screen.getAllByRole('row')).toHaveLength(5);
+});
