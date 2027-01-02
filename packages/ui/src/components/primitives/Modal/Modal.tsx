@@ -1,3 +1,4 @@
+import { useScrollLock } from '@hooks/useScrollLock';
 import { useMessages } from '@lib/i18n/context';
 import { modalText } from '@lib/i18n/messages';
 import { useDialogFocus } from '@lib/useDialogFocus';
@@ -32,6 +33,7 @@ export function Modal({ children, className, description, onClose, open, title }
   useDialogFocus(dialog, open);
 
   useEscape(open, onClose);
+  useScrollLock(open);
   const pressedOutside = useRef(false);
 
   if (!open) return null;

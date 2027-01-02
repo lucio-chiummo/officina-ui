@@ -2,10 +2,11 @@ import type { Locale } from 'date-fns';
 import type { DateRange } from 'react-day-picker';
 
 import { DayPicker } from '@lib/DayPicker';
+import { FormValue } from '@lib/FormValue';
 import { useMessages, useOfficina } from '@lib/i18n/context';
 import { datePickerText } from '@lib/i18n/messages';
-import { cn } from '@lib/utils/cn';
 import 'react-day-picker/style.css';
+import { cn } from '@lib/utils/cn';
 import { format } from 'date-fns';
 import { forwardRef, useId, type FocusEventHandler } from 'react';
 
@@ -21,7 +22,10 @@ type SharedProps = {
   className?: string;
   /** Element id, also used to associate the label. */
   id?: string;
-  /** Form field name, for native form submission / form libraries. */
+  /**
+   * Form field name. The form sends the day as `2026-01-31`, and a range as two entries: its start
+   * and its end.
+   */
   name?: string;
   disabled?: boolean;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
@@ -93,12 +97,19 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
             {props.label}
           </label>
         ) : null}
+        <FormValue
+          name={props.name}
+          values={(props.mode === 'range'
+            ? [props.value?.from, props.value?.to]
+            : [props.value]
+          ).map((date) => date && format(date, 'yyyy-MM-dd'))}
+          disabled={props.disabled}
+        />
         <Popover
           trigger={
             <button
               ref={ref}
               id={id}
-              name={props.name}
               type="button"
               disabled={props.disabled}
               // The label alone would hide the chosen date from screen readers.

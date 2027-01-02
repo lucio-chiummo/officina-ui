@@ -898,7 +898,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": "Form field name for the underlying input."
+     "description": "Form field name. The form sends the value of the option, not its label."
     },
     {
      "name": "placeholder",
@@ -2434,7 +2434,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": "Form field name for the underlying input."
+     "description": "Form field name. The form sends the value of the option, not its label."
     },
     {
      "name": "onInputChange",
@@ -3234,7 +3234,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": "Form field name, for native form submission / form libraries."
+     "description": "Form field name. The form sends the day as `2026-01-31`, and a range as two entries: its start\nand its end."
     },
     {
      "name": "placeholder",
@@ -3496,7 +3496,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": "Name of the date button, for form libraries."
+     "description": "Form field name. The form sends the local date and time, as `2026-01-31T09:30`."
     },
     {
      "name": "placeholder",
@@ -6853,7 +6853,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": "Form field name, for native form submission / form libraries."
+     "description": "Form field name. The form sends one entry for each selected value."
     },
     {
      "name": "placeholder",
@@ -8687,7 +8687,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": "Form field name, for native form submission / form libraries."
+     "description": "Form field name. With several thumbs, the form sends one entry for each as `name[]`."
     },
     {
      "name": "step",
@@ -9666,7 +9666,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": "Form field name, for native form submission / form libraries."
+     "description": "Form field name. With several thumbs, the form sends one entry for each as `name[]`."
     },
     {
      "name": "step",
@@ -10773,7 +10773,7 @@
      "type": "string",
      "required": false,
      "defaultValue": null,
-     "description": "Form field name, for native form submission / form libraries."
+     "description": "Form field name. The form sends one entry for each tag."
     },
     {
      "name": "placeholder",

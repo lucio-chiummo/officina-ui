@@ -1,4 +1,5 @@
 import { activeOptionClass } from '@lib/activeOption';
+import { FormValue } from '@lib/FormValue';
 import { useMessages } from '@lib/i18n/context';
 import { comboboxText, commonText } from '@lib/i18n/messages';
 import { isComposing, keepKey } from '@lib/keyboard';
@@ -48,7 +49,7 @@ export type ComboboxProps<T = string> = {
   disabled?: boolean;
   /** Show a clear button to reset the selection. */
   clearable?: boolean;
-  /** Form field name for the underlying input. */
+  /** Form field name. The form sends the value of the option, not its label. */
   name?: string;
   /** Explicit id for the input. */
   id?: string;
@@ -150,10 +151,10 @@ export function Combobox<T = string>({
         <input
           ref={inputRef}
           id={id}
-          name={name}
           value={inputValue}
           disabled={disabled}
-          required={required}
+          // The text is empty while the list is open, also when an option is chosen.
+          required={required && (value === null || value === undefined)}
           aria-required={required ? true : undefined}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={ariaDescribedBy}
@@ -307,6 +308,8 @@ export function Combobox<T = string>({
           )}
         </div>
       ) : null}
+      {/* Last, because the text field is found as the first input. */}
+      <FormValue name={name} values={[value]} disabled={disabled} />
     </div>
   );
 }

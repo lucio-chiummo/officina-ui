@@ -1,3 +1,4 @@
+import { FormValue } from '@lib/FormValue';
 import { useMessages } from '@lib/i18n/context';
 import { commonText } from '@lib/i18n/messages';
 import { isComposing } from '@lib/keyboard';
@@ -26,7 +27,7 @@ export type TagInputProps = {
   className?: string;
   /** Element id, applied to the underlying text input. */
   id?: string;
-  /** Form field name, for native form submission / form libraries. */
+  /** Form field name. The form sends one entry for each tag. */
   name?: string;
   disabled?: boolean;
   /** Marks the field as required for validation styling and `aria-required`. */
@@ -123,6 +124,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
   };
   return (
     <div className={className}>
+      <FormValue name={name} values={value} disabled={disabled} />
       <div
         className={cn(
           'oui:flex oui:min-h-9 oui:w-full oui:flex-wrap oui:items-center oui:gap-1 oui:rounded-md oui:border oui:border-[var(--color-border-input)] oui:bg-[var(--color-bg-base)] oui:px-2 oui:py-1 oui:focus-within:border-[var(--color-accent)] oui:focus-within:ring-3 oui:focus-within:ring-[var(--color-accent)]/15',
@@ -161,10 +163,10 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
             'aria-activedescendant': active.activeId,
           })}
           id={id}
-          name={name}
           value={input}
           disabled={disabled}
-          required={required}
+          // The browser only sees this field, which is empty once the tags are there.
+          required={required && value.length === 0}
           aria-required={required ? true : undefined}
           aria-invalid={invalid || error ? true : undefined}
           aria-describedby={cn(ariaDescribedBy, error && errorId) || undefined}

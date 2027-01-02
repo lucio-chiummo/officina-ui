@@ -1,3 +1,4 @@
+import { FormValue } from '@lib/FormValue';
 import { useMessages } from '@lib/i18n/context';
 import { colorPickerText, commonText } from '@lib/i18n/messages';
 import { cn } from '@lib/utils/cn';
@@ -109,7 +110,7 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
           {label}
         </span>
       ) : null}
-      {name ? <input type="hidden" name={name} value={value} disabled={disabled} /> : null}
+      <FormValue name={name} values={[value]} disabled={disabled} />
       <Popover
         sideOffset={4}
         className="oui:w-56 oui:p-3"

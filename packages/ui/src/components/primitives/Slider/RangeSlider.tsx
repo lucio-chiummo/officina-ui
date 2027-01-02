@@ -25,7 +25,7 @@ export type RangeSliderProps = {
   formatValue?: (n: number) => string;
   /** Element id, e.g. for wiring to a `FormControl` / external `<label>`. */
   id?: string;
-  /** Form field name, for native form submission / form libraries. */
+  /** Form field name. With several thumbs, the form sends one entry for each as `name[]`. */
   name?: string;
   disabled?: boolean;
   /** Marks the field invalid for validation styling and `aria-invalid`. */
